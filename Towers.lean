@@ -71,6 +71,7 @@ import Towers.BSD.BSD_HeegnerPoint_CLOSED
 import Towers.BSD.BSD_IntBasis
 import Towers.BSD.BSD_KodairaReduction_CLOSED
 import Towers.BSD.BSD_KolyvaginPath
+import Towers.BSD.BSD_KolyvaginDescent
 import Towers.BSD.BSD_LAnalytic_Anchor_CLOSED
 import Towers.BSD.BSD_LFunction
 import Towers.BSD.BSD_LFunction_Chain
