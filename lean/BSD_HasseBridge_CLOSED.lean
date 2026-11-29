@@ -56,7 +56,8 @@ Axiom footprint: classical trio {propext, Classical.choice, Quot.sound}.
 ================================================================
 -/
 
-import Towers.BSD.BSD_Frobenius_Certificate
+import Towers.BSD.BSD_Frobenius_Certificate_Clean
+import Towers.BSD.Traces_E1859_All_168
 
 namespace Towers.BSD
 
