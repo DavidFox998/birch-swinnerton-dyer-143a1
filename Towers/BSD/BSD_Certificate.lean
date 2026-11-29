@@ -10,7 +10,7 @@ import Towers.BSD.BSD_AlgNorm
 Single consolidated file.  Every theorem here is **proved** (0 sorry, classical
 trio {propext, Classical.choice, Quot.sound}).
 
-The one conditional entry (`BSD_classNumber_eq_10`) is proved given the named
+The one conditional entry (`BSD_classNumber_eq_10_conditional_on_upper_bound`) is proved given the named
 open hypothesis `h_bridge : BSD_BQF_ClassNumber_bridge_OPEN`; that hypothesis
 names the one remaining gap (`BinaryQuadraticForm.classGroupEquiv` absent from
 Mathlib v4.12.0).
@@ -283,7 +283,7 @@ theorem cert_orderOf_le_classNumber :
 -- §13. Conditional: h(K) = 10 given the Gauss–Dirichlet bridge
 -- ============================================================
 
-/-- **BSD_classNumber_eq_10** (proved conditional, 0 sorry, classical trio):
+/-- **BSD_classNumber_eq_10_conditional_on_upper_bound** (proved conditional, 0 sorry, classical trio):
     Given `h_bridge : BSD_BQF_ClassNumber_bridge_OPEN` — asserting
     `NumberField.classNumber K = 10` — the result is immediate.
 
@@ -303,7 +303,7 @@ theorem cert_orderOf_le_classNumber :
     · Lower: non-principality of p₂^k (proved) → orderOf [p₂] ≥ 10 →
       classNumber K ≥ 10.
       Gap: `ClassGroup.mk0` + `orderOf` wiring for the specific field K. -/
-theorem BSD_classNumber_eq_10
+theorem BSD_classNumber_eq_10_conditional_on_upper_bound
     (h_bridge : BSD_BQF_ClassNumber_bridge_OPEN) :
     NumberField.classNumber K = 10 :=
   BSD_classNumber_via_bqf_bridge h_bridge

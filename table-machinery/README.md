@@ -2,9 +2,10 @@
 
 BSD a_p tables for any curve, verified from the equation.
 
-**Status — 2026-11-27:** this directory lives on branch `table-machinery-v1`
-(commit `80696772a1446719acb1cedf79f376eafbc7f402`) of
-birch-swinnerton-dyer-143a1. It is NOT merged to main. Toolchain:
+**Status — 2026-11-28:** this directory lives on branch `table-machinery-v1`
+(tag `table-machinery-v1.0.0`, commit `e016a657`) of
+birch-swinnerton-dyer-143a1. It is NOT merged to main.
+Census DOI: `10.5281/zenodo.24613469`. Toolchain:
 Lean 4.12.0 / Mathlib v4.12.0. The run of record is v2 (see PIN.md);
 the E143 instantiation below is what the generator emitted and Lean
 verified for the 143a1 curve.

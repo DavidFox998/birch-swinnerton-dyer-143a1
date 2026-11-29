@@ -1,11 +1,13 @@
-## Status — 2026-11-27 (read first)
+## Status — 2026-11-28 (read first)
 
 - **Toolchain:** Lean 4.12.0 / Mathlib v4.12.0 throughout. No 4.35 migration has started; there is no 4.35 toolchain on the build machine.
-- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed.
-- **Strengthened tree:** the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only, verified locally 2026-11-26) is UNCOMMITTED working-tree state — it has no SHA yet. A reviewer sweep of all 260 build-scope modules is in flight (68 logged at last check: 34 PASS / 34 FAIL); defects are fixed after the sweep, then the tree is pushed on a branch for review. None of it is merged or submitted.
-- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (commit `80696772a1446719acb1cedf79f376eafbc7f402`), NOT merged to main.
-- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded.
-- The older text below predates the consolidation. Where it conflicts with `OPEN-REGISTRY.md`, `PLACEHOLDER-REGISTRY.md`, or this block, the registries and this block govern. BSD itself remains OPEN; in the consolidated tree Gate 2 stands as an OPEN definition, and the OPEN surfaces are named in the registries.
+- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed. Nothing since has merged to main.
+- **Strengthened tree:** branch `formalize-e1-bounds` — the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only) plus the full defect-fix program. Reviewer sweeps COMPLETE: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned (Batches 1–6 + the E143a1 integration); sweep 2 on the strengthened tree — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green through the lakefile's own targets: `lake build Towers hasseprimset` exit 0 (root `Towers.lean` 108 imports, root `hasseprimset.lean` 126 imports, 2,876 jobs, verified 2026-11-28). Quarantine holds 47 Lean files, each with its reason logged in `quarantine/README.md`.
+- **Balance-sheet labels stand:** rank E(ℚ) = 1 is CONDITIONAL ON CITED GZ + KOLYVAGIN; the full-lattice regulator (row 11b) and Sha (row 12) are UNMEASURED. BSD itself remains OPEN; Gate 2 stands as an OPEN definition, and the OPEN surfaces are named in the registries.
+- **Citations:** census DOI `10.5281/zenodo.24616194` (version `bsd-census-2026-11-27`; cites the census tree only). E1 certificate DOI `10.5281/zenodo.24634723`. Table machinery DOI `10.5281/zenodo.24613469`. Strengthened-tree DOI: pending — gated behind the all-branch merge and the README honesty audit.
+- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (tag `table-machinery-v1.0.0`, commit `e016a657`), NOT merged to main.
+- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded. (Submission packet assembled 2026-11-28; not yet filed.)
+- The older text below predates the consolidation. Where it conflicts with `OPEN-REGISTRY.md`, `PLACEHOLDER-REGISTRY.md`, or this block, the registries and this block govern.
 
 ---
 
@@ -13,7 +15,7 @@
 
 This folder is the tower that holds the BSD 143a1 proof. Each floor closes one piece of math not in Mathlib.
 
-**Curve:** E: y²+xy = x³ -x² -5x+5 — Cremona 143a1, LMFDB 143.a1, N=143=11*13.
+**Curve:** E: y² + y = x³ − x² − x − 2 — Cremona 143a1, LMFDB 143.a1, N=143=11*13.
 
 **Why Towers?** BSD needs math that Mathlib v4.12.0 doesn't have: Frobenius isogeny degree, Hecke operators on S₂(Γ₀(N)), Mellin transform, Gross-Zagier height. Those proofs were fragmented across David's phone. Towers/ makes them findable.
 
@@ -32,7 +34,7 @@ This folder is the tower that holds the BSD 143a1 proof. Each floor closes one p
 
 **M3 — Rank (Tamagawa + Gross-Zagier + Kolyvagin):** rank = analytic rank =1, |Ш|=1
 - Not in Mathlib: `VanishingOrder L(E,s) at 1`, height pairing, Euler system
-- Closed in: `Towers/BSD/` via LMFDB anchors + `lean/BSD_RankLFunction_CLOSED`, `BSD_Genesis737_CLOSED`
+- Closed in: `Towers/BSD/` via LMFDB anchors + `lean/BSD_RankLFunction_CLOSED`, `BSD_Regulator_RealPeriod_Closed` (genesis-737's duplicate of the Regulator module is quarantined)
 - Genuine gaps remain documented OPEN: `BSD_GrossZagier_OPEN`, `BSD_VanishingOrder_Genuine_OPEN`
 
 **Plan — Going forward from Bost-Connes gates:**

@@ -23,7 +23,7 @@ NOT a brick. BSD: OPEN (Clay). No Clay claim.
 ================================================================
 -/
 
-import Towers.BSD.BSD_Genesis763_CLOSED
+import Towers.BSD.BSD_Genesis762_CLOSED
 
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
@@ -228,6 +228,6 @@ theorem BSD_Genesis764_Combinator
     (h_disc   : BSD_HasseBound_Discriminant_OPEN)
     (h_anchor : BSD_LFunctionIsLinFunc_OPEN) :
     BSD_143_OPEN :=
-  BSD_Genesis763_Combinator h_disc h_anchor
+  (BSD_Genesis762_Combinator h_disc h_anchor).1
 
 end Towers.BSD

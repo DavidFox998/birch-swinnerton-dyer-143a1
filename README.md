@@ -3,14 +3,16 @@
 > **Opera Numerorum ensemble** — 19 repos · chain `7472f4e5` · [REPOS.md →](https://github.com/DavidFox998/rh-p5-bridge-14/blob/main/REPOS.md)
 
 
-## Status — 2026-11-27 (read first)
+## Status — 2026-11-28 (read first)
 
 - **Toolchain:** Lean 4.12.0 / Mathlib v4.12.0 throughout. No 4.35 migration has started; there is no 4.35 toolchain on the build machine.
-- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed.
-- **Strengthened tree:** the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only, verified locally 2026-11-26) is UNCOMMITTED working-tree state — it has no SHA yet. A reviewer sweep of all 260 build-scope modules is in flight (68 logged at last check: 34 PASS / 34 FAIL); defects are fixed after the sweep, then the tree is pushed on a branch for review. None of it is merged or submitted.
-- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (commit `80696772a1446719acb1cedf79f376eafbc7f402`), NOT merged to main.
-- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded.
-- The older text below predates the consolidation. Where it conflicts with `OPEN-REGISTRY.md`, `PLACEHOLDER-REGISTRY.md`, or this block, the registries and this block govern. BSD itself remains OPEN; in the consolidated tree Gate 2 stands as an OPEN definition, and the OPEN surfaces are named in the registries.
+- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed. Nothing since has merged to main.
+- **Strengthened tree:** branch `formalize-e1-bounds` — the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only) plus the full defect-fix program. Reviewer sweeps COMPLETE: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned (Batches 1–6 + the E143a1 integration); sweep 2 on the strengthened tree — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green through the lakefile's own targets: `lake build Towers hasseprimset` exit 0 (root `Towers.lean` 108 imports, root `hasseprimset.lean` 126 imports, 2,876 jobs, verified 2026-11-28). Quarantine holds 47 Lean files, each with its reason logged in `quarantine/README.md`.
+- **Balance-sheet labels stand:** rank E(ℚ) = 1 is CONDITIONAL ON CITED GZ + KOLYVAGIN; the full-lattice regulator (row 11b) and Sha (row 12) are UNMEASURED. BSD itself remains OPEN; Gate 2 stands as an OPEN definition, and the OPEN surfaces are named in the registries.
+- **Citations:** census DOI `10.5281/zenodo.24616194` (version `bsd-census-2026-11-27`; cites the census tree only). E1 certificate DOI `10.5281/zenodo.24634723`. Table machinery DOI `10.5281/zenodo.24613469`. Strengthened-tree DOI: pending — gated behind the all-branch merge and the README honesty audit.
+- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (tag `table-machinery-v1.0.0`, commit `e016a657`), NOT merged to main.
+- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded. (Submission packet assembled 2026-11-28; not yet filed.)
+- The older text below predates the consolidation. Where it conflicts with `OPEN-REGISTRY.md`, `PLACEHOLDER-REGISTRY.md`, or this block, the registries and this block govern.
 
 ---
 
@@ -47,7 +49,7 @@ Hasse 1933: #E(F_p)=p+1-a_p, |a_p|≤2√p ⇔ a_p²≤4p.
 - Degree non-neg: `r² - a_p r + p = (r-a/2)² + D/4 ≥0` with D=a²-4p
     - p=251 disc -563, p=307 disc -1228
 - `BSD_hasse_of_degree_nonneg` (genesis-733 V.5)
-- Tier A 61 primes p≤307: `BSD_Genesis762_CLOSED` (51) + `BSD_Genesis763_CLOSED` (10, 251..307)
+- Tier A 61 primes p≤307: `BSD_Genesis762_CLOSED` (51) + `hasseprimset/BSD_Hasse_Points_251_307` (10, 251..307; genesis-763's duplicate of these cards is quarantined)
 - Tier C 1061 primes 1009..9999: `hasseprimset/` 127 files + `HassePrimeSet.lean` capstone
 - Infinite: For p>997, `E1859.ap p = 0` by table definition → 0 ≤4p, plus `deligne_from_hasse_wiles` |ν_p|≤2 ⇒ |a_p|/√p≤2
 - No `a143 p=0 ⇒ 0≤4p via hp.pos` cheat — removed in `03_qexpansion_closed.lean`
@@ -93,7 +95,7 @@ birch-swinnerton-dyer-143a1/
 │ ├── BSD_ClassGroup_Generator_CLOSED.lean — <> order 10
 │ └── E143a1_CLOSED.lean — Sha=1 tors=1 regulator
 ├── BostBound143.lean — S4 4 primes {2,3,19,191} C=11.422
-├── HassePrimeSet.lean — root auto-generated imports 127 files
+├── Towers.lean + hasseprimset.lean — root aggregates (108 + 126 imports), lakefile targets, build green 2026-11-28
 ├── lakefile.lean / lean-toolchain — Lean 4.12.0 Mathlib v4.12.0
 └── aggregate.py / api.py / find_opens.py[p2]
 

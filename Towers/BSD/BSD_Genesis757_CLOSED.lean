@@ -4,7 +4,7 @@ import Towers.BSD.BSD_TorsionSha_CLOSED
 import Towers.BSD.BSD_ClassNum_Unconditional_CLOSED
 import Towers.BSD.BSD_ClassNumber_10_CLOSED
 import Towers.BSD.BSD_Genesis752_CLOSED
-import Towers.BSD.BSD_Genesis737_CLOSED
+import Towers.BSD.BSD_Regulator_RealPeriod_Closed
 
 namespace Towers.BSD
 open NumberField NumberField.InfinitePlace Real

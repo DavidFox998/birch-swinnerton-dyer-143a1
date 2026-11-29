@@ -91,7 +91,7 @@ theorem BSD_E143_card_p277 : (E143_Finset 277).card = 251 := by native_decide
 theorem BSD_E143_card_p281 : (E143_Finset 281).card = 263 := by native_decide
 theorem BSD_E143_card_p283 : (E143_Finset 283).card = 313 := by native_decide
 theorem BSD_E143_card_p293 : (E143_Finset 293).card = 279 := by native_decide
-theorem BSD_E143_card_p307 : (E143_Finset 307).card = 307 := by native_decide
+theorem BSD_E143_card_p307_genesis763 : (E143_Finset 307).card = 307 := by native_decide
 
 /-! ## §2. Exact a_p values -/
 
@@ -114,7 +114,7 @@ theorem BSD_ap_p283 : a_p 283 = (-30 : ℤ) := by
 theorem BSD_ap_p293 : a_p 293 = (14 : ℤ) := by
   have h := BSD_E143_card_p293; unfold a_p; omega
 theorem BSD_ap_p307 : a_p 307 = (0 : ℤ) := by
-  have h := BSD_E143_card_p307; unfold a_p; omega
+  have h := BSD_E143_card_p307_genesis763; unfold a_p; omega
 
 /-! ## §3. Degree non-negativity (completed-square discriminant argument) -/
 

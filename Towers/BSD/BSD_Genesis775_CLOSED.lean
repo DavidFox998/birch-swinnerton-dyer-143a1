@@ -60,7 +60,7 @@ NOT a brick.  BSD: OPEN (Clay).  No Clay claim.
 ================================================================
 -/
 
-import Towers.BSD.BSD_Genesis774_CLOSED
+import Towers.BSD.BSD_Genesis762_CLOSED
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
 set_option maxRecDepth 10000
@@ -261,6 +261,6 @@ theorem BSD_Genesis775_Combinator
     (h_hasse  : BSD_WeilHasse_Weierstrass_OPEN)
     (h_anchor : BSD_LFunctionIsLinFunc_OPEN) :
     BSD_143_OPEN :=
-  BSD_Genesis774_Combinator (BSD_Gate1_from_Weierstrass h_hasse) h_anchor
+  (BSD_Genesis762_Combinator (BSD_Gate1_from_Weierstrass h_hasse) h_anchor).1
 
 end Towers.BSD

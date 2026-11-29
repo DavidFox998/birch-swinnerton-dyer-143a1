@@ -1,4 +1,4 @@
-import hasseprimset.BSD_WeilDeligne_Closed
+import Towers.BSD.BSD_Genesis775_CLOSED
 
 /-
 ================================================================

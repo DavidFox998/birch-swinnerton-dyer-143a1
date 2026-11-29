@@ -1,10 +1,12 @@
-## Status — 2026-11-27 (read first)
+## Status — 2026-11-28 (read first)
 
 - **Toolchain:** Lean 4.12.0 / Mathlib v4.12.0 throughout. No 4.35 migration has started; there is no 4.35 toolchain on the build machine.
-- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed.
-- **Strengthened tree:** the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only, verified locally 2026-11-26) is UNCOMMITTED working-tree state — it has no SHA yet. A reviewer sweep of all 260 build-scope modules is in flight (68 logged at first check: 34 PASS / 34 FAIL); the census of the remainder runs on a rented machine while the known defects are fixed first (David's reorder, 2026-11-27), then the tree is pushed on a branch for review. None of it is merged or submitted.
-- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (commit `80696772a1446719acb1cedf79f376eafbc7f402`), NOT merged to main.
-- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded.
+- **main:** `origin/main` = `14f39936c0c21bbc89492a074a798c1e2fa87d2a` — the 2026-11-26 consolidation (quarantine + registries) is merged and pushed. Nothing since has merged to main.
+- **Strengthened tree:** branch `formalize-e1-bounds` — the class-number strengthening (h(ℚ(√−143)) = 10 unconditional, classical-trio axioms only) plus the full defect-fix program. Reviewer sweeps COMPLETE: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned (Batches 1–6 + the E143a1 integration); sweep 2 on the strengthened tree — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green through the lakefile's own targets: `lake build Towers hasseprimset` exit 0 (root `Towers.lean` 108 imports, root `hasseprimset.lean` 126 imports, 2,876 jobs, verified 2026-11-28). Quarantine holds 47 Lean files, each with its reason logged in `quarantine/README.md`.
+- **Balance-sheet labels stand:** rank E(ℚ) = 1 is CONDITIONAL ON CITED GZ + KOLYVAGIN; the full-lattice regulator (row 11b) and Sha (row 12) are UNMEASURED. BSD itself remains OPEN; Gate 2 stands as an OPEN definition, and the OPEN surfaces are named in the registries.
+- **Citations:** census DOI `10.5281/zenodo.24616194` (version `bsd-census-2026-11-27`; cites the census tree only). E1 certificate DOI `10.5281/zenodo.24634723`. Table machinery DOI `10.5281/zenodo.24613469`. Strengthened-tree DOI: pending — gated behind the all-branch merge and the README honesty audit.
+- **Table machinery:** the a_p table generator is in `table-machinery/` on branch `table-machinery-v1` (tag `table-machinery-v1.0.0`, commit `e016a657`), NOT merged to main.
+- **p4-p5 follow-up** (missing-primes drift): DEFERRED — parked outside this repo in the consolidation workspace (`docs/followups/missing-primes-p4-p5-drift.md`); it resumes only after the MathDB submission is recorded. (Submission packet assembled 2026-11-28; not yet filed.)
 
 ---
 
@@ -151,3 +153,51 @@ consolidation workspace (`FIX-LOG.md`, `REVIEWER-FIX-QUEUE.md`).
 What this folder does NOT claim: that anything here is proved,
 buildable, or safe to import. It is a record of what was removed and
 why.
+- BSD_Genesis763_CLOSED.lean (from Towers/BSD/) — DUPLICATE of the
+  251-307 Hasse points range files: 51 of its 53 declared BSD_*
+  theorem names are also declared in
+  hasseprimset/BSD_Hasse_Points_251_307 (9 also in
+  Towers/BSD/BSD_Hasse_Points_251_263); the duplication collided at
+  aggregate import (BSD_E143_card_p257 artifact, BSD_Hasse_OPEN_p257).
+  Quarantined 2026-11-28 on David's ruling (aggregate collision
+  round 2). Sole live dependent was BSD_Genesis764_CLOSED via
+  BSD_Genesis763_Combinator (a one-line projection of
+  BSD_Genesis762_Combinator); 764 was repointed to the Genesis762
+  projection directly (scratch-verified exit=0, trio-only) before
+  this move. The file's other unique name,
+  BSD_E143_card_p307_genesis763 (Round 1 rename), had no dependent.
+- BSD_Genesis764_CLOSED.lean through BSD_Genesis774_CLOSED.lean
+  (11 files, from Towers/BSD/) — ZONE B range-duplicate rungs,
+  quarantined as a block 2026-11-28 on David's pattern ruling
+  (census: GENESIS-LADDER-MAP-2026-11-28.md). Each rung declares 53
+  BSD_* names (774: 28) of which 52 duplicate exactly one
+  hasseprimset range file (764->311_367, 765->373_431, 766->433_487,
+  767->491_563, 768->569_617, 769->619_677, 770->683_751,
+  771->757_823, 772->827_883, 773->887_967, 774->971_997); each
+  rung's only unique name was its Combinator, a pure application of
+  the previous rung's, taken only by the next rung. The chain's
+  terminal consumer, BSD_Genesis775_CLOSED, was repointed to the
+  composed Genesis762 projection (scratch-verified exit=0,
+  trio-only) before the move; no live module imports any rung.
+- BSD_Genesis737_CLOSED.lean (from Towers/BSD/) — DUPLICATE of
+  Towers/BSD/BSD_Regulator_RealPeriod_Closed: all 5 of its theorems
+  (BSD_RegulatorVal_pos_143, BSD_RealPeriod_pos_143,
+  BSD_Regulator_CLOSED, BSD_Sha_OPEN_143_proved,
+  BSD_TamagawaConj_CLOSED) are name-identical to the Regulator
+  module's, in the same namespace Towers.BSD — a Certificate-species
+  aggregate collision in waiting. Quarantined 2026-11-28 on David's
+  pattern ruling. Sole importer BSD_Genesis757_CLOSED (which uses
+  BSD_TamagawaConj_CLOSED + BSD_Regulator_CLOSED) was repointed to
+  the Regulator module first — scratch-verified exit=0; the
+  Regulator versions are the integration-verified trio-only ones.
+- BSD_WeilDeligne_Closed.lean (from hasseprimset/) — DUPLICATE of
+  Towers/BSD/BSD_Genesis775_CLOSED, quarantined 2026-11-28 on
+  David's ruling. Measured: WeilDeligne declares 21 names, ALL 21
+  also declared in Genesis775 with ZERO signature mismatches and
+  ZERO WeilDeligne-only names — a strict subset duplicate (775's
+  22nd name is its capstone combinator). The single-def fix
+  (drop E143_Weierstrass, import 775) was scratch-tested first and
+  failed with 20 "already declared" errors, which is what exposed
+  the full duplication. Sole module dependent
+  BSD_antisupersingular was repointed to import Genesis775 first
+  (scratch-verified exit=0).
