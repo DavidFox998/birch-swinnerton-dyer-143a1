@@ -34,7 +34,7 @@ This is why the repo was hard to read. There are only 3 gates.
 *How we close it:*
 - `01_genus_X0_143.lean`: g(X₀(143)) = 1+μ/12 - ν₂/4 - ν₃/3 - ν∞/2. μ=[SL₂:Γ₀]=168 via `decide`, ν∞=4 via `phi(gcd(d,N/d))`, ν₂=0 because (-4/11)=-1 via ZMod 11 `decide`, ν₃=0. So g=1+168/12-4/2=13. RR → dim S₂=13, old from 11 is 2 → newdim=11. 0 sorry.
 - `02_hecke_operators.lean`: T_p f(z)= Σ_{j=0}^{p-1} f((z+j)/p) + p f(pz). Need (z+j)/p ∈ ℍ: `shift_div_im_pos: z.im>0 → z.im/p>0`, p·z ∈ ℍ: `smul_im_pos`. Linearity T_p(f+g)=T_p f+T_p g proved. Was `hecke := 0` placeholder.
-- `03_qexpansion.lean`: HUMAN-PROOF. `a143` via `factorization.prod (a_prime_pow p e)` for ALL n, not `| _=>0` tail. `a_p_count` via point count. `a(p^k)` recurrence `a(p^{k+1})=a_p a(p^k)-p a(p^{k-1})` + mult `Coprime m n → a(mn)=a m * a n` true by construction. Summable via `‖a(n)‖ ≤ n²+1` from hasse_all_p. Hecke eigen: `T_p f = a_p f` via root-of-unity filter. 0 sorry, `set_option sorry false`.
+- `03_qexpansion.lean`: ABSENT — this brick does not exist in `lean/`. The only copy in the repo is a truncated file under `scripts/deprecated-2026-08-12/` (wrong curve, never run). The a143-via-factorization development described in older drafts is not in the tree; M2's live bricks here are 01 + 02 above.
 
 **M3 — Rank = Analytic Rank (Gross-Zagier + Kolyvagin + Tamagawa):**
 *What it means:* Root number ε=-1 → L(1)=0, Heegner point (2,0) non-torsion, height formula L'(1)=height(P)/Ω → L'(1)≠0 → analytic rank 1, Kolyvagin → algebraic rank 1 and |Ш| finite, BSD formula holds.
@@ -76,9 +76,9 @@ GitHub bottom line: `grep -R "sorry" --include="*.lean" lean/ Towers/ | grep -v 
   ↓
 02_hecke_operators (z.im/p>0, p*z.im>0, T_p linear) 0 sorry
   ↓
-03_qexpansion (a143 via factorization, a_p count, rec+mult by construction) 0 sorry
+03_qexpansion — ABSENT in lean/ (only a deprecated truncated copy exists)
   ↓
-BSD_Frobenius_Isogeny_Degree_Hasse_143a1_CLOSED + 1061 audit (M1) 0 sorry
+BSD_Frobenius_Isogeny_Degree_Hasse_143a1_CLOSED (quarantined 2026-11-28) + 1061 audit (M1)
   ↓
 BostBound143 (S4={2,3,19,191} C>2√13) + ClassNumber 10 + Sha=1 Tors=1
   ↓

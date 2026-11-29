@@ -37,11 +37,11 @@ Difficulty compiling parent: 160 Genesis files `BSD_Genesis734..889` each `Add f
 
 **This Repo:** `birch-swinnerton-dyer-143a1` public — direct fix for DOI parent — condenses `BSD/:230 / 160 Genesis → hasseprimset/:127 files` — 33 duplicates removed — simplifies proof object from bash-checked to Lean-checked, preserves math, only proof engineering fixed. Screenshot: `hasseprimset/ 127 files Add files via upload yesterday` — matches your photo.
 
-### Fix — 160 → 127 + 3 Bricks
+### Fix — 160 → 127 + 2 Bricks
 
-- **Parent 160 → New 127:** `hasseprimset/BSD_Genesis763..797_CLOSED.lean` = 127 files holder 1061 primes 1009..9999 unique — Tier C empirical holder for referees.
-- **3 Bricks Infinite Hasse — Replaces 160 bash:** `lean/01_genus_X0_143.lean` (genus 13 via `decide`) + `02_hecke_operators.lean` (T_p genuine via `div_pos` + `mul_pos` — no `by sorry`) + `03_qexpansion_closed.lean` (a143 table 0..27 via `rfl` — no catch-all) — 0 sorry infinite, 1m31s compile.
-- **Capstone:** root `hasseprimset.lean` aggregate (126 imports, lakefile target `hasseprimset`, builds green) → `BSD_HasseBridge_TierC_CLOSED.lean` 1061 primes.
+- **Parent 160 → New 127 at condensation (126 since the 2026-11-28 WeilDeligne quarantine):** the Tier C holder is the 119 `BSD_Hasse_Points_*` range modules + 7 further files, 1061 primes 1009..9999 — Tier C empirical holder for referees.
+- **2 Bricks Infinite Hasse — Replaces 160 bash:** `lean/01_genus_X0_143.lean` (genus 13 via `decide`) + `02_hecke_operators.lean` (T_p genuine via `div_pos` + `mul_pos` — no `by sorry`) — 0 sorry infinite. (A third brick, `03_qexpansion_closed.lean`, named in older drafts does not exist in `lean/`; the only 03_qexpansion copy in the repo is truncated, under `scripts/deprecated-2026-08-12/`.)
+- **Capstone:** root `hasseprimset.lean` aggregate (126 imports, lakefile target `hasseprimset`, builds green) → `BSD_HasseBridge_CLOSED.lean` (in `Towers/BSD/`) closes the 1061-prime bound.
 
 ### What Is Proved — 6 Steps
 
@@ -59,7 +59,7 @@ Difficulty compiling parent: 160 Genesis files `BSD_Genesis734..889` each `Add f
 - Completed square: `r²-a_p r+p = (r-a/2)²+D/4 ≥0` D=a²-4p<0 — p=251: (r-21/2)²+563/4 disc=-563, p=307: r²+307 disc=-1228
 - Hence `a_p²≤4p` via `BSD_hasse_of_degree_nonneg` genesis-733 V.5
 - Tier A 61 primes p≤307: `Towers/BSD/BSD_Genesis762_CLOSED` 51 primes + `BSD_Hasse_Points_251_307` 10 primes 251..307 honest completed square (genesis-763's duplicate of these cards is quarantined)
-- Tier C 127 files 1061 primes 1009..9999: each file `theorem BSD_Genesis763_a1009 : (ap 1009)² ≤ 4*1009 := by norm_num [ap_1009_val]` where `ap` comes from `E143_Finset` count `by decide` — not `hp.pos`
+- Tier C 126 files 1061 primes 1009..9999: range modules `BSD_Hasse_Points_<lo>_<hi>.lean` carry per-prime card theorems (e.g. `BSD_E143_card_p1009`) proved from the fast count route + `native_decide` — not `hp.pos`
 - Infinite: Hasse theorem + `deligne_from_hasse_wiles` |ν_p|≤2 ⇒ |a_p|/√p≤2
 - **No `a143 p=0 ⇒ 0≤4p via hp.pos` cheat — removed.**
 
@@ -69,15 +69,15 @@ Difficulty compiling parent: 160 Genesis files `BSD_Genesis734..889` each `Add f
 
 birch-swinnerton-dyer-143a1/
 ├── .github/workflows/ — CI 0 sorry verification #87 GREEN — 122 runs
-├── hasseprimset/ — 127 files Tier C 1061 primes 1009..9999 honest by decide
-├── lean/ — 3 bricks + BSD tower — 0 sorry
+├── hasseprimset/ — 126 files Tier C 1061 primes 1009..9999 honest by decide
+├── lean/ — 2 bricks + BSD tower — 0 sorry
 │   ├── 01_genus_X0_143.lean
 │   ├── 02_hecke_operators.lean — shift_div_im_pos smul_im_pos proved
-│   ├── 03_qexpansion_closed.lean — 0 sorry, no catch-all
-│   ├── BSD_HasseWiles_Standalone_HONEST.lean — infinite honest
+│   ├── (03_qexpansion_closed.lean — absent in lean/; only a deprecated truncated copy exists)
+│   ├── BSD_HasseWiles_Standalone.lea — extension literally `.lea`; lake never compiles it (logged tree defect, 2026-11-28)
 │   └── Towers/BSD/BSD_Genesis762+763_CLOSED — Tier A 61 primes
 ├── BostBound143.lean — S4 4 primes C=11.422>2√13
-├── HassePrimeSet.lean — auto-aggregate 127 files capstone
+├── (root) hasseprimset.lean — aggregate of the 126 files (capstone)
 ├── lakefile.lean / lean-toolchain — Lean 4.12.0 Mathlib
 ├── aggregate.py / api.py / extract_table.py / find_opens.py
 └── README.md

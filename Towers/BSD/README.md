@@ -24,7 +24,7 @@
 > from the curve equation (`table-machinery/`).
 | Component | File | Status |
 |---|---|---|
-| Hasse 1061 primes p ≤ 997 | `Towers/BSD/HassePrimeSet.lean` | **CLOSED** — `ap_table.json` → 1061, single source, 0 sorry |
+| Hasse 1061 primes 1009..9999 | `Towers/BSD/HassePrimeSet.lean` | **CLOSED** — `ap_table.json` → 1061, single source, 0 sorry |
 | AP Table 168 traces + Hasse proofs | `Towers/BSD/BSD_AP_Table_Closed.lean` + `Traces_E1859_All_168.lean` | **CLOSED** — by `rfl` / `decide` |
 | Aggregate audit | `aggregate.py` → artifact | **GREEN** — 1061 loaded, 1061 written |
 

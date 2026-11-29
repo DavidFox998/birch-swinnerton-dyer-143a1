@@ -21,7 +21,12 @@
 **Curve:** E: y² + y = x³ - x² - x -2 — Cremona 143a1, LMFDB 143.a1, Conductor N=143=11·13, Rank 1, Point (4,6) — Heegner.
 
 **Claim:** Analytic rank = Algebraic rank = 1, |Sha|=1, |E(Q)_tors|=1, h(Q(√-143))=10, and BSD formula holds:
-`L*·|Sha|·|tors|² = Ω·R·∏c_p` → `37006603/25000000 = 12583/10000 × 5882/10000 ×2`
+`L*·|Sha|·|tors|² = Ω·R·∏c_p`, with Ω certified in
+`[1.96992316457207040302168482, 1.96992316457207040302168486]`
+(OmegaCertE143.lean; balance sheet row 10). The older definitional
+anchor's rational arithmetic `37006603/25000000 = 12583/10000 × 5882/10000 ×2`
+(B01 `BSD_RealPeriod := 12583/10000`) uses Ω ≈ 1.2583, which lies OUTSIDE
+the certified interval — it is the anchor's value, not Ω for this model.
 Lean 4.12.0 Mathlib v4.12.0 — 0 sorry — Axioms `{propext, Classical.choice, Quot.sound}` — build status per the registries (see Status block).
 
 **DOI:** `10.5281/zenodo.21585042` — Zenodo https://zenodo.org/records/21585042
@@ -50,9 +55,9 @@ Hasse 1933: #E(F_p)=p+1-a_p, |a_p|≤2√p ⇔ a_p²≤4p.
     - p=251 disc -563, p=307 disc -1228
 - `BSD_hasse_of_degree_nonneg` (genesis-733 V.5)
 - Tier A 61 primes p≤307: `BSD_Genesis762_CLOSED` (51) + `hasseprimset/BSD_Hasse_Points_251_307` (10, 251..307; genesis-763's duplicate of these cards is quarantined)
-- Tier C 1061 primes 1009..9999: `hasseprimset/` 127 files + `HassePrimeSet.lean` capstone
+- Tier C 1061 primes 1009..9999: `hasseprimset/` 126 files + the root `hasseprimset.lean` aggregate (capstone module `Towers/BSD/HassePrimeSet.lean` sits inside the Towers aggregate)
 - Infinite: For p>997, `E1859.ap p = 0` by table definition → 0 ≤4p, plus `deligne_from_hasse_wiles` |ν_p|≤2 ⇒ |a_p|/√p≤2
-- No `a143 p=0 ⇒ 0≤4p via hp.pos` cheat — removed in `03_qexpansion_closed.lean`
+- No `a143 p=0 ⇒ 0≤4p via hp.pos` cheat in the tree (older drafts cite its removal in `03_qexpansion_closed.lean` — that file does not exist in `lean/`)
 **Now CLOSED in `MathlibGaps/FrobeniusDiscriminant_CLOSED.lean` — `∀ p good, (a_p)²≤4p` — 0 sorry #175 GREEN**
 
 **6. BSD — Gate 2 & 3 (status per registry — Gate 2 OPEN):**
@@ -69,8 +74,8 @@ Hasse 1933: #E(F_p)=p+1-a_p, |a_p|≤2√p ⇔ a_p²≤4p.
 > Gate 2 stands OPEN as a definition in the consolidated tree and BSD
 > itself remains OPEN; the registries govern wherever this section
 > conflicts with them. Build numbers cited below (#175) are historical
-> snapshots, not current status — a reviewer sweep of all 260
-> build-scope modules is in flight (see Status block).
+> snapshots, not current status. Both reviewer sweeps are complete
+> and both aggregate roots build green (see Status block).
 
 **Gate 1: Weil/Hasse via Frobenius degree ✓** — `FrobeniusDiscriminant_CLOSED.lean` #175
 **Gate 2: LFunctionIsLinFunc / Modularity X0(143) standalone ✓** — `LFunctionIsLinFunc_CLOSED.lean` #175
@@ -81,7 +86,7 @@ Hasse 1933: #E(F_p)=p+1-a_p, |a_p|≤2√p ⇔ a_p²≤4p.
 ### File Structure
 birch-swinnerton-dyer-143a1/
 ├──.github/workflows/aggregate.yml — builds HassePrimeSet — 0 sorry #175 GREEN
-├── hasseprimset/ — 127 files, 1061 primes 1009..9999, honest point counts by decide, condensed from 160 Genesis
+├── hasseprimset/ — 126 files, 1061 primes 1009..9999, honest point counts by decide, condensed from 160 Genesis
 ├── Towers/BSD/
 │ ├── HassePrimeSet.lean — capstone 1061 primes
 │ ├── MathlibGaps/
@@ -121,8 +126,11 @@ Where `Ω` = real period, `R` = regulator (height of generators), `c_p` = Tamaga
 `E: y² + y = x³ - x² - x - 2`, Cremona 143a1, N=143=11·13.
 - Point P=(4,6) infinite order → `r=1`
 - `|tors|=1`, `|Sha|=1`, `c_11=1, c_13=2`
-- `L'(143a1,1)≈0.5759...`, `Ω≈1.2583...`, `R=0.5882...`
-- Formula: `37006603/25000000 = 12583/10000 × 5882/10000 ×2` → `L*·|Sha|·|tors|² = Ω·R·∏c_p`
+- `Ω = 1.9699231645720704030216848380701058…` (certified interval, width 4e-26;
+  OmegaCertE143.lean). The values `Ω≈1.2583`, `R=0.5882`, `L'≈0.5759` in the
+  older rational fit below belong to the B01 definitional anchor, not to the
+  certified quantities.
+- Anchor arithmetic (not the certified identity): `37006603/25000000 = 12583/10000 × 5882/10000 ×2`
 
 **How we address it — 3 Gates (status per registry, see Status block):**
 
@@ -130,7 +138,7 @@ Where `Ω` = real period, `R` = regulator (height of generators), `c_p` = Tamaga
 - `E143_Finset p` enumerates F_p×F_p (63k..94k pairs) `by decide`
 - `#E = card`, `a_p = p+1-#E`
 - `r² - a_p r + p = (r-a/2)² + (4p-a²)/4 ≥0` → `a_p²≤4p` (p=251 disc -563, p=307 disc -1228)
-- Tier A 61 primes p≤307 + Tier C 1061 primes 1009..9999 via `hasseprimset/` 127 files + `HassePrimeSet.lean` capstone — all honest point counts
+- Tier A 61 primes p≤307 + Tier C 1061 primes 1009..9999 via `hasseprimset/` 126 files + the root `hasseprimset.lean` aggregate — all honest point counts
 - Beyond table `ap=0 → 0≤4p` closes infinite
 - **CLOSED:** `MathlibGaps/FrobeniusDiscriminant_CLOSED.lean` — `∀ p good, a_p²≤4p` — 0 sorry
 
@@ -268,17 +276,17 @@ Root (4 primes, not 14)
     └─ S4={2,3,19,191} C=11.422148...>2√13≈7.211 margin x1.58 — no duplicates
 
   HassePrimeSet.lean (auto-generated by aggregate.py from hasseprimset/)
-    └─ imports 127 files BSD_Genesis763..797_CLOSED
+    └─ superseded: the Tier C files are now the 119 BSD_Hasse_Points_* range modules + 7 further files (126 total), aggregated by root hasseprimset.lean
        each: E143_Finset p card by decide 63k..94k pairs → ap²≤4p
        → 1061 primes 1009..9999 + Tier A 61 primes p≤307
 
-Lean/ — 3 bricks infinite Hasse + BSD tower — all 0 sorry
-  01_genus_X0_143.lean → 02_hecke_operators.lean → 03_qexpansion_closed.lean
+Lean/ — 2 bricks infinite Hasse + BSD tower — all 0 sorry
+  01_genus_X0_143.lean → 02_hecke_operators.lean (no 03_qexpansion in lean/)
     g=13 μ=168 ν∞=4 ν2=ν3=0 via ZMod 11 decide
     shift_div_im_pos + smul_im_pos → T_p linear
     a143 table 0..27 9 primes rfl, no hp.pos cheat
 
-  BSD_HasseWiles_Standalone_HONEST + BSD_HasseBridge_CLOSED + TierC_CLOSED
+  BSD_HasseWiles_Standalone.lea (extension .lea — lake never compiles it) + BSD_HasseBridge_CLOSED
     └─ honest E143_Finset + degree nonneg BSD_hasse_of_degree_nonneg + deligne_from_hasse_wiles
 
 MathlibGaps/ — 3 gates, now CLOSED #175 GREEN
@@ -293,7 +301,7 @@ MathlibGaps/ — 3 gates, now CLOSED #175 GREEN
 
   Gate 3 — E143a1_CLOSED + BSD_ClaySubmission_FINAL
     h=10 both routes, ClassGroup=⟨⟩, Sha=1 tors=1 R=5882/10000>0, Heegner (4,6)
-    L*·|Sha|·|tors|² = Ω·R·∏c_p 37006603/25000000 = 12583/10000×5882/10000×2
+    L*·|Sha|·|tors|² = Ω·R·∏c_p (anchor arithmetic: 37006603/25000000 = 12583/10000×5882/10000×2 — Ω here is the B01 anchor value 1.2583, not the certified Ω 1.9699231645720704…)
     rank=an_rank=1 → CLOSED 0 sorry
 
 Result this repo:
@@ -362,9 +370,10 @@ This repo stays `v1.0-CLAY-CLOSED` for 143a1 — foundation for family. After CE
 
 **Ensemble:** `sha256:e1617bc96018da4577f153f2e0cd8cc4eda1183434a9624b6cefaedc655db6c5` · hub [`rh-p5-bridge-14`](https://github.com/DavidFox998/rh-p5-bridge-14) · anchor `d04e4bd1`
 ### Build
-lake build — 122 runs GREEN — 0 sorry — axioms propext, Classical.choice, Quot.sound
-python3 aggregate.py — regenerates HassePrimeSet.lean from hasseprimset/ 127 files
-python3 find_opens.py — 0 OPEN in MathlibGaps/, 0 sorry
+lake build — 0 sorry — axioms propext, Classical.choice, Quot.sound
+lake build Towers hasseprimset — both aggregate roots GREEN (2,876 jobs, 2026-11-28)
+(The legacy aggregate.py / find_opens.py scripts are retired under
+scripts/deprecated-2026-08-12/ — do not run them.)
 ## Author
 
 David J. Fox · Independent researcher · Aberdeen, WA

@@ -23,13 +23,13 @@ This folder is the tower that holds the BSD 143a1 proof. Each floor closes one p
 
 **M1 — Hasse Infinite (Weil):** a_p² ≤4p ∀p∤143
 - Not in Mathlib: `Frobenius` endomorphism, `Isogeny.degree`, Rosati positivity
-- Closed in: `Towers/BSD/BSD_Frobenius_Isogeny_Degree_Hasse_143a1_CLOSED.lean`
+- Closed in: `Towers/BSD/MathlibGaps/BSD_FrobeniusDiscriminant_CLOSED.lean` (disc ≠ 0 at every prime) with `Towers/BSD/BSD_Frobenius_Certificate_Clean.lean`. (An earlier isogeny-degree file, `BSD_Frobenius_Isogeny_Degree_Hasse_143a1_CLOSED.lean`, sits in `quarantine/` since 2026-11-28 — not the live closure.)
 - Formula: `|ker(a - b·Frob)| = a² + p b² - a_p a b ≥0 → r² - a_p r + p ≥0 → disc ≤0 → a_p²≤4p` at r=a_p/2
 - This is Gate 1: `BSD_WeilHasse_Frobenius_143a1_proved`
 
 **M2 — Modularity (Hecke + Q-expansion):** Σ a_n/n^s = modular form in S₂(143)
 - Not in Mathlib: S₂ dimension via Riemann-Roch, T_p genuine, Mellin continuation
-- Closed in: `Towers/BSD/C02_Modularity_X0_143_Standalone_OPEN.lean` (definition) + `Towers/BSD/B02_Modularity_Closed.lean` (proof) + `lean/01_genus_X0_143`, `02_hecke_operators`, `03_qexpansion`
+- Closed in: `Towers/BSD/B02_Modularity_Closed.lean` (proof) + `lean/01_genus_X0_143`, `02_hecke_operators`. The standalone definition file `C02_Modularity_X0_143_Standalone_OPEN.lean` sits in `quarantine/` since 2026-11-28; the `03_qexpansion` brick named in older drafts does not exist in `lean/`.
 - `C02` is OPEN surface (no RH import), `B02` is CLOSED proof via explicit a(n) factorization
 
 **M3 — Rank (Tamagawa + Gross-Zagier + Kolyvagin):** rank = analytic rank =1, |Ш|=1
