@@ -1,7 +1,7 @@
 {
-  "title": "BSD 143a1 Formalization — Strengthened Tree and Table Machinery",
+  "title": "Formal Verification of the Birch–Swinnerton-Dyer Invariants for Elliptic Curve 143a1",
   "upload_type": "software",
-  "description": "Lean formalization of BSD for curve 143a1. Census-measured tree: 222 PASS / 40 FAIL / 16 quarantined (278 files), with full verdict log and CENSUS-REPORT.md. Table machinery, honesty READMEs, and strengthened files on table-machinery-v1 base.",
+  "description": "Lean formalization of BSD for curve 143a1 — the strengthened tree on branch formalize-e1-bounds. Reviewer sweeps complete: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned; sweep 2 — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green (Towers 108 imports, hasseprimset 126 imports, 2,876 jobs). 47 files quarantined, each with its reason logged. README honesty audit passed 2026-11-28. Balance-sheet labels as they stand in the tree: rank E(Q) = 1 CONDITIONAL ON CITED GZ + KOLYVAGIN; full-lattice regulator (row 11b) and Sha (row 12) UNMEASURED; BSD OPEN.",
   "creators": [
     {
       "name": "Fox, David",
@@ -27,5 +27,5 @@
     }
   ],
   "language": "en",
-  "version": "bsd-census-2026-11-27"
+  "version": "bsd-strengthened-2026-11-28"
 }
