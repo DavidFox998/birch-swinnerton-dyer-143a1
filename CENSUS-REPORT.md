@@ -1,3 +1,5 @@
+> **Note (2026-11-28):** This file grew by appends after the census. The census-DOI snapshot (DOI 24616194) is its first 90 lines at eae7c368. Remainder is the census-night journal through Branch 3 landing at 72468c0e.
+
 # Reviewer census — final report (2026-11-27)
 
 Universe: 265 entries in the current tree (247 build modules + 18
