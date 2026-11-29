@@ -1,0 +1,9 @@
+x=1/2: bracket width=3.74e-6, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=1: bracket width=9.55e-9, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=3/2: bracket width=1.09e-10, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=2: bracket width=2.7e-12, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=5/2: bracket width=1.09e-13, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=21/4: bracket width=2.21e-19, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=10: bracket width=6.91e-26, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+x=40: bracket width=8.46e-46, contains e^x*E1(x): True, trap 1/F outside bracket: True, determinant identity: True
+RUNG 1 PYTHON TESTS: PASS

@@ -1,0 +1,26 @@
+11a1: components=1 disc=-161051
+  omega(quad)   = 1.2692093042795534216887946167545473
+  omega(formula)= 1.2692093042795534216887946167545473
+  omega(agm)    = 1.2692093042795534216887946167545473
+  method spread = 9.17e-42  published gap = 4.55e-29  (half-ulp 5.0e-29)  PASS
+27a1: components=1 disc=-19683
+  omega(quad)   = 1.7666387502854499573136894996484387
+  omega(formula)= 1.7666387502854499573136894996484387
+  omega(agm)    = 1.7666387502854499573136894996484387
+  method spread = 5.96e-42  published gap = 4.84e-29  (half-ulp 5.0e-29)  PASS
+37a1: components=2 disc=37
+  omega(quad)   = 5.9869172924639192596640199589050164
+  omega(formula)= 5.9869172924639192596640199589050164
+  omega(agm)    = 5.9869172924639192596640199589050164
+  method spread = 4.81e-41  published gap = 5.02e-30  (half-ulp 5.0e-29)  PASS
+49a1: components=1 disc=-343
+  omega(quad)   = 1.9333117056168115467330768390298137
+  omega(formula)= 1.9333117056168115467330768390298137
+  omega(agm)    = 1.9333117056168115467330768390298137
+  method spread = 4.52e-43  published gap = 2.98e-29  (half-ulp 5.0e-29)  PASS
+143a1: components=1 disc=-1859
+  omega(quad)   = 1.9699231645720704030216848380701058
+  omega(formula)= 1.9699231645720704030216848380701058
+  omega(agm)    = 1.9699231645720704030216848380701058
+  method spread = 1.45e-42  published gap = 2.99e-29  (half-ulp 5.0e-29)  PASS
+OMEGA GATE PASS

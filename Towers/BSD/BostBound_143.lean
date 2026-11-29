@@ -1,4 +1,16 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Data.Complex.ExponentialBounds
 /- Ported closed theorems from birch-swinnerton-dyer-143/BostBound_143.lean — extracted 12 closed declarations. -/
+namespace BostBound_143
+
+open Real
+
+noncomputable def C_S4 : ℝ :=
+  Real.log 2   * 2   / (2   - 1) +
+  Real.log 3   * 3   / (3   - 1) +
+  Real.log 19  * 19  / (19  - 1) +
+  Real.log 191 * 191 / (191 - 1)
 
 theorem sqrt13_lt_4 : Real.sqrt 13 < 4 := by
   have hnn : (0 : ℝ) ≤ 13 := by norm_num

@@ -5,8 +5,13 @@
     Pattern: Beal conductor_86 — Prop, NOT proved. -/
 
 import Towers.BSD.BSD_MissingDefinitionsRegistry
-import Towers.BSD.BSD_Frobenius_Certificate_Clean
 import Towers.BSD.BSD_Frobenius_Fact_Instances
+import Towers.BSD.B03_LFunction
+import Towers.BSD.BSD_AnalyticCapstone
+import Towers.BSD.BSD_AnalyticRank
+import Towers.BSD.BSD_HasseEndDeg_CLOSED
+import Towers.BSD.BSD_LFunction_Closed
+open Towers.BSD
 open BSD_MissingDefinitionsRegistry
 
 namespace Towers_BSD_BSD_EulerProduct_Closed_Assessed
@@ -64,8 +69,8 @@ namespace Towers_BSD_BSD_HasseWeil_Chain_Assessed
 end Towers_BSD_BSD_HasseWeil_Chain_Assessed
 
 namespace Towers_BSD_BSD_HeegnerPoint_CLOSED_Assessed
-  def BSD_HeegnerPoint_CLOSED_prop : Prop := BSD_HeegnerPoint_OPEN
-  def BSD_HeegnerPoint_surface_ledger_prop : Prop := BSD_HeegnerPoint_OPEN
+  def BSD_HeegnerPoint_CLOSED_prop : Prop := BSD_MissingDefinitionsRegistry.BSD_HeegnerPoint_OPEN
+  def BSD_HeegnerPoint_surface_ledger_prop : Prop := BSD_MissingDefinitionsRegistry.BSD_HeegnerPoint_OPEN
 end Towers_BSD_BSD_HeegnerPoint_CLOSED_Assessed
 
 namespace Towers_BSD_BSD_KodairaReduction_CLOSED_Assessed

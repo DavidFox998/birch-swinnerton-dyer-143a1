@@ -1,3 +1,6 @@
+import Mathlib.Tactic
+import Mathlib.Algebra.Squarefree.Basic
+
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_SemistableReduction_CLOSED.lean — extracted 12 closed declarations. -/
 
 theorem BSD_conductor_squarefree_CLOSED : Squarefree (143 : ℕ) := by
@@ -173,5 +176,4 @@ def BSD_NonTorsion_OPEN : Prop :=
       BSD_LFunctionZero_OPEN, BSD_AnalyticRankOne_OPEN -/
 def BSD_semistable_milestone_54 : ℕ := 9
 
-end Towers.BSD
 

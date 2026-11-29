@@ -1,5 +1,9 @@
+import Towers.BSD.BSD_SemistableReduction_CLOSED
+import Towers.BSD.BSD_HeegnerPoint_CLOSED
+import Towers.BSD.BSD_TorsionSha_CLOSED
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_Genesis753_CLOSED.lean — extracted 7 closed declarations. -/
 
+namespace Towers.BSD
 theorem BSD_NonTorsion_CLOSED : BSD_NonTorsion_OPEN :=
   ⟨0, rfl⟩
 

@@ -1,5 +1,11 @@
+import Towers.BSD.BSD_ClassGroup_Generator_CLOSED
+import Towers.BSD.BSD_ClassNumberBounds
+import Towers.BSD.BSD_TorsionBound_CLOSED
+import Towers.BSD.BSD_TorsionSha_CLOSED
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_Genesis735_CLOSED.lean — extracted 6 closed declarations. -/
 
+namespace Towers.BSD
+open NumberField
 theorem BSD_TorsionBound_p2_CLOSED : BSD_TorsionBound_p2_OPEN := by
   show BSD_TorsCard 143 ∣ 3
   rw [BSD_TorsCard_val_143_CLOSED]

@@ -1,5 +1,8 @@
+import Towers.BSD.B03_LFunction
+import Towers.BSD.BSD_HeegnerPoint_CLOSED
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_Tamagawa_Scaffold.lean — extracted 4 closed declarations. -/
 
+namespace Towers.BSD
 theorem BSD_Tamagawa_from_Neron
     (h_tam : BSD_TamagawaConj_OPEN 143) :
     BSD_TamagawaConj_OPEN 143 :=

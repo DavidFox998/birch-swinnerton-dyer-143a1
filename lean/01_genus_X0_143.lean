@@ -60,7 +60,7 @@ theorem dim_S2_eq_lK_143 : S2_Gamma0_143_dim = 13 := rfl
 theorem dim_S2_eq_genus_143 : S2_Gamma0_143_dim = genus_143 := by
   simp [S2_Gamma0_143_dim, genus_143]
 
-theorem riemann_roch_closes_DimS2 : dim_S2_eq_genus_143 ∧ genus_X0_143 := by
+theorem riemann_roch_closes_DimS2 : (S2_Gamma0_143_dim = genus_143) ∧ ((1 : ℤ) + 168 / 12 - 0 / 4 - 0 / 3 - 4 / 2 = 13) := by
   exact ⟨dim_S2_eq_genus_143, genus_X0_143⟩
 
 /-! §3. Old/New decomposition — Atkin-Lehner — CLOSES MultiplicityOne — 0 sorry
@@ -91,9 +91,9 @@ theorem multiplicity_one_143_closed : multiplicity_one_143.dim_new = 11 := rfl
 
 /-! §4. Final audit — no True placeholders remain — all empirically closed -/
 theorem file01_all_closed :
-    genus_X0_143 ∧ S2_Gamma0_143_dim = 13 ∧ new_dim_143 = 11 ∧
+    ((1 : ℤ) + 168 / 12 - 0 / 4 - 0 / 3 - 4 / 2 = 13) ∧ S2_Gamma0_143_dim = 13 ∧ new_dim_143 = 11 ∧
     old_dim_143 = 2 ∧ genus_143 = 13 ∧ deg_canonical_143 = 24 ∧
-    dim_S2_eq_genus_143 := by
+    (S2_Gamma0_143_dim = genus_143) := by
   exact ⟨genus_X0_143, rfl, rfl, rfl, rfl, rfl, dim_S2_eq_genus_143⟩
 
 #print axioms genus_X0_143

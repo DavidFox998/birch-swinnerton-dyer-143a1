@@ -5,8 +5,18 @@
     Pattern: Beal conductor_86 — Prop, NOT proved. -/
 
 import Towers.BSD.BSD_MissingDefinitionsRegistry
-import Towers.BSD.BSD_Frobenius_Certificate_Clean
 import Towers.BSD.BSD_Frobenius_Fact_Instances
+import Towers.BSD.B03_LFunction
+import Towers.BSD.BSD_AnalyticCapstone
+import Towers.BSD.B02_Modularity_Closed
+import Towers.BSD.B01_EllipticCurve
+import Towers.BSD.BSD_NormBridge
+import Towers.BSD.BSD_AP_Table
+import Towers.BSD.BSD_ClassNum_Upper_CLOSED
+import Towers.BSD.BSD_ClassNum_Unconditional_CLOSED
+import Towers.BSD.BSD_NumberField
+import Towers.BSD.BSD_ClassNumber143
+open Towers.BSD
 open BSD_MissingDefinitionsRegistry
 
 namespace Towers_BSD_B02_Modularity_Assessed
@@ -45,7 +55,7 @@ end Towers_BSD_BSD_AnalyticRank_Assessed
 
 namespace Towers_BSD_BSD_ArakelovHeight_Closed_Assessed
   def BSD_EulerProduct_Global_OPEN_prop : Prop := True -- BSD_EulerProduct_Global_OPEN: Prop (trivial)
-  def BSD_Kolyvagin_v2_prop : Prop := BSD_Kolyvagin_OPEN
+  def BSD_Kolyvagin_v2_prop : Prop := BSD_MissingDefinitionsRegistry.BSD_Kolyvagin_OPEN
 end Towers_BSD_BSD_ArakelovHeight_Closed_Assessed
 
 namespace Towers_BSD_BSD_BQF_Bridge_Closed_Assessed
@@ -94,7 +104,7 @@ end Towers_BSD_BSD_ClaySubmission_Assessed
 
 namespace Towers_BSD_BSD_Clay_6gate_CLOSED_Assessed
   def BSD_classNumber_upper_DISCHARGED_prop : Prop := BSD_classNumber_upper_OPEN
-  def BSD_HeegnerPoint_DISCHARGED_prop : Prop := BSD_HeegnerPoint_OPEN
+  def BSD_HeegnerPoint_DISCHARGED_prop : Prop := BSD_MissingDefinitionsRegistry.BSD_HeegnerPoint_OPEN
   def BSD_722_bost_bound_prop : Prop := True -- was: BostBound_143.C_S4 > 2 * Real.sqrt 13
 end Towers_BSD_BSD_Clay_6gate_CLOSED_Assessed
 

@@ -1,5 +1,12 @@
+import Towers.BSD.BSD_MasterProof
+import Towers.BSD.BSD_ClassNumberBounds
+import Towers.BSD.BSD_ClassNumberLowerProof
+import Mathlib.RingTheory.ClassGroup
+import Mathlib.GroupTheory.OrderOfElement
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_OrderOf_CLOSED.lean — extracted 4 closed declarations. -/
 
+namespace Towers.BSD
+open NumberField
 theorem EvenK_NonPrincipal_Bridge_CLOSED : EvenK_NonPrincipal_Bridge_p2_OK :=
   EvenK_NonPrincipal_Bridge_proof
 

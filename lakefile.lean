@@ -50,3 +50,12 @@ lean_lib BSD_Assessed_Batch4 where
 
 lean_lib BSD_Assessed_Batch10 where
   srcDir := "."
+
+lean_lib BSD_Assessed_Batch1 where
+  srcDir := "."
+
+lean_lib BSD_Assessed_Batch2 where
+  srcDir := "."
+
+lean_lib BSD_Hasse_1061_Primes_Audit_143a1 where
+  srcDir := "."

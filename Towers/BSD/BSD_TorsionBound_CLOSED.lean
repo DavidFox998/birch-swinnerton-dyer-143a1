@@ -1,5 +1,13 @@
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Finset.Card
+import Towers.BSD.BSD_KodairaReduction_CLOSED
+import Towers.BSD.B03_LFunction
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_TorsionBound_CLOSED.lean — extracted 7 closed declarations. -/
 
+namespace Towers.BSD
+/-- The affine points on 143a1 over 𝔽_2, computed as a Finset. -/
+def affine_pts_F2 : Finset (ZMod 2 × ZMod 2) :=
+  Finset.univ.filter (fun p => p.2 ^ 2 + p.2 = p.1 ^ 3 - p.1 ^ 2 - p.1 - 2)
 theorem BSD_affine_count_F2 : affine_pts_F2.card = 2 := by decide
 
 /-- **BSD_curve_order_F2** (0 sorry, classical trio):

@@ -7,9 +7,11 @@ import Towers.BSD.Genus_X0_143
 import Towers.BSD.BostBound_143
 import Towers.BSD.BSD_TorsionSha_CLOSED
 import Towers.BSD.BSD_TorsionBound_P2P5_Closed
+import Towers.BSD.BSD_HasseBridge_CLOSED
+import Towers.BSD.BSD_Hasse_Points_151_191
+import Towers.BSD.BSD_Hasse_Points_17_29
 import BSD_Regulator_RealPeriod_Closed
-import lean.01_genus_X0_143
-import lean.02_hecke_operators
+import lean.«01_genus_X0_143»
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
 /-!
