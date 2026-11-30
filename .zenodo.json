@@ -1,7 +1,7 @@
 {
   "title": "Formal Verification of the Birch–Swinnerton-Dyer Invariants for Elliptic Curve 143a1",
   "upload_type": "software",
-  "description": "Lean formalization of BSD for curve 143a1 — the strengthened tree on branch formalize-e1-bounds. Reviewer sweeps complete: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned; sweep 2 — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green (Towers 108 imports, hasseprimset 126 imports, 2,876 jobs). 47 files quarantined, each with its reason logged. README honesty audit passed 2026-11-28. Balance-sheet labels as they stand in the tree: rank E(Q) = 1 CONDITIONAL ON CITED GZ + KOLYVAGIN; full-lattice regulator (row 11b) and Sha (row 12) UNMEASURED; BSD OPEN.",
+  "description": "Lean formalization of BSD for curve 143a1 — branch formalize-e1-bounds at the rank/L12 closure state. Reviewer sweeps complete: sweep 1 — 301 modules, 239 PASS / 62 FAIL, every defect dispositioned; sweep 2 — 274 modules, 273 PASS, 1 harness artifact, 0 real failures. Both aggregate roots build green (Towers 109 imports, hasseprimset 126 imports). 47 files quarantined, each with its reason logged. Balance-sheet labels: rank E(Q) = 1 PROVED (2-descent Selmer certificate, 2026-11-28); Sha[2] = 0 and Sha[2^inf] = 0 PROVED (same certificate); the Gross-Zagier factor Pi (lemma L12) PROVED 2026-11-30 (correlated difference + F-test; the GZ formula itself CITED); |Sha| < infinity CONDITIONAL ON CITED GZ + KOLYVAGIN at the named socket BSD_KolyvaginConclusion_K (descent K13/K14 proved trio-only modulo it); full-lattice regulator (row 11b) and Sha (row 12) UNMEASURED; BSD OPEN.",
   "creators": [
     {
       "name": "Fox, David",
@@ -27,5 +27,5 @@
     }
   ],
   "language": "en",
-  "version": "bsd-strengthened-2026-11-28"
+  "version": "bsd-rank-l12-2026-11-30"
 }
