@@ -1,6 +1,6 @@
-# Ophanim — the BSD calculator, served
+# Ophanim BSD Comptometer — the BSD calculator, served
 
-Ophanim is a thin wrapper around `bsd_calculator.py` (the BSD
+The Ophanim BSD Comptometer is a thin wrapper around `bsd_calculator.py` (the BSD
 calculator, builds D1–D4). It adds no mathematics of its own: a
 referee types a curve's a-invariants, the wrapper runs the calculator
 itself on that curve, and returns the calculator's own record — Q,
