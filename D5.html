@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opera Numerorum — The BSD Balance Sheet, Curve by Curve</title>
+<style>
+  :root{
+    --ink:#100d08; --ink-2:#171310; --plate:#1a1611; --plate-2:#211b13;
+    --gold:#c9a227; --gold-dim:#7d641c; --gold-soft:rgba(201,162,39,.10);
+    --ivory:#f4edda; --ivory-dim:#bcb198; --faint:#8d8268; --line:#38301f;
+    --proved:#e8c84a; --computed:#d99a3d; --cited:#9db8cc; --cond:#7fa8c9; --none:#77694f;
+    --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--ivory);font-family:var(--serif);line-height:1.58;
+    background-image:radial-gradient(ellipse at 50% -8%, #261d0e 0%, var(--ink) 58%);}
+  .wrap{max-width:1020px;margin:0 auto;padding:22px 18px 52px}
+  header{text-align:center;padding:30px 6px 6px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+  h1{font-size:33px;line-height:1.2;margin:12px 0 6px;font-weight:600}
+  h1 .thin{font-weight:400;font-style:italic;color:var(--ivory-dim)}
+  .motto{font-style:italic;color:var(--ivory-dim);font-size:16px}
+  .rule{width:120px;height:1px;background:var(--gold-dim);margin:20px auto 0}
+  .qualifier{margin:22px auto 2px;max-width:780px;border:1px solid var(--gold-dim);background:var(--gold-soft);padding:13px 18px;text-align:center}
+  .qualifier .big{font-size:20px;letter-spacing:.03em}
+  .qualifier .small{font-family:var(--mono);font-size:11px;color:var(--ivory-dim);margin-top:5px;letter-spacing:.07em}
+  .lectori{max-width:780px;margin:20px auto 0;font-size:15.5px;color:var(--ivory-dim)}
+  .lectori b{color:var(--ivory);font-weight:600}
+  .lectori .ladder{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.04em}
+  h2{margin:40px 0 4px;font-size:24px;font-weight:600}
+  h2 .lat{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;font-weight:400}
+  .h2sub{color:var(--faint);font-style:italic;font-size:14.5px;margin-bottom:14px}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:11px}
+  .layer{background:var(--plate);border:1px solid var(--line);padding:13px 15px;cursor:pointer;text-align:left;width:100%;color:var(--ivory);font-family:var(--serif)}
+  .layer:hover{border-color:var(--gold-dim)}
+  .layer.sel{border-color:var(--gold);background:var(--plate-2)}
+  .layer .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--faint)}
+  .layer .name{font-size:20px;margin:2px 0 5px}
+  .lamp{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  .lamp.proved{background:var(--proved);box-shadow:0 0 7px var(--proved)}
+  .lamp.built{background:var(--computed);box-shadow:0 0 6px var(--computed)}
+  .lamp.none{background:transparent;border:1px solid var(--none)}
+  .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.13em}
+  .tag.proved{color:var(--proved)} .tag.built{color:var(--computed)} .tag.none{color:var(--none)}
+  .layer .what{font-size:13.8px;color:var(--ivory-dim);margin-top:7px}
+  .layer .lin{font-size:12.8px;color:var(--faint);font-style:italic;margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+  .layer .ev{font-family:var(--mono);font-size:10.8px;margin-top:8px;color:var(--ivory)}
+  .boardstate{font-family:var(--mono);font-size:11.5px;color:var(--ivory-dim);margin-top:11px;text-align:center;letter-spacing:.07em}
+  .tip{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:center;margin-top:6px}
+  .balance{max-width:820px;margin:14px auto 0;border:1px solid var(--line);background:var(--plate);padding:14px 18px;text-align:center}
+  .balance .eq{font-family:var(--mono);font-size:13.5px;line-height:2}
+  .balance .cap{font-size:13px;font-style:italic;color:var(--faint);margin-top:6px}
+  .cards{display:grid;grid-template-columns:1fr;gap:15px}
+  @media(min-width:840px){.cards{grid-template-columns:1fr 1fr}.card.featured{grid-column:span 2}}
+  .card{background:var(--plate);border:1px solid var(--line);padding:17px 19px;transition:opacity .15s}
+  .card.dim{opacity:.35}
+  .card.featured{border-color:var(--gold-dim);background:linear-gradient(180deg,var(--plate-2),var(--plate))}
+  .card h3{margin:0;font-size:24px}
+  .card h3 .title{font-size:15px;font-style:italic;font-weight:400;color:var(--ivory-dim);margin-left:8px}
+  .card .uses{font-family:var(--mono);font-size:10.8px;color:var(--gold);margin:8px 0 10px}
+  .rows{width:100%;border-collapse:collapse;font-size:14px}
+  .rows td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
+  .rows td.k{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--faint);white-space:nowrap;width:112px;padding-top:7px}
+  .rows td.v{font-family:var(--mono);font-size:12.6px;word-break:break-word}
+  .rows td.v.acc{color:var(--proved)}
+  .verdict{margin-top:12px;font-size:16.5px;letter-spacing:.05em}
+  .verdict .vlab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--faint);display:block;margin-bottom:2px}
+  .foot{font-size:13.5px;font-style:italic;color:var(--ivory-dim);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+  .tgallery{background:var(--plate);border:1px solid var(--line);padding:17px 19px}
+  .tgallery p{font-size:15px;color:var(--ivory-dim);margin:8px 0}
+  .tgallery .mono{font-family:var(--mono);font-size:12.6px;color:var(--ivory)}
+  .check{max-width:820px;margin:0 auto;font-size:14.5px;color:var(--ivory-dim)}
+  .check li{margin:5px 0}
+  .check .mono{font-family:var(--mono);font-size:12.3px;color:var(--ivory)}
+  footer{margin-top:42px;border-top:1px solid var(--gold-dim);padding-top:15px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Opera Numerorum</div>
+  <h1>The Birch&ndash;Swinnerton-Dyer Balance Sheet,<br><span class="thin">taken curve by curve</span></h1>
+  <div class="motto">A working exposition: what is proved is proved, what is measured is measured, and the rest is drawn as an empty socket, lit and labelled &mdash; never hidden, never rounded up.</div>
+  <div class="rule"></div>
+  <div class="qualifier">
+    <div class="big">Balance-sheet closed &ne; BSD proved</div>
+    <div class="small">READ THE QUALIFIER FIRST &middot; PREPARED FOR THE JUSTIN SUN AWARDS &times; MATHDB EXPOSITION FILING (JSP-000003)</div>
+  </div>
+  <div class="lectori">
+    <b>Lectori.</b> This page is the record of a small formalization programme &mdash; one researcher, no degree, two years &mdash; that set out to see how much of the Birch&ndash;Swinnerton-Dyer ledger can be closed, honestly, on one curve at a time. Every claim carries its type, and a claim is never promoted past the instrument that made it:
+    <span class="ladder">DEFINED &middot; TRADITIONAL &middot; COMPUTED &middot; MEASURED &middot; PROVED</span> &mdash; with CITED for what is borrowed from the literature, CONDITIONAL for what stands on a named cited core, and UNMEASURED for what nobody has yet touched. The reader is not asked to believe any of it. The last act of this page is a list of exactly where each number can be checked.
+  </div>
+</header>
+
+<h2><span class="lat">Actus I &middot; Tabula</span>The Board</h2>
+<div class="h2sub">Seven layers of one calculator &mdash; the Opera Numerorum Barrier Engine. No layer claims a result the one below it has not certified.</div>
+<div class="board" id="board"></div>
+<div class="boardstate" id="boardstate"></div>
+<div class="tip">Tap a layer to highlight every dossier that uses it.</div>
+
+<div class="balance">
+  <div class="eq">L* &nbsp;=&nbsp; c<sub>&infin;</sub> &middot; &Omega; &middot; R &middot; &prod;c<sub>p</sub> &nbsp;/&nbsp; (&#1048; &middot; |tors|&sup2;)</div>
+  <div class="eq" style="font-size:12.5px;color:var(--ivory-dim)">for 143a1: &nbsp;0.94569641120026263299701827350746638679 &nbsp;=&nbsp; 1 &middot; [1.96992316457207040302&hellip;, width 1e-38] &middot; 0.24003383182858753651&hellip; &middot; 2 &nbsp;/&nbsp; (1 &middot; 1)</div>
+  <div class="cap">The identity the whole ledger hangs on, shown with 143a1&rsquo;s numbers in: the period a certified trap, the regulator a certified height, the Tamagawa product measured, &#1048; = 1 with its 2-part proved in-house and its odd parts standing on the two named cited cores of the 143a1 dossier. When the two sides agree, the scale levels. When a side is missing, its pan hangs empty and labelled.</div>
+</div>
+
+<h2><span class="lat">Actus II &middot; Personae Curvarum</span>The Dossiers</h2>
+<div class="h2sub">Seven curves, in the order the programme met them. The featured three carry full dossiers; the additive three are here because they are where the easy shortcut dies.</div>
+<div class="cards" id="cards"></div>
+
+<h2><span class="lat">Intermezzo &middot; De T</span>The T Study</h2>
+<div class="tgallery">
+  <p>T is not a calculation yet, so it takes no plate on the Board &mdash; it takes this intermezzo, labelled as a study. No method anywhere in the record derives T(E) from curve data; the generation step is missing. What exists is a test, declared before it was run:</p>
+  <p class="mono">T carries the barrier-bypassing property &hArr; Rock (residue 153 mod 211 &and; popcount 6) &and; exact CC 9 by the exhaustive TT ladder &and; non-large (density &lt; 1/5 in its slice).</p>
+  <p>Measured with that one instrument, <span class="mono">1419</span> is the only pass. Its brothers share Rock and fail the rest. The first generation rule tried &mdash; C(E) = {3&middot;p&middot;43 : p | N} &cup; {3&middot;N&middot;43} &mdash; produces 1419 for <em>both</em> 143a1 and 11a1: it separates 1419 from its siblings, but it does not separate the curves. The collision is shown as it stands, unresolved &mdash; the hunt is the content of this gallery, not a claim.</p>
+  <p class="mono">T(143a1) = 1419 &middot; carried, not derived &middot; T(11a1), T(37a1), T(389a1): UNMEASURED</p>
+</div>
+
+<h2><span class="lat">Actus III &middot; Probatio</span>How to Check This Page</h2>
+<ul class="check">
+  <li><b>The calculator.</b> <span class="mono">bsd_calculator.py</span> (builds D1&ndash;D4) runs the seven demo curves and prints its own check lines &mdash; Q, rank/descent, saturation, regulator, &Omega;, L*, and the closer&rsquo;s verdicts. Its <span class="mono">--json</span> mode emits the same numbers this page prints; the page never re-types a number the calculator did not produce.</li>
+  <li><b>The certificates.</b> The &Omega; traps are Lean files &mdash; <span class="mono">OmegaCert37A1.lean</span> and its siblings &mdash; compiled with exit 0 on the classical trio of axioms alone (propext, choice, quotients), no <span class="mono">sorry</span>. The descent certificates state their Selmer computations element by element.</li>
+  <li><b>The closures.</b> Each &Pi; closure is a dated document with its F-interval printed: <span class="mono">PI37-CLOSURE-2026-11-30.md</span>, the L12 final report for 143a1, the B2 closure for 11a1.</li>
+  <li><b>The build.</b> Cited as DOI <span class="mono">10.5281/zenodo.24694235</span>, version <span class="mono">bsd-rank-l12-2026-11-30</span>, commit <span class="mono">b4aa7c7d</span> (concept DOI 10.5281/zenodo.22048585). The balance sheets, scopes, and audits behind every dossier line live with that build.</li>
+  <li><b>The cited cores.</b> Where a claim stands on the literature, the socket is named on its face: K12 (Kolyvagin, as socketed in the build), GROSS-1.3 (Gross 1991, Thm 1.3), Kato (2004) for 11a1. The cores are never merged, and a landing line must name the core it stands on.</li>
+</ul>
+
+<footer>
+  <div>OPERA NUMERORUM &middot; DAVID FOX &middot; THE MATHEMATICS STAYS EXACTLY AS MEASURED</div>
+  <div>THIS PAGE IS D5 OF THE CALCULATOR BUILD &middot; ITS NUMBERS ARE THE CALCULATOR&rsquo;S RECORD, CHECKED AGAINST THE BALANCE SHEETS</div>
+</footer>
+
+</div>
+<script>
+const LAYERS = [
+ {id:"L1", no:"Layer 1", name:"Q", lamp:"built", tag:"BUILT", tagcls:"built",
+  what:"The symmetric-square conductor, computed prime by prime from the local reduction data (Tate&rsquo;s algorithm, via lfunsympow). Q = N\u00B2 holds exactly when every bad prime is multiplicative, and ships only as that labelled shortcut; additive curves receive their own, smaller Q.",
+  lin:"Lineage: Tate&rsquo;s algorithm; the symmetric-square L-function of Shimura and Zagier.",
+  ev:"Q SELF-CHECK PASS \u00B7 8 CURVES"},
+ {id:"L1.5", no:"Layer 1.5", name:"kappa \u03BA", lamp:"built", tag:"BUILT", tagcls:"built",
+  what:"\u03BA from the law \u03BA = N/(8\u03C0\u00B3) \u2014 derived, not fitted: the \u03C8(N) factor in the Petersson norm cancels the same factor in the modular degree, on every conductor measured. Kept as an interval, never a bare decimal.",
+  lin:"Lineage: the Petersson inner product and the modular parametrization X\u2080(N) \u2192 E.",
+  ev:"DERIVED \u00B7 deg \u03C6 MEASURED 4 / 1 / 2"},
+ {id:"L2", no:"Layer 2", name:"rank / descent", lamp:"built", tag:"BUILT", tagcls:"built",
+  what:"Rank by explicit 2-descent: the Selmer group computed in a stem field, the local conditions evaluated place by place, the saturation of the generators proved rather than assumed. Four descents have been run; all four came back tight \u2014 the Selmer group exactly the image of the rational points.",
+  lin:"Lineage: Fermat&rsquo;s descent, in its modern form \u2014 the oldest instrument on this board, and still the one that proves rank.",
+  ev:"4 TIGHT DESCENTS \u00B7 SATURATION TYPED"},
+ {id:"L3", no:"Layer 3", name:"Omega \u03A9", lamp:"proved", tag:"PROVED \u00D7 3", tagcls:"proved",
+  what:"The period layer. \u03A9 is trapped inside a certified interval of width 1e-38, and the trap is a Lean certificate \u2014 classical trio only, exit 0 \u2014 on 143a1, 11a1 and 37a1. On 389a1 there is a measured cross-check and no trap: the socket stays lit and empty, because a period is proved curve by curve or not at all.",
+  lin:"Lineage: Landen&rsquo;s transformation (1775) and the arithmetic-geometric mean of Gauss, turned into interval certificates.",
+  ev:"143a1 \u00B7 11a1 \u00B7 37a1 PROVED \u00B7 389a1 SOCKET EMPTY"},
+ {id:"L4", no:"Layer 4", name:"L-star / Pi \u03A0", lamp:"proved", tag:"\u03A0 PROVED \u00D7 3", tagcls:"proved",
+  what:"\u03A0 is closed by the F-test on the house&rsquo;s own approximate functional equation for the symmetric-square L-function: F encloses 1, at a width far inside the bar declared before the run \u2014 on 143a1 (the L12 closure), 11a1 and 37a1. L*(143a1) then computes from the identity, and its gate value was confirmed against an independent lfun evaluation on 2026-11-30.",
+  lin:"Lineage: the approximate functional equation, from Hardy&ndash;Littlewood to the house&rsquo;s trapezoid kernels.",
+  ev:"L*(143a1) GATE CONFIRMED 2026-11-30"},
+ {id:"L5", no:"Layer 5", name:"Sha balance closer", lamp:"built", tag:"BUILT \u00B7 NO CLOSED", tagcls:"built",
+  what:"The closer reads three rows per curve \u2014 rank, Gross&ndash;Zagier, Sha \u2014 and issues one typed verdict. It has never emitted CLOSED, and the reason is printed on its face: the Sha row wants finiteness proved in-house, and no curve has that yet. A Sha claim must be tight on the curve where it is made; it does not travel.",
+  lin:"Lineage: the balance sheet itself \u2014 Birch and Swinnerton-Dyer&rsquo;s ledger, kept as a ledger.",
+  ev:"VERDICTS: OPEN \u00D7 3 \u00B7 BLOCKED \u00D7 4"},
+ {id:"L6", no:"Layer 6", name:"regulator", lamp:"built", tag:"BUILT", tagcls:"built",
+  what:"The regulator from the saturated generators, with the canonical heights certified as intervals. Saturation is where this board has been bitten twice \u2014 a named generator that was secretly 3\u00D7 the true one, on 389a1 and again on 37a1 \u2014 so the verdict is typed (SATURATED, or INDEX-n SUBLATTICE) and the correction stays on the record.",
+  lin:"Lineage: N\u00E9ron&rsquo;s canonical height, computed the slow way and certified.",
+  ev:"\u0124(P\u2080) CERTIFIED TO WIDTH 1.085e-67"},
+];
+const CURVES = [
+ {curve:"143a1", title:"the home curve", featured:true, lamp:"proved", tag:"RANK 1 PROVED", tagcls:"proved",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent + L3 \u03A9 + L4 \u03A0 + L6 regulator \u00B7 L5 closer: OPEN",
+  usesLayers:["L1","L1.5","L2","L3","L4","L5","L6"],
+  rows:[
+   ["Rank","1 \u2014 PROVED (2-descent, tight)",1],
+   ["Sel\u207D\u00B2\u207E","dim 1, generated by \u03B4(4,6); \u0428[2] = 0, \u0428[2^\u221E] = 0 \u2014 PROVED",1],
+   ["Conductor","N = 143 = 11\u00B713 \u00B7 w = \u22121 \u00B7 \u220Fc = 2"],
+   ["Q","20449 = 143\u00B2 \u2014 MEASURED (semistable)",1],
+   ["\u03BA","143/(8\u03C0\u00B3) = 0.57649617799344086917\u2026 \u2014 COMPUTED via law \u00B7 deg \u03C6 = 4 MEASURED"],
+   ["\u03A9","PROVED \u2014 [1.96992316457207040302168483807010583021, \u202683022], width 1e-38, Lean trio-only, exit 0",1],
+   ["\u03A0","PROVED \u2014 L12: F-test PRIMARY PASS, correlated closure (bar restated \u2264, reasoning disclosed)",1],
+   ["L*","0.94569641120026263299701827350746638679 \u2014 COMPUTED; gate CONFIRMED 2026-11-30 (independent lfun, 36 digits; inside the computed interval)",1],
+   ["Regulator","R = \u0125(P\u2080) = 0.24003383182858753651\u2026 \u2014 CERTIFIED, width 1.085e-67"],
+   ["Finiteness","2-part 0 in-house \u00B7 3-part \u0428[3^\u221E] = 0 on the cited Kolyvagin core (socket K12) \u00B7 large primes: no tail on Gross Thm 1.3 (socket GROSS-1.3, exceptional set {2}) \u2014 the two cores are named separately and never merged; sheet row: |\u0428| < \u221E CONDITIONAL at K12"],
+   ["Still open","Sha value UNMEASURED \u00B7 full-lattice R UNMEASURED \u00B7 T UNMEASURED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz CLOSED \u00B7 sha OPEN",
+  foot:"Four instruments meet on this curve \u2014 descent, trap, F-test, and two cited cores \u2014 and the page says exactly which core each finiteness statement stands on. Its descent field, the disc-\u221244 cubic, is shared with 11a1: the first hint that the machinery, not the curve, was doing the work."},
+ {curve:"37a1", title:"the \u03A9 + \u03A0 proof", featured:true, lamp:"proved", tag:"\u03A9 + \u03A0 PROVED", tagcls:"proved",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent + L3 \u03A9 + L4 \u03A0 + L6 regulator \u00B7 L5 closer: OPEN",
+  usesLayers:["L1","L1.5","L2","L3","L4","L6"],
+  rows:[
+   ["Rank","1 \u2014 PROVED (2-descent, tight; \u0428[2] = 0; \u0428[2^\u221E] not claimed)",1],
+   ["Conductor","N = 37 \u00B7 a\u2083\u2087 = \u22121 nonsplit \u00B7 c\u2083\u2087 = 1"],
+   ["Q","1369 = 37\u00B2 \u2014 MEASURED (semistable)",1],
+   ["\u03BA","37/(8\u03C0\u00B3) \u2014 DERIVED \u00B7 deg \u03C6 = 2 MEASURED"],
+   ["\u03A9","PROVED \u2014 [2.99345864623195962983200997945250817779, \u2026780], width 1e-38 \u00B7 OmegaCert37A1.lean, trio-only, exit 0 \u00B7 Landen three-root form",1],
+   ["\u03A0","PROVED \u2014 F\u2083\u2087 \u2208 [1 \u2212 5.11e-39, 1 + 1.66e-42], width 6.77e-39 encloses 1 \u00B7 own AFE at Q = 1369",1],
+   ["Regulator","generator (0,0) \u00B7 Reg = \u0125((0,0)) = 0.05111140823996884\u2026 \u2014 the first-named point (\u22121,0) is 3\u00D7 the generator; the correction is on the record"],
+   ["Finiteness","CONDITIONAL \u2014 GZ+Kolyvagin cited shape, no pinned socket. Route 3 audit: Gross does not pay out today; the unblocking build (saturation over \u212A(\u221A\u22127)) is scoped, not fired"],
+   ["Still owes","Analytic Sha quotient (separate build, not fired; regulator input now settled) \u00B7 T UNMEASURED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz OPEN (L* CONDITIONAL) \u00B7 sha OPEN",
+  foot:"\u03A9 and \u03A0 are proved on this curve; BSD itself is not proved. The one-root period form that served 11a1 and 143a1 fails here \u2014 37a1 needed Landen&rsquo;s three-root form, and the certificate says why."},
+ {curve:"389a1", title:"the rank-2 tight case", featured:true, lamp:"proved", tag:"RANK 2 PROVED", tagcls:"proved",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent + L6 regulator \u00B7 L5 closer: BLOCKED \u2014 gz",
+  usesLayers:["L1","L1.5","L2","L5","L6"],
+  rows:[
+   ["Rank","2 \u2014 PROVED",1],
+   ["\u0428[2]","0 \u2014 PROVED tight \u00B7 Sel\u207D\u00B2\u207E = \u27E8\u03B4(P\u2081), \u03B4(P\u2082)\u27E9 exactly",1],
+   ["Generators","saturated pair (\u22121, 1), (0, 0) \u00B7 regulator 0.152460177943144"],
+   ["Field","stem field disc 1556, class number 1 \u00B7 Beacon predicted 2 / 2 / 1556 before the build",1],
+   ["Conductor","N = 389 \u00B7 a\u2083\u2088\u2089 = +1 split \u00B7 c = 1"],
+   ["Q","151321 = 389\u00B2 \u2014 MEASURED (semistable) \u00B7 \u03BA = 389/(8\u03C0\u00B3) COMPUTED"],
+   ["\u03A9","cross-check measurement 2.49021256085505507532\u2026 \u2014 no trap banked; NOT COMPUTED as a certified interval"],
+   ["Finiteness","NOT CLAIMED \u2014 rank 2: no cited theorem gives it. Recorded verbatim: finiteness OPEN / NEW MATH REQUIRED"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:"The tightness belongs to 389a1. It does not certify Sha on any other curve. This is also the curve where the programme&rsquo;s one advance prediction was made and met, on all three numbers."},
+ {curve:"11a1", title:"the rank-0 closure", featured:false, lamp:"proved", tag:"\u03A9 + \u03A0 PROVED", tagcls:"proved",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent + L3 \u03A9 + L4 \u03A0 \u00B7 L5 closer: OPEN",
+  usesLayers:["L1","L1.5","L2","L3","L4","L5"],
+  rows:[
+   ["Rank","0 \u2014 PROVED (2-descent, dim Sel\u207D\u00B2\u207E = 0; \u0428[2] = 0)",1],
+   ["Conductor","N = 11 \u00B7 torsion \u2124/5 \u00B7 c\u2081\u2081 = 5 \u00B7 w = +1"],
+   ["Q","121 = 11\u00B2 \u2014 MEASURED \u00B7 \u03BA = 11/(8\u03C0\u00B3) DERIVED \u00B7 deg \u03C6 = 1"],
+   ["\u03A9","PROVED \u2014 [1.26920930427955342168879461675454730521, \u2026522], width 1e-38, trio-only",1],
+   ["\u03A0","PROVED \u2014 F\u2081\u2081 \u2208 [1 \u2212 1.55e-38, 1 + 1.4e-42], width 1.69e-38 \u00B7 own AFE at Q = 121",1],
+   ["L*","0.253841860855910684337758923350909461042 \u2014 COMPUTED, exact-match"],
+   ["Finiteness","CITED \u2014 Kato (rank 0) \u00B7 analytic Sha = 1 COMPUTED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz CLOSED \u00B7 sha OPEN (Kato CITED)",
+  foot:"One curve is a certificate; two curves are a comparison. 11a1 was the second curve \u2014 and it closed furthest, because rank 0 is where Kato&rsquo;s theorem reaches."},
+ {curve:"27a1", title:"demo curve \u00B7 additive", featured:false, lamp:"built", tag:"IN DEMO SET", tagcls:"built",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent \u00B7 L3 / L4 / L5 not claimed",
+  usesLayers:["L1","L1.5","L2"],
+  rows:[
+   ["Q","81 \u2014 MEASURED (additive: Q \u2260 N\u00B2 = 729; computed from the local data)",1],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:"The additive curves are where the Q = N\u00B2 shortcut dies \u2014 and the calculator says so on its face."},
+ {curve:"32a1", title:"demo curve \u00B7 additive", featured:false, lamp:"built", tag:"IN DEMO SET", tagcls:"built",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent \u00B7 L3 / L4 / L5 not claimed",
+  usesLayers:["L1","L1.5","L2"],
+  rows:[
+   ["Q","64 \u2014 MEASURED (additive: Q \u2260 N\u00B2 = 1024; computed from the local data)",1],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:""},
+ {curve:"36a1", title:"demo curve \u00B7 additive", featured:false, lamp:"built", tag:"IN DEMO SET", tagcls:"built",
+  uses:"L1 Q + L1.5 \u03BA + L2 rank/descent \u00B7 L3 / L4 / L5 not claimed",
+  usesLayers:["L1","L1.5","L2"],
+  rows:[
+   ["Q","36 \u2014 MEASURED (additive: Q \u2260 N\u00B2 = 1296; computed from the local data)",1],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:""},
+];
+const board = document.getElementById('board');
+const cards = document.getElementById('cards');
+let selected = null;
+LAYERS.forEach(L=>{
+  const b=document.createElement('button'); b.className='layer'; b.dataset.id=L.id;
+  b.innerHTML = '<div class="no">'+L.no.toUpperCase()+'</div><div class="name">'+L.name+'</div>'+
+    '<span class="lamp '+L.lamp+'"></span><span class="tag '+L.tagcls+'">'+L.tag+'</span>'+
+    '<div class="what">'+L.what+'</div><div class="lin">'+L.lin+'</div><div class="ev">'+L.ev+'</div>';
+  b.onclick=()=>{ selected = (selected===L.id? null : L.id); render(); };
+  board.appendChild(b);
+});
+CURVES.forEach(C=>{
+  const d=document.createElement('div'); d.className='card'+(C.featured?' featured':''); d.dataset.curve=C.curve;
+  let rows = C.rows.map(r=>'<tr><td class="k">'+r[0].toUpperCase()+'</td><td class="v'+(r[2]?' acc':'')+'">'+r[1]+'</td></tr>').join('');
+  d.innerHTML = '<h3>'+C.curve+'<span class="title">'+C.title+'</span></h3>'+
+    '<div style="margin-top:5px"><span class="lamp '+C.lamp+'"></span><span class="tag '+C.tagcls+'">'+C.tag+'</span></div>'+
+    '<div class="uses">'+C.uses+'</div><table class="rows">'+rows+'</table>'+
+    '<div class="verdict"><span class="vlab">Closer verdict</span>'+C.verdict+'</div>'+(C.foot?'<div class="foot">'+C.foot+'</div>':'');
+  cards.appendChild(d);
+});
+function render(){
+  document.querySelectorAll('.layer').forEach(el=>el.classList.toggle('sel', el.dataset.id===selected));
+  document.querySelectorAll('.card').forEach(el=>{
+    const C = CURVES.find(c=>c.curve===el.dataset.curve);
+    el.classList.toggle('dim', !!selected && !C.usesLayers.includes(selected));
+  });
+  document.getElementById('boardstate').textContent =
+    '7 LAYERS BUILT \u00B7 \u03A9 PROVED \u00D7 3 \u00B7 \u03A0 PROVED \u00D7 3 \u00B7 CLOSER: NO CLOSED ANYWHERE \u2014 THE SHA ROW WAITS ON IN-HOUSE FINITENESS';
+}
+render();
+</script>
+</body>
+</html>
