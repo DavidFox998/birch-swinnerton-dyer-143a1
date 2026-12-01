@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ophanim — the BSD calculator, served.
+Ophanim BSD Comptometer — the BSD calculator, served.
 
 A thin wrapper around bsd_calculator.py (builds D1-D4). It adds no
 mathematics of its own: every value it returns is produced by running
@@ -49,7 +49,7 @@ _run_lock = threading.Lock()  # one calculator run at a time (CPU-bound)
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ophanim — BSD Calculator</title>
+<title>Ophanim BSD Comptometer</title>
 <style>
  body{font-family:Georgia,serif;background:#100d08;color:#f4edda;margin:0;padding:24px 16px 48px}
  .wrap{max-width:860px;margin:0 auto}
@@ -68,7 +68,7 @@ PAGE = """<!DOCTYPE html>
  .note{color:#8d8268;font-size:13px;font-style:italic;margin-top:14px}
  .err{color:#e07a5f;font-family:ui-monospace,Menlo,monospace;font-size:13px;margin-top:12px}
 </style></head><body><div class="wrap">
-<h1>Ophanim</h1>
+<h1>Ophanim BSD Comptometer</h1>
 <div class="sub">The BSD calculator. Enter a curve&rsquo;s a-invariants; the calculator runs and returns its values, typed as computed.</div>
 <div>
  <label>a1</label> <input id="a1" value="0"> <label>a2</label> <input id="a2" value="-1">
