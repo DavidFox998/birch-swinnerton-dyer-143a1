@@ -1,0 +1,203 @@
+{
+ "title": "Ophanim \u2014 Q curveset (submission attachment)",
+ "instrument": "PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1",
+ "definition": "Q = conductor of the symmetric-square L-function of E, computed prime by prime from the local reduction data. Q = N^2 exactly iff every bad prime is multiplicative (semistable); additive primes lower the local exponent and Q < N^2.",
+ "generated": "2026-11-30, from the calculator's --json record (values are exact integers; bench-independent)",
+ "curves": [
+  {
+   "label": "143a1",
+   "ainvs": [
+    0,
+    -1,
+    1,
+    -1,
+    -2
+   ],
+   "N": 143,
+   "root_number": -1,
+   "bad_primes": [
+    {
+     "p": 11,
+     "f_p": 1,
+     "type": "multiplicative",
+     "c_p": 1
+    },
+    {
+     "p": 13,
+     "f_p": 1,
+     "type": "multiplicative",
+     "c_p": 2
+    }
+   ],
+   "Q": 20449,
+   "N_squared": 20449,
+   "Q_equals_N_squared": true,
+   "case": "SEMISTABLE",
+   "kappa_mid": "0.576496177993440869171544191808075933601007133636170621630649"
+  },
+  {
+   "label": "11a1",
+   "ainvs": [
+    0,
+    -1,
+    1,
+    -10,
+    -20
+   ],
+   "N": 11,
+   "root_number": 1,
+   "bad_primes": [
+    {
+     "p": 11,
+     "f_p": 1,
+     "type": "multiplicative",
+     "c_p": 5
+    }
+   ],
+   "Q": 121,
+   "N_squared": 121,
+   "Q_equals_N_squared": true,
+   "case": "SEMISTABLE",
+   "kappa_mid": "0.0443458598456492976285803224467750718154620872027823555100499"
+  },
+  {
+   "label": "37a1",
+   "ainvs": [
+    0,
+    0,
+    1,
+    -1,
+    0
+   ],
+   "N": 37,
+   "root_number": -1,
+   "bad_primes": [
+    {
+     "p": 37,
+     "f_p": 1,
+     "type": "multiplicative",
+     "c_p": 1
+    }
+   ],
+   "Q": 1369,
+   "N_squared": 1369,
+   "Q_equals_N_squared": true,
+   "case": "SEMISTABLE",
+   "kappa_mid": "0.149163346753547637477951993684607059742917929682086104897441"
+  },
+  {
+   "label": "389a1",
+   "ainvs": [
+    0,
+    1,
+    1,
+    -2,
+    0
+   ],
+   "N": 389,
+   "root_number": 1,
+   "bad_primes": [
+    {
+     "p": 389,
+     "f_p": 1,
+     "type": "multiplicative",
+     "c_p": 1
+    }
+   ],
+   "Q": 151321,
+   "N_squared": 151321,
+   "Q_equals_N_squared": true,
+   "case": "SEMISTABLE",
+   "kappa_mid": "1.56823086181432516159252231198140935783770472017112148121904"
+  },
+  {
+   "label": "27a1",
+   "ainvs": [
+    0,
+    0,
+    1,
+    0,
+    -7
+   ],
+   "N": 27,
+   "root_number": 1,
+   "bad_primes": [
+    {
+     "p": 3,
+     "f_p": 3,
+     "type": "additive",
+     "c_p": 3
+    }
+   ],
+   "Q": 81,
+   "N_squared": 729,
+   "Q_equals_N_squared": false,
+   "case": "ADDITIVE-MIXED",
+   "kappa_mid": "0.108848928712048275997424427823902449001588759497738508979213"
+  },
+  {
+   "label": "32a1",
+   "ainvs": [
+    0,
+    0,
+    0,
+    4,
+    0
+   ],
+   "N": 32,
+   "root_number": 1,
+   "bad_primes": [
+    {
+     "p": 2,
+     "f_p": 5,
+     "type": "additive",
+     "c_p": 4
+    }
+   ],
+   "Q": 64,
+   "N_squared": 1024,
+   "Q_equals_N_squared": false,
+   "case": "ADDITIVE-MIXED",
+   "kappa_mid": "0.129006137732797956737688210754254754372253344589912306938327"
+  },
+  {
+   "label": "36a1",
+   "ainvs": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "N": 36,
+   "root_number": 1,
+   "bad_primes": [
+    {
+     "p": 2,
+     "f_p": 2,
+     "type": "additive",
+     "c_p": 3
+    },
+    {
+     "p": 3,
+     "f_p": 2,
+     "type": "additive",
+     "c_p": 2
+    }
+   ],
+   "Q": 36,
+   "N_squared": 1296,
+   "Q_equals_N_squared": false,
+   "case": "ADDITIVE-MIXED",
+   "kappa_mid": "0.145131904949397701329899237098536598668785012663651345305618"
+  }
+ ],
+ "additional_measured_points": [
+  {
+   "conductor": 147,
+   "Q": 441,
+   "Q_equals_N_squared": false,
+   "note": "Conductor-level point from the Step 0 measurement run (SUBMISSION-PIPELINE-2026-11-30); a-invariants not recorded there. 147 = 3*7^2 \u2014 additive at 7, hence Q < N^2 = 21609."
+  }
+ ]
+}
