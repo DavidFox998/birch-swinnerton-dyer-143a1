@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.Height.Northcott
 import Mathlib.Analysis.SpecificLimits.Basic
 import Towers.BSD.BSD_Stage0_Grounded
+import Towers.BSD.BSD_Stage2a_NonTorsion
 
 /-!
 # BSD_Stage2A_TateLimit — Stage 2A (narrowed): the Néron–Tate height on E(K) by Tate's limit
@@ -423,5 +424,14 @@ theorem canonicalHeight_yK_pos_of_not_torsion
     (h : ∀ n : ℕ, n • yK = 0 → n = 0) : 0 < canonicalHeight yK :=
   lt_of_le_of_ne (canonicalHeight_nonneg yK)
     (Ne.symm (canonicalHeight_yK_ne_zero_of_not_torsion h))
+
+/-- **ĥ(y_K) > 0, unconditionally** (landing of the Tate seat's
+    Stage 2a, 2026-12-05): the one named open input of this module
+    is discharged by `yK_not_torsion` (Tate seat work product,
+    `BSD_Stage2a_NonTorsion`, re-gated at v4.36.0), applied
+    directly to the GZ-S interface lemma above. No interval bound
+    is used. -/
+theorem canonicalHeight_yK_pos : 0 < canonicalHeight yK :=
+  canonicalHeight_yK_pos_of_not_torsion yK_not_torsion
 
 end Towers.BSD
