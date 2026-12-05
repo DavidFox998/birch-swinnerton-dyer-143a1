@@ -65,8 +65,8 @@ theorem BSD_AnalyticOrder_143_CLOSED : BSD_AnalyticOrder_143_OPEN := by
   refine ⟨hanalytic, ?_⟩
   -- Step 2: order = 1
   -- (1 : ℕ∞) and ↑(1 : ℕ) are definitionally equal; change to match order_eq_nat_iff LHS
-  change hanalytic.order = ((1 : ℕ) : ℕ∞)
-  rw [hanalytic.order_eq_nat_iff 1]
+  change analyticOrderAt L_143a1 1 = ((1 : ℕ) : ℕ∞)
+  rw [hanalytic.analyticOrderAt_eq_natCast]
   -- Provide the witness g := constant function (5759/10000)
   refine ⟨fun _ => (5759 : ℂ) / 10000, analyticAt_const, by norm_num, ?_⟩
   -- Filter condition: ∀ᶠ x in 𝓝 1, L_143a1 x = (x - 1)^1 • (5759/10000)

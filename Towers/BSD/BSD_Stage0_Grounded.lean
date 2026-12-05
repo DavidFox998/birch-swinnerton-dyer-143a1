@@ -1,8 +1,9 @@
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant
+import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.AlgebraicGeometry.EllipticCurve.Group
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
@@ -80,7 +81,7 @@ theorem X_sq_add_43_irred : Irreducible (X ^ 2 + C (43 : ℚ)) := by
     monic_X_pow_add (degree_C_le.trans_lt (by decide))
   have hne1 : X ^ 2 + C (43 : ℚ) ≠ 1 := by
     intro h
-    have h2 := congr_arg (coeff · 2) h
+    have h2 := congr_arg (AddMonoidAlgebra.coeff · 2) h
     simp only [coeff_add, coeff_X_pow, coeff_C, coeff_one, if_true, if_false] at h2
     norm_num at h2
   rw [hmonic.irreducible_iff_lt_natDegree_lt hne1]
@@ -110,19 +111,19 @@ abbrev K43 : Type := AdjoinRoot (X ^ 2 + C (43 : ℚ))
 noncomputable def α43 : K43 := AdjoinRoot.root _
 
 theorem α43_sq : α43 ^ 2 = -43 := by
-  have h : (aeval α43) (X ^ 2 + C (43 : ℚ)) = 0 := by
-    rw [α43, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
+  have h : (aeval α43) (X ^ 2 + C (43 : ℚ)) = 0 :=
+    (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
   have h2 : α43 ^ 2 + (43 : K43) = 0 := by
     have h3 := h
-    simp only [map_add, map_pow, aeval_X, aeval_C] at h3
-    convert h3 using 2
+    simp only [map_add, map_pow, aeval_X, aeval_C, map_ofNat] at h3
+    exact h3
   exact eq_neg_of_add_eq_zero_left h2
 
 /-- PROVED: [K : ℚ] = 2, via the AdjoinRoot power basis. -/
-theorem finrank_K43 : FiniteDimensional.finrank ℚ K43 = 2 := by
+theorem finrank_K43 : Module.finrank ℚ K43 = 2 := by
   have hne : (X ^ 2 + C (43 : ℚ)) ≠ 0 := by
     intro h
-    have := congr_arg (Polynomial.coeff · 2) h
+    have := congr_arg (AddMonoidAlgebra.coeff · 2) h
     simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.coeff_C] at this
   rw [(AdjoinRoot.powerBasis hne).finrank]
   simp [AdjoinRoot.powerBasis, Polynomial.natDegree_X_pow_add_C]
@@ -169,7 +170,7 @@ theorem yK_ne_zero : yK ≠ 0 := by
   intro h
   have h2 : yK = WeierstrassCurve.Affine.Point.zero := h
   unfold yK at h2
-  exact WeierstrassCurve.Affine.Point.noConfusion h2
+  cases h2
 
 /-! ### Heegner datum — checkable statements (hypotheses of K9) -/
 

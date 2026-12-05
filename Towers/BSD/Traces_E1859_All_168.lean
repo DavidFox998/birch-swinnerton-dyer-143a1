@@ -238,7 +238,7 @@ private theorem find?_eq_none_of_fst_ne {l : List (ℕ × ℤ)} {p : ℕ}
   induction l with
   | nil => rfl
   | cons a as ih =>
-    have hne : a.1 ≠ p := h a (List.mem_cons_self a as)
+    have hne : a.1 ≠ p := h a List.mem_cons_self
     have htail : ∀ b ∈ as, b.1 ≠ p := fun b hb => h b (List.mem_cons_of_mem a hb)
     rw [List.find?_cons]
     simp [decide_eq_false_iff_not.mpr hne, ih htail]

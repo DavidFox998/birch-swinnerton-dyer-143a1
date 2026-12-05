@@ -1,7 +1,7 @@
 import Towers.BSD.BSD_ClassNum_Upper_CLOSED
 import Towers.BSD.BSD_ClassNum_Unconditional_CLOSED
 import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.ZMod.Quotient
+import Mathlib.Data.ZMod.QuotientRing
 
 /-!
 # BSD_ClassGroup_Generator_CLOSED

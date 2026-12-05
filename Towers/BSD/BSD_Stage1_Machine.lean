@@ -41,10 +41,10 @@ theorem Mpoly_coeff (q : ℤ[X]) (k : ℕ) :
       (if k < q.natDegree then
         q.coeff k * q.leadingCoeff ^ (q.natDegree - 1 - k) else 0) := by
   unfold Mpoly
-  rw [coeff_add, coeff_X_pow, finset_sum_coeff]
+  rw [coeff_add, coeff_X_pow, AddMonoidAlgebra.coeff_sum]
   congr 1
-  simp only [coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq, Finset.mem_range]
+  simp only [Finset.sum_apply', coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
+  simp [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_range]
 
 theorem Mpoly_monic (q : ℤ[X]) : (Mpoly q).Monic := by
   have hdeg : (Mpoly q).natDegree = q.natDegree := by
@@ -131,7 +131,6 @@ theorem dvd_X_pow_sub_X_of_natDegree_eq_one {p : ℕ} (hp : p.Prime)
   have hca : r.coeff 1 * a = -r.coeff 0 := by
     rw [ha]
     field_simp [hc1]
-    ring
   have _hroot : IsRoot r a := by
     have hsum := as_sum_range_C_mul_X_pow r
     rw [hdeg] at hsum
@@ -239,7 +238,7 @@ theorem no_root_in_K43 {q : ℤ[X]} (hq : q ≠ 0) {p : ℕ} (hp : p.Prime)
     have hF2 : F.natDegree ≤ 2 := by
       have h1 : minpoly ℚ β = F.map (algebraMap ℤ ℚ) :=
         minpoly.isIntegrallyClosed_eq_field_fractions' (K := ℚ) hβint
-      have h2 : (minpoly ℚ β).natDegree ≤ FiniteDimensional.finrank ℚ K43 :=
+      have h2 : (minpoly ℚ β).natDegree ≤ Module.finrank ℚ K43 :=
         minpoly.natDegree_le β
       rw [finrank_K43, h1, hFmon.natDegree_map] at h2
       exact h2
@@ -271,7 +270,7 @@ theorem no_root_in_K43 {q : ℤ[X]} (hq : q ≠ 0) {p : ℕ} (hp : p.Prime)
           apply hr_irr.ne_zero
           rw [hrC, hcc]
           simp
-        exact hr_irr.not_unit (by
+        exact hr_irr.not_isUnit (by
           rw [hrC]
           exact isUnit_C.mpr (isUnit_iff_ne_zero.mpr hc0))
       omega
@@ -292,6 +291,6 @@ theorem no_root_in_K43_of_bezout {q : ℤ[X]} (hq : q ≠ 0) {p : ℕ} (hp : p.P
   have hr1 : r ∣ 1 := by
     have h := dvd_add (dvd_mul_of_dvd_right hrdvd A) (dvd_mul_of_dvd_right hrX B)
     rwa [hBez] at h
-  exact hr.not_unit (isUnit_of_dvd_one hr1)
+  exact hr.not_isUnit (isUnit_of_dvd_one hr1)
 
 end Towers.BSD

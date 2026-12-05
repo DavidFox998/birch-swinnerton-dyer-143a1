@@ -1,6 +1,6 @@
 import Towers.BSD.BSD_ClassNumber
 import Towers.BSD.BSD_IntBasis
-import Mathlib.RingTheory.Ideal.Norm
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!

@@ -78,7 +78,7 @@ theorem a_n_hasse_from_open (p : ℕ) [hp : Fact p.Prime]
   calc (a_p p : ℝ) ^ 2
       = |(a_p p : ℝ)| ^ 2 := (_root_.sq_abs _).symm
     _ ≤ (2 * Real.sqrt p) ^ 2 := by
-        apply pow_le_pow_left (abs_nonneg _)
+        apply pow_le_pow_left₀ (abs_nonneg _)
         exact h
     _ = 4 * p := by rw [mul_pow, Real.sq_sqrt hp_nn]; ring
 

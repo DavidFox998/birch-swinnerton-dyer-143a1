@@ -36,17 +36,18 @@
   continuation: a zero at s = 1 is not a pole, and this file does not
   identify `L_143a1` with the Mellin transform of a cusp form.
 -/
-import Mathlib.Algebra.BigOperators.Finsupp
+import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Complex.Exponential
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Zeta
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.EulerProduct.Basic
 import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.NumberTheory.LSeries.Convolution
@@ -122,7 +123,7 @@ theorem coeff143_prime (p : ℕ) (hp : Nat.Prime p) : coeff143 p = a143 p := by
     ext q
     by_cases hq : q = p
     · simp [hq, hp.factorization_self]
-    · rw [Finsupp.single_eq_of_ne (Ne.symm hq)]
+    · rw [Finsupp.single_eq_of_ne hq]
       rw [Nat.factorization_eq_zero_iff]
       by_cases hqp : q.Prime
       · right; left
@@ -154,10 +155,10 @@ theorem bad_eulerDenom_ne_zero
     rcases hp with rfl | rfl <;> norm_num
   rw [hap, Int.cast_neg, Int.cast_one, neg_mul, sub_neg_eq_add, one_mul] at h
   have hz : (p : ℂ) ^ (-s) = -1 := eq_neg_of_add_eq_zero_right h
-  have habs : Complex.abs ((p : ℂ) ^ (-s)) = (p : ℝ) ^ (-s.re) := by
+  have habs : ‖((p : ℂ) ^ (-s))‖ = (p : ℝ) ^ (-s.re) := by
     rw [show (p : ℂ) = ((p : ℝ) : ℂ) from by norm_cast]
-    simpa [neg_re] using abs_cpow_eq_rpow_re_of_pos hppos (-s)
-  have hone : Complex.abs ((p : ℂ) ^ (-s)) = 1 := by rw [hz]; simp
+    simpa [neg_re] using Complex.norm_cpow_eq_rpow_re_of_pos hppos (-s)
+  have hone : ‖((p : ℂ) ^ (-s))‖ = 1 := by rw [hz]; simp
   rw [habs] at hone
   have hlt : (p : ℝ) ^ (-s.re) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by rcases hp with rfl | rfl <;> norm_num)
@@ -307,7 +308,6 @@ theorem aPow_abs_le_of_hasse {p : ℕ} (hp0 : 0 < p) (hgood : ¬ (p = 11 ∨ p =
     simp only [v, aPow_one, pow_one]
     have : a / r = 2 * (a / (2 * r)) := by
       field_simp [hr0.ne']
-      ring
     simpa [c] using this
   have hvrec : ∀ n, v (n + 2) = 2 * c * v (n + 1) - v n := by
     intro n
@@ -323,17 +323,14 @@ theorem aPow_abs_le_of_hasse {p : ℕ} (hp0 : 0 < p) (hgood : ¬ (p = 11 ∨ p =
         (a / r) * ((aPow p (n + 1) : ℝ) / r ^ (n + 1)) := by
       rw [show r ^ (n + 2) = r ^ (n + 1) * r by rw [pow_succ]]
       field_simp [hrne, pow_ne_zero (n + 1) hrne]
-      exact Or.inl (mul_comm _ _)
     have h2 : (p : ℝ) * (aPow p n : ℝ) / r ^ (n + 2) =
         ((p : ℝ) / r ^ 2) * ((aPow p n : ℝ) / r ^ n) := by
       rw [show r ^ (n + 2) = r ^ n * r ^ 2 by rw [pow_add]]
       field_simp [hrne, pow_ne_zero n hrne]
-      exact Or.inl (mul_comm _ _)
     rw [h1, h2]
     have hac : a / r = 2 * c := by
       simp only [c]
       field_simp [hrne]
-      ring
     have hone : (p : ℝ) / r ^ 2 = 1 := by
       rw [hr2]
       exact div_self (by exact_mod_cast hp0.ne')
@@ -400,7 +397,6 @@ theorem aPow_abs_le_of_hasse {p : ℕ} (hp0 : 0 < p) (hgood : ¬ (p = 11 ∨ p =
         have : ((1 : ℕ) + 1 : ℝ) * θ = 2 * θ := by norm_num
         rw [this, Real.sin_two_mul, hcos]
         field_simp [hs]
-        ring
       have hwrec : ∀ n, w (n + 2) = 2 * c * w (n + 1) - w n := by
         intro n
         have hφ : (n + 2 + 1 : ℝ) * θ = (n + 1 + 1 : ℝ) * θ + θ := by
@@ -500,7 +496,7 @@ theorem abs_coeff143_le {n : ℕ} (hn : n ≠ 0) (hH : Hasse143) :
   have hcoe : (coeff143 n : ℝ) =
       n.factorization.prod fun q k => (aPow q k : ℝ) := by
     rw [coeff143, if_neg hn]
-    exact map_finsupp_prod (Int.castRingHom ℝ) n.factorization fun q k => aPow q k
+    exact map_finsuppProd (Int.castRingHom ℝ) n.factorization fun q k => aPow q k
   rw [hcoe, Finsupp.prod, Finset.abs_prod]
   have hle : ∀ q ∈ n.factorization.support,
       |(aPow q (n.factorization q) : ℝ)| ≤
@@ -510,7 +506,7 @@ theorem abs_coeff143_le {n : ℕ} (hn : n ≠ 0) (hH : Hasse143) :
     have hp : Nat.Prime q :=
       Nat.prime_of_mem_primeFactors (by simpa [Nat.support_factorization] using hq)
     simpa [Nat.cast_add, Nat.cast_one] using aPow_abs_le q (n.factorization q) hp hH
-  refine (Finset.prod_le_prod (fun _ _ => abs_nonneg _) hle).trans ?_
+  refine (Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) hle).trans ?_
   rw [Finset.prod_mul_distrib]
   have hcard : ∏ q ∈ n.factorization.support, ((n.factorization q + 1 : ℕ) : ℝ) =
       (n.divisors.card : ℝ) := by
@@ -521,7 +517,7 @@ theorem abs_coeff143_le {n : ℕ} (hn : n ≠ 0) (hH : Hasse143) :
     have hpos : ∀ q ∈ n.factorization.support, 0 ≤ (q : ℝ) ^ n.factorization q :=
       fun q _ => pow_nonneg (Nat.cast_nonneg q) _
     have hnat : ∏ q ∈ n.factorization.support, (q : ℝ) ^ n.factorization q = (n : ℝ) := by
-      conv_rhs => rw [← Nat.factorization_prod_pow_eq_self hn]
+      conv_rhs => rw [← Nat.prod_factorization_pow_eq_self hn]
       rw [Finsupp.prod, Nat.cast_prod]
       refine Finset.prod_congr rfl fun q _ => (Nat.cast_pow q _).symm
     calc ∏ q ∈ n.factorization.support, (q : ℝ) ^ ((n.factorization q : ℝ) / 2)
@@ -532,12 +528,13 @@ theorem abs_coeff143_le {n : ℕ} (hn : n ≠ 0) (hH : Hasse143) :
               (n.factorization q : ℝ) * (1 / 2 : ℝ) := by ring
           rw [hk, Real.rpow_mul (Nat.cast_nonneg q), Real.rpow_natCast]
       _ = (∏ q ∈ n.factorization.support, (q : ℝ) ^ n.factorization q) ^ (1 / 2 : ℝ) :=
-          Real.finset_prod_rpow _ _ hpos _
+          Real.finsetProd_rpow _ _ hpos _
       _ = (n : ℝ) ^ (1 / 2 : ℝ) := by rw [hnat]
       _ = Real.sqrt (n : ℝ) := (Real.sqrt_eq_rpow _).symm
   rw [hcard, hsqrt]
 
 open scoped ArithmeticFunction
+open scoped ArithmeticFunction.zeta
 
 lemma oneSeq_convolution_eq_cardDiv (n : ℕ) :
     ((fun m : ℕ => if m = 0 then (0 : ℂ) else 1) ⍟
@@ -594,7 +591,7 @@ theorem summable_norm_coeff143 {s : ℂ} (hs : (3 : ℝ) / 2 < s.re) (hH : Hasse
   rw [hs0re]
   have hnpos : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hn
   have hdivpos : 0 < (n : ℝ) ^ s.re := Real.rpow_pos_of_pos hnpos _
-  rw [div_le_div_iff hdivpos (Real.rpow_pos_of_pos hnpos _)]
+  rw [div_le_div_iff₀ hdivpos (Real.rpow_pos_of_pos hnpos _)]
   have hsqrt : Real.sqrt (n : ℝ) = (n : ℝ) ^ (1 / 2 : ℝ) := Real.sqrt_eq_rpow _
   calc ‖(coeff143 n : ℂ)‖ * (n : ℝ) ^ (s.re - 1 / 2)
       ≤ ((n.divisors.card : ℝ) * Real.sqrt (n : ℝ)) * (n : ℝ) ^ (s.re - 1 / 2) := by
@@ -697,7 +694,7 @@ theorem sum_local_eq_eulerFactor {p : ℕ} (hp : Nat.Prime p) {s : ℂ}
       have hz : ‖z‖ = (p : ℝ) ^ (-s.re) := by
         have hppos : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp.pos
         simpa [z, neg_re] using
-          Complex.abs_cpow_eq_rpow_re_of_pos hppos (-s)
+          Complex.norm_cpow_eq_rpow_re_of_pos hppos (-s)
       calc ‖u k‖ * ‖z‖ ^ k
           ≤ (((k + 1 : ℕ) : ℝ) * (p : ℝ) ^ ((k : ℝ) / 2)) * ‖z‖ ^ k := by gcongr
         _ = ((k + 1 : ℕ) : ℝ) * ((p : ℝ) ^ ((k : ℝ) / 2) * ((p : ℝ) ^ (-s.re)) ^ k) := by
@@ -728,7 +725,7 @@ theorem sum_local_eq_eulerFactor {p : ℕ} (hp : Nat.Prime p) {s : ℂ}
       rw [show (fun k : ℕ => ((k + 1 : ℕ) : ℝ) * ρ ^ k) =
           (fun k : ℕ => (k : ℝ) * ρ ^ k + ρ ^ k) from funext heq]
       exact hsum_mul.add hsum_geom
-    exact Summable.of_norm_bounded _ hgeom habs
+    exact Summable.of_norm_bounded hgeom habs
   have hD : eulerDenom p s =
       1 - a * z + q * z ^ 2 := by
     simpa [a, q, z] using eulerDenom_eq_linear p s

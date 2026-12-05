@@ -281,13 +281,12 @@ theorem K6 : ¬ ∃ Q : E143KPoints, (3 : ℕ) • Q = yK := by
         rw [← add_nsmul], two_nsmul, one_nsmul]
     rwa [h3'] at hQ
   cases Q with
-  | zero => simp only [add_zero] at h3; exact yK_ne_zero h3.symm
-  | some h =>
-    rename_i x y
+  | zero => exact yK_ne_zero h3.symm
+  | some x y h =>
     have hcurve := E143K_equation h
     by_cases hy : y = WeierstrassCurve.Affine.negY E143K x y
     · rw [WeierstrassCurve.Affine.Point.add_of_Y_eq rfl hy] at h3
-      change Point.some h = yK at h3
+      change Point.some _ _ h = yK at h3
       obtain ⟨hx, hy0⟩ := coords_of_some_eq_yK h3
       rw [hx, hy0, E143K_negY] at hy
       norm_num at hy
@@ -301,8 +300,8 @@ theorem K6 : ¬ ∃ Q : E143KPoints, (3 : ℕ) • Q = yK := by
       have hC3 : (4 : K43) * x ^ 3 - 4 * x ^ 2 - 4 * x - 7 ≠ 0 := by
         rw [← hD2]
         exact pow_ne_zero 2 hD
-      have hQQ : (Point.some h : E143KPoints) + Point.some h
-          = Point.some (WeierstrassCurve.Affine.nonsingular_add h h (fun _ ↦ hy)) :=
+      have hQQ : (Point.some _ _ h : E143KPoints) + Point.some _ _ h
+          = Point.some _ _ (WeierstrassCurve.Affine.nonsingular_add h h (fun hxy ↦ hy hxy.2)) :=
         WeierstrassCurve.Affine.Point.add_of_Y_ne hy
       rw [hQQ] at h3
       by_cases hx2 : WeierstrassCurve.Affine.addX E143K x x
@@ -317,7 +316,7 @@ theorem K6 : ¬ ∃ Q : E143KPoints, (3 : ℕ) • Q = yK := by
           have hy2y : WeierstrassCurve.Affine.addY E143K x x y
                 (WeierstrassCurve.Affine.slope E143K x x y y) = y :=
             WeierstrassCurve.Affine.Y_eq_of_Y_ne
-              (WeierstrassCurve.Affine.nonsingular_add h h (fun _ ↦ hy)).1 h.1 hx2 hy2
+              (WeierstrassCurve.Affine.nonsingular_add h h (fun hxy ↦ hy hxy.2)).1 h.1 hx2 hy2
           have hxC : x * (4 * x ^ 3 - 4 * x ^ 2 - 4 * x - 7)
               = x ^ 4 + 2 * x ^ 2 + 14 * x - 6 := by
             have h := dup_x_mul hcurve hy

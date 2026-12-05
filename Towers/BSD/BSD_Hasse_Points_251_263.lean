@@ -27,18 +27,21 @@ theorem BSD_DegreeNonneg_p251 : BSD_FrobeniusDegreeNonneg_OPEN 251 := fun r => b
   have hap : (a_p 251 : ℝ) = 21 := by exact_mod_cast BSD_ap_p251
   have key : r ^ 2 - (a_p 251 : ℝ) * r + ((251 : ℕ) : ℝ) =
       (r - 21 / 2) ^ 2 + 563 / 4 := by rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 21 / 2)]
 
 theorem BSD_DegreeNonneg_p257 : BSD_FrobeniusDegreeNonneg_OPEN 257 := fun r => by
   have hap : (a_p 257 : ℝ) = 18 := by exact_mod_cast BSD_ap_p257
   have key : r ^ 2 - (a_p 257 : ℝ) * r + ((257 : ℕ) : ℝ) =
       (r - 9) ^ 2 + 176 := by rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 9)]
 
 theorem BSD_DegreeNonneg_p263 : BSD_FrobeniusDegreeNonneg_OPEN 263 := fun r => by
   have hap : (a_p 263 : ℝ) = -18 := by exact_mod_cast BSD_ap_p263
   have key : r ^ 2 - (a_p 263 : ℝ) * r + ((263 : ℕ) : ℝ) =
       (r + 9) ^ 2 + 182 := by rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 9)]
 
 end Towers.BSD

@@ -49,7 +49,7 @@ theorem BSD_Conditional
     -- Proved conclusions
     (E_BSD 143).conductor = 143 ∧
     (143 : ℕ) = 11 * 13 ∧
-    NrRealPlaces K = 0 ∧
+    nrRealPlaces K = 0 ∧
     (2 / Real.pi * Real.sqrt 143 < 8) ∧
     NumberField.classNumber K = 10 ∧
     BSD_143_OPEN :=
@@ -68,7 +68,7 @@ theorem BSD_ArithmeticLedger :
     (E_BSD 143).conductor = 143 ∧
     (143 : ℕ) = 11 * 13 ∧
     -- Number field
-    NrRealPlaces K = 0 ∧
+    nrRealPlaces K = 0 ∧
     (2 / Real.pi * Real.sqrt 143 < 8) ∧
     -- Generator cert
     (-28 : ℤ) ^ 2 + (-28) * 3 + 36 * 3 ^ 2 = 1024 ∧

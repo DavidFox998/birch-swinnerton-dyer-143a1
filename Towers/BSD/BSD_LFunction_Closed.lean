@@ -172,10 +172,10 @@ theorem BSD_TermBound_CLOSED : BSD_TermBound_OPEN := by
   -- Denominator: ‖(↑r : ℂ)^s‖ = r^s.re for positive real r
   have h_den : ‖(n : ℂ) ^ s‖ = (n.val : ℝ) ^ s.re := by
     have : (n : ℂ) = ((n.val : ℝ) : ℂ) := by push_cast; rfl
-    rw [this, Complex.norm_eq_abs, abs_cpow_eq_rpow_re_of_pos hn_pos]
+    rw [this, Complex.norm_cpow_eq_rpow_re_of_pos hn_pos]
   -- Reassemble and apply the coefficient bound
   rw [h_num, h_den]
-  exact (div_le_div_right (Real.rpow_pos_of_pos hn_pos _)).mpr h_bound
+  exact (div_le_div_iff_of_pos_right (Real.rpow_pos_of_pos hn_pos _)).mpr h_bound
 
 -- ============================================================
 -- §3. Milestone 1 conditional closure theorems (unchanged)
@@ -200,7 +200,6 @@ theorem BSD_LSeriesSummable_CLOSED
     BSD_LSeriesSummable_OPEN :=
   fun s hs =>
     Summable.of_norm_bounded
-      (fun n : ℕ+ => Real.sqrt (n.val : ℝ) * (n.val.divisors.card : ℝ) / (n.val : ℝ) ^ s.re)
       (h_zeta s.re hs)
       (fun n => h_term n s (h_bound n))
 

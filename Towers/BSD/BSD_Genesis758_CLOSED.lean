@@ -97,7 +97,7 @@ theorem BSD_FrobeniusAnalytic_Combinator
     (h_hecke : BSD_L_Analytic_143_OPEN) :
     (E_BSD 143).conductor = 143 ∧
     (143 : ℕ) = 11 * 13 ∧
-    NrRealPlaces K = 0 ∧
+    nrRealPlaces K = 0 ∧
     (2 / Real.pi * Real.sqrt 143 < 8) ∧
     NumberField.classNumber K = 10 ∧
     BSD_143_OPEN :=

@@ -5,7 +5,7 @@ package birch_swinnerton_dyer_143a1 where
   -- keep package name exactly as repo
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.12.0"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
 
 -- Main 8 files in lean/ — honest path
 -- 01_genus_X0_143, 02_hecke_operators, 03_qexpansion_closed_HONEST, BQF, S4, C5,C6,C7 + HasseWiles HONEST

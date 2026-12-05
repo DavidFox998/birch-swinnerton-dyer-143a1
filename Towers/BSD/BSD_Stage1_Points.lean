@@ -55,7 +55,7 @@ theorem some_eq_some_of_coords {x₁ y₁ x₂ y₂ : K43}
     {h₁ : WeierstrassCurve.Affine.Nonsingular E143K x₁ y₁}
     {h₂ : WeierstrassCurve.Affine.Nonsingular E143K x₂ y₂}
     (hx : x₁ = x₂) (hy : y₁ = y₂) :
-    (Point.some h₁ : E143KPoints) = Point.some h₂ := by
+    (Point.some _ _ h₁ : E143KPoints) = Point.some _ _ h₂ := by
   cases hx
   cases hy
   rfl
@@ -63,9 +63,9 @@ theorem some_eq_some_of_coords {x₁ y₁ x₂ y₂ : K43}
 /-- Coordinates of a point equal to `yK` are `(2, 0)`. -/
 theorem coords_of_some_eq_yK {x y : K43}
     {h : WeierstrassCurve.Affine.Nonsingular E143K x y}
-    (heq : Point.some h = yK) : x = 2 ∧ y = 0 := by
+    (heq : Point.some _ _ h = yK) : x = 2 ∧ y = 0 := by
   obtain ⟨_, hyK⟩ := (show ∃ h : WeierstrassCurve.Affine.Nonsingular E143K 2 0,
-    yK = Point.some h from ⟨_, rfl⟩)
+    yK = Point.some _ _ h from ⟨_, rfl⟩)
   rw [hyK] at heq
   cases heq
   exact ⟨rfl, rfl⟩
@@ -80,7 +80,7 @@ noncomputable def P0_proof : WeierstrassCurve.Affine.Nonsingular E143K 4 6 := by
   · norm_num [E143K]
 
 /-- The point `P₀ = (4, 6) ∈ E(K)` of the Angle 1 inventory. -/
-noncomputable def P0 : E143KPoints := Point.some P0_proof
+noncomputable def P0 : E143KPoints := Point.some _ _ P0_proof
 
 theorem P0_ne_zero : P0 ≠ 0 :=
   Point.some_ne_zero P0_proof
@@ -88,9 +88,9 @@ theorem P0_ne_zero : P0 ≠ 0 :=
 /-- Coordinates of a point equal to `P0` are `(4, 6)`. -/
 theorem coords_of_some_eq_P0 {x y : K43}
     {h : WeierstrassCurve.Affine.Nonsingular E143K x y}
-    (heq : Point.some h = P0) : x = 4 ∧ y = 6 := by
+    (heq : Point.some _ _ h = P0) : x = 4 ∧ y = 6 := by
   obtain ⟨_, hP⟩ := (show ∃ h : WeierstrassCurve.Affine.Nonsingular E143K 4 6,
-    P0 = Point.some h from ⟨_, rfl⟩)
+    P0 = Point.some _ _ h from ⟨_, rfl⟩)
   rw [hP] at heq
   cases heq
   exact ⟨rfl, rfl⟩
@@ -113,10 +113,10 @@ theorem K7 : yK = -(2 • P0) := by
     norm_num
   have h2 : (2 : ℕ) • P0 = -yK := by
     rw [two_nsmul]
-    show Point.some P0_proof + Point.some P0_proof = -yK
+    show Point.some _ _ P0_proof + Point.some _ _ P0_proof = -yK
     rw [Point.add_of_Y_ne hP0ne]
     obtain ⟨_, hyK⟩ := (show ∃ h : WeierstrassCurve.Affine.Nonsingular E143K 2 0,
-      yK = Point.some h from ⟨_, rfl⟩)
+      yK = Point.some _ _ h from ⟨_, rfl⟩)
     rw [hyK, Point.neg_some]
     apply some_eq_some_of_coords
     · rw [hL, E143K_addX]

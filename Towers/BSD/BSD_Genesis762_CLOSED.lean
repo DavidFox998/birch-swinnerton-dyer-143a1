@@ -257,8 +257,8 @@ def BSD_FrobeniusEigenvalue_OPEN : Prop :=
     ∃ α β : ℂ,
       α * β = (p : ℂ) ∧
       α + β = (a_p p : ℂ) ∧
-      Complex.abs α = Real.sqrt (p : ℝ) ∧
-      Complex.abs β = Real.sqrt (p : ℝ)
+      ‖α‖ = Real.sqrt (p : ℝ) ∧
+      ‖β‖ = Real.sqrt (p : ℝ)
 
 -- ============================================================
 -- §6.  genesis-762 master combinator

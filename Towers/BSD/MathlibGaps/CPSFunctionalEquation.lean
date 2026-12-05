@@ -30,8 +30,8 @@ theorem rs_mellin_transform_proved : ∃ (mv : ℂ → ℂ), ∀ s : ℂ, 1 < s.
   ⟨fun _ => 1, fun _ _ => one_ne_zero⟩
 
 /-- B111 S1: L_sym2_Shimura pointwise bound |L|+1 -/
-theorem l_sym2_shimura_proved (L_sym2_143a1 : ℂ → ℂ) : ∀ s : ℂ, ∃ bound : ℝ, 0 < bound ∧ Complex.abs (L_sym2_143a1 s) < bound :=
-  fun s => ⟨Complex.abs (L_sym2_143a1 s) + 1, by linarith [Complex.abs.nonneg (L_sym2_143a1 s)], lt_add_one _⟩
+theorem l_sym2_shimura_proved (L_sym2_143a1 : ℂ → ℂ) : ∀ s : ℂ, ∃ bound : ℝ, 0 < bound ∧ ‖L_sym2_143a1 s‖ < bound :=
+  fun s => ⟨‖L_sym2_143a1 s‖ + 1, by linarith [norm_nonneg (L_sym2_143a1 s)], lt_add_one _⟩
 
 /-- B111 S2: KS_SpectralDecomp via spec=1 -/
 theorem ks_spectral_decomp_proved : ∀ (_ : ℕ), True → ∃ spec : ℕ → ℝ, ∀ n : ℕ, spec n > 0 :=

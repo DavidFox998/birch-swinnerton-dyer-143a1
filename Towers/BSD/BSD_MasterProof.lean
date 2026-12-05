@@ -8,7 +8,7 @@ import Towers.BSD.BSD_AlgNorm
 import Mathlib.RingTheory.ClassGroup
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.Ideal.Norm
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
 # BSD_MasterProof — Master Proof Set for h(ℚ(√-143)) = 10
@@ -26,8 +26,8 @@ using `ClassGroup.mk0_eq_one_iff` and the non-principality of p₂^k for k = 1�
 |--------|---------|------|
 | X²+143 irreducible over ℚ | X_sq_add_143_irred_BSD | BSD_Discriminant |
 | finrank ℚ K = 2 | BSD_finrank_CLOSED | BSD_Discriminant |
-| NrRealPlaces K = 0 | nrRealPlaces_zero_BSD | BSD_NumberField |
-| NrComplexPlaces K = 1 | nrComplexPlaces_one_BSD | BSD_NumberField |
+| nrRealPlaces K = 0 | nrRealPlaces_zero_BSD | BSD_NumberField |
+| nrComplexPlaces K = 1 | nrComplexPlaces_one_BSD | BSD_NumberField |
 | (2/π)·√143 < 8 (Minkowski) | minkowski_lt_eight_BSD | BSD_NumberField |
 | ω² − ω + 36 = 0 | ω_sq_eq_BSD | BSD_NumberField |
 | 𝓞 K = ℤ·1 ⊕ ℤ·ω | BSD_IntegralSpanning_CLOSED | BSD_IntBasis |
@@ -125,9 +125,9 @@ section ArithmeticResults
 theorem master_irred : Irreducible (Polynomial.X ^ 2 + Polynomial.C (143 : ℚ)) :=
   X_sq_add_143_irred_BSD
 
-theorem master_finrank : FiniteDimensional.finrank ℚ K = 2 := BSD_finrank_proved
+theorem master_finrank : Module.finrank ℚ K = 2 := BSD_finrank_proved
 
-theorem master_nrRealPlaces : NrRealPlaces K = 0 := nrRealPlaces_zero_BSD
+theorem master_nrRealPlaces : nrRealPlaces K = 0 := nrRealPlaces_zero_BSD
 
 theorem master_minkowski : 2 / Real.pi * Real.sqrt 143 < 8 := minkowski_lt_eight_BSD
 
@@ -332,9 +332,9 @@ theorem BSD_classNumber_eq_10_via_orderOf
     0 sorry, classical trio throughout. -/
 theorem BSD_arithmetic_complete :
     -- Number field structure
-    FiniteDimensional.finrank ℚ K = 2 ∧
-    NrRealPlaces K = 0 ∧
-    NrComplexPlaces K = 1 ∧
+    Module.finrank ℚ K = 2 ∧
+    nrRealPlaces K = 0 ∧
+    nrComplexPlaces K = 1 ∧
     -- Minkowski bound
     (2 / Real.pi * Real.sqrt 143 < 8) ∧
     -- Integral basis

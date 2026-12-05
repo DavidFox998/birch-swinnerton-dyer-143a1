@@ -74,6 +74,7 @@ theorem BSD_DegreeNonneg_p193 : BSD_FrobeniusDegreeNonneg_OPEN 193 := fun r => b
   have hap : (a_p 193 : ℝ) = -24 := by exact_mod_cast BSD_ap_p193
   have key : r ^ 2 - (a_p 193 : ℝ) * r + ((193 : ℕ) : ℝ) = (r + 12) ^ 2 + 49 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 12)]
 
 /-- **`BSD_DegreeNonneg_p197`** — `BSD_FrobeniusDegreeNonneg_OPEN 197`.
@@ -83,6 +84,7 @@ theorem BSD_DegreeNonneg_p197 : BSD_FrobeniusDegreeNonneg_OPEN 197 := fun r => b
   have hap : (a_p 197 : ℝ) = -10 := by exact_mod_cast BSD_ap_p197
   have key : r ^ 2 - (a_p 197 : ℝ) * r + ((197 : ℕ) : ℝ) = (r + 5) ^ 2 + 172 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 5)]
 
 /-- **`BSD_DegreeNonneg_p199`** — `BSD_FrobeniusDegreeNonneg_OPEN 199`.
@@ -92,6 +94,7 @@ theorem BSD_DegreeNonneg_p199 : BSD_FrobeniusDegreeNonneg_OPEN 199 := fun r => b
   have hap : (a_p 199 : ℝ) = -4 := by exact_mod_cast BSD_ap_p199
   have key : r ^ 2 - (a_p 199 : ℝ) * r + ((199 : ℕ) : ℝ) = (r + 2) ^ 2 + 195 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 2)]
 
 /-- **`BSD_DegreeNonneg_p211`** — `BSD_FrobeniusDegreeNonneg_OPEN 211`.
@@ -101,6 +104,7 @@ theorem BSD_DegreeNonneg_p211 : BSD_FrobeniusDegreeNonneg_OPEN 211 := fun r => b
   have hap : (a_p 211 : ℝ) = -24 := by exact_mod_cast BSD_ap_p211
   have key : r ^ 2 - (a_p 211 : ℝ) * r + ((211 : ℕ) : ℝ) = (r + 12) ^ 2 + 67 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 12)]
 
 /-- **`BSD_DegreeNonneg_p223`** — `BSD_FrobeniusDegreeNonneg_OPEN 223`.
@@ -111,6 +115,7 @@ theorem BSD_DegreeNonneg_p223 : BSD_FrobeniusDegreeNonneg_OPEN 223 := fun r => b
   have hap : (a_p 223 : ℝ) = 5 := by exact_mod_cast BSD_ap_p223
   have key : r ^ 2 - (a_p 223 : ℝ) * r + ((223 : ℕ) : ℝ) = (r - 5 / 2) ^ 2 + 867 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 5 / 2)]
 
 /-! ## §4. BSD_Hasse_OPEN — unconditional, via §V.5 bridge -/

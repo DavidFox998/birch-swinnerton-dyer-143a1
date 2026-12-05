@@ -74,6 +74,7 @@ theorem BSD_DegreeNonneg_p127 : BSD_FrobeniusDegreeNonneg_OPEN 127 := fun r => b
   have hap : (a_p 127 : ℝ) = -8 := by exact_mod_cast BSD_ap_p127
   have key : r ^ 2 - (a_p 127 : ℝ) * r + ((127 : ℕ) : ℝ) = (r + 4) ^ 2 + 111 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 4)]
 
 /-- **`BSD_DegreeNonneg_p131`** — `BSD_FrobeniusDegreeNonneg_OPEN 131`.
@@ -83,6 +84,7 @@ theorem BSD_DegreeNonneg_p131 : BSD_FrobeniusDegreeNonneg_OPEN 131 := fun r => b
   have hap : (a_p 131 : ℝ) = 18 := by exact_mod_cast BSD_ap_p131
   have key : r ^ 2 - (a_p 131 : ℝ) * r + ((131 : ℕ) : ℝ) = (r - 9) ^ 2 + 50 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 9)]
 
 /-- **`BSD_DegreeNonneg_p137`** — `BSD_FrobeniusDegreeNonneg_OPEN 137`.
@@ -93,6 +95,7 @@ theorem BSD_DegreeNonneg_p137 : BSD_FrobeniusDegreeNonneg_OPEN 137 := fun r => b
   have hap : (a_p 137 : ℝ) = -17 := by exact_mod_cast BSD_ap_p137
   have key : r ^ 2 - (a_p 137 : ℝ) * r + ((137 : ℕ) : ℝ) = (r + 17 / 2) ^ 2 + 259 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 17 / 2)]
 
 /-- **`BSD_DegreeNonneg_p139`** — `BSD_FrobeniusDegreeNonneg_OPEN 139`.
@@ -102,6 +105,7 @@ theorem BSD_DegreeNonneg_p139 : BSD_FrobeniusDegreeNonneg_OPEN 139 := fun r => b
   have hap : (a_p 139 : ℝ) = 18 := by exact_mod_cast BSD_ap_p139
   have key : r ^ 2 - (a_p 139 : ℝ) * r + ((139 : ℕ) : ℝ) = (r - 9) ^ 2 + 58 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 9)]
 
 /-- **`BSD_DegreeNonneg_p149`** — `BSD_FrobeniusDegreeNonneg_OPEN 149`.
@@ -111,6 +115,7 @@ theorem BSD_DegreeNonneg_p149 : BSD_FrobeniusDegreeNonneg_OPEN 149 := fun r => b
   have hap : (a_p 149 : ℝ) = 14 := by exact_mod_cast BSD_ap_p149
   have key : r ^ 2 - (a_p 149 : ℝ) * r + ((149 : ℕ) : ℝ) = (r - 7) ^ 2 + 100 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 7)]
 
 /-! ## §4. BSD_Hasse_OPEN — unconditional, via §V.5 bridge -/

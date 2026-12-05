@@ -4,7 +4,8 @@ import Mathlib.RingTheory.Trace.Basic
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.Discriminant
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant
+import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 
 /-
   # BSD_Discriminant — Tier 1 arithmetic for K = ℚ(√-143)
@@ -42,7 +43,7 @@ open Polynomial NumberField FiniteDimensional
 noncomputable def pb_BSD : PowerBasis ℚ K :=
   AdjoinRoot.powerBasis (show (X ^ 2 + C (143 : ℚ)) ≠ 0 from by
     intro h
-    have := congr_arg (Polynomial.coeff · 2) h
+    have := congr_arg (AddMonoidAlgebra.coeff · 2) h
     simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.coeff_C] at this)
 
 lemma pb_BSD_gen_eq_α : pb_BSD.gen = α := by

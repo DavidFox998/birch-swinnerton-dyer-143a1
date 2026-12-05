@@ -49,7 +49,8 @@ namespace Towers.BSD
     general-(K, E) form of `ShaSelmerExactSequence`; it is a
     property, not a definition of Ш. -/
 def ShaExactSequencePropertyGeneral (K : Type) [Field K] [NumberField K]
-    (E : WeierstrassCurve K) (Sha : Type) [AddCommGroup Sha] : Prop :=
+    [DecidableEq K] (E : WeierstrassCurve.Affine K) (Sha : Type)
+    [AddCommGroup Sha] : Prop :=
   ∃ (Sel : Type) (_ : AddCommGroup Sel)
     (f : WeierstrassCurve.Affine.Point E →+ Sel) (g : Sel →+ Sha),
     (∀ x : WeierstrassCurve.Affine.Point E, f x = 0 ↔
@@ -65,7 +66,8 @@ def ShaExactSequencePropertyGeneral (K : Type) [Field K] [NumberField K]
     program's per-curve records live in the BSD balance sheet
     and the JSP-001043 ledger, not here. -/
 def ShaFiniteness : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (E : WeierstrassCurve K),
+  ∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]
+    (E : WeierstrassCurve.Affine K),
     ∃ (Sha : Type) (_ : AddCommGroup Sha),
       ShaExactSequencePropertyGeneral K E Sha ∧ Finite Sha
 

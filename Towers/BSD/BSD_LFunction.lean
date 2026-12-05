@@ -4,7 +4,7 @@ import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Defs
 import Mathlib.RingTheory.Multiplicity
 import Mathlib.Tactic
 
@@ -198,7 +198,7 @@ def a_n (n : ℕ) : ℤ :=
 
 lemma a_n_prime_pow (p : ℕ) [hp : Fact p.Prime] (k : ℕ) :
     a_n (p ^ k) = a_prime_pow p k := by
-  have hpk : p ^ k ≠ 0 := (Nat.pos_pow_of_pos k hp.out.pos).ne'
+  have hpk : p ^ k ≠ 0 := (pow_pos hp.out.pos k).ne'
   simp only [a_n, hpk, ↓reduceIte]
   have hfact : (p ^ k).factorization = Finsupp.single p k := by
     rw [Nat.factorization_pow, Nat.Prime.factorization hp.out]

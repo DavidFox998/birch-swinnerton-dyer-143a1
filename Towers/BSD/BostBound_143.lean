@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 /- Ported closed theorems from birch-swinnerton-dyer-143/BostBound_143.lean — extracted 12 closed declarations. -/
 namespace BostBound_143
 

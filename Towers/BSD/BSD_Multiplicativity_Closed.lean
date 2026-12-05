@@ -72,7 +72,7 @@ theorem a_n_mul_coprime (m n : ℕ) (h : Nat.Coprime m n) :
       Nat.dvd_gcd (Nat.dvd_of_mem_primeFactors hpm) (Nat.dvd_of_mem_primeFactors hpn)
     rw [hgcd] at h1
     exact absurd (Nat.le_of_dvd one_pos h1)
-      (Nat.prime_of_mem_primeFactors hpm).one_lt.not_le
+      (not_le.mpr (Nat.prime_of_mem_primeFactors hpm).one_lt)
   -- Split Finsupp.prod over the disjoint union of supports
   simp only [Finsupp.prod]
   rw [Finsupp.support_add_eq hdisj, Finset.prod_union hdisj]
@@ -81,13 +81,13 @@ theorem a_n_mul_coprime (m n : ℕ) (h : Nat.Coprime m n) :
     refine Finset.prod_congr rfl fun p hp => ?_
     congr 1
     have hpn0 : n.factorization p = 0 :=
-      Finsupp.not_mem_support_iff.mp ((Finset.disjoint_left.mp hdisj) hp)
+      Finsupp.notMem_support_iff.mp ((Finset.disjoint_left.mp hdisj) hp)
     simp [Finsupp.add_apply, hpn0]
   · -- RHS factor: ∏_{p | n} F p ((m + n).factorization p) = ∏_{p | n} F p (n.factorization p)
     refine Finset.prod_congr rfl fun p hp => ?_
     congr 1
     have hpm0 : m.factorization p = 0 :=
-      Finsupp.not_mem_support_iff.mp ((Finset.disjoint_right.mp hdisj) hp)
+      Finsupp.notMem_support_iff.mp ((Finset.disjoint_right.mp hdisj) hp)
     simp [Finsupp.add_apply, hpm0]
 
 -- ============================================================

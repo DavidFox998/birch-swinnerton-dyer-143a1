@@ -86,8 +86,8 @@ theorem BSD_classGroup_gen_by_p2_of_card_10
     rw [hord] at hdvd
     have ha' : (a : ℤ) < 10 := by exact_mod_cast ha
     have hb' : (b : ℤ) < 10 := by exact_mod_cast hb
-    have ha0 : (0 : ℤ) ≤ a := Int.coe_nat_nonneg _
-    have hb0 : (0 : ℤ) ≤ b := Int.coe_nat_nonneg _
+    have ha0 : (0 : ℤ) ≤ a := Int.natCast_nonneg _
+    have hb0 : (0 : ℤ) ≤ b := Int.natCast_nonneg _
     omega
   -- The image {g^0, g^1, ..., g^9} has card = 10 = card(ClassGroup)
   have hcard_img : (Finset.image (fun k : Fin 10 => g ^ (k : ℤ)) Finset.univ).card =

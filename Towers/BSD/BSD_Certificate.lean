@@ -67,15 +67,15 @@ theorem cert_ω_integral : IsIntegral ℤ ω :=
 -- ============================================================
 
 /-- K has no real embeddings. -/
-theorem cert_nrRealPlaces : NrRealPlaces K = 0 :=
+theorem cert_nrRealPlaces : nrRealPlaces K = 0 :=
   nrRealPlaces_zero_BSD
 
 /-- finrank ℚ K = 2. -/
-theorem cert_finrank : FiniteDimensional.finrank ℚ K = 2 :=
+theorem cert_finrank : Module.finrank ℚ K = 2 :=
   BSD_finrank_proved
 
 /-- K has exactly 1 complex place. -/
-theorem cert_nrComplexPlaces : NrComplexPlaces K = 1 :=
+theorem cert_nrComplexPlaces : nrComplexPlaces K = 1 :=
   nrComplexPlaces_one_BSD BSD_finrank_proved
 
 /-- Minkowski bound: (2/π)·√143 < 8.

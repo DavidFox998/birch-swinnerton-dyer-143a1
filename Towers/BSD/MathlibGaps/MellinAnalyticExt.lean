@@ -129,12 +129,12 @@ theorem cpow_normSq_lt_one
     (p : ℝ) * Complex.normSq ((p : ℂ) ^ (-s)) < 1 := by
   have hppos : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp.pos
   have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast hp.one_lt
-  have h_abs : Complex.abs ((p : ℂ) ^ (-s)) = (p : ℝ) ^ (-s.re) := by
+  have h_abs : ‖((p : ℂ) ^ (-s))‖ = (p : ℝ) ^ (-s.re) := by
     have hcoe : (p : ℂ) = ((p : ℝ) : ℂ) := by norm_cast
     rw [hcoe]
-    simpa [Complex.neg_re] using abs_cpow_eq_rpow_re_of_pos hppos (-s)
+    simpa [Complex.neg_re] using Complex.norm_cpow_eq_rpow_re_of_pos hppos (-s)
   have h_ns : Complex.normSq ((p : ℂ) ^ (-s)) = ((p : ℝ) ^ (-s.re)) ^ 2 := by
-    rw [← Complex.sq_abs, h_abs]
+    rw [Complex.normSq_eq_norm_sq, h_abs]
   have h_prod : (p : ℝ) * ((p : ℝ) ^ (-s.re)) ^ 2 = (p : ℝ) ^ (1 - 2 * s.re) := by
     have h2 : ((p : ℝ) ^ (-s.re)) ^ 2 = ((p : ℝ) ^ (-s.re)) ^ (2 : ℝ) :=
       (Real.rpow_natCast ((p : ℝ) ^ (-s.re)) 2).symm

@@ -98,7 +98,7 @@ lemma sqrt_card_zero {p : ℕ} [Fact p.Prime] :
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
     constructor
     · intro hz
-      exact pow_eq_zero hz
+      exact (pow_eq_zero_iff (show (2 : ℕ) ≠ 0 by decide)).mp hz
     · intro hz
       simp [hz]
   rw [hset]
@@ -160,7 +160,7 @@ lemma sqrt_card_eq_count {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) (d : ZMod p) :
         (ZMod.euler_criterion (p := p) (a := d) hd).not.mp hs
       have hempty : (univ.filter fun z : ZMod p => z ^ 2 = d) = ∅ := by
         ext z
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.not_mem_empty,
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty,
           iff_false]
         intro hz
         exact hs ⟨z, hz.symm.trans (pow_two z)⟩

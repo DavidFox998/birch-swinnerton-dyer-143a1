@@ -116,7 +116,7 @@ theorem bezout_F3 :
   rcases Nat.lt_or_ge n 12 with hn | hn
   · interval_cases n <;>
       simp [coeff_add, coeff_sub, coeff_mul, coeff_monomial, coeff_C,
-        coeff_X_pow, coeff_X, coeff_one,
+        coeff_X_pow, coeff_X, coeff_one, Finsupp.single_apply,
         Finset.Nat.sum_antidiagonal_eq_sum_range_succ,
         Finset.sum_range_succ] <;> decide
   · have hb : ((monomial 8 2 + monomial 7 1 + monomial 4 1 + monomial 3 1
@@ -135,8 +135,7 @@ theorem E2_trivial (T : E143KPoints) (hT : (2 : ℕ) • T = 0) : T = 0 := by
     rwa [h2] at hT
   cases T with
   | zero => rfl
-  | some h =>
-    rename_i x y
+  | some x y h =>
     have hcurve := E143K_equation h
     by_cases hy : y = WeierstrassCurve.Affine.negY E143K x y
     · have hD2 : (2 * y + 1) ^ 2 = 4 * x ^ 3 - 4 * x ^ 2 - 4 * x - 7 :=
@@ -290,7 +289,6 @@ theorem Mbar17_irreducible : Irreducible Mbar17 := by
       have hca : f.coeff 1 * a17 = -f.coeff 0 := by
         rw [ha17]
         field_simp [hc1]
-        ring
       have hroot : eval a17 f = 0 := by
         have hsum := as_sum_range_C_mul_X_pow f
         rw [hf1] at hsum
@@ -451,8 +449,7 @@ theorem P0_not_two_mul : ¬ ∃ S : E143KPoints, (2 : ℕ) • S = P0 := by
   | zero =>
     change (0 : E143KPoints) = P0 at hSS
     exact P0_ne_zero hSS.symm
-  | some h =>
-    rename_i x y
+  | some x y h =>
     have hcurve := E143K_equation h
     by_cases hy : y = WeierstrassCurve.Affine.negY E143K x y
     · rw [WeierstrassCurve.Affine.Point.add_of_Y_eq rfl hy] at hSS
@@ -502,7 +499,15 @@ theorem yK_not_four_mul : ¬ ∃ R : E143KPoints, (4 : ℕ) • R = yK := by
     rw [hswap, hS2', h2P']
     exact add_neg_cancel yK
   have hSP0 : (2 : ℕ) • R + P0 = 0 := E2_trivial _ hSP
-  have hSeq : (2 : ℕ) • R = -P0 := eq_neg_of_add_eq_zero_left hSP0
+  have hSeq : (2 : ℕ) • R = -P0 := by
+    have h1 : (2 : ℕ) • R + P0 + -P0 = -P0 := by
+      rw [hSP0]
+      exact zero_add (-P0)
+    have h2 : (2 : ℕ) • R = (2 : ℕ) • R + P0 + -P0 :=
+      ((add_zero ((2 : ℕ) • R)).symm.trans
+        (congrArg (fun z => (2 : ℕ) • R + z) (add_neg_cancel P0).symm)).trans
+        (add_assoc ((2 : ℕ) • R) P0 (-P0)).symm
+    exact h2.trans h1
   refine P0_not_two_mul ⟨-R, ?_⟩
   have h1 : (2 : ℕ) • (-R) = -((2 : ℕ) • R) := by
     rw [two_nsmul (-R), two_nsmul R]

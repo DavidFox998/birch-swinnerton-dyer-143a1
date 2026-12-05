@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Analytic.Order
 import Towers.BSD.BSD_Genesis749_CLOSED
 
 /-!
@@ -169,7 +170,7 @@ def BSD_L143a1_HasDerivAt_OPEN : Prop :=
 
     STATUS: OPEN. -/
 def BSD_AnalyticOrder_143_OPEN : Prop :=
-  ∃ h : AnalyticAt ℂ L_143a1 1, h.order = (1 : ℕ∞)
+  ∃ h : AnalyticAt ℂ L_143a1 1, analyticOrderAt L_143a1 1 = (1 : ℕ∞)
 
 /-- **OPEN — VanishingOrder ↔ AnalyticAt.order API bridge surface** (genesis-750):
     The opaque `VanishingOrder` (B01, `noncomputable opaque VanishingOrder : (ℂ→ℂ)→ℂ→ℕ`)
@@ -184,7 +185,7 @@ def BSD_AnalyticOrder_143_OPEN : Prop :=
     STATUS: OPEN. -/
 def BSD_VanishingOrder_APIBridge_OPEN : Prop :=
   ∀ (f : ℂ → ℂ) (s : ℂ) (h : AnalyticAt ℂ f s),
-    (VanishingOrder f s : ℕ∞) = h.order
+    (VanishingOrder f s : ℕ∞) = analyticOrderAt f s
 
 /-- **OPEN — L-function opaque equality surface** (genesis-750):
     The opaque constant `L_143a1` (BSD_AnalyticRank.lean §0) equals `BSDLFunction 143`

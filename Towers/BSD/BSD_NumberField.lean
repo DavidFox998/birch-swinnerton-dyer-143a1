@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant
+import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
@@ -43,7 +44,7 @@ theorem X_sq_add_143_irred_BSD : Irreducible (X ^ 2 + C (143 : ℚ)) := by
     monic_X_pow_add (degree_C_le.trans_lt (by decide))
   have hne1 : X ^ 2 + C (143 : ℚ) ≠ 1 := by
     intro h
-    have h2 := congr_arg (coeff · 2) h
+    have h2 := congr_arg (AddMonoidAlgebra.coeff · 2) h
     simp only [coeff_add, coeff_X_pow, coeff_C, coeff_one, if_true, if_false] at h2
     norm_num at h2
   rw [hmonic.irreducible_iff_lt_natDegree_lt hne1]
@@ -79,8 +80,8 @@ noncomputable def α : K := AdjoinRoot.root _
 lemma α_eval_zero_BSD : α ^ 2 + (143 : K) = 0 := by
   have hmk : Polynomial.aeval α (X ^ 2 + C (143 : ℚ)) = α ^ 2 + (143 : K) := by
     simp only [map_add, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, map_ofNat]
-  have h0 : Polynomial.aeval α (X ^ 2 + C (143 : ℚ)) = 0 := by
-    simp only [α, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
+  have h0 : Polynomial.aeval α (X ^ 2 + C (143 : ℚ)) = 0 :=
+    (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
   exact hmk.symm.trans h0
 
 /-- α² = -143. -/
@@ -113,7 +114,7 @@ lemma no_real_embedding_BSD (φ : K →+* ℂ) : ¬ IsReal φ := by
   linarith [sq_nonneg (hreal.embedding α), hα]
 
 /-- PROVED: NrRealPlaces K = 0. -/
-theorem nrRealPlaces_zero_BSD : NrRealPlaces K = 0 := by
+theorem nrRealPlaces_zero_BSD : nrRealPlaces K = 0 := by
   simp only [Fintype.card_eq_zero_iff, isEmpty_subtype]
   intro w hw
   exact no_real_embedding_BSD w.embedding (NumberField.InfinitePlace.isReal_iff.mp hw)
@@ -128,10 +129,10 @@ theorem nrRealPlaces_zero_BSD : NrRealPlaces K = 0 := by
     provided the proof `BSD_finrank_CLOSED : BSD_finrank_CLOSED := by ...`.
 
     STATUS: CLOSED (proved). -/
-def BSD_finrank_CLOSED : Prop := FiniteDimensional.finrank ℚ K = 2
+def BSD_finrank_CLOSED : Prop := Module.finrank ℚ K = 2
 
 /-- PROVED: NrComplexPlaces K = 1, from finrank ℚ K = 2. -/
-theorem nrComplexPlaces_one_BSD (h_finrank : BSD_finrank_CLOSED) : NrComplexPlaces K = 1 := by
+theorem nrComplexPlaces_one_BSD (h_finrank : BSD_finrank_CLOSED) : nrComplexPlaces K = 1 := by
   have h := card_add_two_mul_card_eq_rank K
   rw [nrRealPlaces_zero_BSD, h_finrank] at h
   omega
@@ -155,7 +156,7 @@ theorem minkowski_lt_eight_BSD : 2 / Real.pi * Real.sqrt 143 < 8 := by
     apply mul_lt_mul_of_pos_left h1
     exact div_pos (by norm_num) hπ_pos
   have h3 : 2 / Real.pi * 12 < 8 := by
-    rw [div_mul_eq_mul_div, div_lt_iff hπ_pos]
+    rw [div_mul_eq_mul_div, div_lt_iff₀ hπ_pos]
     linarith
   linarith
 

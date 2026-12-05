@@ -3,7 +3,7 @@ import Towers.BSD.BSD_ClassNumberBounds
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.ClassGroup
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.Ideal.Norm
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
 # BSD_ClassNumber_UpperBound_CLOSED
@@ -266,10 +266,10 @@ theorem minkowski_bound_le_seven (h_finrank : BSD_finrank_CLOSED)
         Ideal.absNorm (I : Ideal (𝓞 K)) ≤ 7 := by
   obtain ⟨I, hI_class, hI_norm⟩ := exists_ideal_in_class_of_norm_le C
   refine ⟨I, hI_class, ?_⟩
-  have hNrC : NrComplexPlaces K = 1 := nrComplexPlaces_one_BSD h_finrank
+  have hNrC : nrComplexPlaces K = 1 := nrComplexPlaces_one_BSD h_finrank
   have h8 : 2 / Real.pi * Real.sqrt 143 < 8 := minkowski_lt_eight_BSD
-  have hMink : (4 / Real.pi) ^ NrComplexPlaces K *
-      ((finrank ℚ K).factorial / (finrank ℚ K) ^ (finrank ℚ K) *
+  have hMink : (4 / Real.pi) ^ nrComplexPlaces K *
+      ((Module.finrank ℚ K).factorial / (Module.finrank ℚ K) ^ (Module.finrank ℚ K) *
         Real.sqrt (|(discr K : ℤ)| : ℝ)) =
       2 / Real.pi * Real.sqrt 143 := by
     rw [hNrC, h_finrank, h_discr]
@@ -317,7 +317,7 @@ theorem BSD_classGroupCard_le_10_CLOSED
     BSD_orderOf_p2_eq_10 BSD_p2_pow_10_principal
   -- [p₂] generates → orderOf = Fintype.card (the whole group)
   have hcard_eq : orderOf p2_class_gen = Fintype.card (ClassGroup (𝓞 K)) :=
-    orderOf_eq_card_of_forall_mem_zpowers (fun x => hgen x)
+    (orderOf_eq_card_of_forall_mem_zpowers (fun x => hgen x)).trans Nat.card_eq_fintype_card
   -- classNumber K = Fintype.card (ClassGroup (𝓞 K)) by definition
   show Fintype.card (ClassGroup (𝓞 K)) ≤ 10
   linarith [hcard_eq.symm.trans hord]

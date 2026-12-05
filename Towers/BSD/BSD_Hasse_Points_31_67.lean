@@ -116,6 +116,7 @@ theorem BSD_DegreeNonneg_p31 : BSD_FrobeniusDegreeNonneg_OPEN 31 := fun r => by
   have hap : (a_p 31 : ℝ) = -3 := by exact_mod_cast BSD_ap_p31
   have key : r ^ 2 - (a_p 31 : ℝ) * r + ((31 : ℕ) : ℝ) = (r + 3 / 2) ^ 2 + 115 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 3 / 2)]
 
 /-- **`BSD_DegreeNonneg_p37`** — `BSD_FrobeniusDegreeNonneg_OPEN 37`.
@@ -125,6 +126,7 @@ theorem BSD_DegreeNonneg_p37 : BSD_FrobeniusDegreeNonneg_OPEN 37 := fun r => by
   have hap : (a_p 37 : ℝ) = -11 := by exact_mod_cast BSD_ap_p37
   have key : r ^ 2 - (a_p 37 : ℝ) * r + ((37 : ℕ) : ℝ) = (r + 11 / 2) ^ 2 + 27 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 11 / 2)]
 
 /-- **`BSD_DegreeNonneg_p41`** — `BSD_FrobeniusDegreeNonneg_OPEN 41`.
@@ -134,6 +136,7 @@ theorem BSD_DegreeNonneg_p41 : BSD_FrobeniusDegreeNonneg_OPEN 41 := fun r => by
   have hap : (a_p 41 : ℝ) = 10 := by exact_mod_cast BSD_ap_p41
   have key : r ^ 2 - (a_p 41 : ℝ) * r + ((41 : ℕ) : ℝ) = (r - 5) ^ 2 + 16 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 5)]
 
 /-- **`BSD_DegreeNonneg_p43`** — `BSD_FrobeniusDegreeNonneg_OPEN 43`.
@@ -143,6 +146,7 @@ theorem BSD_DegreeNonneg_p43 : BSD_FrobeniusDegreeNonneg_OPEN 43 := fun r => by
   have hap : (a_p 43 : ℝ) = -4 := by exact_mod_cast BSD_ap_p43
   have key : r ^ 2 - (a_p 43 : ℝ) * r + ((43 : ℕ) : ℝ) = (r + 2) ^ 2 + 39 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 2)]
 
 /-- **`BSD_DegreeNonneg_p47`** — `BSD_FrobeniusDegreeNonneg_OPEN 47`.
@@ -152,6 +156,7 @@ theorem BSD_DegreeNonneg_p47 : BSD_FrobeniusDegreeNonneg_OPEN 47 := fun r => by
   have hap : (a_p 47 : ℝ) = -4 := by exact_mod_cast BSD_ap_p47
   have key : r ^ 2 - (a_p 47 : ℝ) * r + ((47 : ℕ) : ℝ) = (r + 2) ^ 2 + 43 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 2)]
 
 /-- **`BSD_DegreeNonneg_p53`** — `BSD_FrobeniusDegreeNonneg_OPEN 53`.
@@ -161,6 +166,7 @@ theorem BSD_DegreeNonneg_p53 : BSD_FrobeniusDegreeNonneg_OPEN 53 := fun r => by
   have hap : (a_p 53 : ℝ) = 2 := by exact_mod_cast BSD_ap_p53
   have key : r ^ 2 - (a_p 53 : ℝ) * r + ((53 : ℕ) : ℝ) = (r - 1) ^ 2 + 52 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r - 1)]
 
 /-- **`BSD_DegreeNonneg_p59`** — `BSD_FrobeniusDegreeNonneg_OPEN 59`.
@@ -170,6 +176,7 @@ theorem BSD_DegreeNonneg_p59 : BSD_FrobeniusDegreeNonneg_OPEN 59 := fun r => by
   have hap : (a_p 59 : ℝ) = -1 := by exact_mod_cast BSD_ap_p59
   have key : r ^ 2 - (a_p 59 : ℝ) * r + ((59 : ℕ) : ℝ) = (r + 1 / 2) ^ 2 + 235 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 1 / 2)]
 
 /-- **`BSD_DegreeNonneg_p61`** — `BSD_FrobeniusDegreeNonneg_OPEN 61`.
@@ -179,6 +186,7 @@ theorem BSD_DegreeNonneg_p61 : BSD_FrobeniusDegreeNonneg_OPEN 61 := fun r => by
   have hap : (a_p 61 : ℝ) = -2 := by exact_mod_cast BSD_ap_p61
   have key : r ^ 2 - (a_p 61 : ℝ) * r + ((61 : ℕ) : ℝ) = (r + 1) ^ 2 + 60 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 1)]
 
 /-- **`BSD_DegreeNonneg_p67`** — `BSD_FrobeniusDegreeNonneg_OPEN 67`.
@@ -188,6 +196,7 @@ theorem BSD_DegreeNonneg_p67 : BSD_FrobeniusDegreeNonneg_OPEN 67 := fun r => by
   have hap : (a_p 67 : ℝ) = -1 := by exact_mod_cast BSD_ap_p67
   have key : r ^ 2 - (a_p 67 : ℝ) * r + ((67 : ℕ) : ℝ) = (r + 1 / 2) ^ 2 + 267 / 4 := by
     rw [hap]; push_cast; ring
+  push_cast at key ⊢
   linarith [sq_nonneg (r + 1 / 2)]
 
 /-! ## §4. BSD_Hasse_OPEN — unconditional, via §V.5 bridge

@@ -232,7 +232,7 @@ theorem BSD_Genesis760_Combinator
     (h_anchor : BSD_LFunctionIsLinFunc_OPEN) :
     (E_BSD 143).conductor = 143 ∧
     (143 : ℕ) = 11 * 13 ∧
-    NrRealPlaces K = 0 ∧
+    nrRealPlaces K = 0 ∧
     (2 / Real.pi * Real.sqrt 143 < 8) ∧
     NumberField.classNumber K = 10 ∧
     BSD_143_OPEN :=

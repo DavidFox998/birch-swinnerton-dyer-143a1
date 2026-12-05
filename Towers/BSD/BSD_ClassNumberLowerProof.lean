@@ -1,6 +1,6 @@
 import Towers.BSD.BSD_NormBridge
 import Towers.BSD.BSD_C22b_LowerBound
-import Mathlib.RingTheory.Ideal.Norm
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import Mathlib.GroupTheory.OrderOfElement
 
 /-
@@ -13,7 +13,7 @@ import Mathlib.GroupTheory.OrderOfElement
   §1  norm_form_BSD_rat   Algebra.norm ℚ ((a:K)+(b:K)*ω) = a²+ab+36b²  (a b : ℤ)
   §2  norm_form_BSD       Algebra.norm ℤ u = (repr u 0)²+(repr u 0)·(repr u 1)+36·(repr u 1)²
   §3  absNorm_p2_eq_2     Ideal.absNorm p2_OK = 2
-      (sub-proof: ℤ-basis {2, nω_OK} for p2_OK via Basis.mk, det = 2)
+      (sub-proof: ℤ-basis {2, nω_OK} for p2_OK via Module.Basis.mk, det = 2)
   §4  p2_principal_implies_norm_form
       (p2_OK^k).IsPrincipal → ∃ a b : ℤ, a²+ab+36b² = (2:ℤ)^k
   §5  p2_pow_not_principal_odd
@@ -82,7 +82,9 @@ theorem x_K_in_pb_basis (a b : ℤ) :
   rw [pb_basis_0_LP, pb_basis_1_LP]
   show (a : K) + b * ((1 + α) / 2) = _
   simp only [Algebra.smul_def, map_inv₀, map_ofNat, RingHom.map_one]
-  push_cast; field_simp; ring
+  push_cast; field_simp
+  simp only [map_add, map_mul, map_intCast, map_div₀, map_inv₀, map_ofNat, map_one]
+  ring
 
 theorem x_K_times_pb1 (a b : ℤ) :
     ((a : K) + (b : K) * ω) * pb_BSD.basis 1 =
@@ -135,7 +137,7 @@ theorem norm_form_BSD_rat (a b : ℤ) :
     -- Distribute repr over add/smul, evaluate Finsupp.single, decide if-branches;
     -- Matrix.of_apply unfolds the !![…] literal (Matrix is def, not abbrev, so
     -- cons_val_zero alone cannot fire without first unfolding Matrix.of)
-    simp only [map_add, map_smul, Basis.repr_self,
+    simp only [map_add, map_smul, Module.Basis.repr_self,
                Finsupp.smul_apply, Finsupp.add_apply, Finsupp.single_apply,
                eq_self_iff_true, if_true, if_false,
                fin_pb_zero_ne_one, fin_pb_zero_ne_one.symm,
@@ -217,7 +219,8 @@ theorem v_p2_sub_li : LinearIndependent ℤ v_p2_sub := by
   intro i; fin_cases i
   · have h0 := hcoeffs 0; simp only [Matrix.cons_val_zero] at h0
     have : c ⟨0, by omega⟩ = c 0 := rfl; linarith
-  · have h1 := hcoeffs 1; simp only [Matrix.cons_val_one, Matrix.head_cons] at h1
+  · have h1 := hcoeffs 1; simp only [Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_zero] at h1
     have : c ⟨1, by omega⟩ = c 1 := rfl; linarith
 
 /-! ### §3c. Span of v_p2_sub covers all of ↥p2_OK -/
@@ -260,26 +263,26 @@ theorem v_p2_sub_span : ⊤ ≤ Submodule.span ℤ (Set.range v_p2_sub) := by
     (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
     (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
 
-/-! ### §3d. Basis.mk + det = 2 → absNorm p2_OK = 2 -/
+/-! ### §3d. Module.Basis.mk + det = 2 → absNorm p2_OK = 2 -/
 
-noncomputable def p2_OK_basis : Basis (Fin 2) ℤ ↥p2_OK :=
-  Basis.mk v_p2_sub_li v_p2_sub_span
+noncomputable def p2_OK_basis : Module.Basis (Fin 2) ℤ ↥p2_OK :=
+  Module.Basis.mk v_p2_sub_li v_p2_sub_span
 
 theorem det_p2_basis_eq : BSD_intBasis.det ![(2 : 𝓞 K), nω_OK] = 2 := by
-  rw [Basis.det_apply, Matrix.det_fin_two]
-  simp only [Basis.toMatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+  rw [Module.Basis.det_apply, Matrix.det_fin_two]
+  simp only [Module.Basis.toMatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
              Matrix.head_cons, Matrix.head_fin_const]
   have h2r0 : BSD_intBasis.repr (2 : 𝓞 K) 0 = 2 := by
-    rw [two_eq_smul_b0, map_smul, Basis.repr_self]
+    rw [two_eq_smul_b0, map_smul, Module.Basis.repr_self]
     simp [Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one.symm]
   have h2r1 : BSD_intBasis.repr (2 : 𝓞 K) 1 = 0 := by
-    rw [two_eq_smul_b0, map_smul, Basis.repr_self]
+    rw [two_eq_smul_b0, map_smul, Module.Basis.repr_self]
     simp [Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one]
   have hnr0 : BSD_intBasis.repr nω_OK 0 = 0 := by
-    rw [nω_eq_b1, Basis.repr_self]
+    rw [nω_eq_b1, Module.Basis.repr_self]
     simp [Finsupp.single_apply, fin_pb_zero_ne_one]
   have hnr1 : BSD_intBasis.repr nω_OK 1 = 1 := by
-    rw [nω_eq_b1, Basis.repr_self]
+    rw [nω_eq_b1, Module.Basis.repr_self]
     simp [Finsupp.single_apply]
   rw [h2r0, h2r1, hnr0, hnr1]; ring
 
@@ -289,8 +292,8 @@ theorem absNorm_p2_eq_2 : Ideal.absNorm p2_OK = 2 := by
   rw [← h]
   have hcomp : (Subtype.val : ↥p2_OK → 𝓞 K) ∘ ⇑p2_OK_basis = ![(2 : 𝓞 K), nω_OK] := by
     funext i; fin_cases i
-    · simp [p2_OK_basis, Basis.mk_apply, v_p2_sub]
-    · simp [p2_OK_basis, Basis.mk_apply, v_p2_sub]
+    · simp [p2_OK_basis, Module.Basis.mk_apply, v_p2_sub]
+    · simp [p2_OK_basis, Module.Basis.mk_apply, v_p2_sub]
   rw [hcomp, det_p2_basis_eq]; norm_num
 
 /-! ## §4. Principality → norm-form represents 2^k -/
@@ -306,7 +309,7 @@ lemma natAbs_eq_of_nonneg {n : ℤ} (hpos : 0 ≤ n) {k : ℕ} (h : n.natAbs = 2
     (p2_OK^k).IsPrincipal → ∃ a b : ℤ, a²+ab+36b² = (2:ℤ)^k. -/
 theorem p2_principal_implies_norm_form (k : ℕ) (hk : (p2_OK ^ k).IsPrincipal) :
     ∃ a b : ℤ, a ^ 2 + a * b + 36 * b ^ 2 = (2 : ℤ) ^ k := by
-  obtain ⟨u, hu⟩ := hk.principal'
+  obtain ⟨u, hu⟩ := hk.principal
   have h_pow : Ideal.absNorm (p2_OK ^ k) = 2 ^ k := by
     rw [map_pow Ideal.absNorm, absNorm_p2_eq_2]
   rw [hu, show Submodule.span (𝓞 K) ({u} : Set (𝓞 K)) = Ideal.span {u} from rfl,
@@ -407,7 +410,7 @@ theorem nω_OK_decomp6 :
     _ = (-71 * ω + 1260) * (ω - 36) := by rw [hω4, hω2]
     _ = -71 * ω ^ 2 + 71 * 36 * ω + 1260 * ω - 1260 * 36 := by ring
     _ = -71 * (ω - 36) + 71 * 36 * ω + 1260 * ω - 1260 * 36 := by rw [hω2]
-    _ = 3745 * ω - 42804 := by ring
+    _ = 3745 * ω + -42804 := by ring
 
 theorem nω_OK_decomp8 :
     nω_OK ^ 8 = (-173879 : ℤ) • BSD_intBasis 1 + (1406124 : ℤ) • BSD_intBasis 0 := by
@@ -433,19 +436,19 @@ theorem nω_OK_decomp8 :
 -- §7c. The ω-coordinate (index 1) of nω_OK^k
 
 theorem nω_repr1_pow2 : BSD_intBasis.repr (nω_OK ^ 2) 1 = 1 := by
-  rw [nω_OK_decomp2, map_add, map_smul, map_smul, Basis.repr_self, Basis.repr_self]
+  rw [nω_OK_decomp2, map_add, map_smul, map_smul, Module.Basis.repr_self, Module.Basis.repr_self]
   simp [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one]
 
 theorem nω_repr1_pow4 : BSD_intBasis.repr (nω_OK ^ 4) 1 = -71 := by
-  rw [nω_OK_decomp4, map_add, map_smul, map_smul, Basis.repr_self, Basis.repr_self]
+  rw [nω_OK_decomp4, map_add, map_smul, map_smul, Module.Basis.repr_self, Module.Basis.repr_self]
   simp [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one]
 
 theorem nω_repr1_pow6 : BSD_intBasis.repr (nω_OK ^ 6) 1 = 3745 := by
-  rw [nω_OK_decomp6, map_add, map_smul, map_smul, Basis.repr_self, Basis.repr_self]
+  rw [nω_OK_decomp6, map_add, map_smul, map_smul, Module.Basis.repr_self, Module.Basis.repr_self]
   simp [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one]
 
 theorem nω_repr1_pow8 : BSD_intBasis.repr (nω_OK ^ 8) 1 = -173879 := by
-  rw [nω_OK_decomp8, map_add, map_smul, map_smul, Basis.repr_self, Basis.repr_self]
+  rw [nω_OK_decomp8, map_add, map_smul, map_smul, Module.Basis.repr_self, Module.Basis.repr_self]
   simp [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply, fin_pb_zero_ne_one]
 
 -- §7d. Main theorem
@@ -459,7 +462,7 @@ theorem nω_repr1_pow8 : BSD_intBasis.repr (nω_OK ^ 8) 1 = -173879 := by
     are all non-multiples of 2, 4, 8, 16 respectively. Contradiction. -/
 theorem EvenK_NonPrincipal_Bridge_proof : EvenK_NonPrincipal_Bridge_p2_OK := by
   intro k hk hprin
-  obtain ⟨u, hu⟩ := hprin.principal'
+  obtain ⟨u, hu⟩ := hprin.principal
   have h_pow_norm : Ideal.absNorm (p2_OK ^ k) = 2 ^ k := by
     rw [map_pow Ideal.absNorm, absNorm_p2_eq_2]
   rw [hu, show Submodule.span (𝓞 K) ({u} : Set (𝓞 K)) = Ideal.span {u} from rfl,

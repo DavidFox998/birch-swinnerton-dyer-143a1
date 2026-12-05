@@ -107,7 +107,7 @@ lemma repr_intCast (a : ℤ) :
     BSD_intBasis.repr ((a : 𝓞 K)) = Finsupp.single 0 a := by
   have ha : ((a : ℤ) : 𝓞 K) = a • BSD_intBasis 0 := by
     rw [BSD_intBasis_zero_eq_one]; simp
-  rw [ha, map_smul, Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
+  rw [ha, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
 
 /-- The `BSD_intBasis` representation of `gen2_of_form b` is
     `Finsupp.single 0 ((b-1)/2) + Finsupp.single 1 1`. -/
@@ -116,7 +116,7 @@ lemma repr_gen2 (b : ℤ) :
     Finsupp.single 0 ((b - 1) / 2) + Finsupp.single 1 1 := by
   simp only [gen2_of_form, map_add, repr_intCast,
     show nω_OK = BSD_intBasis 1 from BSD_intBasis_one_eq_nω_OK.symm,
-    Basis.repr_self]
+    Module.Basis.repr_self]
 
 /-! ## §4. The coordinate map -/
 
@@ -238,7 +238,7 @@ lemma repr_intCast_mul_nω_OK (c : ℤ) :
     BSD_intBasis.repr ((c : 𝓞 K) * nω_OK) = Finsupp.single 1 c := by
   rw [show (c : 𝓞 K) * nω_OK = c • nω_OK from (Algebra.smul_def c nω_OK).symm,
       show nω_OK = BSD_intBasis 1 from BSD_intBasis_one_eq_nω_OK.symm,
-      map_smul, Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
+      map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
 
 /-! ## §7c. Closing surface 1 -/
 
@@ -278,12 +278,12 @@ theorem coordMap_mul_gen2_aux (a b c : ℤ) (h_disc : b ^ 2 - 4 * a * c = -143)
       r0 * ((b - 1) / 2) - 36 * r1 := by
     rw [hprod_repr, Finsupp.add_apply,
         Finsupp.single_eq_same,
-        Finsupp.single_eq_of_ne (by decide : (1 : Fin 2) ≠ 0),
+        Finsupp.single_eq_of_ne' (by decide : (1 : Fin 2) ≠ 0),
         add_zero]
   have hrepr1 : BSD_intBasis.repr (s * gen2_of_form b) 1 =
       r0 + r1 * ((b - 1) / 2 + 1) := by
     rw [hprod_repr, Finsupp.add_apply,
-        Finsupp.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1),
+        Finsupp.single_eq_of_ne' (by decide : (0 : Fin 2) ≠ 1),
         Finsupp.single_eq_same,
         zero_add]
   -- Evaluate coordMap

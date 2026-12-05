@@ -51,7 +51,7 @@ lemma repr_uniq' (p q : ℤ) (h : (p : K) + (q : K) * ω = 0) : p = 0 ∧ q = 0 
     linear_combination h
   have h0 := congr_arg (BSD_intBasis.repr · 0) hmem
   have h1 := congr_arg (BSD_intBasis.repr · 1) hmem
-  simp only [map_add, map_smul, map_zero, Basis.repr_self,
+  simp only [map_add, map_smul, map_zero, Module.Basis.repr_self,
              Finsupp.smul_apply, Finsupp.add_apply, Finsupp.single_apply, Finsupp.zero_apply,
              smul_eq_mul, mul_one, mul_zero,
              show (1 : Fin 2) ≠ 0 from by decide,

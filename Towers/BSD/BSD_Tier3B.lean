@@ -1,5 +1,5 @@
 import Towers.BSD.BSD_NormBridge
-import Mathlib.FieldTheory.Adjoin
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.NumberTheory.NumberField.Norm
 import Mathlib.LinearAlgebra.Dimension.Free
@@ -89,17 +89,17 @@ theorem BSD_Tier3B_algNorm_cert : (Algebra.norm ℤ gen_OK : ℤ) = 1024 := by
     have hcast := Algebra.coe_norm_int (K := K) gen_OK
     rw [h] at hcast; exact_mod_cast hcast
   rw [Algebra.norm_eq_norm_adjoin ℚ (gen_OK : K)]
-  have hfr_adj : finrank ℚ ℚ⟮(gen_OK : K)⟯ = 2 := by
+  have hfr_adj : Module.finrank ℚ ℚ⟮(gen_OK : K)⟯ = 2 := by
     rw [adjoin.finrank hx_int, ← gen_OK_minpoly_eq]
     exact gen_poly_natDegree
-  have hfK : finrank ℚ K = 2 := by
+  have hfK : Module.finrank ℚ K = 2 := by
     have hne : (X ^ 2 + C (143 : ℚ)) ≠ 0 :=
       (monic_X_pow_add (degree_C_le.trans_lt (by norm_cast))).ne_zero
     rw [(AdjoinRoot.powerBasis hne).finrank]
     show (X ^ 2 + C (143 : ℚ)).natDegree = 2
     simp [natDegree_X_pow_add_C]
-  have hfr1 : finrank ℚ⟮(gen_OK : K)⟯ K = 1 := by
-    have h_mul := finrank_mul_finrank (F := ℚ) (K := ℚ⟮(gen_OK : K)⟯) (A := K)
+  have hfr1 : Module.finrank ℚ⟮(gen_OK : K)⟯ K = 1 := by
+    have h_mul := Module.finrank_mul_finrank (F := ℚ) (K := ℚ⟮(gen_OK : K)⟯) (A := K)
     rw [hfr_adj, hfK] at h_mul; omega
   rw [hfr1, pow_one, ← adjoin.powerBasis_gen hx_int,
       Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly]

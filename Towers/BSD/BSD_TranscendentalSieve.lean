@@ -1,8 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.Asymptotics.Asymptotics
-import Mathlib.RingTheory.Algebraic
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.RingTheory.Algebraic.Defs
 /- Ported closed theorems from birch-swinnerton-dyer-143/BSD_TranscendentalSieve.lean — extracted 3 closed declarations. -/
 namespace Towers.BSD
 
@@ -43,7 +43,7 @@ theorem α_BSD_period_lt_300 : α_BSD_period < 300 := by
   unfold α_BSD_period
   have h10 : (0 : ℝ) < 10 := by norm_num
   have hpi10 : Real.pi / 10 ≤ 4 / 10 :=
-    (div_le_div_right h10).mpr Real.pi_le_four
+    (div_le_div_iff_of_pos_right h10).mpr Real.pi_le_four
   have h410 : (4 : ℝ) / 10 < 1 := by norm_num
   linarith
 
