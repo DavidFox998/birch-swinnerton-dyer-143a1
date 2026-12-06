@@ -76,7 +76,7 @@ private theorem bernoulli_ineq (k : ℕ) (x : ℝ) (hx : 0 ≤ x) :
   | zero => simp
   | succ n ih =>
     have hpow_ge1 : (1 : ℝ) ≤ (1 + x) ^ n := by
-      have h1 := pow_le_pow_left (by norm_num : (0 : ℝ) ≤ 1)
+      have h1 := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1)
                                  (by linarith : (1 : ℝ) ≤ 1 + x) n
       simp only [one_pow] at h1; exact h1
     rw [pow_succ]
@@ -88,23 +88,22 @@ private theorem bernoulli_ineq (k : ℕ) (x : ℝ) (hx : 0 ≤ x) :
 /-! ## §3. finset_prod_cast -/
 
 private theorem finset_prod_cast {α : Type*} (s : Finset α) (f : α → ℕ) :
-    (↑(∏ i in s, f i) : ℝ) = ∏ i in s, (f i : ℝ) := by
+    (↑(∏ i ∈ s, f i) : ℝ) = ∏ i ∈ s, (f i : ℝ) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert ha ih =>
+  | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Nat.cast_mul, ih]
 
 /-! ## §4. finset_prod_rpow -/
 
 private theorem finset_prod_rpow {α : Type*} (s : Finset α) (f : α → ℝ)
     (hf : ∀ i ∈ s, 0 ≤ f i) (r : ℝ) :
-    (∏ i in s, f i) ^ r = ∏ i in s, (f i) ^ r := by
+    (∏ i ∈ s, f i) ^ r = ∏ i ∈ s, (f i) ^ r := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [Real.one_rpow]
-  | insert ha ih =>
-    rename_i a s'
+  | insert a s' ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     rw [Real.mul_rpow (hf a (Finset.mem_insert_self a s'))
       (Finset.prod_nonneg (fun i hi => hf i (Finset.mem_insert_of_mem hi)))]
@@ -113,14 +112,14 @@ private theorem finset_prod_rpow {α : Type*} (s : Finset α) (f : α → ℝ)
 /-! ## §5. factorization_rpow_eq -/
 
 private theorem factorization_rpow_eq (n : ℕ) (hn : 0 < n) (ε : ℝ) :
-    ∏ p in n.factorization.support, (p : ℝ) ^ (ε * n.factorization p) = (n : ℝ) ^ ε := by
+    ∏ p ∈ n.factorization.support, (p : ℝ) ^ (ε * n.factorization p) = (n : ℝ) ^ ε := by
   -- Step 1: n.factorization.prod (·^·) = n  as ℕ (unfold Finsupp.prod)
-  have hnat : ∏ p in n.factorization.support, p ^ n.factorization p = n := by
-    have h := Nat.factorization_prod_pow_eq_self hn.ne'
+  have hnat : ∏ p ∈ n.factorization.support, p ^ n.factorization p = n := by
+    have h := Nat.prod_factorization_pow_eq_self hn.ne'
     simp only [Finsupp.prod] at h; exact h
   -- Step 2: cast to ℝ
-  have hcast : (n : ℝ) = ∏ p in n.factorization.support, (p : ℝ) ^ n.factorization p := by
-    have h : (n : ℝ) = ↑(∏ p in n.factorization.support, p ^ n.factorization p) :=
+  have hcast : (n : ℝ) = ∏ p ∈ n.factorization.support, (p : ℝ) ^ n.factorization p := by
+    have h : (n : ℝ) = ↑(∏ p ∈ n.factorization.support, p ^ n.factorization p) :=
       by exact_mod_cast hnat.symm
     rw [h, finset_prod_cast]
     congr 1; ext p; push_cast; rfl
@@ -136,7 +135,7 @@ private theorem factorization_rpow_eq (n : ℕ) (hn : 0 < n) (ε : ℝ) :
 private theorem succ_le_rpow_large (k : ℕ) (β : ℝ) (hβ : 2 ≤ β) :
     (k + 1 : ℝ) ≤ β ^ k := by
   have hk1 : (k + 1 : ℝ) ≤ (2 : ℝ) ^ k := by exact_mod_cast succ_le_two_pow k
-  have h2β : (2 : ℝ) ^ k ≤ β ^ k := pow_le_pow_left (by norm_num) hβ k
+  have h2β : (2 : ℝ) ^ k ≤ β ^ k := pow_le_pow_left₀ (by norm_num) hβ k
   linarith
 
 /-! ## §7. succ_le_rpow_small — small prime case: 1 < p^ε < 2 -/
@@ -144,7 +143,7 @@ private theorem succ_le_rpow_large (k : ℕ) (β : ℝ) (hβ : 2 ≤ β) :
 private theorem succ_le_rpow_small (k : ℕ) (β : ℝ) (hβ : 1 < β) :
     (k + 1 : ℝ) ≤ β / (β - 1) * β ^ k := by
   have hβ1 : 0 < β - 1 := by linarith
-  rw [div_mul_eq_mul_div, le_div_iff hβ1,
+  rw [div_mul_eq_mul_div, le_div_iff₀ hβ1,
       show β * β ^ k = β ^ (k + 1) from (pow_succ' β k).symm]
   -- Goal: (↑k + 1) * (β - 1) ≤ β^(k+1)
   -- Bernoulli: β^(k+1) = (1+(β-1))^(k+1) ≥ 1 + (k+1)*(β-1) ≥ (k+1)*(β-1)
@@ -172,7 +171,7 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
   let B : ℕ := Nat.ceil ((2 : ℝ) ^ (1 / ε)) + 2
   let small_ps := (Finset.range B).filter Nat.Prime
   -- D_ε: product of p^ε/(p^ε-1) over primes p < B
-  let D := ∏ p in small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
+  let D := ∏ p ∈ small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
   -- D > 0: each factor positive since p^ε > 1 > 0 for prime p ≥ 2 and ε > 0
   have hD_pos : 0 < D := by
     apply Finset.prod_pos
@@ -208,7 +207,7 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
     constructor
     · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
     · intro h
-      rcases le_or_lt 2 ((p : ℝ) ^ ε) with h2 | h2
+      rcases le_or_gt 2 ((p : ℝ) ^ ε) with h2 | h2
       · exact Or.inl ⟨h, h2⟩
       · exact Or.inr ⟨h, h2⟩
   -- Split τ(n) into large × small
@@ -219,21 +218,21 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
     rw [← Real.rpow_natCast ((p : ℝ) ^ ε) (n.factorization p),
         ← Real.rpow_mul (Nat.cast_nonneg p)]
   -- Factorization product equals n^ε (§5)
-  have hfact : ∏ p in S, (p : ℝ) ^ (ε * n.factorization p) = (n : ℝ) ^ ε :=
+  have hfact : ∏ p ∈ S, (p : ℝ) ^ (ε * n.factorization p) = (n : ℝ) ^ ε :=
     factorization_rpow_eq n hn ε
-  -- Bound for S_l: ∏ p in S_l, (e_p+1) ≤ ∏ p in S_l, p^{ε·e_p}
-  have hSl_bound : ∏ p in S_l, ((n.factorization p : ℝ) + 1) ≤
-      ∏ p in S_l, (p : ℝ) ^ (ε * n.factorization p) := by
-    apply Finset.prod_le_prod
+  -- Bound for S_l: ∏ p ∈ S_l, (e_p+1) ≤ ∏ p ∈ S_l, p^{ε·e_p}
+  have hSl_bound : ∏ p ∈ S_l, ((n.factorization p : ℝ) + 1) ≤
+      ∏ p ∈ S_l, (p : ℝ) ^ (ε * n.factorization p) := by
+    apply Finset.prod_le_prod₀
     · intro p _; positivity
     · intro p hp
       simp only [hSl_def, Finset.mem_filter] at hp
       have h_succ := succ_le_rpow_large (n.factorization p) ((p : ℝ) ^ ε) hp.2
       rw [rpow_bridge] at h_succ
       linarith
-  -- Bound for S_s: ∏ p in S_s, (e_p+1) ≤ D · ∏ p in S_s, p^{ε·e_p}
-  have hSs_bound : ∏ p in S_s, ((n.factorization p : ℝ) + 1) ≤
-      D * ∏ p in S_s, (p : ℝ) ^ (ε * n.factorization p) := by
+  -- Bound for S_s: ∏ p ∈ S_s, (e_p+1) ≤ D · ∏ p ∈ S_s, p^{ε·e_p}
+  have hSs_bound : ∏ p ∈ S_s, ((n.factorization p : ℝ) + 1) ≤
+      D * ∏ p ∈ S_s, (p : ℝ) ^ (ε * n.factorization p) := by
     -- Pointwise bound: each factor (e_p+1) ≤ p^ε/(p^ε-1) · p^{ε·e_p}
     have h_factor : ∀ p ∈ S_s, (n.factorization p : ℝ) + 1 ≤
         (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) * (p : ℝ) ^ (ε * n.factorization p) := by
@@ -251,21 +250,21 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
       have h_succ := succ_le_rpow_small (n.factorization p) ((p : ℝ) ^ ε) hpe_gt1
       rw [rpow_bridge] at h_succ
       linarith
-    calc ∏ p in S_s, ((n.factorization p : ℝ) + 1)
-        ≤ ∏ p in S_s, ((p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) *
+    calc ∏ p ∈ S_s, ((n.factorization p : ℝ) + 1)
+        ≤ ∏ p ∈ S_s, ((p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) *
             (p : ℝ) ^ (ε * n.factorization p)) := by
-              apply Finset.prod_le_prod
+              apply Finset.prod_le_prod₀
               · intro p _; positivity
               · exact h_factor
-      _ = (∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
-          ∏ p in S_s, (p : ℝ) ^ (ε * n.factorization p) := Finset.prod_mul_distrib
-      _ ≤ D * ∏ p in S_s, (p : ℝ) ^ (ε * n.factorization p) := by
+      _ = (∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
+          ∏ p ∈ S_s, (p : ℝ) ^ (ε * n.factorization p) := Finset.prod_mul_distrib
+      _ ≤ D * ∏ p ∈ S_s, (p : ℝ) ^ (ε * n.factorization p) := by
             apply mul_le_mul_of_nonneg_right _
               (Finset.prod_nonneg fun p _ =>
                 Real.rpow_nonneg (Nat.cast_nonneg p) _)
             -- ∏ S_s coeff ≤ D = ∏ small_ps coeff (S_s ⊆ small_ps, all factors ≥ 1)
-            show ∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) ≤
-              ∏ p in small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
+            show ∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) ≤
+              ∏ p ∈ small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
             have hsub : S_s ⊆ small_ps := by
               intro p hp
               simp only [hSs_def, Finset.mem_filter] at hp
@@ -301,15 +300,15 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
                 apply Real.rpow_lt_rpow_of_exponent_lt
                 · exact_mod_cast Nat.lt_of_lt_of_le (by norm_num) hp_ge2
                 · exact hε
-              rw [le_div_iff (by linarith)]
+              rw [le_div_iff₀ (by linarith)]
               linarith
-            have hpart : ∏ p in small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) =
-                (∏ p in small_ps \ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
-                ∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
+            have hpart : ∏ p ∈ small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) =
+                (∏ p ∈ small_ps \ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
+                ∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
               (Finset.prod_sdiff hsub).symm
-            have hge1 : (1 : ℝ) ≤ ∏ p in small_ps \ S_s,
+            have hge1 : (1 : ℝ) ≤ ∏ p ∈ small_ps \ S_s,
                 (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) := by
-              have hle := Finset.prod_le_prod (s := small_ps \ S_s)
+              have hle := Finset.prod_le_prod₀ (s := small_ps \ S_s)
                 (f := fun _ : ℕ => (1 : ℝ))
                 (g := fun p : ℕ => (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1))
                 (fun p _ => by norm_num)
@@ -317,7 +316,7 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
                   rw [Finset.mem_sdiff] at hp
                   exact hone p hp.1 hp.2)
               simpa using hle
-            have hA_nonneg : 0 ≤ ∏ p in S_s,
+            have hA_nonneg : 0 ≤ ∏ p ∈ S_s,
                 (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) := by
               apply Finset.prod_nonneg
               intro p hp
@@ -332,27 +331,27 @@ theorem BSD_TauBound_small_proved : BSD_TauBound_small_OPEN := by
                 · exact hε
               exact div_nonneg (Real.rpow_nonneg (Nat.cast_nonneg p) ε)
                 (by linarith)
-            calc ∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
-                = 1 * ∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
+            calc ∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)
+                = 1 * ∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
                   (one_mul _).symm
-              _ ≤ (∏ p in small_ps \ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
-                  ∏ p in S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
+              _ ≤ (∏ p ∈ small_ps \ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1)) *
+                  ∏ p ∈ S_s, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
                   mul_le_mul_of_nonneg_right hge1 hA_nonneg
-              _ = ∏ p in small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
+              _ = ∏ p ∈ small_ps, (p : ℝ) ^ ε / ((p : ℝ) ^ ε - 1) :=
                   hpart.symm
   -- Combine: τ(n) ≤ (∏ S_l p^{ε·e}) · D · (∏ S_s p^{ε·e}) = D · n^ε
-  calc (∏ p in S_l, ((n.factorization p : ℝ) + 1)) *
-        (∏ p in S_s, ((n.factorization p : ℝ) + 1))
-      ≤ (∏ p in S_l, (p : ℝ) ^ (ε * n.factorization p)) *
-        (D * ∏ p in S_s, (p : ℝ) ^ (ε * n.factorization p)) :=
+  calc (∏ p ∈ S_l, ((n.factorization p : ℝ) + 1)) *
+        (∏ p ∈ S_s, ((n.factorization p : ℝ) + 1))
+      ≤ (∏ p ∈ S_l, (p : ℝ) ^ (ε * n.factorization p)) *
+        (D * ∏ p ∈ S_s, (p : ℝ) ^ (ε * n.factorization p)) :=
           mul_le_mul hSl_bound hSs_bound
             (Finset.prod_nonneg fun p _ =>
               by positivity)
             (Finset.prod_nonneg fun p _ =>
               Real.rpow_nonneg (Nat.cast_nonneg p) _)
-    _ = D * ((∏ p in S_l, (p : ℝ) ^ (ε * n.factorization p)) *
-              ∏ p in S_s, (p : ℝ) ^ (ε * n.factorization p)) := by ring
-    _ = D * ∏ p in S, (p : ℝ) ^ (ε * n.factorization p) := by
+    _ = D * ((∏ p ∈ S_l, (p : ℝ) ^ (ε * n.factorization p)) *
+              ∏ p ∈ S_s, (p : ℝ) ^ (ε * n.factorization p)) := by ring
+    _ = D * ∏ p ∈ S, (p : ℝ) ^ (ε * n.factorization p) := by
           rw [← Finset.prod_union hS_disj, hS_union]
     _ = D * (n : ℝ) ^ ε := by rw [hfact]
 
@@ -409,7 +408,7 @@ theorem BSD_LSeriesSummable_v5
   Real.rpow_lt_rpow                      -- 0 ≤ x → x < y → 0 ≤ r → x^r < y^r
   Real.rpow_mul                          -- x ≥ 0 → (x^r)^s = x^(r·s)
   Real.rpow_natCast                      -- x^(↑n) = x^n  (rpow/nat pow bridge)
-  Finset.prod_le_prod                    -- pointwise bound → product bound
+  Finset.prod_le_prod₀                    -- pointwise bound → product bound
   Finset.prod_mul_distrib                -- ∏(f·g) = ∏f · ∏g
   Finset.prod_le_prod_of_subset_of_one_le' -- subset bound + factors ≥ 1
   Finset.disjoint_left.mpr               -- disjointness via membership
