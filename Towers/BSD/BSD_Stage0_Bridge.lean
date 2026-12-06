@@ -1,5 +1,6 @@
 import Towers.BSD.BSD_Stage0_Sockets
 import Towers.BSD.BSD_KolyvaginDescent
+import Towers.BSD.Pipe_K9BoltIn_Rehearsal
 
 /-!
 # BSD_Stage0_Bridge — Stage 0 assembly (ASM) and the K13/K14 boundary
@@ -16,12 +17,15 @@ all-primes assembly: 3-primary finiteness ⟹ full finiteness).
 The proof itself consumes: GZ-S only through the positivity of
 its certified ĥ(y_K) interval (interval arithmetic: the lower
 endpoint is a positive decimal), and K11's boundary-form data,
-to which the two step sockets are applied. K9 and K10 are
-carried as named hypotheses of the assembly — they are the
-inputs K11's citation rests on (the Selmer bound is obtained
-from the Euler system via the finite–singular comparison), so
-the assembly's dependency surface names them even though the
-formal deduction routes through K11.
+to which the two step sockets are applied. K10 is carried
+as a named hypothesis of the assembly — it is an input
+K11's citation rests on (the Selmer bound is obtained from
+the Euler system via the finite–singular comparison), so
+the assembly's dependency surface names it even though the
+formal deduction routes through K11. K9 was carried the
+same way until the SIGN CONVERT ASM K9 ruling (2026-12-05):
+the assembly now takes its K9 input from the proved term
+`pipe_K9_boltin` (Pipe_K9BoltIn_Rehearsal), not a hypothesis.
 
 ## The K13/K14 boundary — stated explicitly, per the order
 
@@ -72,15 +76,21 @@ namespace Towers.BSD
     from GZ-S's certified interval: its lower endpoint
     0.9601353273… is a positive decimal, so any hY in the
     interval is positive, hence ≠ 0 — interval arithmetic, not
-    a citation. -/
+    a citation.
+
+    Conversion (SIGN CONVERT ASM K9, 2026-12-05): the K9
+    input is no longer a hypothesis of this assembly — the
+    proof takes it from the proved term `pipe_K9_boltin`.
+    GZ-S, K10, K11 and the two residual steps remain cited
+    hypotheses, unchanged. -/
 theorem ASM_143a1 {Lp hY : ℝ}
     (hGZ : GZ_S_143a1 Lp hY)
-    (_hK9 : K9_EulerSystem_143a1)
     (_hK10 : K10_FiniteSingular_143a1)
     (hK11 : K11_SelmerBound_143a1)
     (hRank : ASM_STEP_RankFromSelmer)
     (hAll : ASM_STEP_AllPrimes) :
     GroundedK12_143a1 := by
+  have _hK9 : K9_EulerSystem_143a1 := pipe_K9_boltin
   obtain ⟨Sha, Sel, _, _, hex, h3, hcor, hfin3⟩ := hK11
   have hY0 : hY ≠ 0 := by
     have hle : GZ_hY_lo ≤ hY := (Set.mem_Icc.mp hGZ.1).1
