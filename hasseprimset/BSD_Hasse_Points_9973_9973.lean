@@ -38,7 +38,7 @@ private instance i889_p9973 : Fact (9973 : ℕ).Prime := ⟨by norm_num⟩
 
 theorem BSD_E143_card_p9973 : (E143_Finset 9973).card = 10021 := by
   rw [card_affine_eq_sum_eulerChi 9973 (by decide)]
-  native_decide
+  decide +kernel
 
 /-! ## §3. Exact a_p values -/
 
@@ -52,7 +52,7 @@ theorem BSD_DegreeNonneg_p9973 : BSD_FrobeniusDegreeNonneg_OPEN 9973 := fun r =>
   have hap : (a_p 9973 : ℝ) = -48 := by exact_mod_cast BSD_ap_p9973
   have key : r ^ 2 - (a_p 9973 : ℝ) * r + ((9973 : ℕ) : ℝ) =
       (r + 48/2) ^ 2 + 37588/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r + (48 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 /-! ## §5. BSD_Hasse_OPEN -/
 
