@@ -1,5 +1,5 @@
 import hasseprimset.BSD_abs_prod_real
-import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # BSD genesis-779: Closing BSD_aNBound_Finsupp_bridge_OPEN and BSD_tau_sqrt_OPEN
@@ -45,7 +45,7 @@ private lemma finset_prod_int_cast {ι : Type*} (s : Finset ι) (f : ι → ℤ)
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Int.cast_mul, ih]
+  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Int.cast_mul, ih]
 
 /-! ## §2. BSD_aNBound_Finsupp_bridge_close (Avenue 1 CLOSED) -/
 
@@ -102,7 +102,7 @@ private lemma finset_prod_nat_cast {ι : Type*} (s : Finset ι) (f : ι → ℕ)
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Nat.cast_mul, ih]
+  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Nat.cast_mul, ih]
 
 /-- √(x^n) = (√x)^n for x ≥ 0: proved by induction using Real.sqrt_mul. -/
 private lemma sqrt_pow_nat (x : ℝ) (hx : 0 ≤ x) : ∀ n : ℕ, Real.sqrt (x ^ n) = Real.sqrt x ^ n
@@ -117,7 +117,7 @@ private lemma sqrt_finset_prod {ι : Type*} (s : Finset ι) (f : ι → ℝ)
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert ha ih =>
+  | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha,
         Real.sqrt_mul (hf _ (Finset.mem_insert_self _ _)),
         ih (fun i hi => hf i (Finset.mem_insert.mpr (Or.inr hi)))]
@@ -137,7 +137,7 @@ theorem BSD_sqrt_factorization_close (n : ℕ) (hn : 0 < n) :
   have hn0 : n ≠ 0 := hn.ne'
   -- (a+b): cast n to ℝ as the product of prime powers
   have hn_real : (n : ℝ) = ∏ p ∈ n.factorization.support, (p : ℝ) ^ n.factorization p := by
-    have hfact := Nat.factorization_prod_pow_eq_self hn0
+    have hfact := Nat.prod_factorization_pow_eq_self hn0
     simp only [Finsupp.prod] at hfact
     exact_mod_cast hfact.symm
   -- (c): sqrt distributes over the product
@@ -162,6 +162,7 @@ theorem BSD_card_divisors_close (n : ℕ) (hn : 0 < n) :
   have hcard' : n.divisors.card =
       ∏ p ∈ n.factorization.support, (n.factorization p + 1) := by
     convert hcard using 2
+    exact Nat.support_factorization n
   rw [hcard', finset_prod_nat_cast]
   push_cast; rfl
 
