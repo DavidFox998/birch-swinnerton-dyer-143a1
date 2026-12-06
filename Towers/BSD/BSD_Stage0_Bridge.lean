@@ -2,6 +2,7 @@ import Towers.BSD.BSD_Stage0_Sockets
 import Towers.BSD.BSD_KolyvaginDescent
 import Towers.BSD.Pipe_K9BoltIn_Rehearsal
 import Towers.BSD.TrackA_Stage2B_K10
+import Towers.BSD.TrackA_Stage2B_K11
 
 /-!
 # BSD_Stage0_Bridge — Stage 0 assembly (ASM) and the K13/K14 boundary
@@ -26,7 +27,14 @@ input from the proved term `pipe_K9_boltin`
 the same way until the SIGN CONVERT ASM K10 ruling
 (2026-12-06): the assembly now takes its K10 input from the
 proved term `trackA_K10_statement` (TrackA_Stage2B_K10),
-not a hypothesis.
+not a hypothesis. K11 was carried as a cited socket of
+the assembly until the SIGN CONVERT ASM K11 ruling
+(2026-12-06): the assembly now cites the named input
+`corankOneInput143a1` and derives the K11 socket in-proof
+from the proved term `trackA_K11_of_corank_one`
+(TrackA_Stage2B_K11); the input itself remains the named
+open item behind the socket (Mordell–Weil finite
+generation, B2), not a fact this file discharges.
 
 ## The K13/K14 boundary — stated explicitly, per the order
 
@@ -89,15 +97,25 @@ namespace Towers.BSD
     input is no longer a hypothesis of this assembly — the
     proof takes it from the proved term
     `trackA_K10_statement`. GZ-S, K11 and the two residual
-    steps remain cited hypotheses, unchanged. -/
+    steps remain cited hypotheses, unchanged.
+
+    Conversion (SIGN CONVERT ASM K11, 2026-12-06): the K11
+    socket is no longer a hypothesis of this assembly — the
+    proof derives it from the proved term
+    `trackA_K11_of_corank_one`, applied to the named input
+    `corankOneInput143a1`, which is a hypothesis of this
+    assembly and remains the named open item behind the
+    socket (B2). GZ-S and the two residual steps remain
+    cited hypotheses, unchanged. -/
 theorem ASM_143a1 {Lp hY : ℝ}
     (hGZ : GZ_S_143a1 Lp hY)
-    (hK11 : K11_SelmerBound_143a1)
+    (hcor : corankOneInput143a1)
     (hRank : ASM_STEP_RankFromSelmer)
     (hAll : ASM_STEP_AllPrimes) :
     GroundedK12_143a1 := by
   have _hK9 : K9_EulerSystem_143a1 := pipe_K9_boltin
   have _hK10 : K10_FiniteSingular_143a1 := trackA_K10_statement
+  have hK11 : K11_SelmerBound_143a1 := trackA_K11_of_corank_one hcor
   obtain ⟨Sha, Sel, _, _, hex, h3, hcor, hfin3⟩ := hK11
   have hY0 : hY ≠ 0 := by
     have hle : GZ_hY_lo ≤ hY := (Set.mem_Icc.mp hGZ.1).1
