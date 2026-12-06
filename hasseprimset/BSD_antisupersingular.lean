@@ -120,7 +120,7 @@ theorem BSD_sin_succ_le (k : ℕ) (θ : ℝ) :
         ≤ |Real.sin (((n : ℝ) + 1) * θ)| + |Real.sin θ| := by
       calc |Real.sin (((n : ℝ) + 1) * θ) * Real.cos θ + Real.cos (((n : ℝ) + 1) * θ) * Real.sin θ|
           ≤ |Real.sin (((n : ℝ) + 1) * θ) * Real.cos θ| + |Real.cos (((n : ℝ) + 1) * θ) * Real.sin θ| :=
-            abs_add _ _
+            abs_add_le _ _
         _ = |Real.sin (((n : ℝ) + 1) * θ)| * |Real.cos θ| + |Real.cos (((n : ℝ) + 1) * θ)| * |Real.sin θ| := by
             simp [abs_mul]
         _ ≤ |Real.sin (((n : ℝ) + 1) * θ)| * 1 + 1 * |Real.sin θ| := by
@@ -293,7 +293,7 @@ theorem BSD_PrimePowBound_PROVED {p : ℕ} [hp : Fact p.Prime]
           rw [abs_of_pos hsin_pos] at hsin_bound
           linarith [hsin_bound]
     _ = ((k : ℝ) + 1) * (Real.sqrt p) ^ k := by
-          field_simp [ne_of_gt hsin_pos]; ring
+          field_simp [ne_of_gt hsin_pos]
 
 /-! ## §5. Weak prime-power bound — no Hasse needed -/
 
