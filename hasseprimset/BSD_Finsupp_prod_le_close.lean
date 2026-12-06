@@ -16,7 +16,7 @@ Four items:
 
   **Avenue 3 — Finsupp product monotonicity (BSD_Finsupp_prod_le_OPEN)**:
     §1 BSD_Finsupp_prod_le_close — PROVED all n
-        (Finset.prod_le_prod nonneg + Gate 1 pointwise via split_ifs)
+        (Finset.prod_le_prod₀ nonneg + Gate 1 pointwise via split_ifs)
 
   **Avenue 4 — isBigO to LSeriesSummable bridge (BSD_isBigO_to_LSeries_OPEN)**:
     §2 BSD_isBigO_to_LSeries_close — PROVED unconditionally
@@ -63,11 +63,11 @@ namespace Towers.BSD
                   — p ∈ n.factorization.support → p.Prime (Nat.support_factorization)
                   — split_ifs: true branch closes via hGate1 p ⟨h⟩ (n.factorization p)
                   — false branch: contradiction with p.Prime (which we just proved)
-    Apply Finset.prod_le_prod (Mathlib.Algebra.Order.BigOperators.Ring.Finset L36). -/
+    Apply Finset.prod_le_prod₀ (Mathlib.Algebra.Order.BigOperators.Ring.Finset L36). -/
 theorem BSD_Finsupp_prod_le_close (n : ℕ) : BSD_Finsupp_prod_le_OPEN n := by
   intro hGate1
   simp only [Finsupp.prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · -- h0: 0 ≤ (each LHS factor)
     intro p _
     split_ifs with h
@@ -103,11 +103,11 @@ theorem BSD_isBigO_to_LSeries_close : BSD_isBigO_to_LSeries_OPEN := by
   intro s hs
   -- (A) Choose ε₀ = (Re(s) - 3/2) / 2 > 0
   set ε₀ := (s.re - 3 / 2) / 2 with hε₀_def
-  have hε₀_pos : (0 : ℝ) < ε₀ := by unfold_let ε₀; linarith
+  have hε₀_pos : (0 : ℝ) < ε₀ := by rw [hε₀_def]; linarith
   -- (B) Extract the uniform bound for this ε₀
   obtain ⟨C, hC_pos, hC_bound⟩ := h_bound ε₀ hε₀_pos
   -- x := 3/2 + ε₀ satisfies x < Re(s) (by construction)
-  have hx_lt : 3 / 2 + ε₀ < s.re := by unfold_let ε₀; linarith
+  have hx_lt : 3 / 2 + ε₀ < s.re := by rw [hε₀_def]; linarith
   -- And x - 1 = 1/2 + ε₀ (matches h_bound exponent)
   have hexp : (3 / 2 + ε₀ : ℝ) - 1 = 1 / 2 + ε₀ := by ring
   -- (C) Prove LSeriesSummable over ℕ
