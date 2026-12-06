@@ -6,7 +6,6 @@ Closes: BSD_WeilHasse_Weierstrass_OPEN (Gate 1)
 0 sorry, classical trio
 -/
 import hasseprimset.BSD_TauBound_small_proved
-import HassePrimeSet
 
 namespace Towers.BSD
 
