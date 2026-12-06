@@ -1,4 +1,5 @@
 import hasseprimset.BSD_ANBound_Generator_Closed
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 
 /-
 ================================================================
@@ -36,17 +37,17 @@ open Real Finset Nat
 
 /-! ## §1. Absolute value product identity for ℝ -/
 
-/-- **PROVED**: |∏ i in s, f i| = ∏ i in s, |f i|  for ℝ-valued functions.
+/-- **PROVED**: |∏ i ∈ s, f i| = ∏ i ∈ s, |f i|  for ℝ-valued functions.
 
     Proof: `Finset.induction_on`. Base: |∏∅| = |1| = 1 = ∏∅. Step: abs_mul + IH.
     This is the algebraic engine for BSD_aNBound: it commutes |·| through the
     Finsupp.prod decomposition of a_n(p^{e_1}·…·p^{e_k}). -/
 theorem BSD_abs_prod_real {α : Type*} (s : Finset α) (f : α → ℝ) :
-    |∏ i in s, f i| = ∏ i in s, |f i| := by
+    |∏ i ∈ s, f i| = ∏ i ∈ s, |f i| := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, abs_mul, ih]
+  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, abs_mul, ih]
 
 /-! ## §2. Named OPEN bridges -/
 
@@ -70,7 +71,7 @@ def BSD_aNBound_Finsupp_bridge_OPEN (n : ℕ) : Prop :=
     States: n.factorization.prod |a_{p^{e_p}}| ≤ n.factorization.prod (e_p+1)(√p)^{e_p}.
 
     Proof sketch: apply BSD_PrimePowBound_PROVED pointwise (each factor proved), then
-    combine via Finset.prod_le_prod (requires ≤ pointwise + nonnegativity of all terms).
+    combine via Finset.prod_le_prod₀ (requires ≤ pointwise + nonnegativity of all terms).
 
     API gap: Finsupp.prod_le_prod needs hypothesis `∀ a ∈ support, 1 ≤ g a` for the
     monotonicity step; our factors CAN be < 1 (when a_p < 0), so the standard
@@ -258,56 +259,56 @@ Pattern: @BSD_ap_count p ⟨by norm_num⟩ for explicit instance passing.
 -/
 
 -- p = 2 (good prime; 4 pairs, 2 satisfy equation)
-theorem BSD_ap_count_eq_2 : @BSD_ap_count 2 ⟨by norm_num⟩ = 2 := by native_decide
+theorem BSD_ap_count_eq_2 : @BSD_ap_count 2 ⟨by norm_num⟩ = 2 := by decide
 
 theorem BSD_a2_zero : @a_p 2 ⟨by norm_num⟩ = 0 := by
   haveI : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_2]
 
 -- p = 3 (good prime; 9 pairs, 4 satisfy equation)
-theorem BSD_ap_count_eq_3 : @BSD_ap_count 3 ⟨by norm_num⟩ = 4 := by native_decide
+theorem BSD_ap_count_eq_3 : @BSD_ap_count 3 ⟨by norm_num⟩ = 4 := by decide
 
 theorem BSD_a3_neg_one : @a_p 3 ⟨by norm_num⟩ = -1 := by
   haveI : Fact (3 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_3]
 
 -- p = 5 (good prime; 25 pairs, 6 satisfy equation)
-theorem BSD_ap_count_eq_5 : @BSD_ap_count 5 ⟨by norm_num⟩ = 6 := by native_decide
+theorem BSD_ap_count_eq_5 : @BSD_ap_count 5 ⟨by norm_num⟩ = 6 := by decide
 
 theorem BSD_a5_neg_one : @a_p 5 ⟨by norm_num⟩ = -1 := by
   haveI : Fact (5 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_5]
 
 -- p = 7 (good prime; 49 pairs, 9 satisfy equation; one double-root fiber at x=0)
-theorem BSD_ap_count_eq_7 : @BSD_ap_count 7 ⟨by norm_num⟩ = 9 := by native_decide
+theorem BSD_ap_count_eq_7 : @BSD_ap_count 7 ⟨by norm_num⟩ = 9 := by decide
 
 theorem BSD_a7_neg_two : @a_p 7 ⟨by norm_num⟩ = -2 := by
   haveI : Fact (7 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_7]
 
 -- p = 11 (BAD prime; 11 | Δ = -11·13²; non-split mult. red.; node (1,5) in count)
-theorem BSD_ap_count_eq_11 : @BSD_ap_count 11 ⟨by norm_num⟩ = 12 := by native_decide
+theorem BSD_ap_count_eq_11 : @BSD_ap_count 11 ⟨by norm_num⟩ = 12 := by decide
 
 theorem BSD_a11_neg_one : @a_p 11 ⟨by norm_num⟩ = -1 := by
   haveI : Fact (11 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_11]
 
 -- p = 13 (BAD prime; 13² | Δ; non-split mult. red.; node in count)
-theorem BSD_ap_count_eq_13 : @BSD_ap_count 13 ⟨by norm_num⟩ = 14 := by native_decide
+theorem BSD_ap_count_eq_13 : @BSD_ap_count 13 ⟨by norm_num⟩ = 14 := by decide
 
 theorem BSD_a13_neg_one : @a_p 13 ⟨by norm_num⟩ = -1 := by
   haveI : Fact (13 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_13]
 
 -- p = 17 (good prime; 289 pairs, 21 satisfy equation)
-theorem BSD_ap_count_eq_17 : @BSD_ap_count 17 ⟨by norm_num⟩ = 21 := by native_decide
+theorem BSD_ap_count_eq_17 : @BSD_ap_count 17 ⟨by norm_num⟩ = 21 := by decide
 
 theorem BSD_a17_neg_four : @a_p 17 ⟨by norm_num⟩ = -4 := by
   haveI : Fact (17 : ℕ).Prime := ⟨by norm_num⟩
   rw [BSD_ap_from_count]; norm_num [BSD_ap_count_eq_17]
 
 -- p = 19 (good prime; 361 pairs, 17 satisfy equation)
-theorem BSD_ap_count_eq_19 : @BSD_ap_count 19 ⟨by norm_num⟩ = 17 := by native_decide
+theorem BSD_ap_count_eq_19 : @BSD_ap_count 19 ⟨by norm_num⟩ = 17 := by decide
 
 theorem BSD_a19_two : @a_p 19 ⟨by norm_num⟩ = 2 := by
   haveI : Fact (19 : ℕ).Prime := ⟨by norm_num⟩
