@@ -13,10 +13,6 @@ require mathlib from git
 lean_lib lean where
   srcDir := "lean"
 
--- Root aggregates — HassePrimeSet.lean capstone 127 files
-lean_lib HassePrimeSet where
-  srcDir := "."
-
 -- Bost bound S₄ = {2,3,19,191} C=11.422 >2√13
 lean_lib BostBound143 where
   srcDir := "."
