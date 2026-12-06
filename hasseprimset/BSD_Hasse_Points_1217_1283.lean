@@ -65,34 +65,34 @@ private instance i786_p1283 : Fact (1283 : ℕ).Prime := ⟨by norm_num⟩
 
 theorem BSD_E143_card_p1217 : (E143_Finset 1217).card = 1229 := by
   rw [card_affine_eq_sum_eulerChi 1217 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1223 : (E143_Finset 1223).card = 1223 := by
   rw [card_affine_eq_sum_eulerChi 1223 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1229 : (E143_Finset 1229).card = 1269 := by
   rw [card_affine_eq_sum_eulerChi 1229 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1231 : (E143_Finset 1231).card = 1213 := by
   rw [card_affine_eq_sum_eulerChi 1231 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1237 : (E143_Finset 1237).card = 1287 := by
   rw [card_affine_eq_sum_eulerChi 1237 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1249 : (E143_Finset 1249).card = 1247 := by
   rw [card_affine_eq_sum_eulerChi 1249 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1259 : (E143_Finset 1259).card = 1298 := by
   rw [card_affine_eq_sum_eulerChi 1259 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1277 : (E143_Finset 1277).card = 1268 := by
   rw [card_affine_eq_sum_eulerChi 1277 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1279 : (E143_Finset 1279).card = 1244 := by
   rw [card_affine_eq_sum_eulerChi 1279 (by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p1283 : (E143_Finset 1283).card = 1233 := by
   rw [card_affine_eq_sum_eulerChi 1283 (by decide)]
-  native_decide
+  decide
 
 /-! ## §3. Exact a_p values -/
 
@@ -124,70 +124,70 @@ theorem BSD_DegreeNonneg_p1217 : BSD_FrobeniusDegreeNonneg_OPEN 1217 := fun r =>
   have hap : (a_p 1217 : ℝ) = -12 := by exact_mod_cast BSD_ap_p1217
   have key : r ^ 2 - (a_p 1217 : ℝ) * r + ((1217 : ℕ) : ℝ) =
       (r + 12/2) ^ 2 + 4724/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r + (12 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1223: a_p=+0, 4p-a_p²=4892
 theorem BSD_DegreeNonneg_p1223 : BSD_FrobeniusDegreeNonneg_OPEN 1223 := fun r => by
   have hap : (a_p 1223 : ℝ) = 0 := by exact_mod_cast BSD_ap_p1223
   have key : r ^ 2 - (a_p 1223 : ℝ) * r + ((1223 : ℕ) : ℝ) =
       (r - 0/2) ^ 2 + 4892/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (0 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1229: a_p=-40, 4p-a_p²=3316
 theorem BSD_DegreeNonneg_p1229 : BSD_FrobeniusDegreeNonneg_OPEN 1229 := fun r => by
   have hap : (a_p 1229 : ℝ) = -40 := by exact_mod_cast BSD_ap_p1229
   have key : r ^ 2 - (a_p 1229 : ℝ) * r + ((1229 : ℕ) : ℝ) =
       (r + 40/2) ^ 2 + 3316/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r + (40 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1231: a_p=+18, 4p-a_p²=4600
 theorem BSD_DegreeNonneg_p1231 : BSD_FrobeniusDegreeNonneg_OPEN 1231 := fun r => by
   have hap : (a_p 1231 : ℝ) = 18 := by exact_mod_cast BSD_ap_p1231
   have key : r ^ 2 - (a_p 1231 : ℝ) * r + ((1231 : ℕ) : ℝ) =
       (r - 18/2) ^ 2 + 4600/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (18 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1237: a_p=-50, 4p-a_p²=2448
 theorem BSD_DegreeNonneg_p1237 : BSD_FrobeniusDegreeNonneg_OPEN 1237 := fun r => by
   have hap : (a_p 1237 : ℝ) = -50 := by exact_mod_cast BSD_ap_p1237
   have key : r ^ 2 - (a_p 1237 : ℝ) * r + ((1237 : ℕ) : ℝ) =
       (r + 50/2) ^ 2 + 2448/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r + (50 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1249: a_p=+2, 4p-a_p²=4992
 theorem BSD_DegreeNonneg_p1249 : BSD_FrobeniusDegreeNonneg_OPEN 1249 := fun r => by
   have hap : (a_p 1249 : ℝ) = 2 := by exact_mod_cast BSD_ap_p1249
   have key : r ^ 2 - (a_p 1249 : ℝ) * r + ((1249 : ℕ) : ℝ) =
       (r - 2/2) ^ 2 + 4992/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (2 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1259: a_p=-39, 4p-a_p²=3515
 theorem BSD_DegreeNonneg_p1259 : BSD_FrobeniusDegreeNonneg_OPEN 1259 := fun r => by
   have hap : (a_p 1259 : ℝ) = -39 := by exact_mod_cast BSD_ap_p1259
   have key : r ^ 2 - (a_p 1259 : ℝ) * r + ((1259 : ℕ) : ℝ) =
       (r + 39/2) ^ 2 + 3515/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r + (39 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1277: a_p=+9, 4p-a_p²=5027
 theorem BSD_DegreeNonneg_p1277 : BSD_FrobeniusDegreeNonneg_OPEN 1277 := fun r => by
   have hap : (a_p 1277 : ℝ) = 9 := by exact_mod_cast BSD_ap_p1277
   have key : r ^ 2 - (a_p 1277 : ℝ) * r + ((1277 : ℕ) : ℝ) =
       (r - 9/2) ^ 2 + 5027/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (9 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1279: a_p=+35, 4p-a_p²=3891
 theorem BSD_DegreeNonneg_p1279 : BSD_FrobeniusDegreeNonneg_OPEN 1279 := fun r => by
   have hap : (a_p 1279 : ℝ) = 35 := by exact_mod_cast BSD_ap_p1279
   have key : r ^ 2 - (a_p 1279 : ℝ) * r + ((1279 : ℕ) : ℝ) =
       (r - 35/2) ^ 2 + 3891/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (35 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 -- p=1283: a_p=+50, 4p-a_p²=2632
 theorem BSD_DegreeNonneg_p1283 : BSD_FrobeniusDegreeNonneg_OPEN 1283 := fun r => by
   have hap : (a_p 1283 : ℝ) = 50 := by exact_mod_cast BSD_ap_p1283
   have key : r ^ 2 - (a_p 1283 : ℝ) * r + ((1283 : ℕ) : ℝ) =
       (r - 50/2) ^ 2 + 2632/4 := by rw [hap]; push_cast; ring
-  linarith [sq_nonneg (r - (50 : ℝ)/2)]
+  rw [key]; exact add_nonneg (sq_nonneg _) (by norm_num)
 
 /-! ## §5. BSD_Hasse_OPEN -/
 
