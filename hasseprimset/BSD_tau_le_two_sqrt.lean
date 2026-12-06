@@ -92,7 +92,7 @@ theorem tau_le_two_sqrt (n : ℕ) (hn : 0 < n) :
       · exact (Finset.mem_filter.mp h).1
       · exact (Finset.mem_filter.mp h).1
     · intro h
-      rcases le_or_lt d sq with hle | hlt
+      rcases le_or_gt d sq with hle | hlt
       · exact Or.inl (Finset.mem_filter.mpr ⟨h, hle⟩)
       · exact Or.inr (Finset.mem_filter.mpr ⟨h, hlt⟩)
   have hpart : n.divisors.card = lo.card + hi.card := by
