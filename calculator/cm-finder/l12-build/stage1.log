@@ -1,0 +1,4 @@
+PARI stack size set to 1073741824 bytes, maximum size set to 1073741824
+a_p banked for 216816 primes <= 3000000; a_11 = -1, a_13 = -1
+banked A(n) for n <= 3000000 to coeffs.json
+samples: A(1..8) = [1, -2, -2, 8, -4, 4, -3, -16]  A(11) = 1  A(13) = 1  A(121) = 1  A(169) = 1

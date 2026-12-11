@@ -1,0 +1,6 @@
+kernel check n=1: main grid-vs-quad 5.16e-28, dual 5.16e-28
+kernel check n=7: main grid-vs-quad 5.16e-28, dual 5.16e-28
+kernel check n=100: main grid-vs-quad 5.16e-28, dual 5.16e-28
+kernel check n=5000: main grid-vs-quad 5.16e-28, dual 5.16e-28
+precheck L(2) ~ (0.697902232380470189 - 4.45648245074078483e-49j)  PARI 0.6979022323804701893
+tail bounds at 4000: main 2.71e-15  dual 1.17e-7
