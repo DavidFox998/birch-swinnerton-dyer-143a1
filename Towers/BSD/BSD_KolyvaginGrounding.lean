@@ -1610,3 +1610,249 @@ theorem BSD_pi_mul (σ τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
         AlgHom.comp_assoc _ _ _
     _ = BSD_jEmbed.comp (BSD_pi σ * BSD_pi τ).toAlgHom := rfl
 
+/-! ### §12b. The finite kernel coordinate, fragment:
+    H¹ of the quotient group and the inflation map
+
+The classical inflation–restriction sequence for
+K/ℚ identifies ker (res) with H¹(⟨conj⟩, E(K)) =
+ker(1 + conj) ⧸ range(conj − 1) (Tate cohomology of
+the cyclic group of order 2). That group and the
+inflation map into `BSD_H1_model_Q` are built here.
+What is NOT built — carried as the named hypotheses
+of `BSD_K14_grounded` in §13, exactly as `h_lb` is
+carried in `BSD_K13_grounded` — is the coordinate
+package (ι, g, hinj) with `[Finite ι]`: finiteness of
+H¹(⟨conj⟩, E(K)) rests on finite generation of E(K)
+(programme wall B2, absent at this pin), and the
+identification ker res = range (inflation) rests on
+the fixed-field theorem for the embedded K, also
+absent at this pin in usable form. -/
+
+/-- (1 + conj) as an endomorphism of E(K): the norm
+    endomorphism of the quotient group ⟨conj⟩. -/
+noncomputable def BSD_oneAddConj :
+    BSD_E143Points BSD_K43 →+ BSD_E143Points BSD_K43 :=
+  AddMonoidHom.id (BSD_E143Points BSD_K43) + BSD_conjAction
+
+/-- (conj − 1) as an endomorphism of E(K). -/
+noncomputable def BSD_conjSub :
+    BSD_E143Points BSD_K43 →+ BSD_E143Points BSD_K43 :=
+  BSD_conjAction - AddMonoidHom.id (BSD_E143Points BSD_K43)
+
+/-- (1 + conj) applies as P + conj P. -/
+theorem BSD_oneAddConj_apply (P : BSD_E143Points BSD_K43) :
+    BSD_oneAddConj P = P + BSD_conjAction P := by
+  simp [BSD_oneAddConj]
+
+/-- (conj − 1) applies as conj P − P. -/
+theorem BSD_conjSub_apply (P : BSD_E143Points BSD_K43) :
+    BSD_conjSub P = BSD_conjAction P - P := by
+  simp [BSD_conjSub]
+
+/-- (conj − 1), landed in the kernel of (1 + conj):
+    (1 + conj)(conj P − P) = 0 by conj² = 1. -/
+noncomputable def BSD_conjDiff :
+    BSD_E143Points BSD_K43 →+ ↥(AddMonoidHom.ker BSD_oneAddConj) :=
+  BSD_conjSub.codRestrict _ (fun P => by
+    have hQ : BSD_conjAction (BSD_conjSub P) = P - BSD_conjAction P := by
+      rw [BSD_conjSub_apply, map_sub, BSD_conjAction_conjAction]
+    rw [AddMonoidHom.mem_ker, BSD_oneAddConj_apply, hQ, BSD_conjSub_apply]
+    abel)
+
+/-- The landed (conj − 1) applies as conj P − P. -/
+theorem BSD_conjDiff_apply (P : BSD_E143Points BSD_K43) :
+    (BSD_conjDiff P).1 = BSD_conjAction P - P :=
+  BSD_conjSub_apply P
+
+/-- **H¹(⟨conj⟩, E(K))** in the discrete model:
+    ker(1 + conj) ⧸ range(conj − 1) — the Tate
+    cohomology group of the quotient group Gal(K/ℚ)
+    with coefficients in E(K). A defined group. -/
+noncomputable def BSD_H1_conj : Type :=
+  ↥(AddMonoidHom.ker BSD_oneAddConj) ⧸ AddMonoidHom.range BSD_conjDiff
+
+/-- H¹(⟨conj⟩, E(K)) is an abelian group. -/
+noncomputable instance : AddCommGroup BSD_H1_conj :=
+  inferInstanceAs (AddCommGroup
+    (↥(AddMonoidHom.ker BSD_oneAddConj) ⧸ AddMonoidHom.range BSD_conjDiff))
+
+/-- The point map along the identity equivalence of K
+    is the identity on E(K). -/
+theorem BSD_pointMap_one (P : BSD_E143Points BSD_K43) :
+    WeierstrassCurve.Affine.Point.map
+      (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43).toAlgHom P = P := by
+  cases P <;> rfl
+
+open Classical in
+/-- **The action through the embedding**: the G_ℚ-action
+    on an embedded point is the embedding of the
+    projected action — `σ · j(P) = j (BSD_pi σ · P)`.
+    This is the quotient map's defining property read
+    on points. -/
+theorem BSD_actionQ_jPointMap (σ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)
+    (P : BSD_E143Points BSD_K43) :
+    BSD_galoisAction_Q σ (BSD_jPointMap P) =
+      BSD_jPointMap (WeierstrassCurve.Affine.Point.map
+        (BSD_pi σ).toAlgHom P) := by
+  show WeierstrassCurve.Affine.Point.map σ.toAlgHom
+      (WeierstrassCurve.Affine.Point.map BSD_jEmbed P) =
+    WeierstrassCurve.Affine.Point.map BSD_jEmbed
+      (WeierstrassCurve.Affine.Point.map (BSD_pi σ).toAlgHom P)
+  rw [WeierstrassCurve.Affine.Point.map_map, ← BSD_pi_spec,
+    WeierstrassCurve.Affine.Point.map_map]
+
+open Classical in
+/-- **The inflation cocycle map**: an anti-invariant
+    point `a` (with (1 + conj) a = 0) gives the
+    G_ℚ-cocycle `τ ↦ j(a)` when `BSD_pi τ = conj`, and
+    `τ ↦ 0` otherwise. That it is a cocycle is the
+    four-case computation against the quotient map's
+    multiplicativity, using (1 + conj) a = 0 in the
+    conj·conj case. -/
+noncomputable def BSD_inflationCocycle :
+    ↥(AddMonoidHom.ker BSD_oneAddConj) →+ BSD_cocycleSubgroup_Q where
+  toFun a := ⟨fun τ => if BSD_pi τ = BSD_conj then BSD_jPointMap a.1 else 0, by
+    have ha : BSD_oneAddConj a.1 = 0 := AddMonoidHom.mem_ker.mp a.2
+    intro σ τ
+    show (if BSD_pi (σ * τ) = BSD_conj then BSD_jPointMap a.1 else 0) =
+      (if BSD_pi σ = BSD_conj then BSD_jPointMap a.1 else 0) +
+        BSD_galoisAction_Q σ
+          (if BSD_pi τ = BSD_conj then BSD_jPointMap a.1 else 0)
+    rcases BSD_pi_mem σ with hσ | hσ <;> rcases BSD_pi_mem τ with hτ | hτ
+    · have hστ : BSD_pi (σ * τ) = 1 := by
+        rw [BSD_pi_mul, hσ, hτ, mul_one]
+      rw [if_neg (by rw [hστ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        if_neg (by rw [hσ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        if_neg (by rw [hτ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        map_zero, add_zero]
+    · have hστ : BSD_pi (σ * τ) = BSD_conj := by
+        rw [BSD_pi_mul, hσ, hτ, one_mul]
+      rw [if_pos hστ,
+        if_neg (by rw [hσ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        if_pos hτ, BSD_actionQ_jPointMap, hσ, BSD_pointMap_one, zero_add]
+    · have hστ : BSD_pi (σ * τ) = BSD_conj := by
+        rw [BSD_pi_mul, hσ, hτ, mul_one]
+      rw [if_pos hστ, if_pos hσ,
+        if_neg (by rw [hτ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        map_zero, add_zero]
+    · have hστ : BSD_pi (σ * τ) = 1 := by
+        rw [BSD_pi_mul, hσ, hτ, BSD_conj_mul_self]
+      rw [if_neg (by rw [hστ]; exact fun hh => BSD_conj_ne_one hh.symm),
+        if_pos hσ, if_pos hτ, BSD_actionQ_jPointMap, hσ]
+      show (0 : BSD_E143Points BSD_KbarQ) = BSD_jPointMap a.1 +
+        BSD_jPointMap (BSD_conjAction a.1)
+      rw [← map_add, ← BSD_oneAddConj_apply, ha, map_zero]⟩
+  map_zero' := by
+    classical
+    ext τ
+    show (if BSD_pi τ = BSD_conj
+      then BSD_jPointMap (0 : ↥(AddMonoidHom.ker BSD_oneAddConj)).1
+      else 0) = 0
+    by_cases h : BSD_pi τ = BSD_conj
+    · rw [if_pos h]
+      simp
+    · rw [if_neg h]
+  map_add' := by
+    classical
+    intro a b
+    ext τ
+    show (if BSD_pi τ = BSD_conj then BSD_jPointMap (a + b).1 else 0) =
+      (if BSD_pi τ = BSD_conj then BSD_jPointMap a.1 else 0) +
+        (if BSD_pi τ = BSD_conj then BSD_jPointMap b.1 else 0)
+    by_cases h : BSD_pi τ = BSD_conj
+    · rw [if_pos h, if_pos h, if_pos h]
+      simp only [AddSubgroup.coe_add, map_add]
+    · rw [if_neg h, if_neg h, if_neg h]
+      exact (add_zero (0 : BSD_E143Points BSD_KbarQ)).symm
+
+open Classical in
+/-- The inflation cocycle map applies as stated. -/
+theorem BSD_inflationCocycle_apply
+    (a : ↥(AddMonoidHom.ker BSD_oneAddConj))
+    (τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    (BSD_inflationCocycle a).1 τ =
+      if BSD_pi τ = BSD_conj then BSD_jPointMap a.1 else 0 :=
+  rfl
+
+/-- **The inflation of a (conj − 1)-boundary is a
+    coboundary**: inflation sends `conjDiff b` to the
+    coboundary of the embedded point `j(b)` — the
+    computation is the quotient map's two values read
+    against the action-through-embedding lemma. Hence
+    the inflation cocycle map descends to H¹. -/
+theorem BSD_inflationCocycle_conjDiff (b : BSD_E143Points BSD_K43) :
+    BSD_inflationCocycle (BSD_conjDiff b) =
+      BSD_coboundary_Q (BSD_jPointMap b) := by
+  classical
+  ext τ
+  show (if BSD_pi τ = BSD_conj then BSD_jPointMap (BSD_conjDiff b).1
+      else 0) =
+    BSD_galoisAction_Q τ (BSD_jPointMap b) - BSD_jPointMap b
+  rcases BSD_pi_mem τ with hτ | hτ
+  · rw [if_neg (by rw [hτ]; exact fun hh => BSD_conj_ne_one hh.symm),
+      BSD_actionQ_jPointMap, hτ, BSD_pointMap_one, sub_self]
+  · rw [if_pos hτ, BSD_actionQ_jPointMap, hτ]
+    show BSD_jPointMap (BSD_conjDiff b).1 =
+      BSD_jPointMap (BSD_conjAction b) - BSD_jPointMap b
+    rw [BSD_conjDiff_apply, ← map_sub]
+
+open Classical in
+/-- The inflation cocycle map carries the range of
+    (conj − 1) into the range of the ℚ-side coboundary
+    hom — the range condition for the quotient map. -/
+theorem BSD_inflation_range_le :
+    AddMonoidHom.range BSD_conjDiff ≤
+      (AddMonoidHom.range BSD_coboundary_Q).comap BSD_inflationCocycle := by
+  intro x hx
+  rcases hx with ⟨b, rfl⟩
+  exact ⟨BSD_jPointMap b, (BSD_inflationCocycle_conjDiff b).symm⟩
+
+open Classical in
+/-- **The inflation map** H¹(⟨conj⟩, E(K)) →+
+    H¹_model(G_ℚ, E(ℚ̄)): induced by the inflation
+    cocycle map via `QuotientAddGroup.map` and the
+    range condition above. A defined hom. -/
+noncomputable def BSD_inflation : BSD_H1_conj →+ BSD_H1_model_Q :=
+  QuotientAddGroup.map (AddMonoidHom.range BSD_conjDiff)
+    (AddMonoidHom.range BSD_coboundary_Q) BSD_inflationCocycle
+    BSD_inflation_range_le
+
+/-! ### §13. Bridge K14: the grounded Sha descent
+
+The grounded companion of the landed opaque K14:
+Sha finiteness over ℚ, from the FULL grounded socket
+over K (`BSD_KolyvaginConclusion_K_grounded_full`),
+through the built restriction hom `BSD_res` (§11),
+reusing the descent file's anchor-free core
+`BSD_sha_descent_general` verbatim — exactly as
+bridge-K13 (§4, and its full form in §9) reused
+`BSD_rank_descent_general`. The coordinate package
+(ι, g, hinj) with `[Finite ι]` is carried as named
+inputs, for the reasons stated in §12b's headnote:
+its classical supplier is H¹(⟨conj⟩, E(K)) with the
+inflation map (§12b, built), and closing it needs
+finiteness of that H¹ (wall B2) and the
+inflation–restriction identification of ker res —
+both named, neither smuggled. -/
+
+/-- **Bridge K14 (grounded Sha descent).** If the full
+    grounded Kolyvagin conclusion holds over
+    K = ℚ(√−43) (§9), and a finite coordinate type `ι`
+    with a map `g` jointly injective with the built
+    restriction `BSD_res` is supplied, then
+    Ш(E/ℚ) — the kernel type `↥BSD_Sha_Q` of §10 — is
+    finite. The proof is the descent file's anchor-free
+    core `BSD_sha_descent_general`, applied verbatim;
+    the finiteness of `↥BSD_Sha_K` it consumes is the
+    socket's own Sha half, read off by
+    `BSD_sha_finite_grounded` (§9). -/
+theorem BSD_K14_grounded
+    (hK : BSD_KolyvaginConclusion_K_grounded_full)
+    (ι : Type) [Finite ι]
+    (g : ↥BSD_Sha_Q → ι)
+    (hinj : Function.Injective (fun x => (BSD_res x, g x))) :
+    Finite ↥BSD_Sha_Q := by
+  haveI : Finite ↥BSD_Sha_K := BSD_sha_finite_grounded hK
+  exact BSD_sha_descent_general BSD_res g hinj
+
+end Towers.BSD
