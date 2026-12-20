@@ -122,3 +122,6 @@ import Towers.BSD.MathlibGaps.LFunctionIsLinFunc_CLOSED
 import Towers.BSD.MathlibGaps.MellinAnalyticExt
 import Towers.BSD.MordellWeil
 import Towers.BSD.Traces_E1859_All_168
+import TrackB_LocalTateProofs
+import TrackB_PoitouTateProofs
+import TrackB_SelmerBoundProofs

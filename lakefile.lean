@@ -55,3 +55,14 @@ lean_lib BSD_Assessed_Batch2 where
 
 lean_lib BSD_Hasse_1061_Primes_Audit_143a1 where
   srcDir := "."
+
+-- Track B wiring (Machine Order v2.1, Task B route (a), STAGED IN
+-- SCRATCH ONLY): register the Track B files under their own bare
+-- module names so their flat cross-imports resolve in-package.
+lean_lib TrackB where
+  srcDir := "Towers/BSD"
+  roots := #[`TrackB_LocalTateDuality, `TrackB_LocalTateSublemmas,
+    `TrackB_PoitouTate, `TrackB_PoitouTateSublemmas,
+    `TrackB_SelmerBound, `TrackB_SelmerBoundSublemmas,
+    `TrackB_LocalTateProofs, `TrackB_PoitouTateProofs,
+    `TrackB_SelmerBoundProofs]
