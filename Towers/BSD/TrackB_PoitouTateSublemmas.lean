@@ -48,8 +48,8 @@ theorem TB_PT_finiteSource_143a1
     (Sel : Type) [AddCommGroup Sel]
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
-    Finite Sel := by
-  sorry
+    Finite Sel :=
+  hcor.elim fun e => Finite.of_equiv (ZMod 3) e.symm.toEquiv
 
 /-- **TB (ii-s3) — Assembly edge**: surjectivity onto the
     3-primary part (ii-s1), together with the finite-source
