@@ -281,3 +281,136 @@ noncomputable def BSD_decompGroup (𝔓 : Ideal BSD_IntClosureK) :
       _ = 𝔓 := Ideal.map_id 𝔓
 
 -- ============================================================
+-- §7. G2, brick 2 — the local terms: cohomology of a subgroup
+-- ============================================================
+
+open Classical in
+/-- **Brick 2, the fragment G2 needs** — the 1-cocycles of a
+    subgroup `D ≤ G_K`, against the same Galois action of §5
+    restricted to `D`: an explicit subgroup of the function
+    group `D → E(K̄)`, by the same formula as
+    `BSD_cocycleSubgroup`. This is the local term's numerator
+    at every place (with `D = BSD_decompGroup 𝔓`). The full
+    continuous-cochain theory is not built at this pin (see
+    the header): the fragment the localization kernel needs
+    is exactly this — subgroup cocycles, subgroup
+    coboundaries, their quotient, and §8's restriction maps,
+    each with its group structure. -/
+noncomputable def BSD_cocycleSubgroupOf
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    AddSubgroup (D → BSD_E143Points BSD_Kbar43) where
+  carrier := { f | ∀ σ τ : D, f (σ * τ) = f σ + BSD_galoisAction σ.1 (f τ) }
+  zero_mem' := by
+    intro σ τ
+    simp
+  add_mem' := by
+    intro f g hf hg σ τ
+    simp only [Set.mem_setOf_eq] at hf hg
+    simp only [Pi.add_apply, hf σ τ, hg σ τ, map_add]
+    abel
+  neg_mem' := by
+    intro f hf σ τ
+    simp only [Set.mem_setOf_eq] at hf
+    simp only [Pi.neg_apply, hf σ τ, map_neg]
+    abel
+
+open Classical in
+/-- The 1-coboundary hom for a subgroup `D ≤ G_K`: a point
+    `P` of `E(K̄)` maps to the `D`-cocycle `σ ↦ σP − P`.
+    Same computation as `BSD_coboundary`, from §5's action
+    laws. -/
+noncomputable def BSD_coboundaryOf
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    BSD_E143Points BSD_Kbar43 →+ BSD_cocycleSubgroupOf D where
+  toFun := fun P => ⟨fun σ => BSD_galoisAction σ.1 P - P, by
+    intro σ τ
+    simp only [Subgroup.coe_mul, map_sub, BSD_galoisAction_mul]
+    abel⟩
+  map_zero' := by
+    ext σ
+    simp
+  map_add' := by
+    intro P Q
+    ext σ
+    simp only [map_add, AddSubgroup.coe_add, Pi.add_apply]
+    abel
+
+open Classical in
+/-- **The local H¹ term** at a subgroup `D ≤ G_K`:
+    `Z¹(D, E(K̄)) ⧸ B¹(D, E(K̄))`, an explicitly constructed
+    group — with `D = BSD_decompGroup 𝔓` this is the local
+    term at the place 𝔓 that the localization map of §9
+    targets. -/
+noncomputable def BSD_H1_local
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) : Type :=
+  BSD_cocycleSubgroupOf D ⧸ AddMonoidHom.range (BSD_coboundaryOf D)
+
+open Classical in
+/-- The local H¹ term is an abelian group (quotient of the
+    abelian cocycle group by the coboundary subgroup). -/
+noncomputable instance (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    AddCommGroup (BSD_H1_local D) :=
+  inferInstanceAs (AddCommGroup (BSD_cocycleSubgroupOf D ⧸
+    AddMonoidHom.range (BSD_coboundaryOf D)))
+
+-- ============================================================
+-- §8. G2, brick 3 — restriction, hence the localization map
+-- ============================================================
+
+open Classical in
+/-- **Restriction of cocycles** to a subgroup `D ≤ G_K`:
+    a global cocycle restricts to a `D`-cocycle by
+    restricting its domain. A hom of the cocycle groups. -/
+noncomputable def BSD_restrictCocycle
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    BSD_cocycleSubgroup →+ BSD_cocycleSubgroupOf D where
+  toFun := fun f => ⟨fun σ => f.1 σ.1, by
+    intro σ τ
+    simp only [Subgroup.coe_mul]
+    exact f.2 σ.1 τ.1⟩
+  map_zero' := by
+    ext σ
+    rfl
+  map_add' := by
+    intro f g
+    ext σ
+    rfl
+
+/-- Restriction carries global coboundaries to local
+    coboundaries, on the nose: both are `σ ↦ σP − P`. -/
+theorem BSD_restrictCocycle_coboundary
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43))
+    (P : BSD_E143Points BSD_Kbar43) :
+    BSD_restrictCocycle D (BSD_coboundary P) = BSD_coboundaryOf D P := by
+  ext σ
+  rfl
+
+open Classical in
+/-- The range condition for restriction to descend to the
+    quotients of §5 and §7: the range of the global
+    coboundary hom maps into the range of the local one. -/
+theorem BSD_restrict_range_le
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    AddMonoidHom.range BSD_coboundary ≤
+      (AddMonoidHom.range (BSD_coboundaryOf D)).comap (BSD_restrictCocycle D) := by
+  intro x hx
+  rw [AddMonoidHom.mem_range] at hx
+  obtain ⟨P, hP⟩ := hx
+  rw [AddSubgroup.mem_comap, ← hP, BSD_restrictCocycle_coboundary]
+  exact AddMonoidHom.mem_range.mpr ⟨P, rfl⟩
+
+open Classical in
+/-- **Brick 3 (at one place) — the restriction map on H¹**:
+    the global H¹ term of §5 maps to the local H¹ term at
+    `D`, induced by `BSD_restrictCocycle` via
+    `QuotientAddGroup.map` and the range condition above.
+    With `D = BSD_decompGroup 𝔓` this is localization at
+    the place 𝔓. A defined hom — not a card. -/
+noncomputable def BSD_restriction
+    (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)) :
+    BSD_H1_model →+ BSD_H1_local D :=
+  QuotientAddGroup.map (AddMonoidHom.range BSD_coboundary)
+    (AddMonoidHom.range (BSD_coboundaryOf D))
+    (BSD_restrictCocycle D) (BSD_restrict_range_le D)
+
+-- ============================================================
