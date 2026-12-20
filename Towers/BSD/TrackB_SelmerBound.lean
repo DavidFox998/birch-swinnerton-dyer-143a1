@@ -41,8 +41,8 @@ theorem TB_SelmerBound_Sha3Finite_143a1
     (hseq : ShaSelmerExactSequence Sha Sel)
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
-    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} := by
-  sorry
+    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} :=
+  hPT Sha Sel hseq h3 hcor
 
 /-- **TB (iii-c) — Selmer bound, composed from the duality
     package**: the local pairing plus global duality, composed,
@@ -56,7 +56,7 @@ theorem TB_SelmerBound_FromDuality_143a1
     (hseq : ShaSelmerExactSequence Sha Sel)
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
-    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} := by
-  sorry
+    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} :=
+  (hPT hLoc) Sha Sel hseq h3 hcor
 
 end Towers.BSD
