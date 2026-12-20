@@ -6155,5 +6155,51 @@ LAYERS.forEach(L=>{
   board.appendChild(d);
 });
 </script>
+
+<style>
+/* The Rota let out of her window — 2026-12-19, on David Fox's direction.
+   The wheel herself is untouched: her frame is widened, her height is her
+   full height, and her panels lie flat in the page. No sliding. */
+.chartbox{width:min(1440px,calc(100vw - 16px));margin-left:50%;transform:translateX(-50%)}
+.chartbox iframe{width:100%;border:0;display:block}
+body{overflow-x:clip}
+</style>
+<script>
+(function(){
+  var frame = document.querySelector('.chartbox iframe');
+  if(!frame) return;
+  var FLAT = '.grid{grid-template-columns:1fr !important}' +
+    '.calc{position:static !important;max-height:none !important;overflow:visible !important}' +
+    '.runpanel{height:auto !important;overflow:visible !important}' +
+    '.runsteps{overflow:visible !important}';
+  function fit(){
+    try{
+      var doc = frame.contentDocument;
+      if(!doc || !doc.body) return;
+      if(!doc.getElementById('rota-flat')){
+        var st = doc.createElement('style');
+        st.id = 'rota-flat';
+        st.textContent = FLAT;
+        doc.head.appendChild(st);
+      }
+      var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+      if(h > 0) frame.style.height = h + 'px';
+    }catch(e){}
+  }
+  function wire(){
+    fit();
+    try{
+      var doc = frame.contentDocument;
+      if(window.ResizeObserver && doc && doc.body){
+        new ResizeObserver(function(){ fit(); }).observe(doc.body);
+      }
+    }catch(e){}
+    setTimeout(fit, 300); setTimeout(fit, 1200); setTimeout(fit, 3000);
+  }
+  if(frame.contentDocument && frame.contentDocument.readyState === 'complete'){ wire(); }
+  else { frame.addEventListener('load', wire); }
+  window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
