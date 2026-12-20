@@ -414,3 +414,97 @@ noncomputable def BSD_restriction
     (BSD_restrictCocycle D) (BSD_restrict_range_le D)
 
 -- ============================================================
+-- §9. G2, bricks 4–5 — the localization kernel; the full socket
+-- ============================================================
+
+/-- **A finite place of K**, at the statement layer: a
+    nonzero prime ideal 𝔓 of the ring of integers of K̄.
+    Every such 𝔓 lies over a unique finite prime of K
+    (its contraction to the ring of integers of K; a
+    nonzero prime of the integral closure contracts to a
+    nonzero prime below), and its decomposition group
+    (§6) is the local Galois group at that prime. The
+    zero ideal is excluded: it is the generic point, not
+    a place — its decomposition group is all of G_K, and
+    including it would collapse the kernel of §9 to zero.
+    The archimedean places are not indexed here; see the
+    header for why that costs nothing for K = ℚ(√−43). -/
+abbrev BSD_PlaceK : Type :=
+  {𝔓 : Ideal BSD_IntClosureK // 𝔓.IsPrime ∧ 𝔓 ≠ ⊥}
+
+/-- **Brick 3 — the localization map**: the global H¹ term
+    of §5 maps to the product of the local H¹ terms at
+    every finite place, componentwise by §8's restriction
+    at the place's decomposition group. A defined hom —
+    not a card. -/
+noncomputable def BSD_localizationMap :
+    BSD_H1_model →+ ∀ 𝔓 : BSD_PlaceK, BSD_H1_local (BSD_decompGroup 𝔓.1) where
+  toFun := fun x 𝔓 => BSD_restriction (BSD_decompGroup 𝔓.1) x
+  map_zero' := by
+    funext 𝔓
+    exact map_zero _
+  map_add' := by
+    intro x y
+    funext 𝔓
+    exact map_add _ _ _
+
+/-- **Brick 4 — Ш(E/K), the localization kernel, DEFINED**:
+    the kernel of the localization map, as a subgroup of
+    the global H¹ term of §5. It is a subgroup because it
+    is the kernel of a hom (`AddMonoidHom.ker`) — proved
+    by construction, in exactly the form the grounded
+    socket below and (later) bridge-K14 consume: the
+    subgroup itself, whose coercion `↥BSD_Sha_K` is the
+    Sha type, and whose finiteness the socket asserts.
+    Nothing in this definition is an anchor: every symbol
+    in it is a term built in §§5–9. -/
+noncomputable def BSD_Sha_K : AddSubgroup BSD_H1_model :=
+  AddMonoidHom.ker BSD_localizationMap
+
+/-- **Brick 5 (proved part) — the kernel's membership
+    characterization**, the property any consumer of
+    `BSD_Sha_K` uses: a global class lies in Ш(E/K) if
+    and only if its restriction to the decomposition
+    group at every finite place vanishes — i.e. the class
+    is everywhere locally trivial, which is what Sha is. -/
+theorem BSD_mem_sha_iff (x : BSD_H1_model) :
+    x ∈ BSD_Sha_K ↔ ∀ 𝔓 : BSD_PlaceK,
+      BSD_restriction (BSD_decompGroup 𝔓.1) x = 0 := by
+  constructor
+  · intro h 𝔓
+    have h0 : BSD_localizationMap x = 0 := AddMonoidHom.mem_ker.mp h
+    have h1 := congrFun h0 𝔓
+    exact h1
+  · intro h
+    have h' : x ∈ AddMonoidHom.ker BSD_localizationMap := by
+      rw [AddMonoidHom.mem_ker]
+      funext 𝔓
+      exact h 𝔓
+    exact h'
+
+/-- **The grounded K12 socket — FULL STATEMENT.** The
+    grounded form of `BSD_KolyvaginConclusion_K`, both
+    halves, over defined quantities: the rank of E(K) is
+    1 (G1, §2) and Ш(E/K) — the localization kernel of
+    §9, a defined subgroup of a defined group — is
+    finite. This SUPERSEDES the opaque socket of the
+    descent module (see the header); it is a statement,
+    not a proof: discharging it remains K9–K11's job,
+    exactly as the descent module's own docstring says.
+    The rank half alone is
+    `BSD_KolyvaginConclusion_K_grounded` (§2). -/
+def BSD_KolyvaginConclusion_K_grounded_full : Prop :=
+  BSD_groundedRank BSD_K43 = 1 ∧ Finite ↥BSD_Sha_K
+
+/-- **Brick 5 (proved part) — the socket's Sha half in the
+    form bridge-K14's core consumes**: from the full
+    grounded socket, the finiteness of the Sha type
+    `↥BSD_Sha_K`, citable as the `[Finite S_K]` input of
+    `BSD_sha_descent_general`. (What bridge-K14 needs
+    beyond the kernel is named in the header, not built
+    here.) -/
+theorem BSD_sha_finite_grounded
+    (hK : BSD_KolyvaginConclusion_K_grounded_full) :
+    Finite ↥BSD_Sha_K :=
+  hK.2
+
