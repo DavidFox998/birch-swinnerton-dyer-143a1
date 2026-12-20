@@ -508,3 +508,361 @@ theorem BSD_sha_finite_grounded
     Finite ↥BSD_Sha_K :=
   hK.2
 
+-- §10. Bridge-K14, brick (i) — the ℚ-side instance of §§5–9
+-- ============================================================
+
+/-- An algebraic closure of ℚ — the ℚ-side ambient closure,
+    paralleling `BSD_Kbar43` on the K-side. An `abbrev`, so
+    the field and algebra instances are inherited. -/
+noncomputable abbrev BSD_KbarQ : Type := AlgebraicClosure ℚ
+
+open Classical in
+/-- The Galois action on E(ℚ̄): a ℚ-automorphism σ of ℚ̄
+    acts on points through Mathlib's `Affine.Point.map`
+    along σ as a ℚ-algebra hom. (The type
+    `BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ` is, by definition,
+    `Field.absoluteGaloisGroup ℚ`.) -/
+noncomputable def BSD_galoisAction_Q
+    (σ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    BSD_E143Points BSD_KbarQ →+ BSD_E143Points BSD_KbarQ :=
+  WeierstrassCurve.Affine.Point.map σ.toAlgHom
+
+/-- The Galois action of the identity is the identity. -/
+theorem BSD_galoisAction_Q_one (P : BSD_E143Points BSD_KbarQ) :
+    BSD_galoisAction_Q 1 P = P := by
+  cases P <;> rfl
+
+open Classical in
+/-- The Galois action is a left action: acting by τ then
+    by σ is acting by σ * τ (`Affine.Point.map_map`, plus
+    the algebra-hom composition law for `AlgEquiv`). -/
+theorem BSD_galoisAction_Q_mul
+    (σ τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) (P : BSD_E143Points BSD_KbarQ) :
+    BSD_galoisAction_Q σ (BSD_galoisAction_Q τ P) = BSD_galoisAction_Q (σ * τ) P := by
+  have h : (σ * τ).toAlgHom = σ.toAlgHom.comp τ.toAlgHom := rfl
+  simp only [BSD_galoisAction_Q, ← WeierstrassCurve.Affine.Point.map_map, h]
+
+open Classical in
+/-- **The ℚ-side 1-cocycles** Z¹(G_ℚ, E(ℚ̄)) as an explicit
+    subgroup of the function group: functions satisfying
+    the inhomogeneous cocycle identity against the Galois
+    action above. The ℚ-side global term of the statement
+    layer, in the same discrete-cocycle model as §5 (the
+    continuity restriction is G3's brick, named in the
+    header, and is NOT imposed here either). -/
+noncomputable def BSD_cocycleSubgroup_Q :
+    AddSubgroup ((BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) → BSD_E143Points BSD_KbarQ) where
+  carrier := { f | ∀ σ τ, f (σ * τ) = f σ + BSD_galoisAction_Q σ (f τ) }
+  zero_mem' := by
+    intro σ τ
+    simp
+  add_mem' := by
+    intro f g hf hg σ τ
+    simp only [Set.mem_setOf_eq] at hf hg
+    simp only [Pi.add_apply, hf σ τ, hg σ τ, map_add]
+    abel
+  neg_mem' := by
+    intro f hf σ τ
+    simp only [Set.mem_setOf_eq] at hf
+    simp only [Pi.neg_apply, hf σ τ, map_neg]
+    abel
+
+open Classical in
+/-- **The ℚ-side 1-coboundary hom** B¹: a point P of E(ℚ̄)
+    maps to the cocycle σ ↦ σP − P. That its values are
+    cocycles is the standard computation from the action
+    laws above. -/
+noncomputable def BSD_coboundary_Q :
+    BSD_E143Points BSD_KbarQ →+ BSD_cocycleSubgroup_Q where
+  toFun := fun P => ⟨fun σ => BSD_galoisAction_Q σ P - P, by
+    intro σ τ
+    simp only [map_sub, BSD_galoisAction_Q_mul]
+    abel⟩
+  map_zero' := by
+    ext σ
+    simp
+  map_add' := by
+    intro P Q
+    ext σ
+    simp only [map_add, AddSubgroup.coe_add, Pi.add_apply]
+    abel
+
+open Classical in
+/-- **The ℚ-side global H¹ term of the statement layer**:
+    H¹_model(G_ℚ, E(ℚ̄)) := Z¹ ⧸ B¹, the quotient of the
+    explicit cocycle subgroup above by the range of the
+    coboundary hom. An explicitly constructed group — no
+    anchor. Ш(E/ℚ) is the localization kernel inside this
+    term (`BSD_Sha_Q`, below). -/
+noncomputable def BSD_H1_model_Q : Type :=
+  BSD_cocycleSubgroup_Q ⧸ AddMonoidHom.range BSD_coboundary_Q
+
+open Classical in
+/-- The ℚ-side H¹ model term is an abelian group (quotient
+    of the abelian cocycle group by the coboundary
+    subgroup). -/
+noncomputable instance : AddCommGroup BSD_H1_model_Q :=
+  inferInstanceAs (AddCommGroup (BSD_cocycleSubgroup_Q ⧸ AddMonoidHom.range BSD_coboundary_Q))
+
+/-- The ring of integers of ℚ̄: the integral closure of ℤ
+    in `BSD_KbarQ`, as a type. Its nonzero prime ideals are
+    the finite places of ℚ̄ over ℚ. -/
+abbrev BSD_IntClosureQ : Type := ↥(integralClosure ℤ BSD_KbarQ)
+
+/-- A ℚ-automorphism of ℚ̄ preserves integrality over ℤ: it
+    fixes ℤ pointwise (it is, in particular, a ring hom),
+    so it carries monic integral equations over ℤ to monic
+    integral equations over ℤ. Proved here from
+    `isIntegral_algHom_iff`, applied to σ as a ℤ-algebra
+    hom — not assumed. (The ℚ-side form of
+    `BSD_isIntegral_algEquiv`.) -/
+theorem BSD_isIntegral_algEquiv_Q (σ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)
+    {x : BSD_KbarQ} (hx : IsIntegral ℤ x) : IsIntegral ℤ (σ x) :=
+  (isIntegral_algHom_iff σ.toRingEquiv.toRingHom.toIntAlgHom σ.injective).mpr hx
+
+/-- The action of G_ℚ on the ring of integers of ℚ̄: σ
+    restricts to a ring equivalence of `BSD_IntClosureQ`,
+    by `BSD_isIntegral_algEquiv_Q`. -/
+noncomputable def BSD_intClosureEquiv_Q (σ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    BSD_IntClosureQ ≃+* BSD_IntClosureQ where
+  toFun := fun x => ⟨σ x.1, BSD_isIntegral_algEquiv_Q σ x.2⟩
+  invFun := fun x => ⟨σ.symm x.1, BSD_isIntegral_algEquiv_Q σ.symm x.2⟩
+  left_inv := fun x => Subtype.ext (AlgEquiv.symm_apply_apply σ x.1)
+  right_inv := fun x => Subtype.ext (AlgEquiv.apply_symm_apply σ x.1)
+  map_mul' := fun x y => Subtype.ext (map_mul σ x.1 y.1)
+  map_add' := fun x y => Subtype.ext (map_add σ x.1 y.1)
+
+/-- The ring equivalence above at the identity is the
+    identity ring hom. -/
+theorem BSD_intClosureEquiv_Q_toRingHom_one :
+    (BSD_intClosureEquiv_Q 1).toRingHom = RingHom.id BSD_IntClosureQ := by
+  ext x
+  rfl
+
+/-- The ring equivalence above respects the group law:
+    the equivalence at `σ * τ` is the composite of the
+    equivalences at `τ` and at `σ`, as ring homs. -/
+theorem BSD_intClosureEquiv_Q_toRingHom_mul
+    (σ τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    (BSD_intClosureEquiv_Q (σ * τ)).toRingHom =
+      (BSD_intClosureEquiv_Q σ).toRingHom.comp (BSD_intClosureEquiv_Q τ).toRingHom := by
+  ext x
+  exact AlgEquiv.mul_apply σ τ x.1
+
+/-- **The ℚ-side decomposition group** at a prime 𝔮 of
+    the ring of integers of ℚ̄: the stabilizer of 𝔮 under
+    the G_ℚ-action above. Built from definitions, exactly
+    as in §6 — Mathlib v4.12.0 has no decomposition groups
+    on either side. The subgroup laws are proved from the
+    `Ideal.map` composition laws and the equiv laws. -/
+noncomputable def BSD_decompGroup_Q (𝔮 : Ideal BSD_IntClosureQ) :
+    Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) where
+  carrier := {σ | Ideal.map (BSD_intClosureEquiv_Q σ).toRingHom 𝔮 = 𝔮}
+  one_mem' := by
+    show Ideal.map (BSD_intClosureEquiv_Q 1).toRingHom 𝔮 = 𝔮
+    rw [BSD_intClosureEquiv_Q_toRingHom_one, Ideal.map_id]
+  mul_mem' := by
+    intro σ τ hσ hτ
+    show Ideal.map (BSD_intClosureEquiv_Q (σ * τ)).toRingHom 𝔮 = 𝔮
+    rw [BSD_intClosureEquiv_Q_toRingHom_mul, ← Ideal.map_map, hτ, hσ]
+  inv_mem' := by
+    intro σ hσ
+    show Ideal.map (BSD_intClosureEquiv_Q σ⁻¹).toRingHom 𝔮 = 𝔮
+    calc Ideal.map (BSD_intClosureEquiv_Q σ⁻¹).toRingHom 𝔮
+        = Ideal.map (BSD_intClosureEquiv_Q σ⁻¹).toRingHom
+            (Ideal.map (BSD_intClosureEquiv_Q σ).toRingHom 𝔮) := by rw [hσ]
+      _ = Ideal.map ((BSD_intClosureEquiv_Q σ⁻¹).toRingHom.comp
+            (BSD_intClosureEquiv_Q σ).toRingHom) 𝔮 := by rw [Ideal.map_map]
+      _ = Ideal.map (BSD_intClosureEquiv_Q (σ⁻¹ * σ)).toRingHom 𝔮 := by
+            rw [BSD_intClosureEquiv_Q_toRingHom_mul]
+      _ = Ideal.map (RingHom.id BSD_IntClosureQ) 𝔮 := by
+            rw [inv_mul_cancel, BSD_intClosureEquiv_Q_toRingHom_one]
+      _ = 𝔮 := Ideal.map_id 𝔮
+
+open Classical in
+/-- **The ℚ-side local cocycles**: the 1-cocycles of a
+    subgroup `D ≤ G_ℚ`, against the same Galois action
+    restricted to `D`: an explicit subgroup of the function
+    group `D → E(ℚ̄)`, by the same formula as
+    `BSD_cocycleSubgroup_Q`. This is the ℚ-side local
+    term's numerator at every place (with
+    `D = BSD_decompGroup_Q 𝔮`). -/
+noncomputable def BSD_cocycleSubgroupOf_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    AddSubgroup (D → BSD_E143Points BSD_KbarQ) where
+  carrier := { f | ∀ σ τ : D, f (σ * τ) = f σ + BSD_galoisAction_Q σ.1 (f τ) }
+  zero_mem' := by
+    intro σ τ
+    simp
+  add_mem' := by
+    intro f g hf hg σ τ
+    simp only [Set.mem_setOf_eq] at hf hg
+    simp only [Pi.add_apply, hf σ τ, hg σ τ, map_add]
+    abel
+  neg_mem' := by
+    intro f hf σ τ
+    simp only [Set.mem_setOf_eq] at hf
+    simp only [Pi.neg_apply, hf σ τ, map_neg]
+    abel
+
+open Classical in
+/-- The 1-coboundary hom for a subgroup `D ≤ G_ℚ`: a point
+    `P` of `E(ℚ̄)` maps to the `D`-cocycle `σ ↦ σP − P`.
+    Same computation as `BSD_coboundary_Q`, from the
+    action laws. -/
+noncomputable def BSD_coboundaryOf_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    BSD_E143Points BSD_KbarQ →+ BSD_cocycleSubgroupOf_Q D where
+  toFun := fun P => ⟨fun σ => BSD_galoisAction_Q σ.1 P - P, by
+    intro σ τ
+    simp only [Subgroup.coe_mul, map_sub, BSD_galoisAction_Q_mul]
+    abel⟩
+  map_zero' := by
+    ext σ
+    simp
+  map_add' := by
+    intro P Q
+    ext σ
+    simp only [map_add, AddSubgroup.coe_add, Pi.add_apply]
+    abel
+
+open Classical in
+/-- **The ℚ-side local H¹ term** at a subgroup `D ≤ G_ℚ`:
+    `Z¹(D, E(ℚ̄)) ⧸ B¹(D, E(ℚ̄))`, an explicitly constructed
+    group — with `D = BSD_decompGroup_Q 𝔮` this is the
+    local term at the place 𝔮 that the ℚ-side localization
+    map targets. -/
+noncomputable def BSD_H1_local_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) : Type :=
+  BSD_cocycleSubgroupOf_Q D ⧸ AddMonoidHom.range (BSD_coboundaryOf_Q D)
+
+open Classical in
+/-- The ℚ-side local H¹ term is an abelian group (quotient
+    of the abelian cocycle group by the coboundary
+    subgroup). -/
+noncomputable instance (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    AddCommGroup (BSD_H1_local_Q D) :=
+  inferInstanceAs (AddCommGroup (BSD_cocycleSubgroupOf_Q D ⧸
+    AddMonoidHom.range (BSD_coboundaryOf_Q D)))
+
+open Classical in
+/-- **Restriction of ℚ-side cocycles** to a subgroup
+    `D ≤ G_ℚ`: a global cocycle restricts to a `D`-cocycle
+    by restricting its domain. A hom of the cocycle
+    groups. -/
+noncomputable def BSD_restrictCocycle_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    BSD_cocycleSubgroup_Q →+ BSD_cocycleSubgroupOf_Q D where
+  toFun := fun f => ⟨fun σ => f.1 σ.1, by
+    intro σ τ
+    simp only [Subgroup.coe_mul]
+    exact f.2 σ.1 τ.1⟩
+  map_zero' := by
+    ext σ
+    rfl
+  map_add' := by
+    intro f g
+    ext σ
+    rfl
+
+/-- Restriction carries ℚ-side global coboundaries to
+    ℚ-side local coboundaries, on the nose: both are
+    `σ ↦ σP − P`. -/
+theorem BSD_restrictCocycle_Q_coboundary
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ))
+    (P : BSD_E143Points BSD_KbarQ) :
+    BSD_restrictCocycle_Q D (BSD_coboundary_Q P) = BSD_coboundaryOf_Q D P := by
+  ext σ
+  rfl
+
+open Classical in
+/-- The range condition for ℚ-side restriction to descend
+    to the quotients: the range of the global coboundary
+    hom maps into the range of the local one. -/
+theorem BSD_restrict_range_le_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    AddMonoidHom.range BSD_coboundary_Q ≤
+      (AddMonoidHom.range (BSD_coboundaryOf_Q D)).comap (BSD_restrictCocycle_Q D) := by
+  intro x hx
+  rw [AddMonoidHom.mem_range] at hx
+  obtain ⟨P, hP⟩ := hx
+  rw [AddSubgroup.mem_comap, ← hP, BSD_restrictCocycle_Q_coboundary]
+  exact AddMonoidHom.mem_range.mpr ⟨P, rfl⟩
+
+open Classical in
+/-- **The ℚ-side restriction map on H¹** (at one place):
+    the global H¹ term maps to the local H¹ term at `D`,
+    induced by `BSD_restrictCocycle_Q` via
+    `QuotientAddGroup.map` and the range condition above.
+    With `D = BSD_decompGroup_Q 𝔮` this is localization at
+    the place 𝔮. A defined hom — not a card. -/
+noncomputable def BSD_restriction_Q
+    (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)) :
+    BSD_H1_model_Q →+ BSD_H1_local_Q D :=
+  QuotientAddGroup.map (AddMonoidHom.range BSD_coboundary_Q)
+    (AddMonoidHom.range (BSD_coboundaryOf_Q D))
+    (BSD_restrictCocycle_Q D) (BSD_restrict_range_le_Q D)
+
+/-- **A finite place of ℚ**, at the statement layer: a
+    nonzero prime ideal 𝔮 of the ring of integers of ℚ̄.
+    The zero ideal is excluded for the same reason as in
+    §9: it is the generic point, its decomposition group
+    is all of G_ℚ, and including it would collapse the
+    kernel below to zero. The archimedean place of ℚ is
+    not indexed — named here as on the K-side: at the real
+    place the local Galois group is the order-2 group of
+    complex conjugation on ℚ̄; its local term is a further
+    brick, not built here and not smuggled into the
+    definition. -/
+abbrev BSD_PlaceQ : Type :=
+  {𝔮 : Ideal BSD_IntClosureQ // 𝔮.IsPrime ∧ 𝔮 ≠ ⊥}
+
+/-- **The ℚ-side localization map**: the global H¹ term
+    maps to the product of the local H¹ terms at every
+    finite place, componentwise by the restriction above
+    at the place's decomposition group. A defined hom —
+    not a card. -/
+noncomputable def BSD_localizationMap_Q :
+    BSD_H1_model_Q →+ ∀ 𝔮 : BSD_PlaceQ, BSD_H1_local_Q (BSD_decompGroup_Q 𝔮.1) where
+  toFun := fun x 𝔮 => BSD_restriction_Q (BSD_decompGroup_Q 𝔮.1) x
+  map_zero' := by
+    funext 𝔮
+    exact map_zero _
+  map_add' := by
+    intro x y
+    funext 𝔮
+    exact map_add _ _ _
+
+/-- **Brick (i) — Ш(E/ℚ), the ℚ-side localization kernel,
+    DEFINED**: the kernel of the ℚ-side localization map,
+    as a subgroup of the global H¹ term. A subgroup because
+    it is the kernel of a hom (`AddMonoidHom.ker`) — proved
+    by construction, in exactly the form bridge-K14
+    consumes: the subgroup itself, whose coercion
+    `↥BSD_Sha_Q` is the Sha type over ℚ. Nothing in this
+    definition is an anchor: every symbol in it is a term
+    built in this section. -/
+noncomputable def BSD_Sha_Q : AddSubgroup BSD_H1_model_Q :=
+  AddMonoidHom.ker BSD_localizationMap_Q
+
+/-- **The ℚ-side kernel's membership characterization**:
+    a global class lies in Ш(E/ℚ) if and only if its
+    restriction to the decomposition group at every finite
+    place vanishes — i.e. the class is everywhere locally
+    trivial, which is what Sha is. -/
+theorem BSD_mem_sha_iff_Q (x : BSD_H1_model_Q) :
+    x ∈ BSD_Sha_Q ↔ ∀ 𝔮 : BSD_PlaceQ,
+      BSD_restriction_Q (BSD_decompGroup_Q 𝔮.1) x = 0 := by
+  constructor
+  · intro h 𝔮
+    have h0 : BSD_localizationMap_Q x = 0 := AddMonoidHom.mem_ker.mp h
+    have h1 := congrFun h0 𝔮
+    exact h1
+  · intro h
+    have h' : x ∈ AddMonoidHom.ker BSD_localizationMap_Q := by
+      rw [AddMonoidHom.mem_ker]
+      funext 𝔮
+      exact h 𝔮
+    exact h'
+
+-- ============================================================
