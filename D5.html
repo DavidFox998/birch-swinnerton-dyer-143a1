@@ -124,6 +124,7 @@
   <li><b>The certificates.</b> The &Omega; traps are Lean files &mdash; <span class="mono">OmegaCert37A1.lean</span> and its siblings &mdash; compiled with exit 0 on the classical trio of axioms alone, no <span class="mono">sorry</span>. The descent certificates state their Selmer computations element by element.</li>
   <li><b>The closures.</b> Each &Pi; closure is a dated document with its F-interval printed: <span class="mono">PI37-CLOSURE-2026-11-30.md</span>, the L12 final report for 143a1, the B2 closure for 11a1.</li>
   <li><b>The build.</b> Cited as DOI <span class="mono">10.5281/zenodo.24694235</span>, version <span class="mono">bsd-rank-l12-2026-11-30</span>, commit <span class="mono">b4aa7c7d</span> (concept DOI 10.5281/zenodo.22048585).</li>
+  <li><b>The Stage 2A landing.</b> The canonical-height input to the Kolyvagin assembly was landed in-house on 2026-12-05: repo commit <span class="mono">bfdabd8e</span> (branch <span class="mono">formalize-e1-bounds</span>), full Towers build exit 0, axioms trio-only, census zero. Verified data (Beta routing test, 2026-12-05; provenance labels per the Hasse shelf fence): tree build at the pre-landing head exit 0, 18,488 jobs &mdash; HOUSE-CERTIFIED (in-house gate); 49/49 reliance declarations present exactly once, descent blob unchanged &mdash; HOUSE-CERTIFIED; the flagged axiom surface elsewhere in Towers is legacy <span class="mono">native_decide</span> Hasse tables &mdash; COMPUTED, footprint labelled, never cited as reliance. Deposit DOI: <span class="mono">staged &mdash; inserted on mint</span>.</li>
   <li><b>The cited cores.</b> Where a claim stands on the literature, the socket is named on its face: K12 (Kolyvagin, as socketed in the build), GROSS-1.3 (Gross 1991, Thm 1.3), Kato (2004) for 11a1. The cores are never merged, and a landing line must name the core it stands on.</li>
 </ul>
 
@@ -182,7 +183,8 @@ const VALS = [
    ["\u03A0","PROVED \u2014 L12: F-test PRIMARY PASS, correlated closure (bar restated \u2264, reasoning disclosed)",1],
    ["L*","0.94569641120026263299701827350746638679 \u2014 COMPUTED; gate CONFIRMED 2026-11-30 (independent lfun, 36 digits; inside the computed interval)",1],
    ["Regulator","R = \u0125(P\u2080) = 0.24003383182858753651\u2026 \u2014 CERTIFIED, width 1.085e-67"],
-   ["Finiteness","2-part 0 in-house \u00B7 3-part \u0428[3^\u221E] = 0 on the cited Kolyvagin core (socket K12) \u00B7 large primes: no tail on Gross Thm 1.3 (socket GROSS-1.3, exceptional set {2}) \u2014 the cores named separately, never merged; sheet row: |\u0428| < \u221E CONDITIONAL at K12"],
+   ["Height input","Stage 2A LANDED 2026-12-05 \u2014 Tate-limit canonical height over K = \u211a(\u221a\u221243) built in-house (commit bfdabd8e, trio-only, build exit 0): canonicalHeight_yK_pos : 0 < \u0125(y_K) PROVED, unconditional \u2014 the height hypothesis of the assembly step is discharged in-house. The K12 core itself remains CITED; this row does not move the Finiteness row.",1],
+   ["Finiteness","2-part 0 in-house \u00B7 3-part \u0428[3^\u221E] = 0 on the cited Kolyvagin core (socket K12) \u00B7 large primes: no tail on Gross Thm 1.3 (socket GROSS-1.3, exceptional set {2}) \u2014 the cores named separately, never merged; sheet row: |\u0428| < \u221E CONDITIONAL at K12 \u00B7 Stage 2A (2026-12-05) closed the height input only \u2014 this row is unchanged"],
    ["Still open","Sha value UNMEASURED \u00B7 full-lattice R UNMEASURED \u00B7 T UNMEASURED"],
   ],
   verdict:"OPEN \u2014 rank CLOSED \u00B7 gz CLOSED \u00B7 sha OPEN",
@@ -285,7 +287,7 @@ VALS.forEach(C=>{
 showPanel();
 
 /* ---- Ophanim, live: any curve, computed on its server ---- */
-const OPHANIM_API = "https://0388e8949db244.app.lhr.life";
+const OPHANIM_API = "https://ophanim.zerobeacon.ai";
 async function runLive(){
   const out = document.getElementById('liveout');
   const btn = document.getElementById('livebtn');
