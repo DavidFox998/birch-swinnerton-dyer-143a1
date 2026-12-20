@@ -1328,3 +1328,285 @@ theorem BSD_res_apply (x : ↥BSD_Sha_Q) :
   rfl
 
 -- ============================================================
+-- §12. Bridge-K14, brick (iii) — the kernel coordinate:
+-- the part that builds at this pin (see the header for
+-- the named residue: finiteness, and inflation-restriction
+-- exactness at the kernel)
+-- ============================================================
+
+/-- Evaluation of `X² + 43` under `aeval`: at any point
+    `x` of K it is `x² + 43`, with 43 read through the
+    algebra map. -/
+theorem BSD_aeval_X_sq_add_43 (x : BSD_K43) :
+    aeval x (X ^ 2 + C (43 : ℚ)) = x ^ 2 + algebraMap ℚ BSD_K43 43 := by
+  simp only [map_add, map_pow, aeval_X, aeval_C]
+
+/-- The adjoined root is a root: `aeval` of `X² + 43` at
+    `root` vanishes (`AdjoinRoot.aeval_eq` and
+    `AdjoinRoot.mk_self`). -/
+theorem BSD_root_aeval :
+    aeval (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) (X ^ 2 + C (43 : ℚ)) = 0 := by
+  exact (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
+
+/-- The square of the adjoined root is −43, read through
+    the algebra map. -/
+theorem BSD_root_sq :
+    (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) ^ 2 = algebraMap ℚ BSD_K43 (-43) := by
+  have h := BSD_aeval_X_sq_add_43 (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))
+  rw [BSD_root_aeval] at h
+  calc (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) ^ 2
+      = -(algebraMap ℚ BSD_K43 43) := eq_neg_of_add_eq_zero_left h.symm
+    _ = algebraMap ℚ BSD_K43 (-43) := (map_neg _ _).symm
+
+/-- The adjoined root is nonzero: were it zero, `X² + 43`
+    would evaluate to 43 at it, not to 0. -/
+theorem BSD_root_ne_zero :
+    (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) ≠ 0 := by
+  intro h
+  have h2 : aeval (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) (X ^ 2 + C (43 : ℚ)) = 0 :=
+    BSD_root_aeval
+  rw [h] at h2
+  simp at h2
+
+/-- The negated root is also a root of `X² + 43`: its
+    square is the root's square. -/
+theorem BSD_neg_root_aeval :
+    aeval (-AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) (X ^ 2 + C (43 : ℚ)) = 0 := by
+  rw [BSD_aeval_X_sq_add_43, neg_sq, ← BSD_aeval_X_sq_add_43, BSD_root_aeval]
+
+/-- **Complex conjugation on K, as a ℚ-algebra hom**:
+    the hom sending the adjoined root to its negative
+    (`AdjoinRoot.liftHom` at the second root of `X² + 43`). -/
+noncomputable def BSD_conjHom : BSD_K43 →ₐ[ℚ] BSD_K43 :=
+  AdjoinRoot.liftAlgHom _ (Algebra.ofId ℚ BSD_K43) _ BSD_neg_root_aeval
+
+/-- Conjugation sends the adjoined root to its negative. -/
+theorem BSD_conjHom_root :
+    BSD_conjHom (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) =
+      -AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) :=
+  AdjoinRoot.liftAlgHom_root _ _ _ _
+
+/-- Conjugation is an involution, at the hom level:
+    its composite with itself is the identity hom
+    (both agree at the adjoined root, and homs out of
+    `AdjoinRoot` are determined there). -/
+theorem BSD_conjHom_comp :
+    BSD_conjHom.comp BSD_conjHom = AlgHom.id ℚ BSD_K43 := by
+  apply AdjoinRoot.algHom_ext
+  show BSD_conjHom (BSD_conjHom (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))) =
+    AdjoinRoot.root (X ^ 2 + C (43 : ℚ))
+  rw [BSD_conjHom_root, map_neg, BSD_conjHom_root, neg_neg]
+
+/-- **Complex conjugation on K, as a ℚ-algebra
+    equivalence** Gal(K/ℚ)'s nontrivial element: the
+    involution of `BSD_conjHom`, packaged as an
+    equivalence by `AlgEquiv.ofAlgHom`. -/
+noncomputable def BSD_conj : BSD_K43 ≃ₐ[ℚ] BSD_K43 :=
+  AlgEquiv.ofAlgHom BSD_conjHom BSD_conjHom BSD_conjHom_comp BSD_conjHom_comp
+
+/-- Conjugation, as an equivalence, sends the adjoined
+    root to its negative. -/
+theorem BSD_conj_root :
+    BSD_conj (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) =
+      -AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) :=
+  BSD_conjHom_root
+
+/-- Conjugation is not the identity: it moves the
+    adjoined root, and the root is not zero (in
+    characteristic zero, `−r = r` would force `r = 0`). -/
+theorem BSD_conj_ne_one : BSD_conj ≠ 1 := by
+  intro h
+  have h1 : BSD_conj (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))) =
+      AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) := by
+    rw [h]
+    rfl
+  rw [BSD_conj_root] at h1
+  have h2 : (2 : BSD_K43) * AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) = 0 := by
+    have h3 : AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) +
+        AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) = 0 := by
+      have h4 : -AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) +
+          AdjoinRoot.root (X ^ 2 + C (43 : ℚ)) = 0 := neg_add_cancel _
+      rwa [h1] at h4
+    rw [two_mul]
+    exact h3
+  rcases mul_eq_zero.mp h2 with h4 | h4
+  · exact two_ne_zero h4
+  · exact BSD_root_ne_zero h4
+
+/-- Conjugation is an involution in the equivalence
+    group: `conj * conj = 1`. -/
+theorem BSD_conj_mul_self : BSD_conj * BSD_conj = 1 := by
+  apply AlgEquiv.ext
+  intro x
+  show BSD_conjHom (BSD_conjHom x) = x
+  have h2 := AlgHom.congr_fun BSD_conjHom_comp x
+  simpa using h2
+
+/-- **Conjugation's action on E(K)**: `Affine.Point.map`
+    along conjugation as a ℚ-algebra hom. -/
+noncomputable def BSD_conjAction : BSD_E143Points BSD_K43 →+ BSD_E143Points BSD_K43 :=
+  WeierstrassCurve.Affine.Point.map BSD_conj.toAlgHom
+
+/-- Conjugation's action is an involution on points:
+    acting twice is the identity (`Affine.Point.map_map`,
+    the hom-level involution, and `Affine.Point.map_id`
+    across the base rings via `BSD_pointMap_congr`). -/
+theorem BSD_conjAction_conjAction (P : BSD_E143Points BSD_K43) :
+    BSD_conjAction (BSD_conjAction P) = P := by
+  calc BSD_conjAction (BSD_conjAction P)
+      = WeierstrassCurve.Affine.Point.map
+          (BSD_conj.toAlgHom.comp BSD_conj.toAlgHom) P := by
+        show WeierstrassCurve.Affine.Point.map BSD_conj.toAlgHom
+            (WeierstrassCurve.Affine.Point.map BSD_conj.toAlgHom P) = _
+        rw [WeierstrassCurve.Affine.Point.map_map]
+    _ = WeierstrassCurve.Affine.Point.map
+          (Algebra.ofId BSD_K43 BSD_K43) P := by
+        apply BSD_pointMap_congr
+        intro x
+        show BSD_conjHom (BSD_conjHom x) = x
+        have h2 := AlgHom.congr_fun BSD_conjHom_comp x
+        simpa using h2
+    _ = P := by
+        cases P <;> rfl
+
+/-- **The chosen embedding of K into ℚ̄**: the algebra
+    map `K → K̄`, read along the chosen identification of
+    the closures. Through it, E(K) sits inside E(ℚ̄), and
+    G_ℚ acts on the embedded copy through the quotient
+    map `BSD_pi` below. -/
+noncomputable def BSD_jEmbed : BSD_K43 →ₐ[ℚ] BSD_KbarQ :=
+  BSD_closureEquiv.toAlgHom.comp
+    ((Algebra.ofId BSD_K43 BSD_Kbar43).restrictScalars ℚ)
+
+/-- The embedding applies as the identification on the
+    algebra map into K̄. -/
+theorem BSD_jEmbed_apply (x : BSD_K43) :
+    BSD_jEmbed x = BSD_closureEquiv (algebraMap BSD_K43 BSD_Kbar43 x) :=
+  rfl
+
+open Classical in
+/-- The point map along the embedding: E(K) →+ E(ℚ̄). -/
+noncomputable def BSD_jPointMap : BSD_E143Points BSD_K43 →+ BSD_E143Points BSD_KbarQ :=
+  WeierstrassCurve.Affine.Point.map BSD_jEmbed
+
+/-- Two ℚ-algebra equivalences of K that agree after
+    composition with the embedding agree outright: homs
+    out of `AdjoinRoot` are determined at the root, and
+    the embedding is injective. -/
+theorem BSD_equiv_ext_of_jEmbed {u v : BSD_K43 ≃ₐ[ℚ] BSD_K43}
+    (h : BSD_jEmbed.comp u.toAlgHom = BSD_jEmbed.comp v.toAlgHom) : u = v := by
+  have h2 : u.toAlgHom = v.toAlgHom := by
+    apply AdjoinRoot.algHom_ext
+    have h3 := AlgHom.congr_fun h (AdjoinRoot.root _)
+    exact BSD_jEmbed.injective h3
+  exact AlgEquiv.ext fun x => AlgHom.congr_fun h2 x
+
+open Classical in
+/-- **The quotient map** G_ℚ → Gal(K/ℚ), as a function
+    into the equivalence group of K: `BSD_pi τ` is the
+    unique element of {1, conj} with `τ ∘ j = j ∘ BSD_pi τ`
+    — it is 1 when τ fixes the embedded K pointwise, and
+    conjugation otherwise (the two cases are told apart
+    by the defining equation). -/
+noncomputable def BSD_pi (τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) : BSD_K43 ≃ₐ[ℚ] BSD_K43 :=
+  if τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed then 1 else BSD_conj
+
+/-- **The quotient map's defining property**:
+    `j ∘ BSD_pi τ = τ ∘ j` as ℚ-algebra homs — restriction
+    of τ to the embedded K is `BSD_pi τ`. The proof is
+    the root computation: `τ (j (root))` is a root of
+    `X² + 43` in ℚ̄, hence `±j (root)`; the `+` case is
+    the defining equation of the `1` branch, and the `−`
+    case is conjugation at the root. -/
+theorem BSD_pi_spec (τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    BSD_jEmbed.comp (BSD_pi τ).toAlgHom = τ.toAlgHom.comp BSD_jEmbed := by
+  classical
+  by_cases h : τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+  · have hpi : BSD_pi τ = 1 := by
+      show (if τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+        then (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43) else BSD_conj) = 1
+      exact if_pos h
+    rw [hpi]
+    have h1 : (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43).toAlgHom = AlgHom.id ℚ BSD_K43 :=
+      AlgHom.ext fun x => rfl
+    rw [h1, AlgHom.comp_id]
+    exact h.symm
+  · have hpi : BSD_pi τ = BSD_conj := by
+      show (if τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+        then (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43) else BSD_conj) = BSD_conj
+      exact if_neg h
+    rw [hpi]
+    have hsq : (τ (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))))) ^ 2 =
+        (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))) ^ 2 := by
+      have e1 : (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))) ^ 2 =
+          algebraMap ℚ BSD_KbarQ (-43) := by
+        rw [← map_pow, BSD_root_sq]
+        exact BSD_jEmbed.commutes _
+      have e2 : (τ (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))))) ^ 2 =
+          algebraMap ℚ BSD_KbarQ (-43) := by
+        rw [← map_pow, e1]
+        exact AlgEquiv.commutes τ _
+      rw [e2, e1]
+    rcases (sq_eq_sq_iff_eq_or_eq_neg.mp hsq) with hcase | hcase
+    · exfalso
+      apply h
+      apply AdjoinRoot.algHom_ext
+      show τ (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))) =
+        BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))
+      exact hcase
+    · apply AdjoinRoot.algHom_ext
+      show BSD_jEmbed (BSD_conj (AdjoinRoot.root (X ^ 2 + C (43 : ℚ)))) =
+        τ (BSD_jEmbed (AdjoinRoot.root (X ^ 2 + C (43 : ℚ))))
+      rw [BSD_conj_root, map_neg]
+      exact hcase.symm
+
+/-- The quotient map lands in {1, conj}: by its
+    definition, each value is one of the two. -/
+theorem BSD_pi_mem (τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    BSD_pi τ = 1 ∨ BSD_pi τ = BSD_conj := by
+  classical
+  by_cases h : τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+  · left
+    show (if τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+      then (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43) else BSD_conj) = 1
+    exact if_pos h
+  · right
+    show (if τ.toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+      then (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43) else BSD_conj) = BSD_conj
+    exact if_neg h
+
+/-- The quotient map sends the identity to the identity:
+    its defining equation holds trivially there. -/
+theorem BSD_pi_one : BSD_pi 1 = 1 := by
+  classical
+  have hcond : (1 : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ).toAlgHom.comp BSD_jEmbed =
+      BSD_jEmbed := by
+    have h1 : (1 : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ).toAlgHom = AlgHom.id ℚ BSD_KbarQ :=
+      AlgHom.ext fun x => rfl
+    rw [h1, AlgHom.id_comp]
+  show (if (1 : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ).toAlgHom.comp BSD_jEmbed = BSD_jEmbed
+    then (1 : BSD_K43 ≃ₐ[ℚ] BSD_K43) else BSD_conj) = 1
+  rw [if_pos hcond]
+
+/-- The quotient map is multiplicative: `BSD_pi (σ * τ) =
+    BSD_pi σ * BSD_pi τ` — both sides have the same
+    composite with the embedding (by the defining
+    property, twice on each side), and equivalences are
+    determined by that composite. -/
+theorem BSD_pi_mul (σ τ : BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) :
+    BSD_pi (σ * τ) = BSD_pi σ * BSD_pi τ := by
+  apply BSD_equiv_ext_of_jEmbed
+  calc BSD_jEmbed.comp (BSD_pi (σ * τ)).toAlgHom
+      = (σ * τ).toAlgHom.comp BSD_jEmbed := BSD_pi_spec _
+    _ = (σ.toAlgHom.comp τ.toAlgHom).comp BSD_jEmbed := rfl
+    _ = σ.toAlgHom.comp (τ.toAlgHom.comp BSD_jEmbed) := AlgHom.comp_assoc _ _ _
+    _ = σ.toAlgHom.comp (BSD_jEmbed.comp (BSD_pi τ).toAlgHom) := by
+        rw [BSD_pi_spec]
+    _ = (σ.toAlgHom.comp BSD_jEmbed).comp (BSD_pi τ).toAlgHom :=
+        (AlgHom.comp_assoc _ _ _).symm
+    _ = (BSD_jEmbed.comp (BSD_pi σ).toAlgHom).comp (BSD_pi τ).toAlgHom := by
+        rw [BSD_pi_spec]
+    _ = BSD_jEmbed.comp ((BSD_pi σ).toAlgHom.comp (BSD_pi τ).toAlgHom) :=
+        AlgHom.comp_assoc _ _ _
+    _ = BSD_jEmbed.comp (BSD_pi σ * BSD_pi τ).toAlgHom := rfl
+
