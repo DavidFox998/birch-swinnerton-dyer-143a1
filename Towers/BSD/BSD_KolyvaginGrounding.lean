@@ -866,3 +866,465 @@ theorem BSD_mem_sha_iff_Q (x : BSD_H1_model_Q) :
     exact h'
 
 -- ============================================================
+-- §11. Bridge-K14, brick (ii) — restriction between closures
+-- ============================================================
+
+/-- **The chosen identification of the two ambient
+    closures.** Any two algebraic closures of ℚ are
+    isomorphic as ℚ-algebras — K̄ is an algebraic closure
+    of K, and K is algebraic over ℚ, so K̄ is an algebraic
+    closure of ℚ — and `IsAlgClosure.equivOfAlgebraic`
+    supplies one such isomorphism. The choice is fixed
+    once, here; everything in this section is built
+    relative to it, and the restriction map of §11 does
+    not depend on the choice for its kernel-preservation
+    property (the proof below uses only that it is a
+    ℚ-algebra isomorphism). -/
+noncomputable def BSD_closureEquiv : BSD_Kbar43 ≃ₐ[ℚ] BSD_KbarQ :=
+  IsAlgClosure.equivOfAlgebraic ℚ BSD_K43 BSD_Kbar43 BSD_KbarQ
+
+/-- A K-automorphism of K̄, viewed as a ℚ-automorphism of
+    K̄ (restriction of scalars along ℚ ⊆ K). Its underlying
+    function is σ itself. -/
+noncomputable def BSD_asQEquiv (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) :
+    BSD_Kbar43 ≃ₐ[ℚ] BSD_Kbar43 :=
+  AlgEquiv.restrictScalars ℚ σ
+
+/-- The ℚ-view of σ applies as σ. -/
+theorem BSD_asQEquiv_apply (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)
+    (x : BSD_Kbar43) : BSD_asQEquiv σ x = σ x :=
+  rfl
+
+/-- **The restriction group hom** G_K →* G_ℚ: conjugation
+    by the chosen identification of the closures. An
+    element σ of G_K — a K-automorphism of K̄ — goes to
+    the ℚ-automorphism of ℚ̄ that is σ transported along
+    `BSD_closureEquiv`. This is the group-level
+    restriction of the classical theory (G_K is, via the
+    identification, the subgroup of G_ℚ fixing K). -/
+noncomputable def BSD_resGroupHom :
+    (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) →* (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ) where
+  toFun := fun σ =>
+    (BSD_closureEquiv.symm.trans (BSD_asQEquiv σ)).trans BSD_closureEquiv
+  map_one' := by
+    ext x
+    simp only [AlgEquiv.trans_apply, BSD_asQEquiv_apply, AlgEquiv.one_apply,
+      AlgEquiv.apply_symm_apply]
+  map_mul' := by
+    intro σ τ
+    ext x
+    simp only [AlgEquiv.trans_apply, BSD_asQEquiv_apply, AlgEquiv.mul_apply,
+      AlgEquiv.symm_apply_apply]
+
+/-- The restriction hom applies by conjugation: at a
+    point `x` of ℚ̄ it is σ, transported along the chosen
+    identification. -/
+theorem BSD_resGroupHom_apply (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)
+    (x : BSD_KbarQ) :
+    BSD_resGroupHom σ x = BSD_closureEquiv (σ (BSD_closureEquiv.symm x)) :=
+  rfl
+
+open Classical in
+/-- The point transport along the chosen identification:
+    E(ℚ̄) →+ E(K̄), `Affine.Point.map` along the inverse
+    identification as a ℚ-algebra hom. -/
+noncomputable def BSD_ptsMap : BSD_E143Points BSD_KbarQ →+ BSD_E143Points BSD_Kbar43 :=
+  WeierstrassCurve.Affine.Point.map BSD_closureEquiv.symm.toAlgHom
+
+open Classical in
+/-- `Affine.Point.map` along two algebra homs with the
+    same underlying function — over possibly different
+    base rings — is the same map: the point map applies
+    the function to the coordinates, and nothing else
+    about the hom enters. -/
+theorem BSD_pointMap_congr {F T : Type} [Field F] [Field T] [Algebra ℚ F] [Algebra ℚ T]
+    {S₁ S₂ : Type} [CommRing S₁] [CommRing S₂] [Algebra ℚ S₁] [Algebra ℚ S₂]
+    [Algebra S₁ F] [Algebra S₁ T] [Algebra S₂ F] [Algebra S₂ T]
+    [IsScalarTower ℚ S₁ F] [IsScalarTower ℚ S₁ T]
+    [IsScalarTower ℚ S₂ F] [IsScalarTower ℚ S₂ T]
+    (f : F →ₐ[S₁] T) (g : F →ₐ[S₂] T) (h : ∀ x, f x = g x)
+    (P : BSD_E143Points F) :
+    WeierstrassCurve.Affine.Point.map f P =
+      WeierstrassCurve.Affine.Point.map g P := by
+  cases P with
+  | zero => rfl
+  | some x y hn => simp only [WeierstrassCurve.Affine.Point.map_some, h]
+
+open Classical in
+/-- **The master compatibility**: transporting a
+    ℚ-side point along the identification, after acting
+    by the restricted automorphism, is acting by σ after
+    transporting. In formulas:
+    `e_* (res(σ) P) = σ (e_* P)`. This is the identity
+    every restriction computation in this section runs
+    on; it is the definitional content of conjugation,
+    pushed through `Affine.Point.map_map`. -/
+theorem BSD_res_action_compat (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)
+    (P : BSD_E143Points BSD_KbarQ) :
+    BSD_ptsMap (BSD_galoisAction_Q (BSD_resGroupHom σ) P) =
+      BSD_galoisAction σ (BSD_ptsMap P) := by
+  have hcomp : (BSD_closureEquiv.symm.toAlgHom).comp (BSD_resGroupHom σ).toAlgHom =
+      (BSD_asQEquiv σ).toAlgHom.comp BSD_closureEquiv.symm.toAlgHom := by
+    apply AlgHom.ext
+    intro x
+    show BSD_closureEquiv.symm (BSD_resGroupHom σ x) =
+      BSD_asQEquiv σ (BSD_closureEquiv.symm x)
+    rw [BSD_resGroupHom_apply, AlgEquiv.symm_apply_apply, BSD_asQEquiv_apply]
+  calc BSD_ptsMap (BSD_galoisAction_Q (BSD_resGroupHom σ) P)
+      = WeierstrassCurve.Affine.Point.map
+          ((BSD_closureEquiv.symm.toAlgHom).comp (BSD_resGroupHom σ).toAlgHom) P := by
+        rw [BSD_ptsMap, BSD_galoisAction_Q, WeierstrassCurve.Affine.Point.map_map]
+    _ = WeierstrassCurve.Affine.Point.map
+          ((BSD_asQEquiv σ).toAlgHom.comp BSD_closureEquiv.symm.toAlgHom) P := by
+        rw [hcomp]
+    _ = BSD_galoisAction σ (BSD_ptsMap P) := by
+        rw [← WeierstrassCurve.Affine.Point.map_map]
+        exact BSD_pointMap_congr _ _ (fun x => rfl) _
+
+open Classical in
+/-- **Restriction of cocycles along the identification**:
+    a ℚ-side global cocycle restricts to a K-side global
+    cocycle by precomposition with `BSD_resGroupHom` and
+    transport of values along `BSD_ptsMap`. That the
+    result is a cocycle is the master compatibility: the
+    transported action of the restricted automorphism is
+    the K-side action of σ. A hom of the cocycle groups. -/
+noncomputable def BSD_resCocycle : BSD_cocycleSubgroup_Q →+ BSD_cocycleSubgroup where
+  toFun := fun f => ⟨fun σ => BSD_ptsMap (f.1 (BSD_resGroupHom σ)), by
+    intro σ τ
+    have hf : f.1 (BSD_resGroupHom (σ * τ)) =
+        f.1 (BSD_resGroupHom σ) +
+          BSD_galoisAction_Q (BSD_resGroupHom σ) (f.1 (BSD_resGroupHom τ)) := by
+      rw [map_mul]
+      exact f.2 _ _
+    show BSD_ptsMap (f.1 (BSD_resGroupHom (σ * τ))) =
+      BSD_ptsMap (f.1 (BSD_resGroupHom σ)) +
+        BSD_galoisAction σ (BSD_ptsMap (f.1 (BSD_resGroupHom τ)))
+    rw [hf, map_add, BSD_res_action_compat]⟩
+  map_zero' := by
+    ext σ
+    simp
+  map_add' := by
+    intro f g
+    ext σ
+    simp only [AddSubgroup.coe_add, Pi.add_apply, map_add]
+
+open Classical in
+/-- Restriction carries ℚ-side coboundaries to K-side
+    coboundaries, with the point transported along the
+    identification: both are `σ ↦ σ(e_*P) − e_*P`, by the
+    master compatibility. -/
+theorem BSD_resCocycle_coboundary (P : BSD_E143Points BSD_KbarQ) :
+    BSD_resCocycle (BSD_coboundary_Q P) = BSD_coboundary (BSD_ptsMap P) := by
+  ext σ
+  show BSD_ptsMap (BSD_galoisAction_Q (BSD_resGroupHom σ) P - P) =
+    BSD_galoisAction σ (BSD_ptsMap P) - BSD_ptsMap P
+  rw [map_sub, BSD_res_action_compat]
+
+open Classical in
+/-- The range condition for restriction along the
+    identification to descend to the H¹ quotients: the
+    range of the ℚ-side coboundary hom maps into the
+    range of the K-side one. -/
+theorem BSD_res_range_le :
+    AddMonoidHom.range BSD_coboundary_Q ≤
+      (AddMonoidHom.range BSD_coboundary).comap BSD_resCocycle := by
+  intro x hx
+  rw [AddMonoidHom.mem_range] at hx
+  obtain ⟨P, hP⟩ := hx
+  rw [AddSubgroup.mem_comap, ← hP, BSD_resCocycle_coboundary]
+  exact AddMonoidHom.mem_range.mpr ⟨BSD_ptsMap P, rfl⟩
+
+open Classical in
+/-- **The restriction map on H¹** along the chosen
+    identification: the ℚ-side global H¹ term maps to the
+    K-side global H¹ term, induced by `BSD_resCocycle`
+    via `QuotientAddGroup.map` and the range condition
+    above. A defined hom — not a card. -/
+noncomputable def BSD_res_H1 : BSD_H1_model_Q →+ BSD_H1_model :=
+  QuotientAddGroup.map (AddMonoidHom.range BSD_coboundary_Q)
+    (AddMonoidHom.range BSD_coboundary)
+    BSD_resCocycle BSD_res_range_le
+
+open Classical in
+/-- **Restriction of ℚ-side cocycles from one subgroup to
+    a smaller one**: a `D'`-cocycle restricts to a
+    `D`-cocycle along an inclusion `D ≤ D'`, by
+    restricting its domain. A hom of the cocycle groups.
+    (The ℚ-side form of the further restriction the
+    localization argument composes.) -/
+noncomputable def BSD_restrictCocycleOf_Q
+    {D D' : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)} (h : D ≤ D') :
+    BSD_cocycleSubgroupOf_Q D' →+ BSD_cocycleSubgroupOf_Q D where
+  toFun := fun f => ⟨fun σ => f.1 ⟨σ.1, h σ.2⟩, by
+    intro σ τ
+    exact f.2 ⟨σ.1, h σ.2⟩ ⟨τ.1, h τ.2⟩⟩
+  map_zero' := by
+    ext σ
+    rfl
+  map_add' := by
+    intro f g
+    ext σ
+    rfl
+
+/-- Further restriction carries ℚ-side local coboundaries
+    to ℚ-side local coboundaries, on the nose: both are
+    `σ ↦ σP − P`. -/
+theorem BSD_restrictCocycleOf_Q_coboundary
+    {D D' : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)} (h : D ≤ D')
+    (P : BSD_E143Points BSD_KbarQ) :
+    BSD_restrictCocycleOf_Q h (BSD_coboundaryOf_Q D' P) = BSD_coboundaryOf_Q D P := by
+  ext σ
+  rfl
+
+/-- Restricting a global ℚ-side cocycle to a subgroup in
+    two steps — first to `D'`, then along `D ≤ D'` — is
+    restricting it to `D` directly: both are `σ ↦ f σ`,
+    on the nose. -/
+theorem BSD_restrictCocycle_Q_comp
+    {D D' : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ)} (h : D ≤ D')
+    (f : BSD_cocycleSubgroup_Q) :
+    BSD_restrictCocycleOf_Q h (BSD_restrictCocycle_Q D' f) =
+      BSD_restrictCocycle_Q D f := by
+  ext σ
+  rfl
+
+/-- Integrality over ℤ transports along the chosen
+    identification, forward: a ℚ̄-element integral over ℤ
+    goes to a K̄-element integral over ℤ. Proved from
+    `isIntegral_algHom_iff`, applied to the identification
+    as a ℤ-algebra hom — not assumed. -/
+theorem BSD_isIntegral_closureEquiv {x : BSD_KbarQ} (hx : IsIntegral ℤ x) :
+    IsIntegral ℤ (BSD_closureEquiv.symm x) :=
+  (isIntegral_algHom_iff BSD_closureEquiv.symm.toRingEquiv.toRingHom.toIntAlgHom
+    BSD_closureEquiv.symm.injective).mpr hx
+
+/-- Integrality over ℤ transports along the chosen
+    identification, backward: a K̄-element integral over
+    ℤ comes from a ℚ̄-element integral over ℤ. -/
+theorem BSD_isIntegral_closureEquiv_symm {y : BSD_Kbar43} (hy : IsIntegral ℤ y) :
+    IsIntegral ℤ (BSD_closureEquiv y) :=
+  (isIntegral_algHom_iff BSD_closureEquiv.toRingEquiv.toRingHom.toIntAlgHom
+    BSD_closureEquiv.injective).mpr hy
+
+/-- **The induced isomorphism of the rings of integers**:
+    the chosen identification of the closures restricts
+    to a ring isomorphism `BSD_IntClosureQ ≃+*
+    BSD_IntClosureK`, by the integrality transports
+    above. This is the map along which places contract
+    in the kernel-preservation proof. -/
+noncomputable def BSD_intClosureEquivAcross : BSD_IntClosureQ ≃+* BSD_IntClosureK where
+  toFun := fun x => ⟨BSD_closureEquiv.symm x.1, BSD_isIntegral_closureEquiv x.2⟩
+  invFun := fun y => ⟨BSD_closureEquiv y.1, BSD_isIntegral_closureEquiv_symm y.2⟩
+  left_inv := fun x => Subtype.ext (AlgEquiv.apply_symm_apply BSD_closureEquiv x.1)
+  right_inv := fun x => Subtype.ext (AlgEquiv.symm_apply_apply BSD_closureEquiv x.1)
+  map_mul' := fun x y => Subtype.ext (map_mul BSD_closureEquiv.symm x.1 y.1)
+  map_add' := fun x y => Subtype.ext (map_add BSD_closureEquiv.symm x.1 y.1)
+
+/-- **The contracted prime**: a finite place 𝔓 of K
+    contracts along the isomorphism of the rings of
+    integers to a finite place of ℚ. The contraction of
+    a prime ideal along a ring hom is prime; it is
+    nonzero because the isomorphism is surjective and
+    𝔓 is nonzero (a nonzero element of 𝔓 pulls back to
+    a nonzero element of the contraction). -/
+noncomputable def BSD_contractedPrime (𝔓 : BSD_PlaceK) : BSD_PlaceQ := by
+  haveI : 𝔓.1.IsPrime := 𝔓.2.1
+  refine ⟨Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1,
+    Ideal.IsPrime.comap _, ?_⟩
+  intro hcon
+  obtain ⟨y, hyP, hy0⟩ : ∃ y ∈ 𝔓.1, y ≠ 0 := by
+    by_contra hneg
+    push_neg at hneg
+    exact 𝔓.2.2 ((Submodule.eq_bot_iff _).mpr hneg)
+  have hx : BSD_intClosureEquivAcross.symm y ∈
+      Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1 := by
+    rw [Ideal.mem_comap]
+    show BSD_intClosureEquivAcross (BSD_intClosureEquivAcross.symm y) ∈ 𝔓.1
+    rw [RingEquiv.apply_symm_apply]
+    exact hyP
+  rw [hcon] at hx
+  have h0 : BSD_intClosureEquivAcross.symm y = 0 := Ideal.mem_bot.mp hx
+  have hy : y = 0 := by
+    have h2 := congrArg BSD_intClosureEquivAcross h0
+    rwa [RingEquiv.apply_symm_apply, map_zero] at h2
+  exact hy0 hy
+
+/-- The two integral-closure actions intertwine along
+    the isomorphism of the rings of integers: acting on
+    the ℚ-side by the restricted automorphism and then
+    transporting is transporting and then acting on the
+    K-side by σ. Pointwise, this is the master
+    compatibility on elements. -/
+theorem BSD_intClosureEquivAcross_intertwine
+    (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) (y : BSD_IntClosureQ) :
+    BSD_intClosureEquivAcross (BSD_intClosureEquiv_Q (BSD_resGroupHom σ) y) =
+      BSD_intClosureEquiv σ (BSD_intClosureEquivAcross y) :=
+  Subtype.ext (by
+    show BSD_closureEquiv.symm (BSD_resGroupHom σ y.1) = σ (BSD_closureEquiv.symm y.1)
+    rw [BSD_resGroupHom_apply, AlgEquiv.symm_apply_apply])
+
+/-- **The decomposition-group comparison**: the
+    restriction of the decomposition group at a place 𝔓
+    of K lands inside the decomposition group at the
+    contracted place of ℚ. The proof transports the
+    defining equation of the K-side decomposition group
+    along the isomorphism of the rings of integers, using
+    the intertwining above and the surjectivity of the
+    isomorphism (contraction followed by extension is
+    the identity). -/
+theorem BSD_resGroupHom_decomp_le (𝔓 : BSD_PlaceK) :
+    (BSD_decompGroup 𝔓.1).map BSD_resGroupHom ≤
+      BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1 := by
+  intro τ hτ
+  obtain ⟨σ, hσ, rfl⟩ := Subgroup.mem_map.mp hτ
+  have hσ' : Ideal.map (BSD_intClosureEquiv σ).toRingHom 𝔓.1 = 𝔓.1 := hσ
+  have ha_surj : Function.Surjective BSD_intClosureEquivAcross.toRingHom :=
+    fun y => ⟨BSD_intClosureEquivAcross.symm y,
+      BSD_intClosureEquivAcross.apply_symm_apply y⟩
+  have hhom : BSD_intClosureEquivAcross.toRingHom.comp
+        (BSD_intClosureEquiv_Q (BSD_resGroupHom σ)).toRingHom =
+      (BSD_intClosureEquiv σ).toRingHom.comp BSD_intClosureEquivAcross.toRingHom :=
+    RingHom.ext fun y => BSD_intClosureEquivAcross_intertwine σ y
+  have hinj : Function.Injective
+      (Ideal.map BSD_intClosureEquivAcross.toRingHom) := by
+    intro I J hIJ
+    have hid : BSD_intClosureEquivAcross.symm.toRingHom.comp
+        BSD_intClosureEquivAcross.toRingHom = RingHom.id BSD_IntClosureQ :=
+      RingHom.ext fun y => BSD_intClosureEquivAcross.symm_apply_apply y
+    have h2 := congrArg (Ideal.map BSD_intClosureEquivAcross.symm.toRingHom) hIJ
+    simp only [Ideal.map_map, hid, Ideal.map_id] at h2
+    exact h2
+  show Ideal.map (BSD_intClosureEquiv_Q (BSD_resGroupHom σ)).toRingHom
+      (BSD_contractedPrime 𝔓).1 = (BSD_contractedPrime 𝔓).1
+  apply hinj
+  calc Ideal.map BSD_intClosureEquivAcross.toRingHom
+        (Ideal.map (BSD_intClosureEquiv_Q (BSD_resGroupHom σ)).toRingHom
+          (Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1))
+      = Ideal.map (BSD_intClosureEquivAcross.toRingHom.comp
+          (BSD_intClosureEquiv_Q (BSD_resGroupHom σ)).toRingHom)
+          (Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1) := by
+        rw [Ideal.map_map]
+    _ = Ideal.map ((BSD_intClosureEquiv σ).toRingHom.comp
+          BSD_intClosureEquivAcross.toRingHom)
+          (Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1) := by
+        rw [hhom]
+    _ = Ideal.map (BSD_intClosureEquiv σ).toRingHom
+          (Ideal.map BSD_intClosureEquivAcross.toRingHom
+            (Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1)) := by
+        rw [← Ideal.map_map]
+    _ = Ideal.map (BSD_intClosureEquiv σ).toRingHom 𝔓.1 := by
+        rw [Ideal.map_comap_of_surjective _ ha_surj]
+    _ = 𝔓.1 := hσ'
+    _ = Ideal.map BSD_intClosureEquivAcross.toRingHom
+          (Ideal.comap BSD_intClosureEquivAcross.toRingHom 𝔓.1) := by
+        rw [Ideal.map_comap_of_surjective _ ha_surj]
+
+open Classical in
+/-- Computation of the ℚ-side restriction on a quotient
+    representative: it is the quotient of the restricted
+    cocycle (`QuotientAddGroup.map_mk'` at the definition
+    of `BSD_restriction_Q`). -/
+theorem BSD_restriction_Q_mk' (D : Subgroup (BSD_KbarQ ≃ₐ[ℚ] BSD_KbarQ))
+    (f : BSD_cocycleSubgroup_Q) :
+    BSD_restriction_Q D (QuotientAddGroup.mk' _ f) =
+      QuotientAddGroup.mk' _ (BSD_restrictCocycle_Q D f) :=
+  QuotientAddGroup.map_mk' _ _ _ _ _
+
+open Classical in
+/-- Computation of the K-side restriction on a quotient
+    representative: it is the quotient of the restricted
+    cocycle (`QuotientAddGroup.map_mk'` at the definition
+    of `BSD_restriction`). -/
+theorem BSD_restriction_mk' (D : Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43))
+    (f : BSD_cocycleSubgroup) :
+    BSD_restriction D (QuotientAddGroup.mk' _ f) =
+      QuotientAddGroup.mk' _ (BSD_restrictCocycle D f) :=
+  QuotientAddGroup.map_mk' _ _ _ _ _
+
+open Classical in
+/-- Computation of restriction along the identification
+    on a quotient representative: it is the quotient of
+    the restricted cocycle (`QuotientAddGroup.map_mk'`
+    at the definition of `BSD_res_H1`). -/
+theorem BSD_res_H1_mk' (f : BSD_cocycleSubgroup_Q) :
+    BSD_res_H1 (QuotientAddGroup.mk' _ f) =
+      QuotientAddGroup.mk' _ (BSD_resCocycle f) :=
+  QuotientAddGroup.map_mk' _ _ _ _ _
+
+open Classical in
+/-- **Kernel preservation** — the heart of brick (ii):
+    H¹ restriction along the identification carries the
+    ℚ-side localization kernel into the K-side one. A
+    class over ℚ that is trivial at every finite place of
+    ℚ restricts to a class over K trivial at every finite
+    place of K: at a place 𝔓 of K, the restricted class
+    is computed from a cocycle representative; its
+    vanishing at the decomposition group of 𝔓 follows
+    from the class's vanishing at the decomposition
+    group of the contracted place of ℚ, transported
+    through the decomposition-group comparison and the
+    master compatibility. -/
+theorem BSD_res_H1_mem_sha (x : BSD_H1_model_Q) (hx : x ∈ BSD_Sha_Q) :
+    BSD_res_H1 x ∈ BSD_Sha_K := by
+  rw [BSD_mem_sha_iff_Q] at hx
+  rw [BSD_mem_sha_iff]
+  obtain ⟨f, hf⟩ := QuotientAddGroup.mk'_surjective
+    (AddMonoidHom.range BSD_coboundary_Q) x
+  intro 𝔓
+  have hle : (BSD_decompGroup 𝔓.1).map BSD_resGroupHom ≤
+      BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1 := BSD_resGroupHom_decomp_le 𝔓
+  have hstep1 : BSD_restrictCocycle_Q ((BSD_decompGroup 𝔓.1).map BSD_resGroupHom) f ∈
+      AddMonoidHom.range
+        (BSD_coboundaryOf_Q ((BSD_decompGroup 𝔓.1).map BSD_resGroupHom)) := by
+    have h𝔮 := hx (BSD_contractedPrime 𝔓)
+    rw [← hf, BSD_restriction_Q_mk'] at h𝔮
+    have hmem : BSD_restrictCocycle_Q (BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1) f ∈
+        AddMonoidHom.range
+          (BSD_coboundaryOf_Q (BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1)) :=
+      (QuotientAddGroup.eq_zero_iff _).mp h𝔮
+    obtain ⟨P₀, hP₀⟩ := hmem
+    refine ⟨P₀, ?_⟩
+    calc BSD_coboundaryOf_Q ((BSD_decompGroup 𝔓.1).map BSD_resGroupHom) P₀
+        = BSD_restrictCocycleOf_Q hle
+            (BSD_coboundaryOf_Q (BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1) P₀) :=
+          (BSD_restrictCocycleOf_Q_coboundary hle P₀).symm
+      _ = BSD_restrictCocycleOf_Q hle
+            (BSD_restrictCocycle_Q (BSD_decompGroup_Q (BSD_contractedPrime 𝔓).1) f) := by
+          rw [hP₀]
+      _ = BSD_restrictCocycle_Q ((BSD_decompGroup 𝔓.1).map BSD_resGroupHom) f :=
+          BSD_restrictCocycle_Q_comp hle f
+  rw [← hf, BSD_res_H1_mk', BSD_restriction_mk']
+  refine (QuotientAddGroup.eq_zero_iff _).mpr ?_
+  obtain ⟨P, hP⟩ := hstep1
+  refine ⟨BSD_ptsMap P, ?_⟩
+  ext σ
+  have hPt : BSD_galoisAction_Q (BSD_resGroupHom σ.1) P - P =
+      f.1 (BSD_resGroupHom σ.1) := by
+    have h2 := congrFun (congrArg Subtype.val hP)
+      (⟨BSD_resGroupHom σ.1, Subgroup.mem_map.mpr ⟨σ.1, σ.2, rfl⟩⟩ :
+        (BSD_decompGroup 𝔓.1).map BSD_resGroupHom)
+    exact h2
+  show BSD_galoisAction σ.1 (BSD_ptsMap P) - BSD_ptsMap P =
+    BSD_ptsMap (f.1 (BSD_resGroupHom σ.1))
+  rw [← hPt, map_sub, BSD_res_action_compat]
+
+/-- **Brick (ii) — the restriction map on Sha**:
+    `BSD_res_H1`, restricted to the kernels by the
+    kernel-preservation theorem above. This is the `res`
+    the descent core `BSD_sha_descent_general` consumes —
+    a defined hom between the two DEFINED Sha types,
+    `↥BSD_Sha_Q →+ ↥BSD_Sha_K`. Where the landed opaque
+    K14 assumes its restriction map, bridge-K14 builds
+    it. -/
+noncomputable def BSD_res : ↥BSD_Sha_Q →+ ↥BSD_Sha_K :=
+  (BSD_res_H1.comp BSD_Sha_Q.subtype).codRestrict BSD_Sha_K
+    (fun x => BSD_res_H1_mem_sha x.1 x.2)
+
+/-- The restriction map on Sha applies as the H¹
+    restriction map, under the coercions. -/
+theorem BSD_res_apply (x : ↥BSD_Sha_Q) :
+    (BSD_res x : BSD_H1_model) = BSD_res_H1 x.1 :=
+  rfl
+
+-- ============================================================
