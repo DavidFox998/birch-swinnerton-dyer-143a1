@@ -43,8 +43,8 @@ theorem TB_SelmerBound_fromPackage_143a1
     (hseq : ShaSelmerExactSequence Sha Sel)
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
-    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} := by
-  sorry
+    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} :=
+  (hPkg.2 hPkg.1) Sha Sel hseq h3 hcor
 
 /-- **TB (iii-s2) — Selmer bound, uniform in the chosen
     prime**: for every Kolyvagin prime ℓ, the (iii-b) bound
@@ -60,8 +60,8 @@ theorem TB_SelmerBound_uniformInPrime_143a1
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
     ∀ ℓ, IsKolyvaginPrime ℓ →
-      Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} := by
-  sorry
+      Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} :=
+  fun _ _ => hPT Sha Sel hseq h3 hcor
 
 /-- **TB (iii-s3) — Selmer bound, unbundled**: (iii-b) with the
     hypotheses in assembly order — exactness, then the boundary
@@ -75,7 +75,7 @@ theorem TB_SelmerBound_unbundled_143a1
     (hseq : ShaSelmerExactSequence Sha Sel)
     (h3 : ∀ x : Sel, 3 • x = 0)
     (hcor : Nonempty (Sel ≃+ ZMod 3)) :
-    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} := by
-  sorry
+    Finite {s : Sha // ∃ n : ℕ, (3 ^ n) • s = 0} :=
+  hPT Sha Sel hseq h3 hcor
 
 end Towers.BSD
