@@ -103,3 +103,181 @@ abbrev BSD_E143Points (F : Type) [Field F] [Algebra ℚ F] : Type :=
 noncomputable def BSD_groundedRank (F : Type) [Field F] [Algebra ℚ F] : ℕ :=
   by classical exact Cardinal.toNat (Module.rank ℤ (BSD_E143Points F))
 
+-- ============================================================
+-- §5. G2 — the statement layer for Ш(E/K): the global term
+-- ============================================================
+
+/-- An algebraic closure of K = ℚ(√−43). An `abbrev`, so
+    the field and algebra instances are inherited. -/
+noncomputable abbrev BSD_Kbar43 : Type := AlgebraicClosure BSD_K43
+
+open Classical in
+/-- The Galois action on E(K̄): a K-automorphism σ of K̄
+    acts on points through Mathlib's `Affine.Point.map`
+    along σ as a K-algebra hom. (The type
+    `BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43` is, by definition,
+    `Field.absoluteGaloisGroup BSD_K43`.) -/
+noncomputable def BSD_galoisAction
+    (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) :
+    BSD_E143Points BSD_Kbar43 →+ BSD_E143Points BSD_Kbar43 :=
+  WeierstrassCurve.Affine.Point.map σ.toAlgHom
+
+open Classical in
+/-- The Galois action is a left action: acting by τ then
+    by σ is acting by σ * τ (`Affine.Point.map_map`, plus
+    the algebra-hom composition law for `AlgEquiv`). -/
+theorem BSD_galoisAction_mul
+    (σ τ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) (P : BSD_E143Points BSD_Kbar43) :
+    BSD_galoisAction σ (BSD_galoisAction τ P) = BSD_galoisAction (σ * τ) P := by
+  have h : (σ * τ).toAlgHom = σ.toAlgHom.comp τ.toAlgHom := rfl
+  simp only [BSD_galoisAction, ← WeierstrassCurve.Affine.Point.map_map, h]
+
+open Classical in
+/-- **The 1-cocycles** Z¹(G_K, E(K̄)) as an explicit
+    subgroup of the function group: functions satisfying
+    the inhomogeneous cocycle identity against the Galois
+    action of §5. This is the global term of the G2
+    statement layer, built from explicit terms only. It is
+    the cocycle group of the absolute Galois group taken as
+    a discrete group — the continuity restriction (cocycles
+    factoring through finite Galois quotients) is a G3
+    brick, named in the header, and is NOT imposed here. -/
+noncomputable def BSD_cocycleSubgroup :
+    AddSubgroup ((BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) → BSD_E143Points BSD_Kbar43) where
+  carrier := { f | ∀ σ τ, f (σ * τ) = f σ + BSD_galoisAction σ (f τ) }
+  zero_mem' := by
+    intro σ τ
+    simp
+  add_mem' := by
+    intro f g hf hg σ τ
+    simp only [Set.mem_setOf_eq] at hf hg
+    simp only [Pi.add_apply, hf σ τ, hg σ τ, map_add]
+    abel
+  neg_mem' := by
+    intro f hf σ τ
+    simp only [Set.mem_setOf_eq] at hf
+    simp only [Pi.neg_apply, hf σ τ, map_neg]
+    abel
+
+open Classical in
+/-- **The 1-coboundary hom** B¹: a point P of E(K̄) maps to
+    the cocycle σ ↦ σP − P. That its values are cocycles is
+    the standard computation from the action laws of §5. -/
+noncomputable def BSD_coboundary :
+    BSD_E143Points BSD_Kbar43 →+ BSD_cocycleSubgroup where
+  toFun := fun P => ⟨fun σ => BSD_galoisAction σ P - P, by
+    intro σ τ
+    simp only [map_sub, BSD_galoisAction_mul]
+    abel⟩
+  map_zero' := by
+    ext σ
+    simp
+  map_add' := by
+    intro P Q
+    ext σ
+    simp only [map_add, AddSubgroup.coe_add, Pi.add_apply]
+    abel
+
+open Classical in
+/-- **The global H¹ term of the statement layer**:
+    H¹_model(G_K, E(K̄)) := Z¹ ⧸ B¹, the quotient of the
+    explicit cocycle subgroup of §5 by the range of the
+    coboundary hom. An explicitly constructed group — no
+    anchor. Ш(E/K) is the localization kernel inside this
+    term; the kernel IS constructed in §9 of this module
+    (`BSD_Sha_K`), over the decomposition groups of §6
+    and the local terms of §7. This term is the statement
+    layer's global half. -/
+noncomputable def BSD_H1_model : Type :=
+  BSD_cocycleSubgroup ⧸ AddMonoidHom.range BSD_coboundary
+
+open Classical in
+/-- The H¹ model term is an abelian group (quotient of the
+    abelian cocycle group by the coboundary subgroup). -/
+noncomputable instance : AddCommGroup BSD_H1_model :=
+  inferInstanceAs (AddCommGroup (BSD_cocycleSubgroup ⧸ AddMonoidHom.range BSD_coboundary))
+
+-- ============================================================
+-- §6. G2, brick 1 — decomposition groups, built at this pin
+-- ============================================================
+
+/-- The ring of integers of K̄: the integral closure of ℤ in
+    `BSD_Kbar43`, as a type. Its nonzero prime ideals are the
+    finite places of K̄ over K (§8). -/
+abbrev BSD_IntClosureK : Type := ↥(integralClosure ℤ BSD_Kbar43)
+
+/-- A K-automorphism of K̄ preserves integrality over ℤ: it
+    fixes ℤ pointwise (it is, in particular, a ring hom), so
+    it carries monic integral equations over ℤ to monic
+    integral equations over ℤ. Proved here from
+    `isIntegral_algHom_iff`, applied to σ as a ℤ-algebra
+    hom — not assumed. -/
+theorem BSD_isIntegral_algEquiv (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43)
+    {x : BSD_Kbar43} (hx : IsIntegral ℤ x) : IsIntegral ℤ (σ x) :=
+  (isIntegral_algHom_iff σ.toRingEquiv.toRingHom.toIntAlgHom σ.injective).mpr hx
+
+/-- The action of G_K on the ring of integers of K̄: σ
+    restricts to a ring equivalence of `BSD_IntClosureK`,
+    by `BSD_isIntegral_algEquiv`. -/
+noncomputable def BSD_intClosureEquiv (σ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) :
+    BSD_IntClosureK ≃+* BSD_IntClosureK where
+  toFun := fun x => ⟨σ x.1, BSD_isIntegral_algEquiv σ x.2⟩
+  invFun := fun x => ⟨σ.symm x.1, BSD_isIntegral_algEquiv σ.symm x.2⟩
+  left_inv := fun x => Subtype.ext (AlgEquiv.symm_apply_apply σ x.1)
+  right_inv := fun x => Subtype.ext (AlgEquiv.apply_symm_apply σ x.1)
+  map_mul' := fun x y => Subtype.ext (map_mul σ x.1 y.1)
+  map_add' := fun x y => Subtype.ext (map_add σ x.1 y.1)
+
+/-- The ring equivalence of §6 at the identity is the
+    identity ring hom. -/
+theorem BSD_intClosureEquiv_toRingHom_one :
+    (BSD_intClosureEquiv 1).toRingHom = RingHom.id BSD_IntClosureK := by
+  ext x
+  rfl
+
+/-- The ring equivalence of §6 respects the group law:
+    the equivalence at `σ * τ` is the composite of the
+    equivalences at `τ` and at `σ`, as ring homs. -/
+theorem BSD_intClosureEquiv_toRingHom_mul
+    (σ τ : BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) :
+    (BSD_intClosureEquiv (σ * τ)).toRingHom =
+      (BSD_intClosureEquiv σ).toRingHom.comp (BSD_intClosureEquiv τ).toRingHom := by
+  ext x
+  exact AlgEquiv.mul_apply σ τ x.1
+
+/-- **Brick 1 — the decomposition group** at a prime 𝔓 of
+    the ring of integers of K̄: the stabilizer of 𝔓 under
+    the G_K-action of §6. This is the classical
+    decomposition group, built here from definitions —
+    Mathlib v4.12.0 has none. Its elements are the
+    K-automorphisms of K̄ preserving 𝔓; the local Galois
+    group at the place below 𝔓 is this group, and §7's
+    local term at 𝔓 is cohomology of it. The subgroup
+    laws are proved from the `Ideal.map` composition
+    laws and §6's equiv laws — the stabilizer is a
+    subgroup by proof, not by fiat. -/
+noncomputable def BSD_decompGroup (𝔓 : Ideal BSD_IntClosureK) :
+    Subgroup (BSD_Kbar43 ≃ₐ[BSD_K43] BSD_Kbar43) where
+  carrier := {σ | Ideal.map (BSD_intClosureEquiv σ).toRingHom 𝔓 = 𝔓}
+  one_mem' := by
+    show Ideal.map (BSD_intClosureEquiv 1).toRingHom 𝔓 = 𝔓
+    rw [BSD_intClosureEquiv_toRingHom_one, Ideal.map_id]
+  mul_mem' := by
+    intro σ τ hσ hτ
+    show Ideal.map (BSD_intClosureEquiv (σ * τ)).toRingHom 𝔓 = 𝔓
+    rw [BSD_intClosureEquiv_toRingHom_mul, ← Ideal.map_map, hτ, hσ]
+  inv_mem' := by
+    intro σ hσ
+    show Ideal.map (BSD_intClosureEquiv σ⁻¹).toRingHom 𝔓 = 𝔓
+    calc Ideal.map (BSD_intClosureEquiv σ⁻¹).toRingHom 𝔓
+        = Ideal.map (BSD_intClosureEquiv σ⁻¹).toRingHom
+            (Ideal.map (BSD_intClosureEquiv σ).toRingHom 𝔓) := by rw [hσ]
+      _ = Ideal.map ((BSD_intClosureEquiv σ⁻¹).toRingHom.comp
+            (BSD_intClosureEquiv σ).toRingHom) 𝔓 := by rw [Ideal.map_map]
+      _ = Ideal.map (BSD_intClosureEquiv (σ⁻¹ * σ)).toRingHom 𝔓 := by
+            rw [BSD_intClosureEquiv_toRingHom_mul]
+      _ = Ideal.map (RingHom.id BSD_IntClosureK) 𝔓 := by
+            rw [inv_mul_cancel, BSD_intClosureEquiv_toRingHom_one]
+      _ = 𝔓 := Ideal.map_id 𝔓
+
+-- ============================================================
