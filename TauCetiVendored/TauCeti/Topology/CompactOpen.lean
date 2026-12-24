@@ -68,7 +68,7 @@ theorem continuous_prodMk_const_right {Z : Type*} [TopologicalSpace Z] :
 
 /-- Pairing two maps into a product is continuous for a regular source, in particular for a
 topological group. -/
-theorem continuous_prodMk {Z : Type*} [TopologicalSpace Z] [RegularSpace X] :
+theorem continuous_prodMk_of_regular {Z : Type*} [TopologicalSpace Z] [RegularSpace X] :
     Continuous fun p : C(X, Y) × C(X, Z) ↦ p.1.prodMk p.2 := by
   simp_rw [continuous_iff_continuousAt, ContinuousAt, ContinuousMap.tendsto_nhds_compactOpen]
   rintro ⟨f, g⟩ K hK U hU H

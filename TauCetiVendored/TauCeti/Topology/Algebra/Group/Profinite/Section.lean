@@ -142,6 +142,10 @@ private theorem IsCosetSelection.exists_lt [CompactSpace G] [TotallyDisconnected
     {H K : Subgroup G} {C : Set G} (hsel : IsCosetSelection H K C) {h : G} (hhK : h ∈ K)
     (hh1 : h ≠ 1) :
     ∃ K' : Subgroup G, ∃ C' : Set G, IsCosetSelection H K' C' ∧ K' < K ∧ C' ⊆ C := by
+  have : T2Space G := by
+    apply IsTopologicalGroup.t2Space_iff_one_closed.mpr
+    rw [← totallyDisconnectedSpace_iff_connectedComponent_one.mp inferInstance]
+    exact isClosed_connectedComponent
   have h1mem : (1 : G) ∈ ({h}ᶜ : Set G) := by simpa using hh1.symm
   obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
     (isOpen_compl_singleton (x := h)) h1mem

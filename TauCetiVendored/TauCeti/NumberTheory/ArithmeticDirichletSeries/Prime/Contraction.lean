@@ -265,9 +265,14 @@ theorem hasDirichletDensity_contraction [Algebra K E] {Z : Set (HeightOneSpectru
     (TauCeti.hasDirichletDensity_higherDegreePrimes.zero_of_subset
       (symmDiff_setOf_inertiaDeg_eq_one_subset (K := K) T))]
   exact hasDirichletDensity_iff_of_card_fiber_of_negligible hZ
-    (fun 𝔓 h𝔓 ↦ ⟨hmaps 𝔓 h𝔓.1.1 h𝔓.1.2 h𝔓.2, h𝔓.2⟩)
-    (fun 𝔓 h𝔓 ↦ HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2)
-    (fun 𝔓 h𝔓 ↦ (HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2).ge)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} \
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦ ⟨hmaps 𝔓 h𝔓.1.1 h𝔓.1.2 h𝔓.2, h𝔓.2⟩)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} \
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦
+      HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} ∩
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦
+      (HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2).ge)
     hc hfiber (m := Module.finrank K E) fun 𝔭 _ ↦
       (Set.encard_le_encard Set.inter_subset_right).trans
         (𝔭.encard_setOf_under_eq_le_finrank (E := E))
@@ -432,9 +437,14 @@ theorem hasNaturalDensity_contraction [Algebra K E] {Z : Set (HeightOneSpectrum 
     (TauCeti.hasNaturalDensity_higherDegreePrimes.zero_of_subset
       (symmDiff_setOf_inertiaDeg_eq_one_subset (K := K) T))]
   exact hasNaturalDensity_iff_of_card_fiber_of_negligible hZ
-    (fun 𝔓 h𝔓 ↦ ⟨hmaps 𝔓 h𝔓.1.1 h𝔓.1.2 h𝔓.2, h𝔓.2⟩)
-    (fun 𝔓 h𝔓 ↦ HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2)
-    (fun 𝔓 h𝔓 ↦ (HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2).ge)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} \
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦ ⟨hmaps 𝔓 h𝔓.1.1 h𝔓.1.2 h𝔓.2, h𝔓.2⟩)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} \
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦
+      HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2)
+    (fun 𝔓 (h𝔓 : 𝔓 ∈ {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} ∩
+        (fun 𝔓 ↦ 𝔓.under (𝓞 K)) ⁻¹' Z) ↦
+      (HeightOneSpectrum.absNorm_eq_absNorm_under_of_inertiaDeg_eq_one h𝔓.1.2).ge)
     hc hfiber (m := Module.finrank K E) fun 𝔭 _ ↦
       (Set.encard_le_encard Set.inter_subset_right).trans
         (𝔭.encard_setOf_under_eq_le_finrank (E := E))

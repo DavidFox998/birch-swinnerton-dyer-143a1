@@ -472,7 +472,8 @@ theorem badPrimes_normTwist (z : ℂ) (χ : MultiplicativeIdealWeight K) :
     (normTwist z χ).badPrimes = χ.badPrimes := by
   ext 𝔭
   have h := absNorm_ne_zero_of_ne_bot 𝔭.ne_bot
-  simp [badPrimes, mul_eq_zero, Complex.cpow_eq_zero_iff, h]
+  simp only [mem_badPrimes, normTwist_apply, mul_eq_zero, Complex.cpow_eq_zero_iff,
+    Nat.cast_eq_zero, h, false_and, or_false]
 
 @[simp]
 theorem normTwist_zero (χ : MultiplicativeIdealWeight K) : normTwist 0 χ = χ := by

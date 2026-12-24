@@ -40,6 +40,10 @@ theorem exists_openNormalSubgroup_descendContinuous (U : OpenNormalSubgroup G)
     ∃ (V : OpenNormalSubgroup G) (_hVU : V ≤ U)
       (bV : G ⧸ V.toSubgroup → FixedPoints.addSubgroup V.toSubgroup M),
       Continuous bV ∧ ∀ g : G, (bV (g : G ⧸ V.toSubgroup) : M) = b g := by
+  have : T2Space G := by
+    apply IsTopologicalGroup.t2Space_iff_one_closed.mpr
+    rw [← totallyDisconnectedSpace_iff_connectedComponent_one.mp inferInstance]
+    exact isClosed_connectedComponent
   have hloc : IsLocallyConstant b := (IsLocallyConstant.iff_continuous _).2 hb
   have hopen : IsOpen (rightTranslationStabilizer b : Set G) :=
     isOpen_rightTranslationStabilizer hloc

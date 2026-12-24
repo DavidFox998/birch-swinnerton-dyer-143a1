@@ -407,6 +407,10 @@ omit [ContinuousSMul G M] in
 normal subgroup: its zero set is open and contains `1`. -/
 theorem exists_openNormalSubgroup_apply_eq_zero (z : Z1 G M) :
     ∃ U : OpenNormalSubgroup G, ∀ g ∈ U, (z : G → M) g = 0 := by
+  have : T2Space G := by
+    apply IsTopologicalGroup.t2Space_iff_one_closed.mpr
+    rw [← totallyDisconnectedSpace_iff_connectedComponent_one.mp inferInstance]
+    exact isClosed_connectedComponent
   have hopen : IsOpen ((z : G → M) ⁻¹' {0}) :=
     ((mem_Z1_iff.1 z.2).1).isOpen_preimage _ (isOpen_discrete _)
   have hone : (1 : G) ∈ (z : G → M) ⁻¹' {0} := map_one_of_mem_Z1 z.2

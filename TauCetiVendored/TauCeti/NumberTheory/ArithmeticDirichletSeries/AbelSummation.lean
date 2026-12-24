@@ -171,11 +171,11 @@ theorem integrableOn_mul_summatory (w : ι → 𝕜) {f : ℝ → 𝕜} {a b : �
 
 /-! ### Imaginary-power twists -/
 
-private theorem integrableOn_deriv_ofReal_cpow_neg (z : ℂ) (hz : z ≠ 0) (x : ℝ) :
+private theorem integrableOn_deriv_ofReal_cpow_neg (z : ℂ) (_hz : z ≠ 0) (x : ℝ) :
     IntegrableOn (deriv fun t : ℝ ↦ (t : ℂ) ^ (-z)) (Set.Icc 1 x) := by
   refine (ContinuousOn.integrableOn_Icc fun t ht ↦ ?_).congr_fun
-    (fun t ht ↦ (Complex.deriv_ofReal_cpow_const (by linarith [ht.1])
-      (neg_ne_zero.mpr hz)).symm) measurableSet_Icc
+    (fun t ht ↦ (Complex.deriv_ofReal_cpow_const (-z) (by linarith [ht.1])).symm)
+    measurableSet_Icc
   exact continuousWithinAt_const.mul
     (Complex.continuousAt_ofReal_cpow_const t (-z - 1)
       (Or.inr (by linarith [ht.1]))).continuousWithinAt
@@ -184,11 +184,11 @@ private theorem norm_ofReal_cpow_neg (z : ℂ) (hz : z.re = 0) {t : ℝ} (ht : 0
     ‖(t : ℂ) ^ (-z)‖ = 1 := by
   rw [Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.neg_re, hz, neg_zero, Real.rpow_zero]
 
-private theorem norm_deriv_ofReal_cpow_neg (z : ℂ) (hz : z.re = 0) (hz0 : z ≠ 0)
+private theorem norm_deriv_ofReal_cpow_neg (z : ℂ) (hz : z.re = 0) (_hz0 : z ≠ 0)
     {t : ℝ} (ht : 0 < t) :
     ‖deriv (fun u : ℝ ↦ (u : ℂ) ^ (-z)) t‖ = ‖z‖ * t⁻¹ := by
   have hneg : -z.re - 1 = (-1 : ℝ) := by rw [hz]; norm_num
-  rw [Complex.deriv_ofReal_cpow_const ht.ne' (neg_ne_zero.mpr hz0), norm_mul, norm_neg,
+  rw [Complex.deriv_ofReal_cpow_const (-z) ht.ne', norm_mul, norm_neg,
     Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re, Complex.neg_re, Complex.one_re, hneg,
     Real.rpow_neg_one]
 
@@ -244,8 +244,8 @@ theorem norm_summatory_mul_cpow_le_of_summatory_le (hN : ∀ i, 1 ≤ (N i : ℝ
   · simpa using hC x ⟨hx, le_rfl⟩
   let g : ℝ → ℂ := fun t ↦ (t : ℂ) ^ (-z)
   have hg_diff : ∀ t ∈ Set.Icc (1 : ℝ) x, DifferentiableAt ℝ g t :=
-    fun t ht ↦ differentiableAt_id.ofReal_cpow_const
-      (by simpa only [id_eq] using (show t ≠ 0 by linarith [ht.1])) (neg_ne_zero.mpr hz0)
+    fun t ht ↦ differentiableAt_id.ofReal_cpow_const (c := -z)
+      (by simpa only [id_eq] using (show t ≠ 0 by linarith [ht.1]))
   have hg_int : IntegrableOn (deriv g) (Set.Icc (1 : ℝ) x) :=
     integrableOn_deriv_ofReal_cpow_neg z hz0 x
   have hformula : summatory N (fun i ↦ w i * (N i : ℂ) ^ (-z)) x =

@@ -58,6 +58,10 @@ private theorem exists_openNormalSubgroup_descent_data (z : Z2 G M) :
         (z : G × G → M) (g * n, h * n') = (z : G × G → M) (g, h)) ∧
       ∀ (n : U) (g h : G),
         n • (z : G × G → M) (g, h) = (z : G × G → M) (g, h) := by
+  have : T2Space G := by
+    apply IsTopologicalGroup.t2Space_iff_one_closed.mpr
+    rw [← totallyDisconnectedSpace_iff_connectedComponent_one.mp inferInstance]
+    exact isClosed_connectedComponent
   let W := rightTranslationStabilizer (z : G × G → M)
   have hzloc : IsLocallyConstant (z : G × G → M) :=
     (IsLocallyConstant.iff_continuous _).2 (mem_Z2_iff.1 z.2).1
