@@ -66,3 +66,21 @@ lean_lib TrackB where
     `TrackB_SelmerBound, `TrackB_SelmerBoundSublemmas,
     `TrackB_LocalTateProofs, `TrackB_PoitouTateProofs,
     `TrackB_SelmerBoundProofs]
+
+-- Vendored TauCeti (route (b) port, 2026-12-24): the 358-file union
+-- closure of the Chebotarev / AuxiliaryPrime / Kummer targets, frozen
+-- at TauCeti 3bed7e37f3c504a99e8c07e9f309540812a7aa90. See
+-- TauCetiVendored/VENDORING.md. Builds under TauCeti's own lib
+-- leanOptions (mathlibStandardSet, longFile 1500, warningAsError).
+lean_lib TauCeti where
+  srcDir := "TauCetiVendored"
+  roots := #[`TauCeti.NumberTheory.Chebotarev.Density.Chebotarev,
+    `TauCeti.NumberTheory.Chebotarev.AuxiliaryPrime,
+    `TauCeti.FieldTheory.GaloisCohomology.Kummer]
+  globs := #[.submodules `TauCeti]
+  leanOptions := #[
+    ⟨`weak.linter.mathlibStandardSet, true⟩,
+    ⟨`weak.linter.style.longFile, 1500⟩,
+    ⟨`weak.linter.style.longFileDefValue, 1500⟩,
+    ⟨`weak.linter.style.header, true⟩,
+    ⟨`warningAsError, true⟩]
