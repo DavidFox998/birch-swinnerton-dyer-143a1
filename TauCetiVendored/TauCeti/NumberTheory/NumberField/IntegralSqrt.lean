@@ -80,7 +80,7 @@ theorem minpoly_integralSqrt [NumberField K] (hx : x ^ 2 = algebraMap ℤ K d)
     rw [hx, IsScalarTower.algebraMap_apply ℤ ℚ K]
     norm_num
   have hirr : Irreducible (X ^ 2 - C ((d : ℤ) : ℚ)) :=
-    X_pow_sub_C_irreducible_of_prime (by decide) fun y hy =>
+    irreducible_X_pow_sub_C_of_prime (by decide) fun y hy =>
       hnsq ⟨y, by simpa [pow_two] using hy.symm⟩
   have haeval : aeval x (X ^ 2 - C ((d : ℤ) : ℚ)) = 0 := by
     simp only [map_sub, map_pow, aeval_X, aeval_C, hxQ, sub_self]

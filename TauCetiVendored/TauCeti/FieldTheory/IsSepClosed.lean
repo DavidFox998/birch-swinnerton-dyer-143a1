@@ -62,7 +62,7 @@ theorem exists_quadratic_eq_zero_of_isSepClosed {K : Type*} [Field K] [IsSepClos
       (by exact_mod_cast h2) le_rfl (h.resolve_left (not_not_intro h2))
     exact ⟨x, by linear_combination hx⟩
   · have : NeZero (2 : K) := ⟨h2⟩
-    exact exists_quadratic_eq_zero ha (IsSepClosed.exists_eq_mul_self (discrim a b c))
+    exact exists_quadratic_eq_zero ha (IsSepClosed.isSquare (discrim a b c))
 
 /-- **A separable closure of `K` is a separable closure of every intermediate extension `L`**:
 separable closedness is a property of the field alone, and separability over `K` implies

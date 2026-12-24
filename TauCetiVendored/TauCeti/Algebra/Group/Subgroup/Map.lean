@@ -219,7 +219,7 @@ unlocks. -/
 theorem Subgroup.map_commutator_eq_commutator {f : G →* H} (hf : Function.Surjective f) :
     (commutator G).map f = commutator H :=
   -- `commutator G` is by definition `derivedSeries G 1`, so no rewriting is needed here.
-  map_derivedSeries_eq hf 1
+  Subgroup.map_derivedSeries_eq hf 1
 
 /-- The isomorphism of derived subgroups restricted from an isomorphism of groups.
 

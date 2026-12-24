@@ -128,6 +128,6 @@ theorem lintegral_Ioi_inv_sq {A : ℝ} (hA : 0 < A) :
   have hy : 0 < y := hA.trans hy
   rw [← ENNReal.ofReal_coe_nnreal]
   congr 1
-  simp [Real.rpow_neg hy.le, Real.nnnorm_of_nonneg hy.le]
+  simp [Real.rpow_neg hy.le, Real.nnNorm_of_nonneg hy.le]
 
 end TauCeti

@@ -65,7 +65,7 @@ lemma FractionalIdeal.toPrincipalIdeal_eq_one_iff {R : Type*} [CommRing R]
     {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] (u : Kˣ) :
     toPrincipalIdeal R K u = 1 ↔ ∃ a : Rˣ, Units.map (algebraMap R K : R →* K) a = u := by
   rw [← Units.val_inj, coe_toPrincipalIdeal, Units.val_one, ← coeToSubmodule_inj,
-    coe_spanSingleton, coe_one, Submodule.span_singleton_eq_one_iff]
+    coeToSubmodule_spanSingleton, coeToSubmodule_one, Submodule.span_singleton_eq_one_iff]
   exact ⟨fun ⟨a, ha⟩ ↦ ⟨a, Units.ext ha.symm⟩, fun ⟨a, ha⟩ ↦ ⟨a, by rw [← ha]; rfl⟩⟩
 
 /-- A unit fractional ideal has trivial class exactly when it is principal, with the generator

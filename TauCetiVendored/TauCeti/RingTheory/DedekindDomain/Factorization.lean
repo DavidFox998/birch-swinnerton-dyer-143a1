@@ -215,7 +215,7 @@ private lemma count_spanSingleton_eq_neg_log_intValuation (v : HeightOneSpectrum
     count K v (spanSingleton A⁰ (algebraMap A K r)) = -WithZero.log (v.intValuation r) := by
   have hspan : (Ideal.span {r} : Ideal A) ≠ 0 := by
     simpa [ne_eq, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot] using hr
-  rw [← coeIdeal_span_singleton (S := A⁰) (P := K) r, count_coe K v hspan,
+  rw [← coeIdeal_span_singleton (S := A⁰) (P := K) r, count_coeIdeal K v hspan,
     v.intValuation_if_neg hr, WithZero.log_exp]
   ring
 
