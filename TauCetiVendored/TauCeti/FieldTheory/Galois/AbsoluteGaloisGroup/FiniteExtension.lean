@@ -8,6 +8,7 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
 public import TauCeti.FieldTheory.Galois.Quotient
 public import TauCeti.FieldTheory.Galois.Restriction
+public import Mathlib.Topology.Algebra.OpenSubgroup
 
 /-!
 # The absolute Galois group of a finite separable extension as an open subgroup

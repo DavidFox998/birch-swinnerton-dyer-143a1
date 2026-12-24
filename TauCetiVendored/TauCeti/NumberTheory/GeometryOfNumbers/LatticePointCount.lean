@@ -11,6 +11,7 @@ public import TauCeti.MeasureTheory.Group.Measure
 public import TauCeti.NumberTheory.GeometryOfNumbers.BoundaryCount
 public import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
 import TauCeti.Topology.Frontier
+import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 /-!
 # Counting the lattice points of a dilated body, with a boundary-order error

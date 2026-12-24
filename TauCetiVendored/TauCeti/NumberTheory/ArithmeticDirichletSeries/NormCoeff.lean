@@ -59,7 +59,7 @@ variable (K : Type*) [Field K] [NumberField K]
 /-- The fibre of nonzero integral ideals with a fixed absolute norm is finite. -/
 theorem finite_normFiber (n : ℕ) :
     {I : (Ideal (𝓞 K))⁰ | Ideal.absNorm (I : Ideal (𝓞 K)) = n}.Finite := by
-  exact (Ideal.finite_setOfPred_absNorm_eq n).preimage Subtype.val_injective.injOn
+  exact (Ring.HasFiniteQuotients.finite_absNorm_eq n).preimage Subtype.val_injective.injOn
 
 /-- The finite set of nonzero integral ideals with a fixed absolute norm. -/
 noncomputable def normFiber (n : ℕ) : Finset ((Ideal (𝓞 K))⁰) :=
@@ -228,7 +228,7 @@ theorem exists_forall_normCoeff_nonneg_not_forall_nonneg {A B : (Ideal (𝓞 K))
   · rw [h] at hfA
     norm_num at hfA
   · ext n
-    rw [normCoeff_eq_sum_normFiber, ArithmeticFunction.zero_apply]
+    rw [normCoeff_eq_sum_normFiber, zero_apply]
     by_cases hn : Ideal.absNorm (A : Ideal (𝓞 K)) = n
     · rw [Finset.sum_eq_add_of_mem A B ((mem_normFiber K).mpr hn)
         ((mem_normFiber K).mpr (hN ▸ hn)) hAB fun I _ hI ↦ hf0 I hI.1 hI.2, hfA, hfB]

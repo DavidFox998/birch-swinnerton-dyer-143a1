@@ -219,11 +219,16 @@ theorem weakApproximation_denseRange
   have hdenseinf (w : {w : InfinitePlace K // w ∈ Sinf}) :
       DenseRange (fun x : K => algebraMap K w.1.Completion x) := by
     -- Expose the two coercions used to construct the algebra map so `DenseRange.comp` applies.
-    change DenseRange
-      (((↑) : WithAbs w.1.1 → w.1.Completion) ∘ (WithAbs.equiv w.1.1).symm)
-    exact (InfinitePlace.Completion.denseRange_coe (v := w.1)).comp
+    have hfun : (fun x : K => algebraMap K w.1.Completion x)
+        = ((↑) : WithAbs w.1.1 → w.1.Completion) ∘ (WithAbs.equiv w.1.1).symm :=
+      funext fun x => by
+        rw [AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
+          Algebra.algebraMap_self_apply, Function.comp_apply]
+        rfl
+    rw [hfun]
+    exact (AbsoluteValue.Completion.denseRange_coe w.1.1).comp
       (WithAbs.equiv w.1.1).symm.surjective.denseRange
-      (InfinitePlace.Completion.continuous_coe (v := w.1))
+      (AbsoluteValue.Completion.continuous_coe w.1.1)
   choose ainf hainf using fun (w : {w : InfinitePlace K // w ∈ Sinf}) =>
     (hdenseinf w).exists_mem_open (hVinf w).1 ⟨y.2 w, (hVinf w).2⟩
   choose γ hγ using fun (v : FinitePlace K Sₑ) =>
@@ -266,9 +271,10 @@ theorem weakApproximation_denseRange
     -- `Metric.mem_nhds_iff` presents the chosen neighbourhood as this open ball.
     change dist (algebraMap K w.1.Completion x)
       (algebraMap K w.1.Completion (ainf w)) < einf w
-    rw [dist_eq_norm, ← map_sub, InfinitePlace.Completion.algebraMap_apply,
+    rw [dist_eq_norm, ← map_sub, AbsoluteValue.Completion.algebraMap_def,
+      WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply,
       ← (WithAbs.equiv w.1.1).apply_symm_apply (x - ainf w),
-      InfinitePlace.Completion.norm_coe]
+      AbsoluteValue.Completion.norm_coe]
     exact hxinf w
 
 /-- **Weak approximation at finite and real places.** The diagonal image of a number field is
@@ -303,7 +309,8 @@ theorem denseRange_algebraMap_embedding_of_isReal
   ext w
   · rw [Function.comp_apply, Prod.map_fst, id]
   · rw [Function.comp_apply, Prod.map_snd]
-    simp only [r, Completion.algebraMap_apply]
+    simp only [r, AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
+      Algebra.algebraMap_self_apply]
     exact ((Completion.extensionEmbeddingOfIsReal_coe w.1.2 (WithAbs.toAbs _ x)).trans
       (by simp)).symm
 
