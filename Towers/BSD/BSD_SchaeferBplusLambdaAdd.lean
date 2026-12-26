@@ -1,0 +1,153 @@
+import Towers.BSD.BSD_SchaeferBplusG1
+import Towers.BSD.BSD_SchaeferACoreRows
+import Towers.BSD.BSD_SchaeferBplusBetaE2
+
+namespace Towers.BSD
+
+/-! # (d) kernel, piece (d1): the two pinned packages
+    agree; (B+) `Λ*_pin` is additive
+
+Part of the (d) kernel build under David's T-MEP
+2026-12-26 11:04 PST (γ-red consumer re-route;
+REROUTE-RECORD-2026-12-26.md). The (A)-core rows
+module (ACoreRows) carries its own pinned
+`(par, leg)` package (A-suffixed), with places the
+same `Classical.choose` terms and pins the same
+`L`-units as the (B+) module (BplusG1) — the
+agreement is definitional at places and pins, and
+at the unit part it is the two landed presentation
+characterizations applied to one presentation.
+Consequences banked here: `Λ*` in the A-package
+equals (B+) `Λ*_pin` on every class; (B+) `Λ*_pin`
+is additive on classes (transported from the
+landed A-package additivity); and `Λ*_pin`
+vanishes on any subgroup closure whose generators
+it vanishes on — the closure step the (A-SIGNED-β)
+assembly consumes for the transfer factor `Ψ`.
+
+Model-internal. No finiteness / Sel² = 0 /
+Ш[2] = 0 claim. -/
+
+/-- **The pinned unit parts of the two packages
+    agree**: both are the residue quotient of
+    every presentation of the pinned adjust, and
+    the two adjusts are the same formula. -/
+theorem BSD_unitPartPinA_eq_unitPartPin_Q
+    (𝔮 : BSD_PlaceQ) (π : BSD_SchaeferL_Qˣ)
+    (hπ : BSD_valuationFrac_Q
+      (BSD_contractToL_Q 𝔮) π = 1)
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_unitPartPinA_Q 𝔮 π hπ a
+      = BSD_unitPartPin_Q 𝔮 π hπ a := by
+  obtain ⟨hz, hb, hzm, hbm, hrep⟩ :=
+    BSD_unitPartPin_spec_Q 𝔮 π hπ a
+  have hA := BSD_unitPartPinA_eq_of_presentation_Q
+    𝔮 π hπ a hz hb hzm hbm hrep
+  rw [hA]
+  exact (BSD_unitPartPin_eq_Q 𝔮 π hπ a).symm
+
+/-- **The pinned legs of the two packages agree**
+    at every place and pin. -/
+theorem BSD_legPinA_eq_legPin_Q
+    (𝔮 : BSD_PlaceQ) (π : BSD_SchaeferL_Qˣ)
+    (hπ : BSD_valuationFrac_Q
+      (BSD_contractToL_Q 𝔮) π = 1)
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q 𝔮 π hπ a
+      = BSD_legPin_Q 𝔮 π hπ a := by
+  unfold BSD_legPinA_Q BSD_legPin_Q
+  rw [BSD_unitPartPinA_eq_unitPartPin_Q]
+
+/-- The pinned leg agreement at `𝔭₁₁ₐ`, in the
+    exact terms of the two `Λ*` sums (places and
+    pins are definitionally the same choose terms
+    and units). -/
+theorem BSD_legPinA_place11a_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q a
+      = BSD_legPin_Q BSD_place11a_Q BSD_pin11a_Q
+        BSD_pin11a_val_Q a :=
+  BSD_legPinA_eq_legPin_Q _ _ _ a
+
+/-- The pinned leg agreement at `𝔭₁₁ᵦ`. -/
+theorem BSD_legPinA_place11b_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place11bA_Q BSD_pin11bA_Q
+        BSD_pin11bA_valuationFrac_placeA_Q a
+      = BSD_legPin_Q BSD_place11b_Q BSD_pin11b_Q
+        BSD_pin11b_val_Q a :=
+  BSD_legPinA_eq_legPin_Q _ _ _ a
+
+/-- The pinned leg agreement at `𝔭₁₃ₐ`. -/
+theorem BSD_legPinA_place13a_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q a
+      = BSD_legPin_Q BSD_place13a_Q BSD_pin13a_Q
+        BSD_pin13a_val_Q a :=
+  BSD_legPinA_eq_legPin_Q _ _ _ a
+
+/-- The pinned leg agreement at `𝔭₁₃ᵦ`. -/
+theorem BSD_legPinA_place13b_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+        BSD_pin13bA_valuationFrac_placeA_Q a
+      = BSD_legPin_Q BSD_place13b_Q BSD_pin13b_Q
+        BSD_pin13b_val_Q a :=
+  BSD_legPinA_eq_legPin_Q _ _ _ a
+
+/-- **`Λ*` agreement**: the A-package `Λ*` is the
+    (B+) pinned `Λ*` on every square class. -/
+theorem BSD_LambdaStarPinA_eq_LambdaStarPin_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_LambdaStarPinA_Q a
+      = BSD_LambdaStarPin_Q a := by
+  unfold BSD_LambdaStarPinA_Q BSD_LambdaStarPin_Q
+  rw [BSD_legPinA_place11a_Q, BSD_legPinA_place11b_Q,
+    BSD_legPinA_place13a_Q, BSD_legPinA_place13b_Q]
+
+/-- **(B+) `Λ*_pin` is additive on classes**
+    (transported from the landed A-package
+    additivity through the agreement). -/
+theorem BSD_LambdaStarPin_mul_Q
+    (a b : BSD_SchaeferSqClasses_Q) :
+    BSD_LambdaStarPin_Q (a * b)
+      = BSD_LambdaStarPin_Q a
+        + BSD_LambdaStarPin_Q b := by
+  rw [← BSD_LambdaStarPinA_eq_LambdaStarPin_Q,
+    ← BSD_LambdaStarPinA_eq_LambdaStarPin_Q,
+    ← BSD_LambdaStarPinA_eq_LambdaStarPin_Q,
+    BSD_LambdaStarPinA_add_Q]
+
+/-- (B+) `Λ*_pin` is invariant under inversion. -/
+theorem BSD_LambdaStarPin_inv_Q
+    (a : BSD_SchaeferSqClasses_Q) :
+    BSD_LambdaStarPin_Q a⁻¹
+      = BSD_LambdaStarPin_Q a := by
+  have h := BSD_LambdaStarPin_mul_Q a a⁻¹
+  rw [mul_inv_cancel, BSD_LambdaStarPin_one_Q] at h
+  have key : ∀ x y : ZMod 2, x + y = 0 → y = x := by
+    decide
+  exact key _ _ h.symm
+
+/-- **Closure vanishing for (B+) `Λ*_pin`**: a
+    class in the subgroup generated by classes on
+    which `Λ*_pin` vanishes has `Λ*_pin` zero —
+    the closure step the (A-SIGNED-β) assembly
+    applies to the (SQ-δ) transfer factor. -/
+theorem BSD_LambdaStarPin_eq_zero_of_mem_closure_Q
+    {S : Set BSD_SchaeferSqClasses_Q}
+    (hS : ∀ s ∈ S, BSD_LambdaStarPin_Q s = 0)
+    {x : BSD_SchaeferSqClasses_Q}
+    (hx : x ∈ Subgroup.closure S) :
+    BSD_LambdaStarPin_Q x = 0 := by
+  induction hx using Subgroup.closure_induction with
+  | mem y hy => exact hS y hy
+  | one => exact BSD_LambdaStarPin_one_Q
+  | mul y z _ _ ihy ihz =>
+      rw [BSD_LambdaStarPin_mul_Q, ihy, ihz, add_zero]
+  | inv y _ ihy =>
+      rw [BSD_LambdaStarPin_inv_Q, ihy]
+
+end Towers.BSD
