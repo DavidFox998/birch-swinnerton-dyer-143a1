@@ -2838,11 +2838,12 @@ open Classical in
     prime of `S` above `𝔭L` has even inertia degree, the
     `𝔭L`-valuation of `Norm_{S/L}(wS)` is even — by
     (b2-core) at `S`, each summand carries the inertia
-    degree as a factor. The hypothesis is the named
-    remaining gap of the 13a part (the `√5` residue
-    argument: `κ(𝔭L) = 𝔽₁₃`, `5` a nonsquare there,
-    `w̄² = 5̄` at each `𝔓`); it is carried, not
-    discharged. -/
+    degree as a factor. The even-inertia input is the
+    `√5` residue argument (`κ(𝔭L) = 𝔽₁₃`, `5` a
+    nonsquare there, `w̄² = 5̄` at each `𝔓`),
+    DISCHARGED as `BSD_G2Par13a_hSpar_Q` (section
+    `HSpar` above): this site cites the proof; no
+    hypothesis is carried. -/
 theorem BSD_G2Par13a_normS_val_cast_zero_Q
     (𝔮 : BSD_PlaceQ)
     (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
@@ -2859,12 +2860,7 @@ theorem BSD_G2Par13a_normS_val_cast_zero_Q
     [FiniteDimensional ℚ
       ↥((BSD_G2Par13a_S_Q s).restrictScalars ℚ)]
     [NumberField ↥(BSD_G2Par13a_S_Q s)]
-    [FiniteDimensional ℚ ↥BSD_Lfield_Q]
-    (hSpar : ∀ 𝔓 : BSD_G2Par13a_primeL_Q.primesOver
-        (NumberField.RingOfIntegers
-          ↥(BSD_G2Par13a_S_Q s)),
-      Even (𝔓.1.inertiaDeg
-        (BSD_OLOf_Q BSD_Lfield_Q))) :
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q] :
     (BSD_valuationFracOf_Q BSD_Lfield_Q
         BSD_G2Par13a_primeL_Q
         (Units.mk0
@@ -2910,7 +2906,8 @@ theorem BSD_G2Par13a_normS_val_cast_zero_Q
       (BSD_OLOf_Q BSD_Lfield_Q) : ℤ) : ZMod 2) = 0 := by
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact Int.ofNat_dvd.mpr
-      (even_iff_two_dvd.mp (hSpar 𝔓))
+      (even_iff_two_dvd.mp
+        (BSD_G2Par13a_hSpar_Q s t hs htr hts hfin 𝔓))
   rw [hf, zero_mul]
 
 open Classical in
@@ -2918,10 +2915,11 @@ open Classical in
     The parity value of the transfer class at `𝔭₁₃ₐ`
     equals, in `ZMod 2`, the valuation of
     `Norm_{M/L} s` — the odd value at the refuter is
-    carried as a value, not forced to zero. Carried
-    under the named Piece-4 hypothesis `hSpar` (even
-    inertia degrees above `𝔭₁₃ₐ` in `S`); `(hγ)` is
-    not touched. -/
+    carried as a value, not forced to zero. The
+    Piece-4 even-inertia input (even inertia degrees
+    above `𝔭₁₃ₐ` in `S`) is DISCHARGED as
+    `BSD_G2Par13a_hSpar_Q` (section `HSpar` above);
+    `(hγ)` is not touched. -/
 theorem BSD_G2Par13a_evaluation_Q (𝔮 : BSD_PlaceQ)
     (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
     (hP2 : 2 • P.1 ≠ 0)
@@ -2947,12 +2945,7 @@ theorem BSD_G2Par13a_evaluation_Q (𝔮 : BSD_PlaceQ)
     [FiniteDimensional ℚ
       ↥((BSD_G2Par13a_S_Q s).restrictScalars ℚ)]
     [NumberField ↥(BSD_G2Par13a_S_Q s)]
-    [FiniteDimensional ℚ ↥BSD_Lfield_Q]
-    (hSpar : ∀ 𝔓 : BSD_G2Par13a_primeL_Q.primesOver
-        (NumberField.RingOfIntegers
-          ↥(BSD_G2Par13a_S_Q s)),
-      Even (𝔓.1.inertiaDeg
-        (BSD_OLOf_Q BSD_Lfield_Q))) :
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q] :
     (BSD_valuationParity_Q
         (Ideal.span {BSD_SchaeferPi13aO_Q})
         (BSD_SchaeferClassOf_Q
@@ -3039,7 +3032,7 @@ theorem BSD_G2Par13a_evaluation_Q (𝔮 : BSD_PlaceQ)
         (BSD_G2Par13a_n16_val_even_Q 𝔮 P hP2)
     rw [h16,
       BSD_G2Par13a_normS_val_cast_zero_Q 𝔮 P hP2 s t
-        hs htr hts hfin hSpar, add_zero]
+        hs htr hts hfin, add_zero]
   rw [step1,
     BSD_G2Par13a_norm_factor_parity_Q 𝔮 P hP2 hq hsm,
     step3, add_zero]
