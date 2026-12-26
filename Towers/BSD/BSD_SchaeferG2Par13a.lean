@@ -2061,6 +2061,778 @@ theorem BSD_G2Par13a_wS_ne_zero_Q (𝔮 : BSD_PlaceQ)
     (BSD_G2Par13a_qM_ne_zero_Q 𝔮 P hP2 s t hs htr
       hts hfin)) h2
 
+/- ============================================================
+   hSpar discharge (David T-MEP 2026-12-25 23:52, Ruling 2;
+   probe HSPAR-PROBE-2026-12-25, verdict TRUE): the prime
+   `𝔭₁₃ₐ` is inert in the quadratic stem field `S`, so every
+   prime of `S` above `𝔭L` has inertia degree `2`. The
+   integral element `β = w · f'(θ)²` of `S` satisfies
+   `β² = Δ_q·f'(θ)⁴/169 = elt(3063808, −3018752, −180224)`
+   in `L`, `β² − 5 = π₁₃ₐ·γ` in `𝓞_L`, and `β̄² = 5̄` in
+   `κ(𝔓)`; `5` is a nonsquare in `κ(𝔭L) = 𝔽₁₃`, so
+   `κ(𝔭L)(β̄)` has degree `2` over `κ(𝔭L)` inside `κ(𝔓)`.
+   ============================================================ -/
+section HSpar
+
+open Polynomial
+/-- The element `β² = Δ_q · f'(θ)⁴ / 169` of the Schaefer model,
+    with integer `elt` coordinates (probe-computed). -/
+noncomputable def BSD_hspar_betaSq_Q : BSD_SchaeferL_Q :=
+  BSD_SchaeferElt_Q 3063808 (-3018752) (-180224)
+
+set_option maxHeartbeats 1600000 in
+theorem BSD_hspar_betaSq_integral_Q :
+    IsIntegral ℤ BSD_hspar_betaSq_Q := by
+  refine ⟨X ^ 3 + (C 11534336 * X ^ 2 - C 483052824297472 * X
+      + C 5057508968478210523136),
+    Polynomial.monic_X_pow_add (by compute_degree!), ?_⟩
+  simp only [eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow, eval₂_X,
+    eval₂_one, eval₂_C, eval₂_ofNat, map_ofNat, BSD_hspar_betaSq_Q,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_zero]
+  linear_combination
+    ((-33165709490884968448 : BSD_SchaeferL_Q)
+      + (-5617818597557534720 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q
+      + (-317568644915658752 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q ^ 2
+      + (-5853799906279424 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q ^ 3)
+      * BSD_SchaeferTheta_rel_Q
+
+/-- `β²` as an element of `𝓞_L` (Schaefer model). -/
+noncomputable def BSD_hspar_betaSqO_Q : BSD_SchaeferOL_Q :=
+  ⟨BSD_hspar_betaSq_Q, (mem_integralClosure_iff ℤ
+    BSD_SchaeferL_Q).mpr BSD_hspar_betaSq_integral_Q⟩
+
+/-- The element `γ = (β² − 5)/π₁₃ₐ` of the Schaefer model. -/
+noncomputable def BSD_hspar_gamma_Q : BSD_SchaeferL_Q :=
+  BSD_SchaeferElt_Q (-29376497 / 13) (9236475 / 13)
+    (-3198976 / 13)
+
+set_option maxHeartbeats 1600000 in
+theorem BSD_hspar_gamma_integral_Q :
+    IsIntegral ℤ BSD_hspar_gamma_Q := by
+  refine ⟨X ^ 3 + (C 15748803 * X ^ 2 + C 78960499314371 * X
+      + C 389038965631875184177),
+    Polynomial.monic_X_pow_add (by compute_degree!), ?_⟩
+  simp only [eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow, eval₂_X,
+    eval₂_one, eval₂_C, eval₂_ofNat, map_ofNat, BSD_hspar_gamma_Q,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_zero]
+  linear_combination
+    ((-5482493297604644237437 / 2197 : BSD_SchaeferL_Q)
+      + (461215060567929327616 / 2197 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q
+      + (152616733426734596096 / 2197 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q ^ 2
+      + (-32736552785255858176 / 2197 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q ^ 3)
+      * BSD_SchaeferTheta_rel_Q
+
+/-- `γ` as an element of `𝓞_L` (Schaefer model). -/
+noncomputable def BSD_hspar_gammaO_Q : BSD_SchaeferOL_Q :=
+  ⟨BSD_hspar_gamma_Q, (mem_integralClosure_iff ℤ
+    BSD_SchaeferL_Q).mpr BSD_hspar_gamma_integral_Q⟩
+
+/-- The key ideal membership, in `𝓞_L` (Schaefer model):
+    `β² − 5 = π₁₃ₐ · γ`. -/
+theorem BSD_hspar_betaSqO_sub_five_Q :
+    BSD_hspar_betaSqO_Q - 5
+      = BSD_SchaeferPi13aO_Q * BSD_hspar_gammaO_Q := by
+  apply Subtype.ext
+  show BSD_hspar_betaSq_Q - 5
+    = BSD_SchaeferPi13a_Q * BSD_hspar_gamma_Q
+  simp only [BSD_SchaeferPi13a_Q,
+    BSD_hspar_betaSq_Q, BSD_hspar_gamma_Q, BSD_SchaeferElt_Q,
+    map_div₀, map_neg, map_one, map_ofNat, map_zero]
+  linear_combination
+    (((360453 / 169 : BSD_SchaeferL_Q)
+      + (3198976 / 169 : BSD_SchaeferL_Q)
+        * BSD_SchaeferTheta_Q))
+      * BSD_SchaeferTheta_rel_Q
+
+/-- `13 ∈ 𝔭₁₃ₐ` in the Schaefer model: `13 = π₁₃ₐ · (θ − 3)`. -/
+theorem BSD_hspar_thirteen_mem_span_Q :
+    (13 : BSD_SchaeferOL_Q)
+      ∈ Ideal.span {BSD_SchaeferPi13aO_Q} := by
+  rw [Ideal.mem_span_singleton]
+  refine ⟨BSD_SchaeferThetaO_Q - 3, ?_⟩
+  apply Subtype.ext
+  show (13 : BSD_SchaeferL_Q)
+    = BSD_SchaeferPi13a_Q * (BSD_SchaeferTheta_Q - 3)
+  simp only [BSD_SchaeferPi13a_Q,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_ofNat,
+    map_zero]
+  linear_combination
+    ((-(1 / 13 : BSD_SchaeferL_Q))) * BSD_SchaeferTheta_rel_Q
+
+/-- `β²` transported to `𝓞` of the embedded field `L`. -/
+noncomputable def BSD_hspar_betaSqOL_Q : BSD_OLOf_Q BSD_Lfield_Q :=
+  (NumberField.RingOfIntegers.mapRingEquiv
+    BSD_LfieldEquiv_Q.toRingEquiv).toRingHom BSD_hspar_betaSqO_Q
+
+/-- The key ideal membership at `𝔭L`: `β² − 5 ∈ 𝔭L`. -/
+theorem BSD_hspar_betaSqOL_sub_five_mem_Q :
+    BSD_hspar_betaSqOL_Q - 5 ∈ BSD_G2Par13a_primeL_Q := by
+  have hmem : BSD_hspar_betaSqO_Q - 5
+      ∈ Ideal.span {BSD_SchaeferPi13aO_Q} :=
+    Ideal.mem_span_singleton.mpr
+      ⟨BSD_hspar_gammaO_Q, BSD_hspar_betaSqO_sub_five_Q⟩
+  have hmap := Ideal.mem_map_of_mem
+    (NumberField.RingOfIntegers.mapRingEquiv
+      BSD_LfieldEquiv_Q.toRingEquiv).toRingHom hmem
+  rw [map_sub] at hmap
+  have h5 : (NumberField.RingOfIntegers.mapRingEquiv
+        BSD_LfieldEquiv_Q.toRingEquiv).toRingHom
+        (5 : BSD_SchaeferOL_Q) = 5 :=
+    map_ofNat _ _
+  rw [h5] at hmap
+  exact hmap
+
+/-- `13 ∈ 𝔭L` (transport of the Schaefer-model fact). -/
+theorem BSD_hspar_thirteen_mem_primeL_Q :
+    (13 : BSD_OLOf_Q BSD_Lfield_Q)
+      ∈ BSD_G2Par13a_primeL_Q := by
+  have hmap := Ideal.mem_map_of_mem
+    (NumberField.RingOfIntegers.mapRingEquiv
+      BSD_LfieldEquiv_Q.toRingEquiv).toRingHom
+    BSD_hspar_thirteen_mem_span_Q
+  have h13 : (NumberField.RingOfIntegers.mapRingEquiv
+        BSD_LfieldEquiv_Q.toRingEquiv).toRingHom
+        (13 : BSD_SchaeferOL_Q) = 13 :=
+    map_ofNat _ _
+  rw [h13] at hmap
+  exact hmap
+
+/-- `5` is a nonsquare in `ZMod 13`, by finite check. -/
+theorem BSD_hspar_zmod13_five_nonsquare_Q :
+    ∀ w : ZMod 13, w ^ 2 ≠ 5 := by decide
+
+section Residue
+
+variable [FiniteDimensional ℚ ↥BSD_Lfield_Q]
+
+theorem BSD_hspar_primeL_isPrime_Q :
+    BSD_G2Par13a_primeL_Q.IsPrime := by
+  haveI : (Ideal.span {BSD_SchaeferPi13aO_Q}).IsPrime :=
+    BSD_SchaeferPi13aO_prime_Q
+  exact Ideal.map_isPrime_of_equiv
+    (NumberField.RingOfIntegers.mapRingEquiv
+      BSD_LfieldEquiv_Q.toRingEquiv)
+
+theorem BSD_hspar_primeL_ne_bot_Q :
+    BSD_G2Par13a_primeL_Q ≠ ⊥ :=
+  (Ideal.map_eq_bot_iff_of_injective
+    (NumberField.RingOfIntegers.mapRingEquiv
+      BSD_LfieldEquiv_Q.toRingEquiv).injective).not.mpr
+    (by
+      rw [Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi13aO_ne_zero_Q)
+
+theorem BSD_hspar_primeL_isMaximal_Q :
+    BSD_G2Par13a_primeL_Q.IsMaximal :=
+  BSD_hspar_primeL_isPrime_Q.isMaximal
+    BSD_hspar_primeL_ne_bot_Q
+
+instance : BSD_G2Par13a_primeL_Q.IsPrime :=
+  BSD_hspar_primeL_isPrime_Q
+
+instance : BSD_G2Par13a_primeL_Q.IsMaximal :=
+  BSD_hspar_primeL_isMaximal_Q
+
+/-- The quotient by `𝔭L` has `13` elements. -/
+theorem BSD_hspar_card_quotient_primeL_Q :
+    Nat.card (BSD_OLOf_Q BSD_Lfield_Q
+      ⧸ BSD_G2Par13a_primeL_Q) = 13 := by
+  have h := Nat.card_congr (Ideal.quotientEquiv
+    (Ideal.span {BSD_SchaeferPi13aO_Q}) BSD_G2Par13a_primeL_Q
+    (NumberField.RingOfIntegers.mapRingEquiv
+      BSD_LfieldEquiv_Q.toRingEquiv) rfl).toEquiv
+  rw [← h, ← Ideal.absNorm_eq_natCard,
+    BSD_SchaeferPi13aO_absNorm_Q]
+
+/-- The residue field `κ(𝔭L)` has `13` elements. -/
+theorem BSD_hspar_card_residueField_primeL_Q :
+    Nat.card (BSD_G2Par13a_primeL_Q.ResidueField) = 13 := by
+  haveI := BSD_hspar_primeL_isPrime_Q
+  haveI := BSD_hspar_primeL_isMaximal_Q
+  have h := Nat.card_congr (Equiv.ofBijective
+    (algebraMap (BSD_OLOf_Q BSD_Lfield_Q
+        ⧸ BSD_G2Par13a_primeL_Q)
+      BSD_G2Par13a_primeL_Q.ResidueField)
+    (Ideal.bijective_algebraMap_quotient_residueField
+      BSD_G2Par13a_primeL_Q))
+  rw [← h]
+  exact BSD_hspar_card_quotient_primeL_Q
+
+/-- `κ(𝔭L)` has characteristic `13`. -/
+theorem BSD_hspar_charP_residueField_primeL_Q :
+    CharP (BSD_G2Par13a_primeL_Q.ResidueField) 13 := by
+  haveI := BSD_hspar_primeL_isPrime_Q
+  have h13 : (13 : BSD_G2Par13a_primeL_Q.ResidueField) = 0 := by
+    have h0 : algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        (13 : BSD_OLOf_Q BSD_Lfield_Q) = 0 :=
+      (Ideal.algebraMap_residueField_eq_zero).mpr
+        BSD_hspar_thirteen_mem_primeL_Q
+    rwa [map_ofNat] at h0
+  have hfin : Finite (BSD_G2Par13a_primeL_Q.ResidueField) := by
+    haveI : Finite (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) :=
+      (Ideal.absNorm_ne_zero_iff _).mp (by
+        rw [BSD_SchaeferPi13aO_absNorm_Q]; norm_num)
+    haveI : Finite (BSD_OLOf_Q BSD_Lfield_Q
+        ⧸ BSD_G2Par13a_primeL_Q) :=
+      Finite.of_equiv _ (Ideal.quotientEquiv
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_G2Par13a_primeL_Q
+        (NumberField.RingOfIntegers.mapRingEquiv
+          BSD_LfieldEquiv_Q.toRingEquiv) rfl).toEquiv
+    exact inferInstance
+  haveI := hfin
+  have hdvd : ringChar (BSD_G2Par13a_primeL_Q.ResidueField)
+      ∣ 13 := by
+    rw [← ringChar.spec]
+    exact_mod_cast h13
+  haveI := ringChar.charP (BSD_G2Par13a_primeL_Q.ResidueField)
+  have hprime : Nat.Prime
+      (ringChar (BSD_G2Par13a_primeL_Q.ResidueField)) :=
+    CharP.char_is_prime (BSD_G2Par13a_primeL_Q.ResidueField)
+      (ringChar (BSD_G2Par13a_primeL_Q.ResidueField))
+  have hchar : ringChar (BSD_G2Par13a_primeL_Q.ResidueField)
+      = 13 := by
+    rcases (Nat.dvd_prime (by norm_num : Nat.Prime 13)).mp hdvd
+      with h | h
+    · exfalso; rw [h] at hprime; exact hprime.ne_one rfl
+    · exact h
+  rw [← hchar]
+  exact ringChar.charP _
+
+instance : CharP (BSD_G2Par13a_primeL_Q.ResidueField) 13 :=
+  BSD_hspar_charP_residueField_primeL_Q
+
+noncomputable instance : Algebra (ZMod 13)
+    (BSD_G2Par13a_primeL_Q.ResidueField) := ZMod.algebra _ _
+
+/-- `κ(𝔭L)` has degree `1` over `ZMod 13`: it is its own
+    prime field. -/
+theorem BSD_hspar_finrank_residueField_primeL_Q :
+    Module.finrank (ZMod 13)
+      (BSD_G2Par13a_primeL_Q.ResidueField) = 1 := by
+  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have h := FiniteField.pow_finrank_eq_natCard 13
+    (BSD_G2Par13a_primeL_Q.ResidueField)
+  rw [BSD_hspar_card_residueField_primeL_Q] at h
+  rcases Nat.lt_trichotomy
+      (Module.finrank (ZMod 13)
+        (BSD_G2Par13a_primeL_Q.ResidueField)) 1 with
+    hlt | heq | hgt
+  · have h0 : Module.finrank (ZMod 13)
+        (BSD_G2Par13a_primeL_Q.ResidueField) = 0 := by omega
+    rw [h0] at h; norm_num at h
+  · exact heq
+  · have h2 : (13 : ℕ) ^ 2 ≤ 13 ^ Module.finrank (ZMod 13)
+        (BSD_G2Par13a_primeL_Q.ResidueField) :=
+      Nat.pow_le_pow_right (by norm_num) hgt
+    rw [h] at h2; norm_num at h2
+
+/-- The class of `β²` in `κ(𝔭L)` is `5`. -/
+theorem BSD_hspar_algebraMap_betaSqOL_Q :
+    algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        BSD_hspar_betaSqOL_Q = 5 := by
+  haveI := BSD_hspar_primeL_isPrime_Q
+  have h0 : algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+      (BSD_G2Par13a_primeL_Q.ResidueField)
+      (BSD_hspar_betaSqOL_Q - 5) = 0 :=
+    (Ideal.algebraMap_residueField_eq_zero).mpr
+      BSD_hspar_betaSqOL_sub_five_mem_Q
+  rw [map_sub] at h0
+  have h5 : algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+      (BSD_G2Par13a_primeL_Q.ResidueField)
+      (5 : BSD_OLOf_Q BSD_Lfield_Q) = 5 := map_ofNat _ _
+  rw [h5] at h0
+  exact sub_eq_zero.mp h0
+
+/-- `5` is not a square in `κ(𝔭L)`: the prime field is
+    all of `κ(𝔭L)`, and `5` is a nonsquare in `ZMod 13`. -/
+theorem BSD_hspar_five_nonsquare_Q :
+    ¬ IsSquare (5 : BSD_G2Par13a_primeL_Q.ResidueField) := by
+  haveI := BSD_hspar_primeL_isPrime_Q
+  haveI := BSD_hspar_primeL_isMaximal_Q
+  haveI : CharP (BSD_G2Par13a_primeL_Q.ResidueField) 13 :=
+    BSD_hspar_charP_residueField_primeL_Q
+  letI : Algebra (ZMod 13)
+      (BSD_G2Par13a_primeL_Q.ResidueField) := ZMod.algebra _ _
+  have hfin : Finite (BSD_G2Par13a_primeL_Q.ResidueField) := by
+    haveI : Finite (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) :=
+      (Ideal.absNorm_ne_zero_iff _).mp (by
+        rw [BSD_SchaeferPi13aO_absNorm_Q]; norm_num)
+    haveI : Finite (BSD_OLOf_Q BSD_Lfield_Q
+        ⧸ BSD_G2Par13a_primeL_Q) :=
+      Finite.of_equiv _ (Ideal.quotientEquiv
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_G2Par13a_primeL_Q
+        (NumberField.RingOfIntegers.mapRingEquiv
+          BSD_LfieldEquiv_Q.toRingEquiv) rfl).toEquiv
+    exact inferInstance
+  haveI := Fintype.ofFinite
+    (BSD_G2Par13a_primeL_Q.ResidueField)
+  intro hsq
+  obtain ⟨η, hη⟩ := hsq
+  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have hinj : Function.Injective
+      (algebraMap (ZMod 13)
+        (BSD_G2Par13a_primeL_Q.ResidueField)) :=
+    (algebraMap (ZMod 13) _).injective
+  have hcard : Fintype.card (ZMod 13)
+      = Fintype.card (BSD_G2Par13a_primeL_Q.ResidueField) := by
+    rw [ZMod.card 13, Fintype.card_eq_nat_card,
+      BSD_hspar_card_residueField_primeL_Q]
+  have hbij : Function.Bijective
+      (algebraMap (ZMod 13)
+        (BSD_G2Par13a_primeL_Q.ResidueField)) :=
+    (Fintype.bijective_iff_injective_and_card _).mpr
+      ⟨hinj, hcard⟩
+  obtain ⟨z, hz⟩ := hbij.surjective η
+  have h5 : algebraMap (ZMod 13)
+      (BSD_G2Par13a_primeL_Q.ResidueField) 5 = 5 :=
+    map_ofNat _ _
+  have hzz : z ^ 2 = 5 := by
+    apply hinj
+    rw [map_pow, hz, h5, pow_two]
+    exact hη.symm
+  exact BSD_hspar_zmod13_five_nonsquare_Q z hzz
+
+end Residue
+
+section Discharge
+
+/-- The distinguished root `θ₀ = ι₀θ` satisfies the
+    cubic `T³ − 4T² − 16T − 112`. -/
+theorem BSD_hspar_cubic_Q :
+    (BSD_root0OfEmb_Q).1 ^ 3
+      - 4 * (BSD_root0OfEmb_Q).1 ^ 2
+      - 16 * (BSD_root0OfEmb_Q).1 - 112 = 0 := by
+  have h := congrArg BSD_schaeferEmb0_Q
+    BSD_SchaeferTheta_rel_Q
+  simp only [map_sub, map_pow, map_mul, map_ofNat,
+    map_zero] at h
+  rwa [← BSD_root0OfEmb_val_Q] at h
+
+/-- `β²` on the `Lfield` side. -/
+noncomputable def BSD_hspar_betaSqL_Q : ↥BSD_Lfield_Q :=
+  BSD_LfieldEquiv_Q BSD_hspar_betaSq_Q
+
+/-- The value of `β²` in `ℚ̄`: the `elt` polynomial
+    at `θ₀`. -/
+theorem BSD_hspar_betaSqL_val_Q :
+    algebraMap ↥BSD_Lfield_Q BSD_KbarQ
+        BSD_hspar_betaSqL_Q
+      = 3063808 - 3018752 * (BSD_root0OfEmb_Q).1
+        - 180224 * (BSD_root0OfEmb_Q).1 ^ 2 := by
+  have h1 : algebraMap ↥BSD_Lfield_Q BSD_KbarQ
+        BSD_hspar_betaSqL_Q
+      = BSD_schaeferEmb0_Q BSD_hspar_betaSq_Q := by
+    show algebraMap ↥BSD_Lfield_Q BSD_KbarQ
+        (BSD_LfieldEquiv_Q BSD_hspar_betaSq_Q) = _
+    rw [IntermediateField.algebraMap_apply,
+      BSD_LfieldEquiv_Q_val]
+  rw [h1, BSD_hspar_betaSq_Q]
+  simp only [BSD_SchaeferElt_Q, map_add, map_mul,
+    map_pow, AlgHom.commutes, map_neg, map_ofNat,
+    ← BSD_root0OfEmb_val_Q]
+  ring
+
+/-- `β²` is integral over `ℤ` on the `Lfield` side:
+    its charpoly (probe-computed) vanishes at it,
+    checked in `ℚ̄` against the cubic. -/
+theorem BSD_hspar_betaSqL_integral_Q :
+    IsIntegral ℤ BSD_hspar_betaSqL_Q := by
+  have hEK : IsIntegral ℤ (algebraMap ↥BSD_Lfield_Q
+      BSD_KbarQ BSD_hspar_betaSqL_Q) := by
+    refine ⟨X ^ 3 + (C 11534336 * X ^ 2
+        - C 483052824297472 * X
+        + C 5057508968478210523136),
+      Polynomial.monic_X_pow_add (by compute_degree!),
+      ?_⟩
+    rw [BSD_hspar_betaSqL_val_Q]
+    simp only [aeval_def, eval₂_add, eval₂_sub,
+      eval₂_mul, eval₂_pow, eval₂_X, eval₂_C,
+      eval₂_ofNat, map_ofNat]
+    linear_combination
+      ((-33165709490884968448 : BSD_KbarQ)
+        + (-5617818597557534720 : BSD_KbarQ)
+          * (BSD_root0OfEmb_Q).1
+        + (-317568644915658752 : BSD_KbarQ)
+          * (BSD_root0OfEmb_Q).1 ^ 2
+        + (-5853799906279424 : BSD_KbarQ)
+          * (BSD_root0OfEmb_Q).1 ^ 3)
+        * BSD_hspar_cubic_Q
+  exact (isIntegral_algebraMap_iff
+    (A := ↥BSD_Lfield_Q) (B := BSD_KbarQ)).mp hEK
+
+/-- The value of `β²𝓞` in `Lfield` is `β²L`. -/
+theorem BSD_hspar_betaSqOL_val_Q :
+    (BSD_hspar_betaSqOL_Q : ↥BSD_Lfield_Q)
+      = BSD_hspar_betaSqL_Q := by
+  apply Subtype.ext
+  show ((BSD_hspar_betaSqOL_Q : ↥BSD_Lfield_Q) :
+      BSD_KbarQ) = _
+  rw [BSD_hspar_betaSqL_Q, BSD_LfieldEquiv_Q_val]
+  rfl
+
+open Classical in
+/-- **hSpar DISCHARGED.** Every prime of `S` above
+    `𝔭L` has even inertia degree: `𝔭₁₃ₐ` is inert in
+    the quadratic stem field `S` (probe
+    HSPAR-PROBE-2026-12-25: `v_{𝔭₁₃ₐ}(m) = 2`,
+    unit part `11`, `w̄² = 5` a nonsquare in
+    `κ(𝔭L) = 𝔽₁₃`). The proof: the integral element
+    `β = w · f′(θ)²` of `S` has `β² ∈ L` with
+    `β̄² = 5̄` in `κ(𝔓)`; since `5` is a nonsquare in
+    `κ(𝔭L)`, `β̄ ∉ κ(𝔭L)`, so `κ(𝔭L)(β̄)` has
+    degree `2` over `κ(𝔭L)` inside `κ(𝔓)`, and
+    `2 ∣ f_𝔓`. -/
+theorem BSD_G2Par13a_hSpar_Q
+    (s t : BSD_SchaeferRootSet_Q)
+    (hs : s ≠ BSD_root0OfEmb_Q)
+    (htr : t ≠ BSD_root0OfEmb_Q) (hts : t ≠ s)
+    (hfin : BSD_cubicK_Q.roots.toFinset
+      = {(BSD_root0OfEmb_Q).1, s.1, t.1})
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ
+      ↥((BSD_G2Par13a_S_Q s).restrictScalars ℚ)]
+    [NumberField ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q] :
+    ∀ 𝔓 : BSD_G2Par13a_primeL_Q.primesOver
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s)),
+      Even (𝔓.1.inertiaDeg
+        (BSD_OLOf_Q BSD_Lfield_Q)) := by
+  classical
+  intro 𝔓
+  haveI : 𝔓.1.IsPrime := 𝔓.2.1
+  haveI : 𝔓.1.LiesOver BSD_G2Par13a_primeL_Q := 𝔓.2.2
+  -- Vieta data in `ℚ̄`
+  have hset := BSD_rootSet_eq_three_set_Q hfin
+  have hab : (BSD_root0OfEmb_Q).1 ≠ s.1 :=
+    fun h => hs (Subtype.ext h.symm)
+  have hac : (BSD_root0OfEmb_Q).1 ≠ t.1 :=
+    fun h => htr (Subtype.ext h.symm)
+  have hbc : s.1 ≠ t.1 :=
+    fun h => hts (Subtype.ext h.symm)
+  obtain ⟨e1, e2, -⟩ := BSD_vieta_Q (BSD_root0OfEmb_Q).1
+    s.1 t.1 hab hac hbc hset
+  have hsum : s.1 + t.1 = 4 - (BSD_root0OfEmb_Q).1 := by
+    linear_combination e1
+  have hprod : s.1 * t.1
+      = (BSD_root0OfEmb_Q).1 ^ 2
+        - 4 * (BSD_root0OfEmb_Q).1 - 16 := by
+    linear_combination e2 - (BSD_root0OfEmb_Q).1 * e1
+  have hθL : (algebraMap ↥BSD_Lfield_Q BSD_KbarQ)
+        BSD_G2Par13a_thetaL_Q = (BSD_root0OfEmb_Q).1 :=
+    rfl
+  -- `t.1 ∈ S`
+  have ht_mem : t.1 ∈ BSD_G2Par13a_S_Q s := by
+    have htval : t.1
+        = 4 - (BSD_root0OfEmb_Q).1 - s.1 := by
+      linear_combination e1
+    rw [htval]
+    have h4 : (algebraMap ↥BSD_Lfield_Q BSD_KbarQ)
+          (4 - BSD_G2Par13a_thetaL_Q)
+        ∈ BSD_G2Par13a_S_Q s :=
+      IntermediateField.algebraMap_mem _ _
+    have hval : (algebraMap ↥BSD_Lfield_Q BSD_KbarQ)
+          (4 - BSD_G2Par13a_thetaL_Q)
+        = 4 - (BSD_root0OfEmb_Q).1 := by
+      simp only [map_sub, map_ofNat, hθL]
+    rw [hval] at h4
+    exact (BSD_G2Par13a_S_Q s).sub_mem h4
+      (BSD_G2Par13a_genS_Q s).2
+  -- the elements of `S`
+  set tS : ↥(BSD_G2Par13a_S_Q s) := ⟨t.1, ht_mem⟩
+    with htSdef
+  set wS : ↥(BSD_G2Par13a_S_Q s) :=
+    (BSD_G2Par13a_genS_Q s - tS) / 13 with hwSdef
+  set fpL : ↥BSD_Lfield_Q :=
+    3 * BSD_G2Par13a_thetaL_Q ^ 2
+      - 8 * BSD_G2Par13a_thetaL_Q - 16 with hfpLdef
+  set fpS : ↥(BSD_G2Par13a_S_Q s) :=
+    algebraMap ↥BSD_Lfield_Q ↥(BSD_G2Par13a_S_Q s) fpL
+    with hfpSdef
+  set β : ↥(BSD_G2Par13a_S_Q s) := wS * fpS ^ 2
+    with hβdef
+  have hfp_val : algebraMap ↥BSD_Lfield_Q BSD_KbarQ fpL
+      = 3 * (BSD_root0OfEmb_Q).1 ^ 2
+        - 8 * (BSD_root0OfEmb_Q).1 - 16 := by
+    rw [hfpLdef]
+    simp only [map_sub, map_mul, map_pow, map_ofNat,
+      hθL]
+  -- the `ℚ̄` identity: `β² = elt`-value at `θ₀`
+  have hdiff : (s.1 - t.1) ^ 2
+      = -3 * (BSD_root0OfEmb_Q).1 ^ 2
+        + 8 * (BSD_root0OfEmb_Q).1 + 80 := by
+    linear_combination
+      (s.1 + t.1 + (4 - (BSD_root0OfEmb_Q).1)) * hsum
+      - 4 * hprod
+  have hK : ((s.1 - t.1) / 13
+        * (3 * (BSD_root0OfEmb_Q).1 ^ 2
+          - 8 * (BSD_root0OfEmb_Q).1 - 16) ^ 2) ^ 2
+      = 3063808 - 3018752 * (BSD_root0OfEmb_Q).1
+        - 180224 * (BSD_root0OfEmb_Q).1 ^ 2 := by
+    have key : (-3 * (BSD_root0OfEmb_Q).1 ^ 2
+          + 8 * (BSD_root0OfEmb_Q).1 + 80)
+        * (3 * (BSD_root0OfEmb_Q).1 ^ 2
+          - 8 * (BSD_root0OfEmb_Q).1 - 16) ^ 4
+      = 169 * (3063808
+          - 3018752 * (BSD_root0OfEmb_Q).1
+          - 180224 * (BSD_root0OfEmb_Q).1 ^ 2) := by
+      linear_combination
+        (4576256 - 5307136 * (BSD_root0OfEmb_Q).1
+          + 280064 * (BSD_root0OfEmb_Q).1 ^ 2
+          + 219648 * (BSD_root0OfEmb_Q).1 ^ 3
+          - 70992 * (BSD_root0OfEmb_Q).1 ^ 4
+          - 432 * (BSD_root0OfEmb_Q).1 ^ 5
+          + 2268 * (BSD_root0OfEmb_Q).1 ^ 6
+          - 243 * (BSD_root0OfEmb_Q).1 ^ 7)
+          * BSD_hspar_cubic_Q
+    rw [mul_pow, div_pow, hdiff,
+      show ((3 * (BSD_root0OfEmb_Q).1 ^ 2
+          - 8 * (BSD_root0OfEmb_Q).1 - 16) ^ 2) ^ 2
+        = (3 * (BSD_root0OfEmb_Q).1 ^ 2
+          - 8 * (BSD_root0OfEmb_Q).1 - 16) ^ 4 from
+        by ring,
+      div_mul_eq_mul_div,
+      div_eq_iff (by norm_num :
+        (13 : BSD_KbarQ) ^ 2 ≠ 0)]
+    linear_combination key
+  -- `β²` lies in `L`, as an element of `S`
+  have hβsq : β ^ 2 = algebraMap ↥BSD_Lfield_Q
+        ↥(BSD_G2Par13a_S_Q s) BSD_hspar_betaSqL_Q := by
+    apply (algebraMap ↥(BSD_G2Par13a_S_Q s)
+      BSD_KbarQ).injective
+    rw [← IsScalarTower.algebraMap_apply
+        ↥BSD_Lfield_Q ↥(BSD_G2Par13a_S_Q s) BSD_KbarQ,
+      BSD_hspar_betaSqL_val_Q, map_pow,
+      IntermediateField.algebraMap_apply]
+    have hβval : ((β : ↥(BSD_G2Par13a_S_Q s)) :
+        BSD_KbarQ) ^ 2
+      = ((s.1 - t.1) / 13
+          * (3 * (BSD_root0OfEmb_Q).1 ^ 2
+            - 8 * (BSD_root0OfEmb_Q).1 - 16) ^ 2) ^ 2 := by
+      have hgen : ((BSD_G2Par13a_genS_Q s :
+          ↥(BSD_G2Par13a_S_Q s)) : BSD_KbarQ)
+        = s.1 := rfl
+      have htSv : ((tS : ↥(BSD_G2Par13a_S_Q s)) :
+          BSD_KbarQ) = t.1 := rfl
+      have h13 : ((13 : ↥(BSD_G2Par13a_S_Q s)) :
+          BSD_KbarQ) = 13 := rfl
+      rw [hβdef, hwSdef, hfpSdef]
+      push_cast
+      rw [hgen, htSv, h13, hfp_val]
+    rw [hβval]
+    exact hK
+  -- `β` is integral over `ℤ`
+  have hβsq_int : IsIntegral ℤ (β ^ 2) := by
+    rw [hβsq]
+    exact (isIntegral_algebraMap_iff
+      (A := ↥BSD_Lfield_Q)
+      (B := ↥(BSD_G2Par13a_S_Q s))).mpr
+      BSD_hspar_betaSqL_integral_Q
+  obtain ⟨p, hpmonic, hpeval⟩ := hβsq_int
+  have hβint : IsIntegral ℤ β :=
+    ⟨p.comp (X ^ 2),
+      hpmonic.comp (Polynomial.monic_X_pow 2)
+        (by simp),
+      by
+        show Polynomial.aeval β (p.comp (X ^ 2)) = 0
+        rw [Polynomial.aeval_comp]
+        simp only [map_pow, Polynomial.aeval_X]
+        exact hpeval⟩
+  set βO : NumberField.RingOfIntegers
+      ↥(BSD_G2Par13a_S_Q s) :=
+    ⟨β, (mem_integralClosure_iff ℤ
+      ↥(BSD_G2Par13a_S_Q s)).mpr hβint⟩ with hβOdef
+  have hβOL : βO ^ 2 = algebraMap
+        (BSD_OLOf_Q BSD_Lfield_Q)
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s))
+        BSD_hspar_betaSqOL_Q := by
+    apply Subtype.ext
+    have h1 : ((βO ^ 2 : NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s)) :
+        ↥(BSD_G2Par13a_S_Q s)) = β ^ 2 :=
+      map_pow (integralClosure ℤ
+        ↥(BSD_G2Par13a_S_Q s)).val βO 2
+    have h2 : ((algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+          (NumberField.RingOfIntegers
+            ↥(BSD_G2Par13a_S_Q s))
+          BSD_hspar_betaSqOL_Q :
+          NumberField.RingOfIntegers
+            ↥(BSD_G2Par13a_S_Q s)) :
+        ↥(BSD_G2Par13a_S_Q s))
+      = algebraMap ↥BSD_Lfield_Q
+          ↥(BSD_G2Par13a_S_Q s)
+          BSD_hspar_betaSqL_Q := by
+      rw [RingHom.algebraMap_toAlgebra,
+        NumberField.RingOfIntegers.mapRingHom_apply,
+        BSD_hspar_betaSqOL_val_Q]
+    exact h1.trans (hβsq.trans h2.symm)
+  -- the residue computation: `β̄² = 5̄` in `κ(𝔓)`
+  have hf : BSD_G2Par13a_primeL_Q
+      = Ideal.comap (algebraMap
+          (BSD_OLOf_Q BSD_Lfield_Q)
+          (NumberField.RingOfIntegers
+            ↥(BSD_G2Par13a_S_Q s))) 𝔓.1 :=
+    Ideal.LiesOver.over
+  let Φ : (BSD_G2Par13a_primeL_Q.ResidueField)
+      →ₐ[BSD_OLOf_Q BSD_Lfield_Q]
+        (𝔓.1.ResidueField) :=
+    Ideal.ResidueField.mapₐ BSD_G2Par13a_primeL_Q 𝔓.1
+      (IsScalarTower.toAlgHom (BSD_OLOf_Q BSD_Lfield_Q)
+        (BSD_OLOf_Q BSD_Lfield_Q)
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s))) hf
+  letI : Algebra (BSD_G2Par13a_primeL_Q.ResidueField)
+      (𝔓.1.ResidueField) := Φ.toRingHom.toAlgebra
+  haveI : IsScalarTower (BSD_OLOf_Q BSD_Lfield_Q)
+      (BSD_G2Par13a_primeL_Q.ResidueField)
+      (𝔓.1.ResidueField) :=
+    IsScalarTower.of_algebraMap_eq' (by
+      apply RingHom.ext; intro x
+      rw [RingHom.comp_apply, RingHom.algebraMap_toAlgebra]
+      exact (AlgHom.commutes Φ x).symm)
+  have hdeg : 𝔓.1.inertiaDeg
+        (BSD_OLOf_Q BSD_Lfield_Q)
+      = Module.finrank
+          (BSD_G2Par13a_primeL_Q.ResidueField)
+          (𝔓.1.ResidueField) :=
+    Ideal.inertiaDeg_eq_of_isFractionRing
+      BSD_G2Par13a_primeL_Q 𝔓.1
+      (BSD_G2Par13a_primeL_Q.ResidueField)
+      (𝔓.1.ResidueField)
+  set βbar : 𝔓.1.ResidueField :=
+    algebraMap (NumberField.RingOfIntegers
+        ↥(BSD_G2Par13a_S_Q s))
+      (𝔓.1.ResidueField) βO with hβbardef
+  have hβbar2 : βbar ^ 2 = algebraMap
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        (𝔓.1.ResidueField) 5 := by
+    have key : algebraMap (BSD_OLOf_Q BSD_Lfield_Q)
+          (𝔓.1.ResidueField) BSD_hspar_betaSqOL_Q
+        = algebraMap
+            (BSD_G2Par13a_primeL_Q.ResidueField)
+            (𝔓.1.ResidueField) 5 := by
+      rw [← AlgHom.commutes Φ BSD_hspar_betaSqOL_Q,
+        BSD_hspar_algebraMap_betaSqOL_Q,
+        RingHom.algebraMap_toAlgebra]
+      rfl
+    rw [hβbardef, ← map_pow, hβOL,
+      ← IsScalarTower.algebraMap_apply
+        (BSD_OLOf_Q BSD_Lfield_Q)
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s))
+        (𝔓.1.ResidueField)]
+    exact key
+  -- `β̄` is integral over `κ(𝔭L)`, with minpoly
+  -- dividing `X² − 5`
+  have hβeval : Polynomial.aeval βbar
+      (X ^ 2 - C (5 :
+        BSD_G2Par13a_primeL_Q.ResidueField)) = 0 := by
+    simp only [map_sub, map_pow, Polynomial.aeval_X,
+      Polynomial.aeval_C]
+    rw [hβbar2, sub_self]
+  have hβintκ : IsIntegral
+      (BSD_G2Par13a_primeL_Q.ResidueField) βbar :=
+    ⟨X ^ 2 - C (5 :
+        BSD_G2Par13a_primeL_Q.ResidueField),
+      Polynomial.monic_X_pow_sub_C _ (by norm_num),
+      hβeval⟩
+  have hdvd : minpoly
+        (BSD_G2Par13a_primeL_Q.ResidueField) βbar
+      ∣ (X ^ 2 - C (5 :
+        BSD_G2Par13a_primeL_Q.ResidueField)) :=
+    minpoly.dvd _ _ hβeval
+  have hle : (minpoly
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        βbar).natDegree ≤ 2 := by
+    have h := Polynomial.natDegree_le_of_dvd hdvd
+      ((Polynomial.monic_X_pow_sub_C (5 :
+        BSD_G2Par13a_primeL_Q.ResidueField)
+        (by norm_num)).ne_zero)
+    rwa [Polynomial.natDegree_X_pow_sub_C] at h
+  have hpos : 0 < (minpoly
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        βbar).natDegree :=
+    minpoly.natDegree_pos hβintκ
+  have hne1 : (minpoly
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        βbar).natDegree ≠ 1 := by
+    intro h1
+    have hfin1 : Module.finrank
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        ↥(IntermediateField.adjoin
+          (BSD_G2Par13a_primeL_Q.ResidueField)
+          {βbar}) = 1 := by
+      rw [(IntermediateField.adjoin.powerBasis
+          hβintκ).finrank,
+        IntermediateField.adjoin.powerBasis_dim, h1]
+    have hmem : βbar ∈ (⊥ :
+        IntermediateField
+          (BSD_G2Par13a_primeL_Q.ResidueField)
+          (𝔓.1.ResidueField)) :=
+      (IntermediateField.finrank_adjoin_simple_eq_one_iff).mp
+        hfin1
+    rw [IntermediateField.mem_bot] at hmem
+    obtain ⟨y, hy⟩ := hmem
+    have hinj : Function.Injective (algebraMap
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        (𝔓.1.ResidueField)) := by
+      apply RingHom.injective
+    have hy2 : y ^ 2 = 5 := by
+      apply hinj
+      rw [map_pow, hy]
+      exact hβbar2
+    exact BSD_hspar_five_nonsquare_Q
+      ⟨y, by rw [← hy2]; ring⟩
+  have hdeg2 : (minpoly
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        βbar).natDegree = 2 := by omega
+  have hF : Module.finrank
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        ↥(IntermediateField.adjoin
+          (BSD_G2Par13a_primeL_Q.ResidueField)
+          {βbar}) = 2 := by
+    rw [(IntermediateField.adjoin.powerBasis
+        hβintκ).finrank,
+      IntermediateField.adjoin.powerBasis_dim, hdeg2]
+  have hTower : Module.finrank
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        (𝔓.1.ResidueField)
+      = Module.finrank
+          (BSD_G2Par13a_primeL_Q.ResidueField)
+          ↥(IntermediateField.adjoin
+            (BSD_G2Par13a_primeL_Q.ResidueField)
+            {βbar})
+        * Module.finrank
+          ↥(IntermediateField.adjoin
+            (BSD_G2Par13a_primeL_Q.ResidueField)
+            {βbar})
+          (𝔓.1.ResidueField) :=
+    (Module.finrank_mul_finrank _ _ _).symm
+  rw [hdeg, hTower, hF]
+  exact ⟨Module.finrank
+      ↥(IntermediateField.adjoin
+        (BSD_G2Par13a_primeL_Q.ResidueField)
+        {βbar})
+      (𝔓.1.ResidueField), two_mul _⟩
+
+end Discharge
+
+end HSpar
+
 open Classical in
 /-- **Piece 4 hypothesis form, consumed here**: if every
     prime of `S` above `𝔭L` has even inertia degree, the
