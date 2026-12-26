@@ -2,6 +2,7 @@ import Towers.BSD.BSD_SchaeferGammaNorm
 import Towers.BSD.BSD_SchaeferLocalCondT
 import Towers.BSD.BSD_SchaeferLocalCondI
 import Towers.BSD.BSD_SchaeferComparison
+import Towers.BSD.BSD_SchaeferBplusG1
 
 namespace Towers.BSD
 
@@ -21,10 +22,19 @@ hypothesis argument):
   (`BSD_even_parity_outside_S_Q`);
 * (α) at `𝔭₁₁ₐ`: the coordinates of `Φ c` satisfy
   `e 3 = 0`;
-* (β) at `𝔭₁₃ₐ`: the coordinates of `Φ c` satisfy
-  `e 1 = 0` (the `𝔭₁₃ₐ` residue row
-  `![0,1,0,1,1,0,0]`, given (α) and the norm
-  equations).
+* (β) at `𝔭₁₃ₐ`: the pinned `Λ*` of `Φ c`
+  vanishes — consumed in the SUnitGen-carrying
+  (A-SIGNED-β) form (the landed restricted-β
+  package's shape: SUnitGen as an explicit
+  hypothesis argument), and turned into the
+  coordinate conclusion `e 1 = 0` inside the
+  proof by G1 (`Λ*_pin (P e) = e 1` on the span).
+  Re-route of 2026-12-26 (David's T-MEP): the
+  earlier hypothesis-free coordinate shape at
+  this site was a consumer-shape mismatch only —
+  the fence-clean supply carries SUnitGen, and
+  SUnitGen is a named hypothesis of the end
+  state, supplied on the assembly's face.
 
 Indeed: (γ-out) + SUnitGen puts `Φ c` in the span;
 the norm equations (γ-norm, from `Φ c ∈ ker N`)
@@ -37,7 +47,12 @@ No finiteness / Sel² = 0 / Ш[2] = 0 claim. -/
 /-- **(γ-red), per class.** Under SUnitGen and the
     three named local inputs (γ-out), (α), (β), the
     comparison value of a continuous Selmer class
-    lies in LC-I. -/
+    lies in LC-I. The (β) input is consumed in its
+    SUnitGen-carrying (A-SIGNED-β) form — the
+    pinned `Λ*` of `Φ c` vanishes, the supply
+    taking SUnitGen as an explicit hypothesis
+    argument — and the coordinate `e 1 = 0` is
+    derived from it by G1 on the span. -/
 theorem BSD_gammaTransport_mem_Q
     (hS : BSD_SchaeferSUnitGen_Q)
     (c : BSD_H1_contQ)
@@ -49,9 +64,9 @@ theorem BSD_gammaTransport_mem_Q
     (hα : ∀ e : Fin 7 → ZMod 2,
       BSD_SchaeferCoordHom_Q e = BSD_comparison_Q c
         → e 3 = 0)
-    (hβ : ∀ e : Fin 7 → ZMod 2,
-      BSD_SchaeferCoordHom_Q e = BSD_comparison_Q c
-        → e 1 = 0) :
+    (hβ : BSD_SchaeferSUnitGen_Q →
+      BSD_LambdaStarPin_Q
+        (Additive.toMul (BSD_comparison_Q c)) = 0) :
     BSD_comparison_Q c ∈ BSD_localCondAlg_Q := by
   have hspan : BSD_comparison_Q c
       ∈ BSD_SchaeferSpan_Q := hS _ hγ
@@ -67,7 +82,17 @@ theorem BSD_gammaTransport_mem_Q
   obtain ⟨h2, h5, h34, hsign⟩ :=
     BSD_gammaNorm_coords_Q e hN
   have h3 : e 3 = 0 := hα e he
-  have h1 : e 1 = 0 := hβ e he
+  have h1 : e 1 = 0 := by
+    have he' : BSD_SchaeferP_Q e
+        = Additive.toMul (BSD_comparison_Q c) := by
+      have h2 : BSD_SchaeferCoordHom_Q e
+          = Additive.ofMul (BSD_SchaeferP_Q e) := rfl
+      rw [h2] at he
+      exact congrArg Additive.toMul he
+    have hβ' := hβ hS
+    rw [← he', BSD_LambdaStarPin_eq_coord_one_Q]
+      at hβ'
+    exact hβ'
   have h4 : e 4 = 0 := h34.symm.trans h3
   have h06 : e 0 + e 6 = 0 := by
     linear_combination hsign - h1 - h3
@@ -96,7 +121,13 @@ theorem BSD_gammaTransport_mem_Q
 /-- **(γ-red), the transport.** Under SUnitGen and
     the three named local inputs (γ-out), (α), (β) —
     each a statement about continuous Selmer classes —
-    `BSD_localCondT_Q ≤ BSD_localCondAlg_Q`. -/
+    `BSD_localCondT_Q ≤ BSD_localCondAlg_Q`. The (β)
+    input is the (hβ)-mem in its re-routed
+    SUnitGen-carrying form: at each class carrying
+    the local conditions, the supply takes SUnitGen
+    as an explicit hypothesis argument and concludes
+    the pinned `Λ*` vanishing of `Φ c`
+    ((A-SIGNED-β)). -/
 theorem BSD_gammaTransport_Q
     (hS : BSD_SchaeferSUnitGen_Q)
     (hγ : ∀ c : BSD_H1_contQ,
@@ -108,14 +139,17 @@ theorem BSD_gammaTransport_Q
     (hα : ∀ c : BSD_H1_contQ, ∀ e : Fin 7 → ZMod 2,
       BSD_SchaeferCoordHom_Q e = BSD_comparison_Q c
         → e 3 = 0)
-    (hβ : ∀ c : BSD_H1_contQ, ∀ e : Fin 7 → ZMod 2,
-      BSD_SchaeferCoordHom_Q e = BSD_comparison_Q c
-        → e 1 = 0) :
+    (hβ : ∀ c : BSD_H1_contQ,
+      (∀ 𝔮 : BSD_PlaceQ, c ∈ BSD_localCondCont_Q
+        (BSD_decompGroup_Q 𝔮.1)) →
+      BSD_SchaeferSUnitGen_Q →
+      BSD_LambdaStarPin_Q
+        (Additive.toMul (BSD_comparison_Q c)) = 0) :
     BSD_localCondT_Q ≤ BSD_localCondAlg_Q := by
   intro x hx
   rw [BSD_mem_localCondT_Q] at hx
   obtain ⟨c, hc, rfl⟩ := hx
   exact BSD_gammaTransport_mem_Q hS c hc (hγ c hc)
-    (hα c) (hβ c)
+    (hα c) (hβ c hc)
 
 end Towers.BSD
