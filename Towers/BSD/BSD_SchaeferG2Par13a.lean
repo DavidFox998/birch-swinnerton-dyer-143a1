@@ -2020,4 +2020,305 @@ theorem BSD_G2Par13a_norm_qM_eq_Q (𝔮 : BSD_PlaceQ)
     ring
   rw [h16, hcomb, hsign, one_mul]
 
+open Classical in
+/-- Helper: equal parities give equal casts in
+    `ZMod 2`. -/
+theorem BSD_G2Par13a_cast_eq_of_even_iff {a b : ℤ}
+    (h : Even a ↔ Even b) :
+    (a : ZMod 2) = (b : ZMod 2) := by
+  rw [ZMod.intCast_eq_intCast_iff, Int.modEq_iff_dvd,
+    Nat.cast_ofNat, ← even_iff_two_dvd]
+  exact Int.even_sub.mpr h.symm
+
+open Classical in
+/-- `wS ≠ 0`: its `S`-norm is the `M`-norm of `qM`
+    up to the nonzero factor `16 ^ d`, and `qM ≠ 0`. -/
+theorem BSD_G2Par13a_wS_ne_zero_Q (𝔮 : BSD_PlaceQ)
+    (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
+    (hP2 : 2 • P.1 ≠ 0)
+    (s t : BSD_SchaeferRootSet_Q)
+    (hs : s ≠ BSD_root0OfEmb_Q)
+    (htr : t ≠ BSD_root0OfEmb_Q) (hts : t ≠ s)
+    (hfin : BSD_cubicK_Q.roots.toFinset
+      = {(BSD_root0OfEmb_Q).1, s.1, t.1})
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)]
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_S_Q s)] :
+    BSD_G2Par13a_wS_Q P.1 s ≠ 0 := by
+  intro hw
+  have hnorm : BSD_normOf_Q (BSD_G2Par13a_S_Q s)
+      (BSD_G2Par13a_wS_Q P.1 s) = 0 := by
+    rw [hw]
+    exact Algebra.norm_zero
+  have h2 : BSD_normOf_Q (BSD_G2Par13a_M_Q 𝔮 P hP2)
+      (BSD_G2Par13a_qM_Q 𝔮 P hP2) = 0 := by
+    rw [BSD_G2Par13a_norm_qM_eq_Q 𝔮 P hP2 s t hs htr
+      hts hfin, hnorm, mul_zero]
+  exact (BSD_normOf_ne_zero_Q
+    (BSD_G2Par13a_M_Q 𝔮 P hP2)
+    (BSD_G2Par13a_qM_Q 𝔮 P hP2)
+    (BSD_G2Par13a_qM_ne_zero_Q 𝔮 P hP2 s t hs htr
+      hts hfin)) h2
+
+open Classical in
+/-- **Piece 4 hypothesis form, consumed here**: if every
+    prime of `S` above `𝔭L` has even inertia degree, the
+    `𝔭L`-valuation of `Norm_{S/L}(wS)` is even — by
+    (b2-core) at `S`, each summand carries the inertia
+    degree as a factor. The hypothesis is the named
+    remaining gap of the 13a part (the `√5` residue
+    argument: `κ(𝔭L) = 𝔽₁₃`, `5` a nonsquare there,
+    `w̄² = 5̄` at each `𝔓`); it is carried, not
+    discharged. -/
+theorem BSD_G2Par13a_normS_val_cast_zero_Q
+    (𝔮 : BSD_PlaceQ)
+    (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
+    (hP2 : 2 • P.1 ≠ 0)
+    (s t : BSD_SchaeferRootSet_Q)
+    (hs : s ≠ BSD_root0OfEmb_Q)
+    (htr : t ≠ BSD_root0OfEmb_Q) (hts : t ≠ s)
+    (hfin : BSD_cubicK_Q.roots.toFinset
+      = {(BSD_root0OfEmb_Q).1, s.1, t.1})
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)]
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ
+      ↥((BSD_G2Par13a_S_Q s).restrictScalars ℚ)]
+    [NumberField ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q]
+    (hSpar : ∀ 𝔓 : BSD_G2Par13a_primeL_Q.primesOver
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s)),
+      Even (𝔓.1.inertiaDeg
+        (BSD_OLOf_Q BSD_Lfield_Q))) :
+    (BSD_valuationFracOf_Q BSD_Lfield_Q
+        BSD_G2Par13a_primeL_Q
+        (Units.mk0
+          (BSD_normOf_Q (BSD_G2Par13a_S_Q s)
+            ↑(Units.mk0 (BSD_G2Par13a_wS_Q P.1 s)
+              (BSD_G2Par13a_wS_ne_zero_Q 𝔮 P hP2 s t
+                hs htr hts hfin)))
+          (BSD_normOf_ne_zero_Q
+            (BSD_G2Par13a_S_Q s)
+            ↑(Units.mk0 (BSD_G2Par13a_wS_Q P.1 s)
+              (BSD_G2Par13a_wS_ne_zero_Q 𝔮 P hP2 s t
+                hs htr hts hfin))
+            (Units.ne_zero _))) : ZMod 2) = 0 := by
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  haveI : (Ideal.span
+      {BSD_SchaeferPi13aO_Q}).IsPrime :=
+    BSD_SchaeferPi13aO_prime_Q
+  have h𝔭 : BSD_G2Par13a_primeL_Q.IsPrime :=
+    Ideal.map_isPrime_of_equiv
+      (NumberField.RingOfIntegers.mapRingEquiv
+        BSD_LfieldEquiv_Q.toRingEquiv)
+  have h𝔭0 : BSD_G2Par13a_primeL_Q ≠ ⊥ :=
+    (Ideal.map_eq_bot_iff_of_injective
+      (NumberField.RingOfIntegers.mapRingEquiv
+        BSD_LfieldEquiv_Q.toRingEquiv).injective).not.mpr
+      (by
+        rw [Ideal.span_singleton_eq_bot]
+        exact BSD_SchaeferPi13aO_ne_zero_Q)
+  haveI : BSD_G2Par13a_primeL_Q.IsMaximal :=
+    h𝔭.isMaximal h𝔭0
+  have h := BSD_valuationFracOf_normOf_subtype_Q
+    (M := BSD_G2Par13a_S_Q s) BSD_G2Par13a_primeL_Q
+    h𝔭 h𝔭0
+    (Units.mk0 (BSD_G2Par13a_wS_Q P.1 s)
+      (BSD_G2Par13a_wS_ne_zero_Q 𝔮 P hP2 s t hs htr
+        hts hfin))
+  rw [h, Int.cast_sum]
+  apply Finset.sum_eq_zero
+  intro 𝔓 _
+  rw [Int.cast_mul]
+  have hf : ((𝔓.1.inertiaDeg
+      (BSD_OLOf_Q BSD_Lfield_Q) : ℤ) : ZMod 2) = 0 := by
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+    exact Int.ofNat_dvd.mpr
+      (even_iff_two_dvd.mp (hSpar 𝔓))
+  rw [hf, zero_mul]
+
+open Classical in
+/-- **Piece 5, the 13a evaluation (identity form).**
+    The parity value of the transfer class at `𝔭₁₃ₐ`
+    equals, in `ZMod 2`, the valuation of
+    `Norm_{M/L} s` — the odd value at the refuter is
+    carried as a value, not forced to zero. Carried
+    under the named Piece-4 hypothesis `hSpar` (even
+    inertia degrees above `𝔭₁₃ₐ` in `S`); `(hγ)` is
+    not touched. -/
+theorem BSD_G2Par13a_evaluation_Q (𝔮 : BSD_PlaceQ)
+    (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
+    (hP2 : 2 • P.1 ≠ 0)
+    (h𝔮 : BSD_contractToL_Q 𝔮
+      = Ideal.span {BSD_SchaeferPi13aO_Q})
+    (s t : BSD_SchaeferRootSet_Q)
+    (hs : s ≠ BSD_root0OfEmb_Q)
+    (htr : t ≠ BSD_root0OfEmb_Q) (hts : t ≠ s)
+    (hfin : BSD_cubicK_Q.roots.toFinset
+      = {(BSD_root0OfEmb_Q).1, s.1, t.1})
+    [NumberField ↥BSD_Lfield_Q]
+    [NumberField ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)]
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)]
+    [FiniteDimensional ℚ
+      ↥((BSD_G2Par13a_M_Q 𝔮 P hP2).restrictScalars ℚ)]
+    [(Ideal.map
+      (NumberField.RingOfIntegers.mapRingEquiv
+        BSD_LfieldEquiv_Q.toRingEquiv).toRingHom
+      (BSD_contractToL_Q 𝔮)).IsMaximal]
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ
+      ↥((BSD_G2Par13a_S_Q s).restrictScalars ℚ)]
+    [NumberField ↥(BSD_G2Par13a_S_Q s)]
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q]
+    (hSpar : ∀ 𝔓 : BSD_G2Par13a_primeL_Q.primesOver
+        (NumberField.RingOfIntegers
+          ↥(BSD_G2Par13a_S_Q s)),
+      Even (𝔓.1.inertiaDeg
+        (BSD_OLOf_Q BSD_Lfield_Q))) :
+    (BSD_valuationParity_Q
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        (BSD_SchaeferClassOf_Q
+          (BSD_transferComp_Q 𝔮
+            (BSD_readoutCompUnitLocal_Q 𝔮 P
+              hP2))) : ZMod 2)
+      = (BSD_valuationFracOf_Q BSD_Lfield_Q
+          BSD_G2Par13a_primeL_Q
+          (BSD_G2Par13a_ns_Q 𝔮 P hP2
+            (BSD_G2Par13a_sM_ne_zero_Q 𝔮 P hP2 s t
+              hs htr hts hfin)) : ZMod 2) := by
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  have hq := BSD_G2Par13a_qM_ne_zero_Q 𝔮 P hP2 s t hs
+    htr hts hfin
+  have hsm := BSD_G2Par13a_sM_ne_zero_Q 𝔮 P hP2 s t hs
+    htr hts hfin
+  have step1 : (BSD_valuationParity_Q
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        (BSD_SchaeferClassOf_Q
+          (BSD_transferComp_Q 𝔮
+            (BSD_readoutCompUnitLocal_Q 𝔮 P
+              hP2))) : ZMod 2)
+      = (BSD_valuationFracOf_Q BSD_Lfield_Q
+          BSD_G2Par13a_primeL_Q
+          (BSD_G2Par13a_nz_Q 𝔮 P hP2) : ZMod 2) :=
+    BSD_G2Par13a_cast_eq_of_even_iff
+      (BSD_Bplus_par_13a_iff_normVal_Q 𝔮 P hP2 h𝔮)
+  have step3 : (BSD_valuationFracOf_Q BSD_Lfield_Q
+        BSD_G2Par13a_primeL_Q
+        (BSD_G2Par13a_nq_Q 𝔮 P hP2 hq) : ZMod 2) = 0 := by
+    have hunit : BSD_G2Par13a_nq_Q 𝔮 P hP2 hq
+        = Units.mk0
+            ((16 : ↥BSD_Lfield_Q)
+              ^ Module.finrank ↥BSD_Lfield_Q
+                ↥(BSD_G2Par13a_M_Q 𝔮 P hP2))
+            (pow_ne_zero _
+              BSD_G2Par13a_sixteen_ne_zero_L_Q)
+          * Units.mk0
+            (BSD_normOf_Q (BSD_G2Par13a_S_Q s)
+              ↑(Units.mk0 (BSD_G2Par13a_wS_Q P.1 s)
+                (BSD_G2Par13a_wS_ne_zero_Q 𝔮 P hP2 s
+                  t hs htr hts hfin)))
+            (BSD_normOf_ne_zero_Q
+              (BSD_G2Par13a_S_Q s)
+              ↑(Units.mk0 (BSD_G2Par13a_wS_Q P.1 s)
+                (BSD_G2Par13a_wS_ne_zero_Q 𝔮 P hP2 s
+                  t hs htr hts hfin))
+              (Units.ne_zero _)) := by
+      apply Units.ext
+      show BSD_normOf_Q (BSD_G2Par13a_M_Q 𝔮 P hP2)
+          (BSD_G2Par13a_qM_Q 𝔮 P hP2)
+        = (16 : ↥BSD_Lfield_Q)
+            ^ Module.finrank ↥BSD_Lfield_Q
+              ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)
+          * BSD_normOf_Q (BSD_G2Par13a_S_Q s)
+            (BSD_G2Par13a_wS_Q P.1 s)
+      exact BSD_G2Par13a_norm_qM_eq_Q 𝔮 P hP2 s t hs
+        htr hts hfin
+    rw [hunit, BSD_valuationFracOf_mul_Q, Int.cast_add]
+    have h16 : (BSD_valuationFracOf_Q BSD_Lfield_Q
+          BSD_G2Par13a_primeL_Q
+          (Units.mk0
+            ((16 : ↥BSD_Lfield_Q)
+              ^ Module.finrank ↥BSD_Lfield_Q
+                ↥(BSD_G2Par13a_M_Q 𝔮 P hP2))
+            (pow_ne_zero _
+              BSD_G2Par13a_sixteen_ne_zero_L_Q)) :
+          ZMod 2) = 0 := by
+      have hu : (Units.mk0
+            ((16 : ↥BSD_Lfield_Q)
+              ^ Module.finrank ↥BSD_Lfield_Q
+                ↥(BSD_G2Par13a_M_Q 𝔮 P hP2))
+            (pow_ne_zero _
+              BSD_G2Par13a_sixteen_ne_zero_L_Q) :
+            (↥BSD_Lfield_Q)ˣ)
+          = BSD_G2Par13a_n16_Q 𝔮 P hP2 :=
+        (Units.ext
+          (BSD_G2Par13a_normOf_16_Q 𝔮 P hP2)).symm
+      rw [hu]
+      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+      rw [show ((2 : ℕ) : ℤ) = (2 : ℤ) from rfl]
+      exact even_iff_two_dvd.mp
+        (BSD_G2Par13a_n16_val_even_Q 𝔮 P hP2)
+    rw [h16,
+      BSD_G2Par13a_normS_val_cast_zero_Q 𝔮 P hP2 s t
+        hs htr hts hfin hSpar, add_zero]
+  rw [step1,
+    BSD_G2Par13a_norm_factor_parity_Q 𝔮 P hP2 hq hsm,
+    step3, add_zero]
+
+open Classical in
+/-- **Piece 5, the degree-1 case.** If `s` is a square
+    in `M` — `s = (2y + 1)²`, the `[M⁺ : M] = 1` case —
+    then `Norm_{M/L} s` is a square in `L` and its
+    `𝔭L`-valuation is even: the 13a value is `0`. -/
+theorem BSD_G2Par13a_degree_one_Q (𝔮 : BSD_PlaceQ)
+    (P : BSD_kummerDomain_Q (BSD_decompGroup_Q 𝔮.1))
+    (hP2 : 2 • P.1 ≠ 0)
+    (s t : BSD_SchaeferRootSet_Q)
+    (hs : s ≠ BSD_root0OfEmb_Q)
+    (htr : t ≠ BSD_root0OfEmb_Q) (hts : t ≠ s)
+    (hfin : BSD_cubicK_Q.roots.toFinset
+      = {(BSD_root0OfEmb_Q).1, s.1, t.1})
+    [FiniteDimensional ↥BSD_Lfield_Q
+      ↥(BSD_G2Par13a_M_Q 𝔮 P hP2)]
+    [FiniteDimensional ℚ ↥BSD_Lfield_Q]
+    (yM : ↥(BSD_G2Par13a_M_Q 𝔮 P hP2))
+    (hsq : BSD_G2Par13a_sM_Q 𝔮 P hP2
+      = (2 * yM + 1) ^ 2) :
+    (BSD_valuationFracOf_Q BSD_Lfield_Q
+        BSD_G2Par13a_primeL_Q
+        (BSD_G2Par13a_ns_Q 𝔮 P hP2
+          (BSD_G2Par13a_sM_ne_zero_Q 𝔮 P hP2 s t hs
+            htr hts hfin)) : ZMod 2) = 0 := by
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  have hsm := BSD_G2Par13a_sM_ne_zero_Q 𝔮 P hP2 s t hs
+    htr hts hfin
+  have hw : (2 * yM + 1) ≠ 0 := by
+    intro h
+    apply hsm
+    rw [hsq, h]
+    simp
+  have hunit : BSD_G2Par13a_ns_Q 𝔮 P hP2 hsm
+      = (Units.mk0
+          (BSD_normOf_Q (BSD_G2Par13a_M_Q 𝔮 P hP2)
+            (2 * yM + 1))
+          (BSD_normOf_ne_zero_Q
+            (BSD_G2Par13a_M_Q 𝔮 P hP2) _ hw)) ^ 2 := by
+    apply Units.ext
+    show BSD_normOf_Q (BSD_G2Par13a_M_Q 𝔮 P hP2)
+        (BSD_G2Par13a_sM_Q 𝔮 P hP2)
+      = (BSD_normOf_Q (BSD_G2Par13a_M_Q 𝔮 P hP2)
+          (2 * yM + 1)) ^ 2
+    rw [hsq]
+    simp only [pow_two, BSD_normOf_mul_Q]
+  rw [hunit, pow_two, BSD_valuationFracOf_mul_Q,
+    Int.cast_add]
+  exact CharTwo.add_self_eq_zero _
 end Towers.BSD
