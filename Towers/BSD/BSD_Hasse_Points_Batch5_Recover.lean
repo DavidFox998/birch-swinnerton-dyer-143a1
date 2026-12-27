@@ -3,7 +3,7 @@
    The hasseprimset card theorems for the primes above 1000 are one larger
    than this count, so those card literals are not used.
    `BSD_ap_pN` in hasseprimset equals this `p - card`.
-   Each cardinality below is checked by `native_decide`.
+   Each cardinality below is checked by kernel `decide`.
    These are the quadratic forms at these primes. Not Hasse for every prime.
    No sorry.
 -/
@@ -12,238 +12,239 @@ import Towers.BSD.BSD_Frobenius_Certificate_Clean
 import Towers.BSD.BSD_AffineCount_Fast
 
 set_option maxHeartbeats 0
+set_option maxRecDepth 262144
 
 namespace Towers.BSD
 
-instance instFact_prime_2113 : Fact (Nat.Prime 2113) := ⟨by native_decide⟩
-instance instFact_prime_2129 : Fact (Nat.Prime 2129) := ⟨by native_decide⟩
-instance instFact_prime_2131 : Fact (Nat.Prime 2131) := ⟨by native_decide⟩
-instance instFact_prime_2207 : Fact (Nat.Prime 2207) := ⟨by native_decide⟩
-instance instFact_prime_2213 : Fact (Nat.Prime 2213) := ⟨by native_decide⟩
-instance instFact_prime_2221 : Fact (Nat.Prime 2221) := ⟨by native_decide⟩
-instance instFact_prime_2281 : Fact (Nat.Prime 2281) := ⟨by native_decide⟩
-instance instFact_prime_2287 : Fact (Nat.Prime 2287) := ⟨by native_decide⟩
-instance instFact_prime_2293 : Fact (Nat.Prime 2293) := ⟨by native_decide⟩
-instance instFact_prime_2351 : Fact (Nat.Prime 2351) := ⟨by native_decide⟩
-instance instFact_prime_2357 : Fact (Nat.Prime 2357) := ⟨by native_decide⟩
-instance instFact_prime_2371 : Fact (Nat.Prime 2371) := ⟨by native_decide⟩
-instance instFact_prime_2417 : Fact (Nat.Prime 2417) := ⟨by native_decide⟩
-instance instFact_prime_2423 : Fact (Nat.Prime 2423) := ⟨by native_decide⟩
-instance instFact_prime_2437 : Fact (Nat.Prime 2437) := ⟨by native_decide⟩
-instance instFact_prime_2521 : Fact (Nat.Prime 2521) := ⟨by native_decide⟩
-instance instFact_prime_2531 : Fact (Nat.Prime 2531) := ⟨by native_decide⟩
-instance instFact_prime_2539 : Fact (Nat.Prime 2539) := ⟨by native_decide⟩
-instance instFact_prime_2609 : Fact (Nat.Prime 2609) := ⟨by native_decide⟩
-instance instFact_prime_2617 : Fact (Nat.Prime 2617) := ⟨by native_decide⟩
-instance instFact_prime_2621 : Fact (Nat.Prime 2621) := ⟨by native_decide⟩
-instance instFact_prime_2683 : Fact (Nat.Prime 2683) := ⟨by native_decide⟩
-instance instFact_prime_2687 : Fact (Nat.Prime 2687) := ⟨by native_decide⟩
-instance instFact_prime_2689 : Fact (Nat.Prime 2689) := ⟨by native_decide⟩
-instance instFact_prime_2731 : Fact (Nat.Prime 2731) := ⟨by native_decide⟩
-instance instFact_prime_2741 : Fact (Nat.Prime 2741) := ⟨by native_decide⟩
-instance instFact_prime_2749 : Fact (Nat.Prime 2749) := ⟨by native_decide⟩
-instance instFact_prime_2803 : Fact (Nat.Prime 2803) := ⟨by native_decide⟩
-instance instFact_prime_2819 : Fact (Nat.Prime 2819) := ⟨by native_decide⟩
-instance instFact_prime_2833 : Fact (Nat.Prime 2833) := ⟨by native_decide⟩
-instance instFact_prime_2897 : Fact (Nat.Prime 2897) := ⟨by native_decide⟩
-instance instFact_prime_2903 : Fact (Nat.Prime 2903) := ⟨by native_decide⟩
-instance instFact_prime_2909 : Fact (Nat.Prime 2909) := ⟨by native_decide⟩
-instance instFact_prime_2971 : Fact (Nat.Prime 2971) := ⟨by native_decide⟩
-instance instFact_prime_2999 : Fact (Nat.Prime 2999) := ⟨by native_decide⟩
-instance instFact_prime_3001 : Fact (Nat.Prime 3001) := ⟨by native_decide⟩
-instance instFact_prime_3067 : Fact (Nat.Prime 3067) := ⟨by native_decide⟩
-instance instFact_prime_3079 : Fact (Nat.Prime 3079) := ⟨by native_decide⟩
-instance instFact_prime_3083 : Fact (Nat.Prime 3083) := ⟨by native_decide⟩
-instance instFact_prime_311 : Fact (Nat.Prime 311) := ⟨by native_decide⟩
-instance instFact_prime_313 : Fact (Nat.Prime 313) := ⟨by native_decide⟩
-instance instFact_prime_317 : Fact (Nat.Prime 317) := ⟨by native_decide⟩
-instance instFact_prime_3169 : Fact (Nat.Prime 3169) := ⟨by native_decide⟩
-instance instFact_prime_3181 : Fact (Nat.Prime 3181) := ⟨by native_decide⟩
-instance instFact_prime_3187 : Fact (Nat.Prime 3187) := ⟨by native_decide⟩
-instance instFact_prime_3253 : Fact (Nat.Prime 3253) := ⟨by native_decide⟩
-instance instFact_prime_3257 : Fact (Nat.Prime 3257) := ⟨by native_decide⟩
-instance instFact_prime_3259 : Fact (Nat.Prime 3259) := ⟨by native_decide⟩
-instance instFact_prime_3329 : Fact (Nat.Prime 3329) := ⟨by native_decide⟩
-instance instFact_prime_3331 : Fact (Nat.Prime 3331) := ⟨by native_decide⟩
-instance instFact_prime_3343 : Fact (Nat.Prime 3343) := ⟨by native_decide⟩
-instance instFact_prime_3407 : Fact (Nat.Prime 3407) := ⟨by native_decide⟩
-instance instFact_prime_3413 : Fact (Nat.Prime 3413) := ⟨by native_decide⟩
-instance instFact_prime_3433 : Fact (Nat.Prime 3433) := ⟨by native_decide⟩
-instance instFact_prime_3499 : Fact (Nat.Prime 3499) := ⟨by native_decide⟩
-instance instFact_prime_3511 : Fact (Nat.Prime 3511) := ⟨by native_decide⟩
-instance instFact_prime_3517 : Fact (Nat.Prime 3517) := ⟨by native_decide⟩
+instance instFact_prime_2113 : Fact (Nat.Prime 2113) := ⟨by decide⟩
+instance instFact_prime_2129 : Fact (Nat.Prime 2129) := ⟨by decide⟩
+instance instFact_prime_2131 : Fact (Nat.Prime 2131) := ⟨by decide⟩
+instance instFact_prime_2207 : Fact (Nat.Prime 2207) := ⟨by decide⟩
+instance instFact_prime_2213 : Fact (Nat.Prime 2213) := ⟨by decide⟩
+instance instFact_prime_2221 : Fact (Nat.Prime 2221) := ⟨by decide⟩
+instance instFact_prime_2281 : Fact (Nat.Prime 2281) := ⟨by decide⟩
+instance instFact_prime_2287 : Fact (Nat.Prime 2287) := ⟨by decide⟩
+instance instFact_prime_2293 : Fact (Nat.Prime 2293) := ⟨by decide⟩
+instance instFact_prime_2351 : Fact (Nat.Prime 2351) := ⟨by decide⟩
+instance instFact_prime_2357 : Fact (Nat.Prime 2357) := ⟨by decide⟩
+instance instFact_prime_2371 : Fact (Nat.Prime 2371) := ⟨by decide⟩
+instance instFact_prime_2417 : Fact (Nat.Prime 2417) := ⟨by decide⟩
+instance instFact_prime_2423 : Fact (Nat.Prime 2423) := ⟨by decide⟩
+instance instFact_prime_2437 : Fact (Nat.Prime 2437) := ⟨by decide⟩
+instance instFact_prime_2521 : Fact (Nat.Prime 2521) := ⟨by decide⟩
+instance instFact_prime_2531 : Fact (Nat.Prime 2531) := ⟨by decide⟩
+instance instFact_prime_2539 : Fact (Nat.Prime 2539) := ⟨by decide⟩
+instance instFact_prime_2609 : Fact (Nat.Prime 2609) := ⟨by decide⟩
+instance instFact_prime_2617 : Fact (Nat.Prime 2617) := ⟨by decide⟩
+instance instFact_prime_2621 : Fact (Nat.Prime 2621) := ⟨by decide⟩
+instance instFact_prime_2683 : Fact (Nat.Prime 2683) := ⟨by decide⟩
+instance instFact_prime_2687 : Fact (Nat.Prime 2687) := ⟨by decide⟩
+instance instFact_prime_2689 : Fact (Nat.Prime 2689) := ⟨by decide⟩
+instance instFact_prime_2731 : Fact (Nat.Prime 2731) := ⟨by decide⟩
+instance instFact_prime_2741 : Fact (Nat.Prime 2741) := ⟨by decide⟩
+instance instFact_prime_2749 : Fact (Nat.Prime 2749) := ⟨by decide⟩
+instance instFact_prime_2803 : Fact (Nat.Prime 2803) := ⟨by decide⟩
+instance instFact_prime_2819 : Fact (Nat.Prime 2819) := ⟨by decide⟩
+instance instFact_prime_2833 : Fact (Nat.Prime 2833) := ⟨by decide⟩
+instance instFact_prime_2897 : Fact (Nat.Prime 2897) := ⟨by decide⟩
+instance instFact_prime_2903 : Fact (Nat.Prime 2903) := ⟨by decide⟩
+instance instFact_prime_2909 : Fact (Nat.Prime 2909) := ⟨by decide⟩
+instance instFact_prime_2971 : Fact (Nat.Prime 2971) := ⟨by decide⟩
+instance instFact_prime_2999 : Fact (Nat.Prime 2999) := ⟨by decide⟩
+instance instFact_prime_3001 : Fact (Nat.Prime 3001) := ⟨by decide⟩
+instance instFact_prime_3067 : Fact (Nat.Prime 3067) := ⟨by decide⟩
+instance instFact_prime_3079 : Fact (Nat.Prime 3079) := ⟨by decide⟩
+instance instFact_prime_3083 : Fact (Nat.Prime 3083) := ⟨by decide⟩
+instance instFact_prime_311 : Fact (Nat.Prime 311) := ⟨by decide⟩
+instance instFact_prime_313 : Fact (Nat.Prime 313) := ⟨by decide⟩
+instance instFact_prime_317 : Fact (Nat.Prime 317) := ⟨by decide⟩
+instance instFact_prime_3169 : Fact (Nat.Prime 3169) := ⟨by decide⟩
+instance instFact_prime_3181 : Fact (Nat.Prime 3181) := ⟨by decide⟩
+instance instFact_prime_3187 : Fact (Nat.Prime 3187) := ⟨by decide⟩
+instance instFact_prime_3253 : Fact (Nat.Prime 3253) := ⟨by decide⟩
+instance instFact_prime_3257 : Fact (Nat.Prime 3257) := ⟨by decide⟩
+instance instFact_prime_3259 : Fact (Nat.Prime 3259) := ⟨by decide⟩
+instance instFact_prime_3329 : Fact (Nat.Prime 3329) := ⟨by decide⟩
+instance instFact_prime_3331 : Fact (Nat.Prime 3331) := ⟨by decide⟩
+instance instFact_prime_3343 : Fact (Nat.Prime 3343) := ⟨by decide⟩
+instance instFact_prime_3407 : Fact (Nat.Prime 3407) := ⟨by decide⟩
+instance instFact_prime_3413 : Fact (Nat.Prime 3413) := ⟨by decide⟩
+instance instFact_prime_3433 : Fact (Nat.Prime 3433) := ⟨by decide⟩
+instance instFact_prime_3499 : Fact (Nat.Prime 3499) := ⟨by decide⟩
+instance instFact_prime_3511 : Fact (Nat.Prime 3511) := ⟨by decide⟩
+instance instFact_prime_3517 : Fact (Nat.Prime 3517) := ⟨by decide⟩
 
 theorem BSD_E143_card_p2113 : (E143_Finset 2113).card = 2067 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2129 : (E143_Finset 2129).card = 2195 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2131 : (E143_Finset 2131).card = 2105 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2207 : (E143_Finset 2207).card = 2129 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2213 : (E143_Finset 2213).card = 2161 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2221 : (E143_Finset 2221).card = 2159 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2281 : (E143_Finset 2281).card = 2280 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2287 : (E143_Finset 2287).card = 2301 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2293 : (E143_Finset 2293).card = 2322 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2351 : (E143_Finset 2351).card = 2297 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2357 : (E143_Finset 2357).card = 2290 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2371 : (E143_Finset 2371).card = 2341 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2417 : (E143_Finset 2417).card = 2441 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2423 : (E143_Finset 2423).card = 2348 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2437 : (E143_Finset 2437).card = 2397 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2521 : (E143_Finset 2521).card = 2571 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2531 : (E143_Finset 2531).card = 2534 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2539 : (E143_Finset 2539).card = 2543 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2609 : (E143_Finset 2609).card = 2529 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2617 : (E143_Finset 2617).card = 2635 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2621 : (E143_Finset 2621).card = 2699 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2683 : (E143_Finset 2683).card = 2735 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2687 : (E143_Finset 2687).card = 2680 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2689 : (E143_Finset 2689).card = 2766 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2731 : (E143_Finset 2731).card = 2799 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2741 : (E143_Finset 2741).card = 2719 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2749 : (E143_Finset 2749).card = 2723 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2803 : (E143_Finset 2803).card = 2775 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2819 : (E143_Finset 2819).card = 2834 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2833 : (E143_Finset 2833).card = 2807 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2897 : (E143_Finset 2897).card = 2871 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2903 : (E143_Finset 2903).card = 2877 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2909 : (E143_Finset 2909).card = 2934 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2971 : (E143_Finset 2971).card = 2958 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p2999 : (E143_Finset 2999).card = 3035 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3001 : (E143_Finset 3001).card = 3000 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3067 : (E143_Finset 3067).card = 3074 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3079 : (E143_Finset 3079).card = 3117 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3083 : (E143_Finset 3083).card = 3080 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p311 : (E143_Finset 311).card = 303 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p313 : (E143_Finset 313).card = 310 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p317 : (E143_Finset 317).card = 318 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3169 : (E143_Finset 3169).card = 3176 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3181 : (E143_Finset 3181).card = 3193 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3187 : (E143_Finset 3187).card = 3267 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3253 : (E143_Finset 3253).card = 3189 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3257 : (E143_Finset 3257).card = 3339 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3259 : (E143_Finset 3259).card = 3263 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3329 : (E143_Finset 3329).card = 3271 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3331 : (E143_Finset 3331).card = 3218 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3343 : (E143_Finset 3343).card = 3301 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3407 : (E143_Finset 3407).card = 3313 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3413 : (E143_Finset 3413).card = 3322 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3433 : (E143_Finset 3433).card = 3419 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3499 : (E143_Finset 3499).card = 3591 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3511 : (E143_Finset 3511).card = 3543 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p3517 : (E143_Finset 3517).card = 3499 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 theorem BSD_ap_p2113 : a_p 2113 = (46 : ℤ) := by
   have h := BSD_E143_card_p2113; unfold a_p; omega
