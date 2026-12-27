@@ -3073,4 +3073,260 @@ theorem BSD_legPinA_thirteenB_pi13b_Q :
   rw [hB0, hc1, hc2, zero_add]
 
 
+/-! ## Part 6c: descent + the unit-presentation lemma at 11 -/
+
+/-- Descent step (auxiliary, strong induction on the `𝔔`-factorization
+of the numerator): a presentation of a `𝔔`-unit can be stripped of the
+prime `ϖ` generating `𝔔` until both entries avoid `𝔔` as well. -/
+theorem BSD_presentation_avoiding_aux_Q {𝔓 𝔔 : Ideal BSD_SchaeferOL_Q}
+    {ϖ : BSD_SchaeferOL_Q} (h𝔔 : 𝔔 = Ideal.span {ϖ})
+    (hϖ : factorization (Ideal.span {ϖ}) 𝔔 = 1) (hϖ𝔓 : ϖ ∉ 𝔓)
+    {w : BSD_SchaeferL_Qˣ} (hw : BSD_valuationFrac_Q 𝔔 w = 0) :
+    ∀ (n : ℕ) (z b : BSD_SchaeferOL_Q),
+      factorization (Ideal.span {z}) 𝔔 = n →
+      z ≠ 0 → b ≠ 0 → z ∉ 𝔓 → b ∉ 𝔓 →
+      (w : BSD_SchaeferL_Q) = (z : BSD_SchaeferL_Q) / (b : BSD_SchaeferL_Q) →
+      ∃ z' b' : BSD_SchaeferOL_Q, z' ≠ 0 ∧ b' ≠ 0 ∧ z' ∉ 𝔓 ∧ b' ∉ 𝔓
+        ∧ z' ∉ 𝔔 ∧ b' ∉ 𝔔
+        ∧ (w : BSD_SchaeferL_Q) = (z' : BSD_SchaeferL_Q)
+          / (b' : BSD_SchaeferL_Q) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro z b hn hz0 hb0 hz𝔓 hb𝔓 hpres
+    have hspec := BSD_valuationFrac_spec_Q 𝔔 hb0 hpres
+    rw [hw] at hspec
+    have hfb : factorization (Ideal.span {z}) 𝔔
+        = factorization (Ideal.span {b}) 𝔔 := by
+      have h2 : (factorization (Ideal.span {z}) 𝔔 : ℤ)
+          = (factorization (Ideal.span {b}) 𝔔 : ℤ) := by linarith
+      exact_mod_cast h2
+    have hϖ0 : ϖ ≠ 0 := fun h => hϖ𝔓 (h ▸ Ideal.zero_mem 𝔓)
+    by_cases hz𝔔 : z ∈ 𝔔
+    · rw [h𝔔] at hz𝔔
+      obtain ⟨z₁, hz₁⟩ := Ideal.mem_span_singleton.mp hz𝔔
+      have hz₁0 : z₁ ≠ 0 := fun h => hz0 (by rw [hz₁, h, mul_zero])
+      have hfz : factorization (Ideal.span {z}) 𝔔
+          = 1 + factorization (Ideal.span {z₁}) 𝔔 := by
+        rw [hz₁, BSD_factorization_span_mul_Q hϖ0 hz₁0 𝔔, hϖ]
+      have hfb1 : 1 ≤ factorization (Ideal.span {b}) 𝔔 := by omega
+      have hb𝔔' : b ∈ 𝔔 := BSD_mem_of_factorization_pos_Q hfb1
+      rw [h𝔔] at hb𝔔'
+      obtain ⟨b₁, hb₁⟩ := Ideal.mem_span_singleton.mp hb𝔔'
+      have hb₁0 : b₁ ≠ 0 := fun h => hb0 (by rw [hb₁, h, mul_zero])
+      have hz₁𝔓 : z₁ ∉ 𝔓 := by
+        intro h
+        exact hz𝔓 (by rw [hz₁]; exact Ideal.mul_mem_left 𝔓 ϖ h)
+      have hb₁𝔓 : b₁ ∉ 𝔓 := by
+        intro h
+        exact hb𝔓 (by rw [hb₁]; exact Ideal.mul_mem_left 𝔓 ϖ h)
+      have hϖL : (ϖ : BSD_SchaeferL_Q) ≠ 0 := fun h => hϖ0 (Subtype.ext h)
+      have hpres' : (w : BSD_SchaeferL_Q)
+          = (z₁ : BSD_SchaeferL_Q) / (b₁ : BSD_SchaeferL_Q) := by
+        rw [hpres]
+        have e1 : (z : BSD_SchaeferL_Q)
+            = (ϖ : BSD_SchaeferL_Q) * (z₁ : BSD_SchaeferL_Q) := by
+          rw [hz₁]; rfl
+        have e2 : (b : BSD_SchaeferL_Q)
+            = (ϖ : BSD_SchaeferL_Q) * (b₁ : BSD_SchaeferL_Q) := by
+          rw [hb₁]; rfl
+        rw [e1, e2, mul_div_mul_left _ _ hϖL]
+      exact ih (factorization (Ideal.span {z₁}) 𝔔) (by omega)
+        z₁ b₁ rfl hz₁0 hb₁0 hz₁𝔓 hb₁𝔓 hpres'
+    · have hb𝔔 : b ∉ 𝔔 := by
+        intro hbQ
+        rw [h𝔔] at hbQ
+        obtain ⟨b₁, hb₁⟩ := Ideal.mem_span_singleton.mp hbQ
+        have hb₁0 : b₁ ≠ 0 := fun h => hb0 (by rw [hb₁, h, mul_zero])
+        have hfb' : factorization (Ideal.span {b}) 𝔔
+            = 1 + factorization (Ideal.span {b₁}) 𝔔 := by
+          rw [hb₁, BSD_factorization_span_mul_Q hϖ0 hb₁0 𝔔, hϖ]
+        have h1 : 1 ≤ factorization (Ideal.span {z}) 𝔔 := by omega
+        exact hz𝔔 (BSD_mem_of_factorization_pos_Q h1)
+      exact ⟨z, b, hz0, hb0, hz𝔓, hb𝔓, hz𝔔, hb𝔔, hpres⟩
+
+/-- Descent: any presentation of a `𝔔`-unit by entries outside `𝔓` can
+be improved to one whose entries avoid `𝔔` as well. -/
+theorem BSD_presentation_avoiding_Q {𝔓 𝔔 : Ideal BSD_SchaeferOL_Q}
+    {ϖ : BSD_SchaeferOL_Q} (h𝔔 : 𝔔 = Ideal.span {ϖ})
+    (hϖ : factorization (Ideal.span {ϖ}) 𝔔 = 1) (hϖ𝔓 : ϖ ∉ 𝔓)
+    {w : BSD_SchaeferL_Qˣ} (hw : BSD_valuationFrac_Q 𝔔 w = 0)
+    {z b : BSD_SchaeferOL_Q} (hz0 : z ≠ 0) (hb0 : b ≠ 0)
+    (hz𝔓 : z ∉ 𝔓) (hb𝔓 : b ∉ 𝔓)
+    (hpres : (w : BSD_SchaeferL_Q)
+      = (z : BSD_SchaeferL_Q) / (b : BSD_SchaeferL_Q)) :
+    ∃ z' b' : BSD_SchaeferOL_Q, z' ≠ 0 ∧ b' ≠ 0 ∧ z' ∉ 𝔓 ∧ b' ∉ 𝔓
+      ∧ z' ∉ 𝔔 ∧ b' ∉ 𝔔
+      ∧ (w : BSD_SchaeferL_Q) = (z' : BSD_SchaeferL_Q)
+        / (b' : BSD_SchaeferL_Q) :=
+  BSD_presentation_avoiding_aux_Q h𝔔 hϖ hϖ𝔓 hw
+    (factorization (Ideal.span {z}) 𝔔) z b rfl hz0 hb0 hz𝔓 hb𝔓 hpres
+
+/-- The integer norm of an element avoiding both primes above `11`
+avoids `𝔭₁₁ₐ` as an integer of `𝓞_L`: its `11`-adic valuation is the
+sum of the two (vanishing) factorizations. -/
+theorem BSD_intCast_norm_not_mem_pi11aO_Q {z : BSD_SchaeferOL_Q}
+    (hz0 : z ≠ 0)
+    (hza : z ∉ Ideal.span {BSD_SchaeferPi11aO_Q})
+    (hzb : z ∉ Ideal.span {BSD_SchaeferPi11bO_Q}) :
+    ((Algebra.norm ℤ z : ℤ) : BSD_SchaeferOL_Q)
+      ∉ Ideal.span {BSD_SchaeferPi11aO_Q} := by
+  have hNz0 : Algebra.norm ℤ z ≠ 0 := by
+    intro h
+    have h1 : Ideal.absNorm (Ideal.span {z}) = 0 := by
+      rw [Ideal.absNorm_span_singleton, h]
+      rfl
+    have h2 : Ideal.span {z} ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]; exact hz0
+    exact h2 (Ideal.absNorm_eq_zero_iff.mp h1)
+  have hfact : (Algebra.norm ℤ z).natAbs.factorization 11 = 0 := by
+    have hpv : padicValRat 11 ((Algebra.norm ℤ z : ℤ) : ℚ) = 0 := by
+      rw [BSD_padicValRat_norm_elevenA_Q z hz0,
+        BSD_factorization_eq_zero_of_not_mem_Q hza,
+        BSD_factorization_eq_zero_of_not_mem_Q hzb]
+      simp
+    rw [padicValRat_def] at hpv
+    simp only [Rat.num_intCast, Rat.den_intCast, multiplicity_one_right,
+      Nat.cast_zero, sub_zero] at hpv
+    have hpvN : padicValInt 11 (Algebra.norm ℤ z) = 0 :=
+      Nat.cast_eq_zero.mp hpv
+    have h1 : padicValInt 11 (Algebra.norm ℤ z)
+        = multiplicity 11 (Algebra.norm ℤ z).natAbs := rfl
+    rw [h1, ← Nat.factorization_def _ (by norm_num : Nat.Prime 11)]
+      at hpvN
+    exact hpvN
+  have hndvd : ¬ (11 : ℕ) ∣ (Algebra.norm ℤ z).natAbs := by
+    intro hdvd
+    have hpos := Nat.Prime.factorization_pos_of_dvd
+      (by norm_num : Nat.Prime 11) (Int.natAbs_ne_zero.mpr hNz0) hdvd
+    rw [hfact] at hpos
+    exact Nat.lt_irrefl 0 hpos
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_SchaeferPi11aO_absNorm_Q] at hdvd
+  have hnorm3 : Algebra.norm ℤ ((Algebra.norm ℤ z : ℤ)
+        : BSD_SchaeferOL_Q)
+      = (Algebra.norm ℤ z) ^ 3 := by
+    have e1 : ((Algebra.norm ℤ z : ℤ) : BSD_SchaeferOL_Q)
+        = algebraMap ℤ BSD_SchaeferOL_Q (Algebra.norm ℤ z) :=
+      (eq_intCast (algebraMap ℤ BSD_SchaeferOL_Q) _).symm
+    rw [e1, Algebra.norm_algebraMap]
+    congr 1
+    rw [NumberField.RingOfIntegers.rank, BSD_SchaeferL_finrank_Q]
+  rw [hnorm3] at hdvd
+  have h6 : ((11 : ℕ) : ℤ) = (11 : ℤ) := by norm_num
+  rw [h6] at hdvd
+  have h5 : (11 : ℤ) ∣ (((Algebra.norm ℤ z) ^ 3).natAbs : ℤ) :=
+    Int.dvd_natAbs.mpr hdvd
+  rw [Int.natAbs_pow] at h5
+  have h4 : (11 : ℕ) ∣ (Algebra.norm ℤ z).natAbs ^ 3 := by
+    exact_mod_cast h5
+  exact hndvd ((by norm_num : Nat.Prime 11).dvd_of_dvd_pow h4)
+
+/-- The `𝔭₁₁ₐ` character of the norm-unit class: for a unit `w` with
+zero valuation at both primes above `11`, the character of
+`N_{L/ℚ}(w)` (read in `L`) equals the character of `w` — the two
+characters of a two-prime-avoiding presentation agree prime by prime
+via the core identity at `11`. -/
+theorem BSD_legPinA_normUnit_elevenA_Q (w : BSD_SchaeferL_Qˣ)
+    (hwa : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11aO_Q}) w = 0)
+    (hwb : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11bO_Q}) w = 0) :
+    BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q
+        (BSD_SchaeferClassOf_Q (Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+          (BSD_SchaeferNormUnit_Q w)))
+      = BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q w) := by
+  classical
+  have hv0 : BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place11aA_Q) w
+      = 0 := by
+    rw [BSD_place11aA_contract_Q]; exact hwa
+  obtain ⟨z, b, hz0, hb0, hzC, hbC, hpres⟩ :=
+    BSD_exists_unitRep_Q BSD_place11aA_Q w hv0
+  have hz𝔓 : z ∉ Ideal.span {BSD_SchaeferPi11aO_Q} := by
+    rwa [BSD_place11aA_contract_Q] at hzC
+  have hb𝔓 : b ∉ Ideal.span {BSD_SchaeferPi11aO_Q} := by
+    rwa [BSD_place11aA_contract_Q] at hbC
+  have hϖ : factorization (Ideal.span {BSD_SchaeferPi11bO_Q})
+      (Ideal.span {BSD_SchaeferPi11bO_Q}) = 1 := by
+    rw [BSD_SchaeferFactorization_pi11bO_Q]
+    exact Finsupp.single_eq_same
+  obtain ⟨z', b', hz'0, hb'0, hz'𝔓, hb'𝔓, hz'𝔔, hb'𝔔, hpres'⟩ :=
+    BSD_presentation_avoiding_Q rfl hϖ
+      BSD_SchaeferPi11bO_not_mem_pi11aO_Q hwb hz0 hb0 hz𝔓 hb𝔓 hpres
+  -- φ(w) through the avoiding presentation
+  have hpresW : ((w * BSD_pin11aA_Q
+        ^ (-(BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place11aA_Q) w))
+        : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (z' : BSD_SchaeferL_Q) / (b' : BSD_SchaeferL_Q) := by
+    rw [hv0]
+    simp only [neg_zero, zpow_zero, mul_one]
+    exact hpres'
+  have hB0w := BSD_legPinA_chi_of_presentation_Q BSD_place11aA_Q
+    BSD_pin11aA_Q BSD_pin11aA_valuationFrac_placeA_Q w hz'0 hb'0
+    (by rw [BSD_place11aA_contract_Q]; exact hz'𝔓)
+    (by rw [BSD_place11aA_contract_Q]; exact hb'𝔓) hpresW
+  simp only [BSD_chi_contract_pi11aO_Q] at hB0w
+  -- φ(emb (NormUnit w)) through the integer-norm presentation;
+  -- the embedded unit is abstracted to a local variable first (the
+  -- compound term makes the (B0) application time out in `isDefEq`)
+  obtain ⟨u, hu⟩ : ∃ u : BSD_SchaeferL_Qˣ,
+      u = Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+        (BSD_SchaeferNormUnit_Q w) := ⟨_, rfl⟩
+  have hv0' : BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place11aA_Q) u
+      = 0 := by
+    rw [hu, BSD_place11aA_contract_Q,
+      BSD_valuationFrac_algebraMap_units_elevenA_Q,
+      BSD_padicValRat_normUnit_elevenA_Q, hwa, hwb, add_zero]
+  have hNz'mem := BSD_intCast_norm_not_mem_pi11aO_Q hz'0 hz'𝔓 hz'𝔔
+  have hNb'mem := BSD_intCast_norm_not_mem_pi11aO_Q hb'0 hb'𝔓 hb'𝔔
+  have hz''0 : ((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q) ≠ 0 := by
+    intro h
+    exact hNz'mem (by rw [h]; exact Ideal.zero_mem _)
+  have hb''0 : ((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q) ≠ 0 := by
+    intro h
+    exact hNb'mem (by rw [h]; exact Ideal.zero_mem _)
+  have hcast : ∀ n : ℤ, algebraMap ℚ BSD_SchaeferL_Q (n : ℚ)
+      = ((n : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q) := by
+    intro n
+    have h1 : algebraMap ℚ BSD_SchaeferL_Q (n : ℚ)
+        = (n : BSD_SchaeferL_Q) := map_intCast _ _
+    have h2 : ((n : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+        = (n : BSD_SchaeferL_Q) := by simp
+    rw [h1, h2]
+  have hpres'' : ((u : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    rw [hu]
+    have e0 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+          (BSD_SchaeferNormUnit_Q w) : BSD_SchaeferL_Qˣ)
+          : BSD_SchaeferL_Q)
+        = algebraMap ℚ BSD_SchaeferL_Q
+          ((BSD_SchaeferNormUnit_Q w : ℚˣ) : ℚ) :=
+      Units.coe_map _ _
+    rw [e0, BSD_normUnit_val_divA_Q w hb'0 hpres', map_div₀,
+      hcast, hcast]
+  have hpresL : ((u * BSD_pin11aA_Q ^ (-(BSD_valuationFrac_Q
+          (BSD_contractToL_Q BSD_place11aA_Q) u)) : BSD_SchaeferL_Qˣ)
+        : BSD_SchaeferL_Q)
+      = (((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    rw [hv0']
+    simp only [neg_zero, zpow_zero, mul_one]
+    exact hpres''
+  have hB0L := BSD_legPinA_chi_of_presentation_Q BSD_place11aA_Q
+    BSD_pin11aA_Q BSD_pin11aA_valuationFrac_placeA_Q u
+    hz''0 hb''0
+    (by rw [BSD_place11aA_contract_Q]; exact hNz'mem)
+    (by rw [BSD_place11aA_contract_Q]; exact hNb'mem) hpresL
+  simp only [BSD_chi_contract_pi11aO_Q] at hB0L
+  rw [← hu, hB0L, BSD_chi_mk_intCast_eleven_Q,
+    BSD_chi_norm_eleven_Q z' hz'𝔓 hz'𝔔, BSD_chi_mk_intCast_eleven_Q,
+    BSD_chi_norm_eleven_Q b' hb'𝔓 hb'𝔔, hB0w]
+
+
 end Towers.BSD
