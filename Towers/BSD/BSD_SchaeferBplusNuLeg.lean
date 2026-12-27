@@ -230,4 +230,264 @@ theorem BSD_legPinA_classOf_of_presentation_Q
   · rw [if_pos (hiff.mpr h), if_pos h]
   · rw [if_neg (fun hh => h (hiff.mp hh)), if_neg h]
 
+/-! ## Part 2: valuations of rational integers at the
+    primes above `p` (C0 helpers)
+
+For a prime `𝔓` of `𝓞_L` above the rational prime `p`
+with ramification index `1`, the `𝔓`-adic valuation of a
+rational integer is its `p`-adic valuation. -/
+
+/-- The norm of an integral rational integer: for
+    `m : ℕ`, `N_{L/ℚ}((m : 𝓞_L)) = m ^ 3` as an integer
+    norm (the field has degree `3`). -/
+theorem BSD_norm_intCast_natCast_Q (m : ℕ) :
+    Algebra.norm ℤ ((m : BSD_SchaeferOL_Q)) = (m : ℤ) ^ 3 := by
+  have h1 : ((Algebra.norm ℤ ((m : BSD_SchaeferOL_Q)) : ℤ)
+        : ℚ)
+      = Algebra.norm ℚ (((m : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)) := Algebra.coe_norm_int _
+  have h2 : (((m : BSD_SchaeferOL_Q)) : BSD_SchaeferL_Q)
+      = BSD_SchaeferElt_Q (m : ℚ) 0 0 := by
+    have h3 : ((m : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+        = ((BSD_SchaeferIntEltO_Q (m : ℤ) 0 0
+            : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q) := by
+      congr 1
+      apply Subtype.ext
+      simp [BSD_SchaeferIntEltO_Q]
+    rw [h3, BSD_SchaeferIntEltO_coe_Q]
+    simp [BSD_SchaeferElt_Q]
+  rw [h2, BSD_SchaeferNorm_formula_Q] at h1
+  have h3 : (Algebra.norm ℤ ((m : BSD_SchaeferOL_Q)) : ℚ)
+      = ((m : ℤ) ^ 3 : ℚ) := by
+    rw [h1]; push_cast; ring
+  exact_mod_cast h3
+
+/-- **Vanishing at `𝔭₁₁ₐ`**: a rational integer prime to
+    `11` has vanishing `𝔭₁₁ₐ`-factorization (from the
+    integral ν-par identity at `11` and the vanishing of
+    the `11`-adic valuation of its norm). -/
+theorem BSD_factorization_natCast_eq_zero_at_pi11aO_Q
+    (m : ℕ) (hm : m ≠ 0) (hndvd : ¬ 11 ∣ m) :
+    factorization (Ideal.span {(m : BSD_SchaeferOL_Q)})
+        (Ideal.span {BSD_SchaeferPi11aO_Q}) = 0 := by
+  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  have hz : (m : BSD_SchaeferOL_Q) ≠ 0 := by exact_mod_cast hm
+  have h := BSD_padicValRat_norm_elevenA_Q
+    (m : BSD_SchaeferOL_Q) hz
+  rw [BSD_norm_intCast_natCast_Q] at h
+  have hval : padicValRat 11 (((m : ℤ) ^ 3 : ℤ) : ℚ) = 0 := by
+    have h1 : (((m : ℤ) ^ 3 : ℤ) : ℚ) = (m : ℚ) ^ 3 := by
+      push_cast; ring
+    rw [h1, padicValRat.pow, padicValRat.of_nat,
+      multiplicity_eq_zero_of_not_dvd hndvd]
+    simp
+  rw [hval] at h
+  omega
+
+/-- **Vanishing at `𝔭₁₃ₐ`**: a rational integer prime to
+    `13` has vanishing `𝔭₁₃ₐ`-factorization. -/
+theorem BSD_factorization_natCast_eq_zero_at_pi13aO_Q
+    (m : ℕ) (hm : m ≠ 0) (hndvd : ¬ 13 ∣ m) :
+    factorization (Ideal.span {(m : BSD_SchaeferOL_Q)})
+        (Ideal.span {BSD_SchaeferPi13aO_Q}) = 0 := by
+  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have hz : (m : BSD_SchaeferOL_Q) ≠ 0 := by exact_mod_cast hm
+  have h := BSD_padicValRat_norm_thirteenA_Q
+    (m : BSD_SchaeferOL_Q) hz
+  rw [BSD_norm_intCast_natCast_Q] at h
+  have hval : padicValRat 13 (((m : ℤ) ^ 3 : ℤ) : ℚ) = 0 := by
+    have h1 : (((m : ℤ) ^ 3 : ℤ) : ℚ) = (m : ℚ) ^ 3 := by
+      push_cast; ring
+    rw [h1, padicValRat.pow, padicValRat.of_nat,
+      multiplicity_eq_zero_of_not_dvd hndvd]
+    simp
+  rw [hval] at h
+  omega
+
+/-- **Factorization of a rational integer at a prime
+    above `p` of ramification index `1`**, given the
+    vanishing at integers prime to `p`: the
+    `𝔓`-factorization of `(n)` is the `p`-adic
+    factorization of `n`. -/
+theorem BSD_factorization_natCast_at_Q
+    {p : ℕ} (hp : Nat.Prime p)
+    {𝔓 : Ideal BSD_SchaeferOL_Q}
+    (hpfact : factorization (Ideal.span
+        {(p : BSD_SchaeferOL_Q)}) 𝔓 = 1)
+    (hvanish : ∀ m : ℕ, m ≠ 0 → ¬ p ∣ m →
+      factorization (Ideal.span {(m : BSD_SchaeferOL_Q)}) 𝔓
+        = 0)
+    (n : ℕ) (hn : n ≠ 0) :
+    factorization (Ideal.span {(n : BSD_SchaeferOL_Q)}) 𝔓
+      = n.factorization p := by
+  classical
+  set k := n.factorization p with hk
+  set m := n / p ^ k with hm
+  have hpkdvd : p ^ k ∣ n := by
+    have hle : (p ^ k).factorization ≤ n.factorization := by
+      rw [hp.factorization_pow]
+      exact Finsupp.single_le_iff.mpr le_rfl
+    exact (Nat.factorization_le_iff_dvd
+      (pow_ne_zero k hp.ne_zero) hn).mp hle
+  have hdecomp : n = p ^ k * m :=
+    (Nat.mul_div_cancel' hpkdvd).symm
+  have hm0 : m ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hdecomp; exact hn hdecomp
+  have hndvd : ¬ p ∣ m := by
+    intro hdvd
+    have h1 : p ^ (k + 1) ∣ n := by
+      rw [hdecomp, pow_succ]
+      exact mul_dvd_mul_left _ hdvd
+    exact Nat.pow_succ_factorization_not_dvd hn hp h1
+  have hp0 : (p : BSD_SchaeferOL_Q) ≠ 0 := by
+    exact_mod_cast hp.ne_zero
+  have hm0' : (m : BSD_SchaeferOL_Q) ≠ 0 := by
+    exact_mod_cast hm0
+  have hcast : (n : BSD_SchaeferOL_Q)
+      = (p : BSD_SchaeferOL_Q) ^ k
+        * (m : BSD_SchaeferOL_Q) := by
+    rw [hdecomp]; push_cast; ring
+  rw [hcast, BSD_factorization_span_mul_Q
+      (pow_ne_zero k hp0) hm0' 𝔓,
+    show Ideal.span {((p : BSD_SchaeferOL_Q)) ^ k}
+        = (Ideal.span {(p : BSD_SchaeferOL_Q)}) ^ k from
+      (Ideal.span_singleton_pow ..).symm,
+    factorization_pow, hvanish m hm0 hndvd]
+  simp [hpfact]
+
+/-- The `ℤ`-cast form of the factorization computation. -/
+theorem BSD_factorization_intCast_at_Q
+    {p : ℕ} (hp : Nat.Prime p)
+    {𝔓 : Ideal BSD_SchaeferOL_Q}
+    (hpfact : factorization (Ideal.span
+        {(p : BSD_SchaeferOL_Q)}) 𝔓 = 1)
+    (hvanish : ∀ m : ℕ, m ≠ 0 → ¬ p ∣ m →
+      factorization (Ideal.span {(m : BSD_SchaeferOL_Q)}) 𝔓
+        = 0)
+    (n : ℤ) (hn : n ≠ 0) :
+    factorization (Ideal.span {(n : BSD_SchaeferOL_Q)}) 𝔓
+      = n.natAbs.factorization p := by
+  have hna0 : n.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hn
+  by_cases hn0 : 0 ≤ n
+  · have hcast : (n : BSD_SchaeferOL_Q)
+        = ((n.natAbs : ℕ) : BSD_SchaeferOL_Q) := by
+      rw [← Int.cast_natCast, Int.natAbs_of_nonneg hn0]
+    rw [hcast]
+    exact BSD_factorization_natCast_at_Q hp hpfact hvanish _
+      hna0
+  · have hcast : (n : BSD_SchaeferOL_Q)
+        = -((n.natAbs : ℕ) : BSD_SchaeferOL_Q) := by
+      rw [← Int.cast_natCast,
+        Int.ofNat_natAbs_of_nonpos (le_of_not_ge hn0)]
+      simp
+    rw [hcast, Ideal.span_singleton_neg]
+    exact BSD_factorization_natCast_at_Q hp hpfact hvanish _
+      hna0
+
+/-- The `𝔭₁₁ₐ`-factorization of the rational prime `11`
+    is `1` (from `(11) = 𝔭₁₁ₐ · 𝔭₁₁ᵦ²`). -/
+theorem BSD_factorization_eleven_at_pi11aO_Q :
+    factorization (Ideal.span {(11 : BSD_SchaeferOL_Q)})
+        (Ideal.span {BSD_SchaeferPi11aO_Q}) = 1 := by
+  rw [BSD_SchaeferFactorization_eleven_Q]
+  simp [BSD_span_pi11aO_ne_pi11bO_Q]
+
+/-- The `𝔭₁₃ₐ`-factorization of the rational prime `13`
+    is `1` (from `(13) = 𝔭₁₃ₐ · 𝔭₁₃ᵦ`). -/
+theorem BSD_factorization_thirteen_at_pi13aO_Q :
+    factorization (Ideal.span {(13 : BSD_SchaeferOL_Q)})
+        (Ideal.span {BSD_SchaeferPi13aO_Q}) = 1 := by
+  rw [BSD_SchaeferFactorization_thirteen_Q]
+  simp [BSD_span_pi13aO_ne_pi13bO_Q]
+
+/-- **(C0) at `𝔭₁₁ₐ`**: the fractional valuation of an
+    embedded rational unit is its `11`-adic valuation. -/
+theorem BSD_valuationFrac_algebraMap_units_elevenA_Q
+    (q : ℚˣ) :
+    BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+        (Units.map (algebraMap ℚ BSD_SchaeferL_Q) q)
+      = padicValRat 11 (q : ℚ) := by
+  classical
+  have hq0 : (q : ℚ) ≠ 0 := Units.ne_zero q
+  have hnum0 : (q : ℚ).num ≠ 0 := Rat.num_ne_zero.mpr hq0
+  have hden0 : ((q : ℚ).den : ℤ) ≠ 0 := by
+    exact_mod_cast (Rat.den_ne_zero (q : ℚ))
+  have hpres : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) q
+        : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (((q : ℚ).num : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((q : ℚ).den : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    have h1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) q
+          : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+        = algebraMap ℚ BSD_SchaeferL_Q (q : ℚ) :=
+      Units.coe_map _ _
+    rw [h1]
+    conv_lhs => rw [← Rat.num_div_den (q : ℚ), map_div₀]
+    congr 1 <;> simp [BSD_algebraMap_coe_Q]
+  rw [BSD_valuationFrac_spec_Q _ (by
+      exact_mod_cast hden0) hpres,
+    BSD_factorization_intCast_at_Q (by norm_num)
+      BSD_factorization_eleven_at_pi11aO_Q
+      (fun m hm hndvd =>
+        BSD_factorization_natCast_eq_zero_at_pi11aO_Q m hm
+          hndvd) _ hnum0,
+    show ((q : ℚ).den : BSD_SchaeferOL_Q)
+        = (((q : ℚ).den : ℤ) : BSD_SchaeferOL_Q) by
+      push_cast; ring,
+    BSD_factorization_intCast_at_Q (by norm_num)
+      BSD_factorization_eleven_at_pi11aO_Q
+      (fun m hm hndvd =>
+        BSD_factorization_natCast_eq_zero_at_pi11aO_Q m hm
+          hndvd) _ hden0]
+  rw [padicValRat_def, padicValInt,
+    ← Nat.factorization_def _ (by norm_num : Nat.Prime 11),
+    ← Nat.factorization_def _ (by norm_num : Nat.Prime 11),
+    Int.natAbs_natCast]
+
+/-- **(C0) at `𝔭₁₃ₐ`**: the fractional valuation of an
+    embedded rational unit is its `13`-adic valuation. -/
+theorem BSD_valuationFrac_algebraMap_units_thirteenA_Q
+    (q : ℚˣ) :
+    BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+        (Units.map (algebraMap ℚ BSD_SchaeferL_Q) q)
+      = padicValRat 13 (q : ℚ) := by
+  classical
+  have hq0 : (q : ℚ) ≠ 0 := Units.ne_zero q
+  have hnum0 : (q : ℚ).num ≠ 0 := Rat.num_ne_zero.mpr hq0
+  have hden0 : ((q : ℚ).den : ℤ) ≠ 0 := by
+    exact_mod_cast (Rat.den_ne_zero (q : ℚ))
+  have hpres : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) q
+        : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (((q : ℚ).num : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((q : ℚ).den : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    have h1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) q
+          : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+        = algebraMap ℚ BSD_SchaeferL_Q (q : ℚ) :=
+      Units.coe_map _ _
+    rw [h1]
+    conv_lhs => rw [← Rat.num_div_den (q : ℚ), map_div₀]
+    congr 1 <;> simp [BSD_algebraMap_coe_Q]
+  rw [BSD_valuationFrac_spec_Q _ (by
+      exact_mod_cast hden0) hpres,
+    BSD_factorization_intCast_at_Q (by norm_num)
+      BSD_factorization_thirteen_at_pi13aO_Q
+      (fun m hm hndvd =>
+        BSD_factorization_natCast_eq_zero_at_pi13aO_Q m hm
+          hndvd) _ hnum0,
+    show ((q : ℚ).den : BSD_SchaeferOL_Q)
+        = (((q : ℚ).den : ℤ) : BSD_SchaeferOL_Q) by
+      push_cast; ring,
+    BSD_factorization_intCast_at_Q (by norm_num)
+      BSD_factorization_thirteen_at_pi13aO_Q
+      (fun m hm hndvd =>
+        BSD_factorization_natCast_eq_zero_at_pi13aO_Q m hm
+          hndvd) _ hden0]
+  rw [padicValRat_def, padicValInt,
+    ← Nat.factorization_def _ (by norm_num : Nat.Prime 13),
+    ← Nat.factorization_def _ (by norm_num : Nat.Prime 13),
+    Int.natAbs_natCast]
+
 end Towers.BSD
