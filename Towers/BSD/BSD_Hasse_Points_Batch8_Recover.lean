@@ -11,186 +11,246 @@ set_option maxHeartbeats 0
 
 namespace Towers.BSD
 
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6569 : (E143_Finset 6569).card = 6551 := by  -- recorded card 6552
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6571 : (E143_Finset 6571).card = 6551 := by  -- recorded card 6552
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6577 : (E143_Finset 6577).card = 6659 := by  -- recorded card 6660
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6661 : (E143_Finset 6661).card = 6551 := by  -- recorded card 6552
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6673 : (E143_Finset 6673).card = 6829 := by  -- recorded card 6830
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6679 : (E143_Finset 6679).card = 6797 := by  -- recorded card 6798
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6737 : (E143_Finset 6737).card = 6691 := by  -- recorded card 6692
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6761 : (E143_Finset 6761).card = 6837 := by  -- recorded card 6838
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6763 : (E143_Finset 6763).card = 6766 := by  -- recorded card 6767
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6829 : (E143_Finset 6829).card = 6768 := by  -- recorded card 6769
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6833 : (E143_Finset 6833).card = 6827 := by  -- recorded card 6828
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6841 : (E143_Finset 6841).card = 6925 := by  -- recorded card 6926
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p683 : (E143_Finset 683).card = 687 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p691 : (E143_Finset 691).card = 736 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p701 : (E143_Finset 701).card = 711 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6911 : (E143_Finset 6911).card = 6919 := by  -- recorded card 6920
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6917 : (E143_Finset 6917).card = 6879 := by  -- recorded card 6880
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6947 : (E143_Finset 6947).card = 6881 := by  -- recorded card 6882
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6991 : (E143_Finset 6991).card = 7097 := by  -- recorded card 7098
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p6997 : (E143_Finset 6997).card = 6862 := by  -- recorded card 6863
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7001 : (E143_Finset 7001).card = 7023 := by  -- recorded card 7024
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7079 : (E143_Finset 7079).card = 7061 := by  -- recorded card 7062
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7103 : (E143_Finset 7103).card = 7105 := by  -- recorded card 7106
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7109 : (E143_Finset 7109).card = 7140 := by  -- recorded card 7141
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7193 : (E143_Finset 7193).card = 7235 := by  -- recorded card 7236
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7207 : (E143_Finset 7207).card = 7107 := by  -- recorded card 7108
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7211 : (E143_Finset 7211).card = 7103 := by  -- recorded card 7104
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7283 : (E143_Finset 7283).card = 7312 := by  -- recorded card 7313
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7297 : (E143_Finset 7297).card = 7427 := by  -- recorded card 7428
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7307 : (E143_Finset 7307).card = 7462 := by  -- recorded card 7463
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7393 : (E143_Finset 7393).card = 7540 := by  -- recorded card 7541
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7411 : (E143_Finset 7411).card = 7295 := by  -- recorded card 7296
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7417 : (E143_Finset 7417).card = 7420 := by  -- recorded card 7421
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7489 : (E143_Finset 7489).card = 7480 := by  -- recorded card 7481
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7499 : (E143_Finset 7499).card = 7483 := by  -- recorded card 7484
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7507 : (E143_Finset 7507).card = 7436 := by  -- recorded card 7437
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7559 : (E143_Finset 7559).card = 7517 := by  -- recorded card 7518
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7561 : (E143_Finset 7561).card = 7491 := by  -- recorded card 7492
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7573 : (E143_Finset 7573).card = 7722 := by  -- recorded card 7723
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p757 : (E143_Finset 757).card = 727 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p761 : (E143_Finset 761).card = 795 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p769 : (E143_Finset 769).card = 769 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7639 : (E143_Finset 7639).card = 7736 := by  -- recorded card 7737
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7643 : (E143_Finset 7643).card = 7676 := by  -- recorded card 7677
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7649 : (E143_Finset 7649).card = 7551 := by  -- recorded card 7552
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7717 : (E143_Finset 7717).card = 7749 := by  -- recorded card 7750
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7723 : (E143_Finset 7723).card = 7694 := by  -- recorded card 7695
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7727 : (E143_Finset 7727).card = 7580 := by  -- recorded card 7581
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7823 : (E143_Finset 7823).card = 7715 := by  -- recorded card 7716
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7829 : (E143_Finset 7829).card = 7757 := by  -- recorded card 7758
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7841 : (E143_Finset 7841).card = 7910 := by  -- recorded card 7911
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7907 : (E143_Finset 7907).card = 7890 := by  -- recorded card 7891
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7919 : (E143_Finset 7919).card = 7789 := by  -- recorded card 7790
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p7927 : (E143_Finset 7927).card = 8101 := by  -- recorded card 8102
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8011 : (E143_Finset 8011).card = 8034 := by  -- recorded card 8035
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8017 : (E143_Finset 8017).card = 8023 := by  -- recorded card 8024
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8039 : (E143_Finset 8039).card = 8092 := by  -- recorded card 8093
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8101 : (E143_Finset 8101).card = 8214 := by  -- recorded card 8215
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8111 : (E143_Finset 8111).card = 8155 := by  -- recorded card 8156
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
+set_option maxRecDepth 65536 in
 theorem BSD_E143_card_p8117 : (E143_Finset 8117).card = 8045 := by  -- recorded card 8046
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 theorem BSD_ap_p6569 : a_p 6569 = (18 : ℤ) := by
   have h := BSD_E143_card_p6569; unfold a_p; omega
