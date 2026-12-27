@@ -3889,4 +3889,238 @@ theorem BSD_legPinA_normUnit_thirteenA_Q (w : BSD_SchaeferL_Qˣ)
     _ = (A1 + A2) + (C1 + C2) := by rw [key, zero_add]
 
 
+/-! ## Part 6f: assembly at 13 — the headline `BSD_legPinA_normSq_thirteenA_Q` -/
+
+/-- The `𝔭₁₃ₐ`-component of the residue-norm character formula: the
+character at `𝔭₁₃ₐ` of `N_{L/ℚ}(x)` (read back in `L`) equals the sum
+of the characters of `x` at `𝔭₁₃ₐ` and `𝔭₁₃ᵦ` — both primes above
+`13` are unramified, so both contribute with weight `1`.  Proved by
+stripping the two valuations: the stripped unit contributes the sum
+of its two characters (the unit-presentation lemma at `13`), and the
+two prime powers contribute `(γ, δ) ↦ 0` on the norm side against
+`(γ, δ) ↦ γ + δ` on each of the two character sides, balancing in
+`ZMod 2`. -/
+theorem BSD_legPinA_normSq_thirteenA_Q (x : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q
+        (BSD_ratClassOf_Q (BSD_SchaeferNormSq_Q x))
+      = BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q x
+        + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+          BSD_pin13bA_valuationFrac_placeA_Q x := by
+  classical
+  induction x using QuotientGroup.induction_on with
+  | H u =>
+    show BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q
+        (BSD_ratClassOf_Q (BSD_SchaeferNormSq_Q
+          (BSD_SchaeferClassOf_Q u)))
+      = BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+        + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+          BSD_pin13bA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+    rw [BSD_SchaeferNormSq_mk_Q, BSD_ratClassOf_mk_Q]
+    set γ : ℤ := BSD_valuationFrac_Q
+      (Ideal.span {BSD_SchaeferPi13aO_Q}) u with hγdef
+    set δ : ℤ := BSD_valuationFrac_Q
+      (Ideal.span {BSD_SchaeferPi13bO_Q}) u with hδdef
+    set w : BSD_SchaeferL_Qˣ := u * BSD_SchaeferPi13aUnit_Q ^ (-γ)
+      * BSD_SchaeferPi13bUnit_Q ^ (-δ) with hwdef
+    have hva_a : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13aUnit_Q = 1 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13aO_ne_zero_Q BSD_SchaeferPi13aUnit_Q rfl,
+        BSD_SchaeferFactorization_pi13aO_Q]
+      simp
+    have hva_b : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13aUnit_Q = 0 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13aO_ne_zero_Q BSD_SchaeferPi13aUnit_Q rfl,
+        BSD_SchaeferFactorization_pi13aO_Q]
+      simp [BSD_span_pi13bO_ne_pi13aO_Q]
+    have hvb_a : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13bUnit_Q = 0 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13bO_ne_zero_Q BSD_SchaeferPi13bUnit_Q rfl,
+        BSD_SchaeferFactorization_pi13bO_Q]
+      simp [BSD_span_pi13aO_ne_pi13bO_Q]
+    have hvb_b : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13bUnit_Q = 1 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13bO_ne_zero_Q BSD_SchaeferPi13bUnit_Q rfl,
+        BSD_SchaeferFactorization_pi13bO_Q]
+      simp
+    have hwγ : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13aO_Q}) w
+        = 0 := by
+      rw [hwdef, BSD_valuationFrac_mul_Q, BSD_valuationFrac_mul_Q,
+        BSD_valuationFrac_zpow_Q, BSD_valuationFrac_zpow_Q,
+        hva_a, hvb_a]
+      simp [hγdef]
+    have hwδ : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13bO_Q}) w
+        = 0 := by
+      rw [hwdef, BSD_valuationFrac_mul_Q, BSD_valuationFrac_mul_Q,
+        BSD_valuationFrac_zpow_Q, BSD_valuationFrac_zpow_Q,
+        hva_b, hvb_b]
+      simp [hδdef]
+    have hunit : BSD_SchaeferPi13aUnit_Q ^ γ * BSD_SchaeferPi13bUnit_Q ^ δ
+        * w = u := by
+      have e1 : BSD_SchaeferPi13aUnit_Q ^ γ
+          * BSD_SchaeferPi13aUnit_Q ^ (-γ) = 1 := by
+        rw [← zpow_add]; simp
+      have e2 : BSD_SchaeferPi13bUnit_Q ^ δ
+          * BSD_SchaeferPi13bUnit_Q ^ (-δ) = 1 := by
+        rw [← zpow_add]; simp
+      calc BSD_SchaeferPi13aUnit_Q ^ γ * BSD_SchaeferPi13bUnit_Q ^ δ * w
+          = (BSD_SchaeferPi13aUnit_Q ^ γ
+              * BSD_SchaeferPi13aUnit_Q ^ (-γ))
+            * (BSD_SchaeferPi13bUnit_Q ^ δ
+              * BSD_SchaeferPi13bUnit_Q ^ (-δ)) * u := by
+            rw [hwdef]; ac_rfl
+        _ = u := by rw [e1, e2, one_mul, one_mul]
+    have hclass : BSD_SchaeferClassOf_Q u
+        = BSD_SchaeferClassOf_Q (BSD_SchaeferPi13aUnit_Q ^ γ)
+          * BSD_SchaeferClassOf_Q (BSD_SchaeferPi13bUnit_Q ^ δ)
+          * BSD_SchaeferClassOf_Q w := by
+      rw [← hunit, BSD_classOf_mulA_Q, BSD_classOf_mulA_Q]
+    set qp13 : ℚˣ := Units.mk0 (13 : ℚ) (by norm_num) with hqp13
+    set qm169 : ℚˣ := Units.mk0 (-169 : ℚ) (by norm_num) with hqm169
+    have hN13a : BSD_SchaeferNormUnit_Q BSD_SchaeferPi13aUnit_Q
+        = qp13 := by
+      apply Units.ext
+      show ((BSD_SchaeferNormUnit_Q BSD_SchaeferPi13aUnit_Q : ℚˣ) : ℚ)
+        = ((qp13 : ℚˣ) : ℚ)
+      rw [BSD_SchaeferNormUnit_pi13a_Q]
+      rfl
+    have hN13b : BSD_SchaeferNormUnit_Q BSD_SchaeferPi13bUnit_Q
+        = qm169 := by
+      apply Units.ext
+      show ((BSD_SchaeferNormUnit_Q BSD_SchaeferPi13bUnit_Q : ℚˣ) : ℚ)
+        = ((qm169 : ℚˣ) : ℚ)
+      rw [BSD_SchaeferNormUnit_pi13b_Q]
+      rfl
+    have hNu : BSD_SchaeferNormUnit_Q u
+        = qp13 ^ γ * qm169 ^ δ * BSD_SchaeferNormUnit_Q w := by
+      rw [← hunit, map_mul, map_mul, map_zpow, map_zpow, hN13a, hN13b]
+    have hemb13 : Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp13
+        = (-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi13aUnit_Q
+          * BSD_SchaeferPi13bUnit_Q := by
+      apply Units.ext
+      have e1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp13
+            : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+          = algebraMap ℚ BSD_SchaeferL_Q ((qp13 : ℚˣ) : ℚ) :=
+        Units.coe_map _ _
+      have e2 : algebraMap ℚ BSD_SchaeferL_Q ((qp13 : ℚˣ) : ℚ)
+          = (13 : BSD_SchaeferL_Q) := by
+        have hc : ((qp13 : ℚˣ) : ℚ) = 13 := rfl
+        rw [hc]; simp
+      have e3 : (((-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi13aUnit_Q
+            * BSD_SchaeferPi13bUnit_Q : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = (-1) * BSD_SchaeferPi13a_Q * BSD_SchaeferPi13b_Q := by
+        simp [BSD_SchaeferPi13aUnit_Q, BSD_SchaeferPi13bUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      rw [e1, e2, e3]
+      linear_combination BSD_pi13a_mul_pi13b_Q
+    have hemb169 : Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm169
+        = (-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi13aUnit_Q ^ 2
+          * BSD_SchaeferPi13bUnit_Q ^ 2 := by
+      apply Units.ext
+      have e1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm169
+            : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+          = algebraMap ℚ BSD_SchaeferL_Q ((qm169 : ℚˣ) : ℚ) :=
+        Units.coe_map _ _
+      have e2 : algebraMap ℚ BSD_SchaeferL_Q ((qm169 : ℚˣ) : ℚ)
+          = (-169 : BSD_SchaeferL_Q) := by
+        have hc : ((qm169 : ℚˣ) : ℚ) = -169 := rfl
+        rw [hc]; simp
+      have e3 : (((-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi13aUnit_Q ^ 2
+            * BSD_SchaeferPi13bUnit_Q ^ 2 : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = (-1) * BSD_SchaeferPi13a_Q ^ 2
+            * BSD_SchaeferPi13b_Q ^ 2 := by
+        simp [BSD_SchaeferPi13aUnit_Q, BSD_SchaeferPi13bUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      have hsq : BSD_SchaeferPi13a_Q ^ 2 * BSD_SchaeferPi13b_Q ^ 2
+          = 169 := by
+        rw [← mul_pow, BSD_pi13a_mul_pi13b_Q]; norm_num
+      rw [e1, e2, e3]
+      linear_combination hsq
+    have hcast2 : (((2 : ℕ) : ℤ) : ZMod 2) = 0 := by decide
+    have hφ13 : BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q
+            (Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp13)) = 0 := by
+      rw [hemb13, BSD_classOf_mulA_Q, BSD_classOf_mulA_Q,
+        BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_thirteenA_neg_one_Q, BSD_legPinA_thirteenA_pi13a_Q,
+        BSD_legPinA_thirteenA_pi13b_Q]
+      decide
+    have hφ169 : BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q
+            (Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm169)) = 0 := by
+      rw [hemb169, BSD_classOf_mulA_Q, BSD_classOf_mulA_Q,
+        BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_thirteenA_neg_one_Q]
+      have h2a : BSD_SchaeferPi13aUnit_Q ^ (2 : ℕ)
+          = BSD_SchaeferPi13aUnit_Q ^ ((2 : ℕ) : ℤ) :=
+        (zpow_natCast _ _).symm
+      have h2b : BSD_SchaeferPi13bUnit_Q ^ (2 : ℕ)
+          = BSD_SchaeferPi13bUnit_Q ^ ((2 : ℕ) : ℤ) :=
+        (zpow_natCast _ _).symm
+      rw [h2a, BSD_legPinA_classOf_zpow_Q, h2b,
+        BSD_legPinA_classOf_zpow_Q, hcast2, zero_mul, zero_mul,
+        add_zero, add_zero]
+    have hLHS : BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q (Units.map (algebraMap ℚ
+            BSD_SchaeferL_Q) (BSD_SchaeferNormUnit_Q u)))
+        = BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+            BSD_pin13aA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w)
+          + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+            BSD_pin13bA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w) := by
+      rw [hNu, map_mul, map_mul, map_zpow, map_zpow,
+        BSD_classOf_mulA_Q, BSD_classOf_mulA_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_add_Q, BSD_legPinA_classOf_zpow_Q,
+        BSD_legPinA_classOf_zpow_Q, hφ13, hφ169,
+        BSD_legPinA_normUnit_thirteenA_Q w hwγ hwδ, mul_zero, mul_zero,
+        zero_add, zero_add]
+    have hRHS : BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+        + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+          BSD_pin13bA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+        = BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+            BSD_pin13aA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w)
+          + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+            BSD_pin13bA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w) := by
+      rw [hclass, BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_classOf_zpow_Q, BSD_legPinA_classOf_zpow_Q,
+        BSD_legPinA_classOf_zpow_Q, BSD_legPinA_classOf_zpow_Q,
+        BSD_legPinA_thirteenA_pi13a_Q, BSD_legPinA_thirteenA_pi13b_Q,
+        BSD_legPinA_thirteenB_pi13a_Q, BSD_legPinA_thirteenB_pi13b_Q,
+        mul_one, mul_one]
+      have hxx : ∀ x : ZMod 2, x + x = 0 := by decide
+      set A : ZMod 2 := BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q w)
+        with hA
+      set B : ZMod 2 := BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+        BSD_pin13bA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q w)
+        with hB
+      have key : ((γ + δ + A) + (γ + δ + B)) + (A + B) = 0 := by
+        calc ((γ + δ + A) + (γ + δ + B)) + (A + B)
+            = ((γ + γ) + (δ + δ)) + ((A + A) + (B + B)) := by abel
+          _ = 0 := by simp only [hxx, add_zero, zero_add]
+      calc (γ + δ + A) + (γ + δ + B)
+          = ((γ + δ + A) + (γ + δ + B)) + ((A + B) + (A + B)) := by
+            rw [hxx, add_zero]
+        _ = (((γ + δ + A) + (γ + δ + B)) + (A + B)) + (A + B) := by abel
+        _ = A + B := by rw [key, zero_add]
+    exact hLHS.trans hRHS.symm
+
+
 end Towers.BSD
