@@ -3329,4 +3329,202 @@ theorem BSD_legPinA_normUnit_elevenA_Q (w : BSD_SchaeferL_Qˣ)
     BSD_chi_norm_eleven_Q b' hb'𝔓 hb'𝔔, hB0w]
 
 
+/-! ## Part 6d: assembly at 11 — the headline `BSD_legPinA_normSq_elevenA_Q` -/
+
+/-- The `𝔭₁₁ₐ`-component of the residue-norm character formula: the
+character at `𝔭₁₁ₐ` of `N_{L/ℚ}(x)` (read back in `L`) equals the
+character of `x` at `𝔭₁₁ₐ` — the `𝔭₁₁ᵦ` contribution vanishes since
+`e(𝔭₁₁ᵦ) = 2`.  Proved by stripping the two valuations: the stripped
+unit contributes equally on both sides (the unit-presentation lemma),
+and the two prime powers contribute `(α, β) ↦ α·1 + β·0` on both
+sides. -/
+theorem BSD_legPinA_normSq_elevenA_Q (x : BSD_SchaeferSqClasses_Q) :
+    BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q
+        (BSD_ratClassOf_Q (BSD_SchaeferNormSq_Q x))
+      = BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q x := by
+  classical
+  induction x using QuotientGroup.induction_on with
+  | H u =>
+    show BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q
+        (BSD_ratClassOf_Q (BSD_SchaeferNormSq_Q
+          (BSD_SchaeferClassOf_Q u)))
+      = BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+    rw [BSD_SchaeferNormSq_mk_Q, BSD_ratClassOf_mk_Q]
+    set α : ℤ := BSD_valuationFrac_Q
+      (Ideal.span {BSD_SchaeferPi11aO_Q}) u with hαdef
+    set β : ℤ := BSD_valuationFrac_Q
+      (Ideal.span {BSD_SchaeferPi11bO_Q}) u with hβdef
+    set w : BSD_SchaeferL_Qˣ := u * BSD_SchaeferPi11aUnit_Q ^ (-α)
+      * BSD_SchaeferPi11bUnit_Q ^ (-β) with hwdef
+    -- the four prime-unit valuations at the two spans
+    have hva_a : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+        BSD_SchaeferPi11aUnit_Q = 1 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+        BSD_SchaeferPi11aO_ne_zero_Q BSD_SchaeferPi11aUnit_Q rfl,
+        BSD_SchaeferFactorization_pi11aO_Q]
+      simp
+    have hva_b : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11bO_Q})
+        BSD_SchaeferPi11aUnit_Q = 0 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11bO_Q})
+        BSD_SchaeferPi11aO_ne_zero_Q BSD_SchaeferPi11aUnit_Q rfl,
+        BSD_SchaeferFactorization_pi11aO_Q]
+      simp [BSD_span_pi11bO_ne_pi11aO_Q]
+    have hvb_a : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+        BSD_SchaeferPi11bUnit_Q = 0 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+        BSD_SchaeferPi11bO_ne_zero_Q BSD_SchaeferPi11bUnit_Q rfl,
+        BSD_SchaeferFactorization_pi11bO_Q]
+      simp [BSD_span_pi11aO_ne_pi11bO_Q]
+    have hvb_b : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11bO_Q})
+        BSD_SchaeferPi11bUnit_Q = 1 := by
+      rw [BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11bO_Q})
+        BSD_SchaeferPi11bO_ne_zero_Q BSD_SchaeferPi11bUnit_Q rfl,
+        BSD_SchaeferFactorization_pi11bO_Q]
+      simp
+    have hwα : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11aO_Q}) w
+        = 0 := by
+      rw [hwdef, BSD_valuationFrac_mul_Q, BSD_valuationFrac_mul_Q,
+        BSD_valuationFrac_zpow_Q, BSD_valuationFrac_zpow_Q,
+        hva_a, hvb_a]
+      simp [hαdef]
+    have hwβ : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi11bO_Q}) w
+        = 0 := by
+      rw [hwdef, BSD_valuationFrac_mul_Q, BSD_valuationFrac_mul_Q,
+        BSD_valuationFrac_zpow_Q, BSD_valuationFrac_zpow_Q,
+        hva_b, hvb_b]
+      simp [hβdef]
+    -- unit and class decompositions
+    have hunit : BSD_SchaeferPi11aUnit_Q ^ α * BSD_SchaeferPi11bUnit_Q ^ β
+        * w = u := by
+      have e1 : BSD_SchaeferPi11aUnit_Q ^ α
+          * BSD_SchaeferPi11aUnit_Q ^ (-α) = 1 := by
+        rw [← zpow_add]; simp
+      have e2 : BSD_SchaeferPi11bUnit_Q ^ β
+          * BSD_SchaeferPi11bUnit_Q ^ (-β) = 1 := by
+        rw [← zpow_add]; simp
+      calc BSD_SchaeferPi11aUnit_Q ^ α * BSD_SchaeferPi11bUnit_Q ^ β * w
+          = (BSD_SchaeferPi11aUnit_Q ^ α
+              * BSD_SchaeferPi11aUnit_Q ^ (-α))
+            * (BSD_SchaeferPi11bUnit_Q ^ β
+              * BSD_SchaeferPi11bUnit_Q ^ (-β)) * u := by
+            rw [hwdef]; ac_rfl
+        _ = u := by rw [e1, e2, one_mul, one_mul]
+    have hclass : BSD_SchaeferClassOf_Q u
+        = BSD_SchaeferClassOf_Q (BSD_SchaeferPi11aUnit_Q ^ α)
+          * BSD_SchaeferClassOf_Q (BSD_SchaeferPi11bUnit_Q ^ β)
+          * BSD_SchaeferClassOf_Q w := by
+      rw [← hunit, BSD_classOf_mulA_Q, BSD_classOf_mulA_Q]
+    -- norm-unit decomposition and its two rational prime values
+    set qm11 : ℚˣ := Units.mk0 (-11 : ℚ) (by norm_num) with hqm11
+    set qp11 : ℚˣ := Units.mk0 (11 : ℚ) (by norm_num) with hqp11
+    have hN11a : BSD_SchaeferNormUnit_Q BSD_SchaeferPi11aUnit_Q
+        = qm11 := by
+      apply Units.ext
+      show ((BSD_SchaeferNormUnit_Q BSD_SchaeferPi11aUnit_Q : ℚˣ) : ℚ)
+        = ((qm11 : ℚˣ) : ℚ)
+      rw [BSD_SchaeferNormUnit_pi11a_Q]
+      rfl
+    have hN11b : BSD_SchaeferNormUnit_Q BSD_SchaeferPi11bUnit_Q
+        = qp11 := by
+      apply Units.ext
+      show ((BSD_SchaeferNormUnit_Q BSD_SchaeferPi11bUnit_Q : ℚˣ) : ℚ)
+        = ((qp11 : ℚˣ) : ℚ)
+      rw [BSD_SchaeferNormUnit_pi11b_Q]
+      rfl
+    have hNu : BSD_SchaeferNormUnit_Q u
+        = qm11 ^ α * qp11 ^ β * BSD_SchaeferNormUnit_Q w := by
+      rw [← hunit, map_mul, map_mul, map_zpow, map_zpow, hN11a, hN11b]
+    -- the embedded rational primes as unit products
+    have hemb11 : Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm11
+        = BSD_SchaeferPi11aUnit_Q * BSD_SchaeferPi11bUnit_Q ^ 2 := by
+      apply Units.ext
+      have e1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm11
+            : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+          = algebraMap ℚ BSD_SchaeferL_Q ((qm11 : ℚˣ) : ℚ) :=
+        Units.coe_map _ _
+      have e2 : algebraMap ℚ BSD_SchaeferL_Q ((qm11 : ℚˣ) : ℚ)
+          = (-11 : BSD_SchaeferL_Q) := by
+        have hc : ((qm11 : ℚˣ) : ℚ) = -11 := rfl
+        rw [hc]; simp
+      have e3 : ((BSD_SchaeferPi11aUnit_Q * BSD_SchaeferPi11bUnit_Q ^ 2
+            : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+          = BSD_SchaeferPi11a_Q * BSD_SchaeferPi11b_Q ^ 2 := by
+        simp [BSD_SchaeferPi11aUnit_Q, BSD_SchaeferPi11bUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      rw [e1, e2, e3, BSD_pi11a_mul_pi11b_sq_Q]
+      ring
+    have hemb11' : Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp11
+        = (-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi11aUnit_Q
+          * BSD_SchaeferPi11bUnit_Q ^ 2 := by
+      apply Units.ext
+      have e1 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp11
+            : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+          = algebraMap ℚ BSD_SchaeferL_Q ((qp11 : ℚˣ) : ℚ) :=
+        Units.coe_map _ _
+      have e2 : algebraMap ℚ BSD_SchaeferL_Q ((qp11 : ℚˣ) : ℚ)
+          = (11 : BSD_SchaeferL_Q) := by
+        have hc : ((qp11 : ℚˣ) : ℚ) = 11 := rfl
+        rw [hc]; simp
+      have e3 : (((-1 : BSD_SchaeferL_Qˣ) * BSD_SchaeferPi11aUnit_Q
+            * BSD_SchaeferPi11bUnit_Q ^ 2 : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = (-1) * BSD_SchaeferPi11a_Q * BSD_SchaeferPi11b_Q ^ 2 := by
+        simp [BSD_SchaeferPi11aUnit_Q, BSD_SchaeferPi11bUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      rw [e1, e2, e3]
+      linear_combination BSD_pi11a_mul_pi11b_sq_Q
+    -- evaluations of the two embedded prime classes
+    have hcast2 : (((2 : ℕ) : ℤ) : ZMod 2) = 0 := by decide
+    have hφneg11 : BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+          BSD_pin11aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q
+            (Units.map (algebraMap ℚ BSD_SchaeferL_Q) qm11)) = 1 := by
+      rw [hemb11, BSD_classOf_mulA_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_elevenA_pi11a_Q]
+      have h2 : BSD_SchaeferPi11bUnit_Q ^ (2 : ℕ)
+          = BSD_SchaeferPi11bUnit_Q ^ ((2 : ℕ) : ℤ) :=
+        (zpow_natCast _ _).symm
+      rw [h2, BSD_legPinA_classOf_zpow_Q, hcast2, zero_mul, add_zero]
+    have hφpos11 : BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+          BSD_pin11aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q
+            (Units.map (algebraMap ℚ BSD_SchaeferL_Q) qp11)) = 0 := by
+      rw [hemb11', BSD_classOf_mulA_Q, BSD_classOf_mulA_Q,
+        BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_elevenA_neg_one_Q, BSD_legPinA_elevenA_pi11a_Q]
+      have h2 : BSD_SchaeferPi11bUnit_Q ^ (2 : ℕ)
+          = BSD_SchaeferPi11bUnit_Q ^ ((2 : ℕ) : ℤ) :=
+        (zpow_natCast _ _).symm
+      rw [h2, BSD_legPinA_classOf_zpow_Q, hcast2, zero_mul, add_zero]
+      decide
+    -- assemble: left side through the norm-unit decomposition
+    have hLHS : BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+          BSD_pin11aA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q (Units.map (algebraMap ℚ
+            BSD_SchaeferL_Q) (BSD_SchaeferNormUnit_Q u)))
+        = (α : ZMod 2) * 1 + (β : ZMod 2) * 0
+          + BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+            BSD_pin11aA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w) := by
+      rw [hNu, map_mul, map_mul, map_zpow, map_zpow, BSD_classOf_mulA_Q,
+        BSD_classOf_mulA_Q, BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_classOf_zpow_Q, BSD_legPinA_classOf_zpow_Q,
+        hφneg11, hφpos11, BSD_legPinA_normUnit_elevenA_Q w hwα hwβ]
+    -- assemble: right side through the class decomposition
+    have hRHS : BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+          BSD_pin11aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q u)
+        = (α : ZMod 2) * 1 + (β : ZMod 2) * 0
+          + BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+            BSD_pin11aA_valuationFrac_placeA_Q
+            (BSD_SchaeferClassOf_Q w) := by
+      rw [hclass, BSD_legPinA_add_Q, BSD_legPinA_add_Q,
+        BSD_legPinA_classOf_zpow_Q, BSD_legPinA_classOf_zpow_Q,
+        BSD_legPinA_elevenA_pi11a_Q, BSD_legPinA_elevenA_pi11b_Q]
+    exact hLHS.trans hRHS.symm
+
+
 end Towers.BSD
