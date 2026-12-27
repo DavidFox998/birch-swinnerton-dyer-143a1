@@ -5,16 +5,17 @@
 import Towers.BSD.BSD_Frobenius_Certificate_Clean
 
 set_option maxHeartbeats 0
+set_option maxRecDepth 262144
 
 namespace Towers.BSD
 
-instance instFact_prime_251 : Fact (Nat.Prime 251) := ⟨by native_decide⟩
-instance instFact_prime_257 : Fact (Nat.Prime 257) := ⟨by native_decide⟩
-instance instFact_prime_263 : Fact (Nat.Prime 263) := ⟨by native_decide⟩
+instance instFact_prime_251 : Fact (Nat.Prime 251) := ⟨by decide⟩
+instance instFact_prime_257 : Fact (Nat.Prime 257) := ⟨by decide⟩
+instance instFact_prime_263 : Fact (Nat.Prime 263) := ⟨by decide⟩
 
-theorem BSD_E143_card_p251 : (E143_Finset 251).card = 230 := by native_decide
-theorem BSD_E143_card_p257 : (E143_Finset 257).card = 239 := by native_decide
-theorem BSD_E143_card_p263 : (E143_Finset 263).card = 281 := by native_decide
+theorem BSD_E143_card_p251 : (E143_Finset 251).card = 230 := by decide
+theorem BSD_E143_card_p257 : (E143_Finset 257).card = 239 := by decide
+theorem BSD_E143_card_p263 : (E143_Finset 263).card = 281 := by decide
 
 theorem BSD_ap_p251 : a_p 251 = (21 : ℤ) := by
   have h := BSD_E143_card_p251; unfold a_p; omega
