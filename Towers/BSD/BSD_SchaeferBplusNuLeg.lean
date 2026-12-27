@@ -697,4 +697,168 @@ theorem BSD_norm_mk_span_natCast_Q {p : ℕ} [Fact (Nat.Prime p)]
         simpa using map_intCast (algebraMap ℤ (ZMod p))
           (Algebra.norm ℤ z)
 
+/-! ## Part 3b-i: ideal identities and quotient
+    equivalences -/
+
+/-- The `𝓞_L`-level G1 identity at `11`:
+    `π₁₁ₐ · π₁₁ᵦ² = -11`. -/
+theorem BSD_pi11aO_mul_pi11bO_sq_OQ :
+    BSD_SchaeferPi11aO_Q * BSD_SchaeferPi11bO_Q ^ 2 = -11 := by
+  apply Subtype.ext
+  show BSD_SchaeferPi11a_Q * BSD_SchaeferPi11b_Q ^ 2
+      = -((11 : BSD_SchaeferL_Q))
+  rw [BSD_pi11a_mul_pi11b_sq_Q]; ring
+
+/-- The principal ideal `(11)` in `𝓞_L` is
+    `𝔭₁₁ₐ · 𝔭₁₁ᵦ²`. -/
+theorem BSD_span_eleven_eq_Q :
+    Ideal.span {(11 : BSD_SchaeferOL_Q)}
+      = Ideal.span {BSD_SchaeferPi11aO_Q}
+        * (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2 := by
+  have h1 : (11 : BSD_SchaeferOL_Q)
+      = -(BSD_SchaeferPi11aO_Q * BSD_SchaeferPi11bO_Q ^ 2) := by
+    rw [BSD_pi11aO_mul_pi11bO_sq_OQ]; ring
+  rw [h1, Ideal.span_singleton_neg, Ideal.span_singleton_pow,
+    Ideal.span_singleton_mul_span_singleton]
+
+/-- The quotient equivalence `𝓞_L ⧸ I ≃ 𝓞_L ⧸ J`
+    for `I = J`, as a `ZMod p`-algebra equivalence. -/
+noncomputable def BSD_quotEquivOfEqAlgEquiv_Q {p : ℕ}
+    [Fact (Nat.Prime p)] {I J : Ideal BSD_SchaeferOL_Q}
+    [CharP (BSD_SchaeferOL_Q ⧸ I) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ J) p] (h : I = J) :
+    (BSD_SchaeferOL_Q ⧸ I) ≃ₐ[ZMod p] (BSD_SchaeferOL_Q ⧸ J) :=
+  AlgEquiv.ofRingEquiv (f := Ideal.quotEquivOfEq h) (by
+    intro r
+    obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective r
+    simp [map_natCast, Ideal.quotEquivOfEq_mk])
+
+/-- The quotient equivalence on representatives. -/
+theorem BSD_quotEquivOfEqAlgEquiv_mk_Q {p : ℕ}
+    [Fact (Nat.Prime p)] {I J : Ideal BSD_SchaeferOL_Q}
+    [CharP (BSD_SchaeferOL_Q ⧸ I) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ J) p] (h : I = J)
+    (x : BSD_SchaeferOL_Q) :
+    BSD_quotEquivOfEqAlgEquiv_Q h (Ideal.Quotient.mk I x)
+      = Ideal.Quotient.mk J x :=
+  Ideal.quotEquivOfEq_mk h x
+
+/-- The Chinese remainder equivalence
+    `𝓞_L ⧸ (I * J) ≃ (𝓞_L ⧸ I) × (𝓞_L ⧸ J)`, as a
+    `ZMod p`-algebra equivalence. -/
+noncomputable def BSD_crtAlgEquiv_Q {p : ℕ}
+    [Fact (Nat.Prime p)] {I J : Ideal BSD_SchaeferOL_Q}
+    [CharP (BSD_SchaeferOL_Q ⧸ I) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ J) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ (I * J)) p]
+    (hcop : IsCoprime I J) :
+    (BSD_SchaeferOL_Q ⧸ (I * J)) ≃ₐ[ZMod p]
+      (BSD_SchaeferOL_Q ⧸ I) × (BSD_SchaeferOL_Q ⧸ J) :=
+  AlgEquiv.ofRingEquiv (f := Ideal.quotientMulEquivQuotientProd I J hcop)
+    (by
+      intro r
+      obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective r
+      have e1 : algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ (I * J))
+            ((n : ZMod p))
+          = Ideal.Quotient.mk (I * J) ((n : BSD_SchaeferOL_Q)) := by
+        rw [map_natCast]
+        exact (map_natCast (Ideal.Quotient.mk (I * J)) n).symm
+      rw [e1]
+      apply Prod.ext
+      · show ((Ideal.quotientMulEquivQuotientProd I J hcop)
+            (Ideal.Quotient.mk (I * J) ((n : BSD_SchaeferOL_Q)))).1
+          = (algebraMap (ZMod p)
+              ((BSD_SchaeferOL_Q ⧸ I) × (BSD_SchaeferOL_Q ⧸ J))
+              ((n : ZMod p))).1
+        rw [Ideal.quotientMulEquivQuotientProd_fst,
+          Ideal.Quotient.factor_mk, Prod.algebraMap_apply]
+        exact (map_natCast (Ideal.Quotient.mk I) n).trans
+          (map_natCast (algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ I))
+            n).symm
+      · show ((Ideal.quotientMulEquivQuotientProd I J hcop)
+            (Ideal.Quotient.mk (I * J) ((n : BSD_SchaeferOL_Q)))).2
+          = (algebraMap (ZMod p)
+              ((BSD_SchaeferOL_Q ⧸ I) × (BSD_SchaeferOL_Q ⧸ J))
+              ((n : ZMod p))).2
+        rw [Ideal.quotientMulEquivQuotientProd_snd,
+          Ideal.Quotient.factor_mk, Prod.algebraMap_apply]
+        exact (map_natCast (Ideal.Quotient.mk J) n).trans
+          (map_natCast (algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ J))
+            n).symm)
+
+/-- The CRT equivalence on representatives. -/
+theorem BSD_crtAlgEquiv_mk_Q {p : ℕ} [Fact (Nat.Prime p)]
+    {I J : Ideal BSD_SchaeferOL_Q}
+    [CharP (BSD_SchaeferOL_Q ⧸ I) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ J) p]
+    [CharP (BSD_SchaeferOL_Q ⧸ (I * J)) p]
+    (hcop : IsCoprime I J) (x : BSD_SchaeferOL_Q) :
+    BSD_crtAlgEquiv_Q hcop (Ideal.Quotient.mk (I * J) x)
+      = (Ideal.Quotient.mk I x, Ideal.Quotient.mk J x) := by
+  apply Prod.ext
+  · show ((Ideal.quotientMulEquivQuotientProd I J hcop)
+        (Ideal.Quotient.mk (I * J) x)).1
+      = (Ideal.Quotient.mk I x, Ideal.Quotient.mk J x).1
+    rw [Ideal.quotientMulEquivQuotientProd_fst,
+      Ideal.Quotient.factor_mk]
+  · show ((Ideal.quotientMulEquivQuotientProd I J hcop)
+        (Ideal.Quotient.mk (I * J) x)).2
+      = (Ideal.Quotient.mk I x, Ideal.Quotient.mk J x).2
+    rw [Ideal.quotientMulEquivQuotientProd_snd,
+      Ideal.Quotient.factor_mk]
+
+/-- The algebra map from `ZMod p` to a residue field of
+    cardinality `p` is the inverse of the canonical
+    ring equivalence. -/
+theorem BSD_algebraMap_zmod_eq_ringEquiv_Q {p : ℕ}
+    [Fact (Nat.Prime p)] {𝔓 : Ideal BSD_SchaeferOL_Q}
+    [CharP (BSD_SchaeferOL_Q ⧸ 𝔓) p] [Fintype (BSD_SchaeferOL_Q ⧸ 𝔓)]
+    (hcard : Fintype.card (BSD_SchaeferOL_Q ⧸ 𝔓) = p) :
+    ⇑(algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ 𝔓))
+      = ⇑(ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard) := by
+  funext r
+  obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective r
+  rw [map_natCast]
+  simp [ZMod.ringEquiv, RingEquiv.coe_ofBijective, ZMod.castHom_apply, ZMod.cast_natCast]
+
+/-- **The `f = 1` factor**: at a prime of residue
+    degree `1`, the `ZMod p`-norm of a residue is the
+    residue itself, read through the canonical
+    identification of the residue field with `ZMod p`. -/
+theorem BSD_norm_eq_ringEquiv_of_card_eq_Q {p : ℕ}
+    [Fact (Nat.Prime p)] {𝔓 : Ideal BSD_SchaeferOL_Q}
+    [𝔓.IsMaximal] [CharP (BSD_SchaeferOL_Q ⧸ 𝔓) p]
+    [Fintype (BSD_SchaeferOL_Q ⧸ 𝔓)]
+    (hcard : Fintype.card (BSD_SchaeferOL_Q ⧸ 𝔓) = p)
+    (z : BSD_SchaeferOL_Q) :
+    Algebra.norm (ZMod p) (Ideal.Quotient.mk 𝔓 z)
+      = (ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard).symm
+          (Ideal.Quotient.mk 𝔓 z) := by
+  have hfr : Module.finrank (ZMod p) (BSD_SchaeferOL_Q ⧸ 𝔓) = 1 := by
+    have h2 := Module.natCard_eq_pow_finrank (K := ZMod p)
+      (V := BSD_SchaeferOL_Q ⧸ 𝔓)
+    rw [Nat.card_eq_fintype_card, hcard, Nat.card_zmod] at h2
+    have hp : Nat.Prime p := Fact.out
+    apply Nat.pow_right_injective hp.two_le
+    show p ^ Module.finrank (ZMod p) (BSD_SchaeferOL_Q ⧸ 𝔓) = p ^ 1
+    rw [← h2, pow_one]
+  have hval : algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ 𝔓)
+        ((ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard).symm
+          (Ideal.Quotient.mk 𝔓 z))
+      = Ideal.Quotient.mk 𝔓 z := by
+    rw [BSD_algebraMap_zmod_eq_ringEquiv_Q hcard]
+    exact RingEquiv.apply_symm_apply _ _
+  calc Algebra.norm (ZMod p) (Ideal.Quotient.mk 𝔓 z)
+      = Algebra.norm (ZMod p) (algebraMap (ZMod p)
+          (BSD_SchaeferOL_Q ⧸ 𝔓)
+          ((ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard).symm
+            (Ideal.Quotient.mk 𝔓 z))) := by rw [hval]
+    _ = ((ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard).symm
+            (Ideal.Quotient.mk 𝔓 z))
+          ^ Module.finrank (ZMod p) (BSD_SchaeferOL_Q ⧸ 𝔓) :=
+        Algebra.norm_algebraMap _
+    _ = (ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard).symm
+          (Ideal.Quotient.mk 𝔓 z) := by rw [hfr, pow_one]
+
+
 end Towers.BSD
