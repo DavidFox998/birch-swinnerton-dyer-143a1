@@ -1815,4 +1815,228 @@ theorem BSD_chi_norm_thirteen_Q (z : BSD_SchaeferOL_Q)
     BSD_chi_norm_thirteenB_Q z hzb]
 
 
+/-! ## Part 5a: integrality witnesses and residue
+    presentations for the constants -/
+
+/-- The element `y₁₁ = (π₁₁ᵦ − 16)/π₁₁ₐ` of `L`,
+    integral over `ℤ` (charpoly
+    `x³ − 5x² + 31x − 271`). -/
+theorem BSD_y11_integral_Q :
+    IsIntegral ℤ (BSD_SchaeferElt_Q (-1) (-1) (1 / 4)) := by
+  refine ⟨Polynomial.X ^ 3 + (Polynomial.C (-5) * Polynomial.X ^ 2
+    + Polynomial.C 31 * Polynomial.X + Polynomial.C (-271)),
+    Polynomial.monic_X_pow_add (by compute_degree!), ?_⟩
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_sub,
+    Polynomial.eval₂_neg, Polynomial.eval₂_mul,
+    Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_one,
+    Polynomial.eval₂_C, Polynomial.eval₂_ofNat, map_ofNat,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_zero]
+  linear_combination ((BSD_SchaeferTheta_Q ^ 3 / 64
+    - BSD_SchaeferTheta_Q ^ 2 / 8 + 11 / 4 : BSD_SchaeferL_Q))
+    * BSD_SchaeferTheta_rel_Q
+
+/-- `y₁₁` as an element of `𝓞_L`. -/
+noncomputable def BSD_y11O_Q : BSD_SchaeferOL_Q :=
+  ⟨BSD_SchaeferElt_Q (-1) (-1) (1 / 4),
+    (mem_integralClosure_iff ℤ BSD_SchaeferL_Q).mpr
+      BSD_y11_integral_Q⟩
+
+/-- The element `y₁₃ = (θ + 2)/π₁₃ₐ` of `L`, integral
+    over `ℤ` (charpoly `x³ − 2x² − 4x − 8`). -/
+theorem BSD_y13_integral_Q :
+    IsIntegral ℤ (BSD_SchaeferElt_Q (-6 / 13) (-1 / 13)
+      (1 / 13)) := by
+  refine ⟨Polynomial.X ^ 3 + (Polynomial.C (-2) * Polynomial.X ^ 2
+    + Polynomial.C (-4) * Polynomial.X + Polynomial.C (-8)),
+    Polynomial.monic_X_pow_add (by compute_degree!), ?_⟩
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_sub,
+    Polynomial.eval₂_neg, Polynomial.eval₂_mul,
+    Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_one,
+    Polynomial.eval₂_C, Polynomial.eval₂_ofNat, map_ofNat,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_zero]
+  linear_combination ((BSD_SchaeferTheta_Q ^ 3 / 2197
+    + BSD_SchaeferTheta_Q ^ 2 / 2197
+    - 21 * BSD_SchaeferTheta_Q / 2197 + 131 / 2197
+    : BSD_SchaeferL_Q)) * BSD_SchaeferTheta_rel_Q
+
+/-- `y₁₃` as an element of `𝓞_L`. -/
+noncomputable def BSD_y13O_Q : BSD_SchaeferOL_Q :=
+  ⟨BSD_SchaeferElt_Q (-6 / 13) (-1 / 13) (1 / 13),
+    (mem_integralClosure_iff ℤ BSD_SchaeferL_Q).mpr
+      BSD_y13_integral_Q⟩
+
+/-- `π₁₁ₐ · y₁₁ = π₁₁ᵦ − 16` in `𝓞_L`, so the residue
+    of `π₁₁ᵦ` at `𝔭₁₁ₐ` is `16 = 4²`. -/
+theorem BSD_pi11aO_mul_y11O_Q :
+    BSD_SchaeferPi11aO_Q * BSD_y11O_Q
+      = BSD_SchaeferPi11bO_Q - 16 := by
+  apply Subtype.ext
+  show BSD_SchaeferPi11a_Q * BSD_SchaeferElt_Q (-1) (-1) (1 / 4)
+    = BSD_SchaeferPi11b_Q - 16
+  simp only [BSD_SchaeferPi11a_Q, BSD_SchaeferPi11b_Q,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_ofNat,
+    map_zero, map_sub]
+  linear_combination ((BSD_SchaeferTheta_Q / 104 - 7 / 52
+    : BSD_SchaeferL_Q)) * BSD_SchaeferTheta_rel_Q
+
+/-- `π₁₃ᵦ − 5 = π₁₃ₐ · (−y₁₃)` in `𝓞_L`, so the
+    residue of `π₁₃ᵦ` at `𝔭₁₃ₐ` is `5`. -/
+theorem BSD_pi13bO_sub_five_Q :
+    BSD_SchaeferPi13bO_Q - 5
+      = BSD_SchaeferPi13aO_Q * (-BSD_y13O_Q) := by
+  apply Subtype.ext
+  show BSD_SchaeferPi13b_Q - 5
+    = BSD_SchaeferPi13a_Q * (-BSD_SchaeferElt_Q (-6 / 13)
+        (-1 / 13) (1 / 13))
+  simp only [BSD_SchaeferPi13a_Q, BSD_SchaeferPi13b_Q,
+    BSD_SchaeferElt_Q, map_div₀, map_neg, map_one, map_ofNat,
+    map_zero, map_sub]
+  linear_combination ((BSD_SchaeferTheta_Q / 169 + 2 / 169
+    : BSD_SchaeferL_Q)) * BSD_SchaeferTheta_rel_Q
+
+/-- `π₁₃ₐ² + 27π₁₃ₐ + 21 = π₁₃ᵦ · (−5 − 2θ)` in
+    `𝓞_L`, so in `𝔽₁₆₉` the residue `π̄₁₃ₐ` satisfies
+    `π̄² = −π̄ + 5`. -/
+theorem BSD_pi13aO_sq_rel_Q :
+    BSD_SchaeferPi13aO_Q ^ 2 + 27 * BSD_SchaeferPi13aO_Q + 21
+      = BSD_SchaeferPi13bO_Q
+        * BSD_SchaeferIntEltO_Q (-5) (-2) 0 := by
+  apply Subtype.ext
+  show BSD_SchaeferPi13a_Q ^ 2 + 27 * BSD_SchaeferPi13a_Q + 21
+    = BSD_SchaeferPi13b_Q * BSD_SchaeferElt_Q (-5) (-2) 0
+  simp only [BSD_SchaeferPi13a_Q, BSD_SchaeferPi13b_Q,
+    BSD_SchaeferElt_Q, BSD_SchaeferIntEltO_coe_Q, map_div₀,
+    map_neg, map_one, map_ofNat, map_zero, map_sub, map_add,
+    map_mul, map_pow, map_intCast]
+  linear_combination ((BSD_SchaeferTheta_Q / 169 + 2 / 169
+    : BSD_SchaeferL_Q)) * BSD_SchaeferTheta_rel_Q
+
+/-- A unit of `𝓞_L` lies outside every prime
+    ideal. -/
+theorem BSD_not_mem_of_isUnit_of_prime_Q
+    {𝔓 : Ideal BSD_SchaeferOL_Q} (hprime : 𝔓.IsPrime)
+    {x : BSD_SchaeferOL_Q} (hx : IsUnit x) : x ∉ 𝔓 :=
+  fun h => hprime.ne_top (𝔓.eq_top_of_isUnit_mem h hx)
+
+/-- The valuation of `π₁₁ᵦ` at `𝔭₁₁ₐ` (contract
+    form) vanishes. -/
+theorem BSD_valuationFrac_pi11bUnit_at_place11aA_Q :
+    BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place11aA_Q)
+      BSD_SchaeferPi11bUnit_Q = 0 := by
+  rw [BSD_place11aA_contract_Q,
+    BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+      BSD_SchaeferPi11bO_ne_zero_Q BSD_SchaeferPi11bUnit_Q rfl,
+    BSD_SchaeferFactorization_pi11bO_Q]
+  simp [BSD_span_pi11aO_ne_pi11bO_Q]
+
+/-- The valuation of `-1` at `𝔭₁₁ₐ` (contract form)
+    vanishes. -/
+theorem BSD_valuationFrac_neg_one_at_place11aA_Q :
+    BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place11aA_Q)
+      (-1 : BSD_SchaeferL_Qˣ) = 0 := by
+  rw [BSD_place11aA_contract_Q,
+    BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi11aO_Q})
+      (by norm_num : (-1 : BSD_SchaeferOL_Q) ≠ 0)
+      (-1 : BSD_SchaeferL_Qˣ) rfl,
+    BSD_SchaeferFactorization_neg_one_Q]
+  simp
+
+/-- The valuation of `π₁₃ᵦ` at `𝔭₁₃ₐ` (contract
+    form) vanishes. -/
+theorem BSD_valuationFrac_pi13bUnit_at_place13aA_Q :
+    BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13aA_Q)
+      BSD_SchaeferPi13bUnit_Q = 0 := by
+  rw [BSD_place13aA_contract_Q,
+    BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+      BSD_SchaeferPi13bO_ne_zero_Q BSD_SchaeferPi13bUnit_Q rfl,
+    BSD_SchaeferFactorization_pi13bO_Q]
+  simp [BSD_span_pi13aO_ne_pi13bO_Q]
+
+/-- The valuation of `-1` at `𝔭₁₃ₐ` (contract form)
+    vanishes. -/
+theorem BSD_valuationFrac_neg_one_at_place13aA_Q :
+    BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13aA_Q)
+      (-1 : BSD_SchaeferL_Qˣ) = 0 := by
+  rw [BSD_place13aA_contract_Q,
+    BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13aO_Q})
+      (by norm_num : (-1 : BSD_SchaeferOL_Q) ≠ 0)
+      (-1 : BSD_SchaeferL_Qˣ) rfl,
+    BSD_SchaeferFactorization_neg_one_Q]
+  simp
+
+/-- The valuation of `π₁₃ₐ` at `𝔭₁₃ᵦ` (contract
+    form) vanishes. -/
+theorem BSD_valuationFrac_pi13aUnit_at_place13bA_Q :
+    BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13bA_Q)
+      BSD_SchaeferPi13aUnit_Q = 0 := by
+  rw [BSD_place13bA_contract_Q,
+    BSD_valuationFrac_coeUnit_Q (Ideal.span {BSD_SchaeferPi13bO_Q})
+      BSD_SchaeferPi13aO_ne_zero_Q BSD_SchaeferPi13aUnit_Q rfl,
+    BSD_SchaeferFactorization_pi13aO_Q]
+  simp [BSD_span_pi13bO_ne_pi13aO_Q]
+
+/-- Squareness at the `11a` residue field is the
+    same at the contract ideal and at
+    `span {π₁₁ₐ}`. -/
+theorem BSD_isSquare_mk_contract_pi11aO_Q
+    (x : BSD_SchaeferOL_Q) :
+    IsSquare (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place11aA_Q) x)
+      ↔ IsSquare (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi11aO_Q}) x) := by
+  constructor
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place11aA_contract_Q).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place11aA_contract_Q.symm).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+
+/-- Squareness at the `13a` residue field is the
+    same at the contract ideal and at
+    `span {π₁₃ₐ}`. -/
+theorem BSD_isSquare_mk_contract_pi13aO_Q
+    (x : BSD_SchaeferOL_Q) :
+    IsSquare (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place13aA_Q) x)
+      ↔ IsSquare (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13aO_Q}) x) := by
+  constructor
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place13aA_contract_Q).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place13aA_contract_Q.symm).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+
+/-- Squareness at the `13b` residue field is the
+    same at the contract ideal and at
+    `span {π₁₃ᵦ}`. -/
+theorem BSD_isSquare_mk_contract_pi13bO_Q
+    (x : BSD_SchaeferOL_Q) :
+    IsSquare (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place13bA_Q) x)
+      ↔ IsSquare (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) x) := by
+  constructor
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place13bA_contract_Q).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+  · intro h
+    have h2 := h.map (Ideal.quotEquivOfEq
+      BSD_place13bA_contract_Q.symm).toRingHom
+    rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+      Ideal.quotEquivOfEq_mk] at h2
+
+
 end Towers.BSD
