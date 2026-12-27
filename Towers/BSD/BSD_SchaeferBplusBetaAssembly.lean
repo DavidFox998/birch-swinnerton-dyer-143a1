@@ -344,4 +344,53 @@ theorem BSD_LambdaStarPin_comparison_of_sign_Q
       (Or.inr (Or.inr (Or.inr rfl)))]
   simp
 
+/-- **Multiplicativity of the RelD sign**: at
+    `σ ∈ RelD(𝔮)`, the canonical-root cocycle sign is a
+    homomorphism in the class.  The product root
+    (canonical roots of the factors, adjusted by the
+    square from `BSD_classRep_mulA_Q`) is a root of the
+    product class, so Part 2 identifies its sign with
+    the canonical sign of the product; Part 1 expands
+    the product root's sign.  Together with Part 2 this
+    says the RelD sign factors through the pair map
+    `(δ_{Fix⊓D(𝔮)}, NormSq)` as a homomorphism on its
+    image. -/
+theorem BSD_cocycleSign_kummerRoot_mul_Q (𝔮 : BSD_PlaceQ)
+    (x y : BSD_SchaeferSqClasses_Q)
+    (σ : BSD_galoisGroup_Q)
+    (hσ : σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q) :
+    BSD_cocycleSign_Q
+        (BSD_kummerRoot_Q (BSD_classRep_Q (x * y)))
+        σ BSD_root0OfEmb_Q
+      = BSD_cocycleSign_Q
+          (BSD_kummerRoot_Q (BSD_classRep_Q x))
+          σ BSD_root0OfEmb_Q
+        * BSD_cocycleSign_Q
+          (BSD_kummerRoot_Q (BSD_classRep_Q y))
+          σ BSD_root0OfEmb_Q := by
+  obtain ⟨t, ht⟩ := BSD_classRep_mulA_Q x y
+  have hβ : (BSD_kummerRoot_Q (BSD_classRep_Q x)
+      * BSD_kummerRoot_Q (BSD_classRep_Q y)
+      * BSD_diagUnit_Q t) ^ 2
+      = BSD_diagUnit_Q (BSD_classRep_Q (x * y)) := by
+    rw [ht, mul_pow, mul_pow, BSD_kummerRoot_sq_Q,
+      BSD_kummerRoot_sq_Q, pow_two,
+      ← BSD_diagUnit_mul_Q t t,
+      ← BSD_diagUnit_mul_Q (BSD_classRep_Q x)
+        (BSD_classRep_Q y),
+      ← BSD_diagUnit_mul_Q
+        (BSD_classRep_Q x * BSD_classRep_Q y) (t * t)]
+  have h1 : BSD_cocycleSign_Q
+        (BSD_kummerRoot_Q (BSD_classRep_Q (x * y)))
+        σ BSD_root0OfEmb_Q
+      = BSD_cocycleSign_Q
+          (BSD_kummerRoot_Q (BSD_classRep_Q x)
+            * BSD_kummerRoot_Q (BSD_classRep_Q y)
+            * BSD_diagUnit_Q t)
+          σ BSD_root0OfEmb_Q :=
+    BSD_cocycleSign_eq_of_pair_eq_Q 𝔮 (x * y) (x * y)
+      _ _ (BSD_kummerRoot_sq_Q _) hβ rfl rfl σ hσ
+  rw [h1, BSD_cocycleSign_mul_Q, BSD_cocycleSign_mul_Q,
+    BSD_cocycleSign_diagUnit_Q, mul_one]
+
 end Towers.BSD
