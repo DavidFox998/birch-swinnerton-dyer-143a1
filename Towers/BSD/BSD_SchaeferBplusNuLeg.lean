@@ -861,4 +861,457 @@ theorem BSD_norm_eq_ringEquiv_of_card_eq_Q {p : ℕ}
           (Ideal.Quotient.mk 𝔓 z) := by rw [hfr, pow_one]
 
 
+/-! ## Part 3c: instances at `11`, coprimality, the
+    `𝔭₁₁ᵦ²` factor, and the core identity at `11` -/
+
+/-- The residue field at `𝔭₁₁ₐ` is a field. -/
+noncomputable instance BSD_field_pi11aO_Q :
+    Field (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) := by
+  haveI : (Ideal.span {BSD_SchaeferPi11aO_Q}).IsMaximal :=
+    BSD_SchaeferPi11aO_prime_Q.isMaximal (by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi11aO_ne_zero_Q)
+  exact Ideal.Quotient.field _
+
+/-- The residue field at `𝔭₁₁ₐ` is finite. -/
+instance BSD_finite_pi11aO_Q :
+    Finite (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) :=
+  BSD_finite_quotient_Q (by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi11aO_ne_zero_Q)
+
+/-- The residue field at `𝔭₁₁ₐ` has a `Fintype`. -/
+noncomputable instance BSD_fintype_pi11aO_Q :
+    Fintype (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) :=
+  Fintype.ofFinite _
+
+/-- The residue field at `𝔭₁₁ₐ` has characteristic
+    `11`. -/
+instance BSD_charP_pi11aO_Q :
+    CharP (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) 11 := by
+  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  exact charP_of_card_eq_prime
+    (Nat.card_eq_fintype_card.symm.trans
+      ((Ideal.absNorm_eq_natCard _).symm.trans
+        BSD_SchaeferPi11aO_absNorm_Q))
+
+/-- The residue field at `𝔭₁₁ᵦ` is finite. -/
+instance BSD_finite_pi11bO_Q :
+    Finite (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11bO_Q}) :=
+  BSD_finite_quotient_Q (by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi11bO_ne_zero_Q)
+
+/-- The residue field at `𝔭₁₁ᵦ` has a `Fintype`. -/
+noncomputable instance BSD_fintype_pi11bO_Q :
+    Fintype (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11bO_Q}) :=
+  Fintype.ofFinite _
+
+/-- The residue field at `𝔭₁₁ᵦ` has characteristic
+    `11`. -/
+instance BSD_charP_pi11bO_Q :
+    CharP (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi11bO_Q}) 11 := by
+  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  exact charP_of_card_eq_prime
+    (Nat.card_eq_fintype_card.symm.trans
+      ((Ideal.absNorm_eq_natCard _).symm.trans
+        BSD_SchaeferPi11bO_absNorm_Q))
+
+/-- The quotient by `𝔭₁₁ᵦ²` has characteristic `11`. -/
+instance BSD_charP_pi11bO_sq_Q :
+    CharP (BSD_SchaeferOL_Q
+      ⧸ (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2) 11 := by
+  apply BSD_charP_quotient_of_mem_Q _ _ (by norm_num)
+  · have hmem : (11 : BSD_SchaeferOL_Q)
+        ∈ Ideal.span {BSD_SchaeferPi11aO_Q}
+          * (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2 :=
+      BSD_span_eleven_eq_Q ▸ Ideal.mem_span_singleton_self _
+    exact Ideal.mul_le_right hmem
+  · intro htop
+    have hle : (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2
+        ≤ Ideal.span {BSD_SchaeferPi11bO_Q} := by
+      rw [pow_two]; exact Ideal.mul_le_left
+    rw [htop] at hle
+    exact BSD_SchaeferPi11bO_prime_Q.ne_top (top_unique hle)
+
+/-- Primality facts for `11` and `13`, so the
+    `ZMod` residue rings are fields throughout this
+    module. -/
+instance BSD_fact_prime_eleven_Q : Fact (Nat.Prime 11) :=
+  ⟨by norm_num⟩
+
+/-- Primality fact for `13`. -/
+instance BSD_fact_prime_thirteen_Q : Fact (Nat.Prime 13) :=
+  ⟨by norm_num⟩
+
+/-- The quotient by `𝔭₁₁ᵦ²` is finite. -/
+instance BSD_finite_pi11bO_sq_Q :
+    Finite (BSD_SchaeferOL_Q
+      ⧸ (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2) :=
+  BSD_finite_quotient_Q (by
+    have h1 : (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2
+        = Ideal.span {BSD_SchaeferPi11bO_Q ^ 2} :=
+      Ideal.span_singleton_pow _ _
+    rw [h1, Ne, Ideal.span_singleton_eq_bot]
+    exact pow_ne_zero 2 BSD_SchaeferPi11bO_ne_zero_Q)
+
+/-- Coprimality from a maximal ideal: an integer
+    outside a maximal ideal is coprime to it. -/
+theorem BSD_isCoprime_span_intCast_of_not_mem_Q
+    {𝔓 : Ideal BSD_SchaeferOL_Q} (hmax : 𝔓.IsMaximal)
+    (k : ℤ) (hk : ((k : ℤ) : BSD_SchaeferOL_Q) ∉ 𝔓) :
+    IsCoprime (Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)}) 𝔓 := by
+  rw [Ideal.isCoprime_iff_add, add_comm]
+  by_contra hne
+  have hne' : 𝔓 + Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} ≠ ⊤ := by
+    intro htop
+    apply hne
+    rw [htop, Ideal.one_eq_top]
+  have heq : 𝔓 = 𝔓 + Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} :=
+    hmax.eq_of_le hne' (by rw [Ideal.add_eq_sup]; exact le_sup_left)
+  have hle : Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} ≤ 𝔓 := by
+    have h2 : Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)}
+        ≤ 𝔓 + Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} := by
+      rw [Ideal.add_eq_sup]; exact le_sup_right
+    rwa [← heq] at h2
+  exact hk (hle (Ideal.mem_span_singleton_self _))
+
+/-- The primes above `11` are coprime. -/
+theorem BSD_isCoprime_pi11aO_pi11bO_Q :
+    IsCoprime (Ideal.span {BSD_SchaeferPi11aO_Q})
+      (Ideal.span {BSD_SchaeferPi11bO_Q}) := by
+  rw [Ideal.isCoprime_iff_add]
+  by_contra hne
+  have hmax : (Ideal.span {BSD_SchaeferPi11aO_Q}).IsMaximal :=
+    BSD_SchaeferPi11aO_prime_Q.isMaximal (by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi11aO_ne_zero_Q)
+  have hne' : Ideal.span {BSD_SchaeferPi11aO_Q}
+      + Ideal.span {BSD_SchaeferPi11bO_Q} ≠ ⊤ := by
+    intro htop
+    apply hne
+    rw [htop, Ideal.one_eq_top]
+  have heq : Ideal.span {BSD_SchaeferPi11aO_Q}
+      = Ideal.span {BSD_SchaeferPi11aO_Q}
+        + Ideal.span {BSD_SchaeferPi11bO_Q} :=
+    hmax.eq_of_le hne' (by rw [Ideal.add_eq_sup]; exact le_sup_left)
+  have hle : Ideal.span {BSD_SchaeferPi11bO_Q}
+      ≤ Ideal.span {BSD_SchaeferPi11aO_Q} := by
+    have h2 : Ideal.span {BSD_SchaeferPi11bO_Q}
+        ≤ Ideal.span {BSD_SchaeferPi11aO_Q}
+          + Ideal.span {BSD_SchaeferPi11bO_Q} := by
+      rw [Ideal.add_eq_sup]; exact le_sup_right
+    rwa [← heq] at h2
+  exact BSD_SchaeferPi11bO_not_mem_pi11aO_Q
+    (hle (Ideal.mem_span_singleton_self _))
+
+/-- The norm of `π₁₁ᵦ²` is `121`. -/
+theorem BSD_norm_pi11bO_sq_Q :
+    Algebra.norm ℤ (BSD_SchaeferPi11bO_Q ^ 2) = 121 := by
+  have h1 : ((Algebra.norm ℤ (BSD_SchaeferPi11bO_Q ^ 2) : ℤ) : ℚ)
+      = Algebra.norm ℚ ((BSD_SchaeferPi11bO_Q ^ 2
+          : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q) :=
+    Algebra.coe_norm_int _
+  have h2 : ((BSD_SchaeferPi11bO_Q ^ 2 : BSD_SchaeferOL_Q)
+        : BSD_SchaeferL_Q)
+      = BSD_SchaeferElt_Q (-15 / 13) (-9 / 13) (5 / 26) := by
+    show BSD_SchaeferPi11b_Q ^ 2
+      = BSD_SchaeferElt_Q (-15 / 13) (-9 / 13) (5 / 26)
+    simp only [BSD_SchaeferPi11b_Q, BSD_SchaeferElt_Q, map_div₀,
+      map_neg, map_one, map_ofNat, map_zero]
+    linear_combination ((9 * BSD_SchaeferTheta_Q / 2704
+      - 15 / 676 : BSD_SchaeferL_Q)) * BSD_SchaeferTheta_rel_Q
+  rw [h2, BSD_SchaeferNorm_formula_Q] at h1
+  have h3 : (Algebra.norm ℤ (BSD_SchaeferPi11bO_Q ^ 2) : ℚ)
+      = 121 := by
+    rw [h1]; norm_num
+  exact_mod_cast h3
+
+/-- `π₁₁ᵦ ∉ 𝔭₁₁ᵦ²` (its norm `11` is not divisible by
+    `121`). -/
+theorem BSD_pi11bO_not_mem_sq_Q :
+    BSD_SchaeferPi11bO_Q
+      ∉ (Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2 := by
+  intro h
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem h
+  rw [Ideal.span_singleton_pow, Ideal.absNorm_span_singleton,
+    BSD_norm_pi11bO_sq_Q, BSD_SchaeferPi11bO_norm_Q] at hdvd
+  norm_num at hdvd
+
+/-- **The `𝔭₁₁ᵦ²` factor**: the `ZMod 11`-norm of a
+    residue modulo `𝔭₁₁ᵦ²` of an element outside
+    `𝔭₁₁ᵦ` is a nonzero square in `ZMod 11` (the
+    constant term of the residue, squared). -/
+theorem BSD_norm_pi11bO_sq_factor_Q (z : BSD_SchaeferOL_Q)
+    (hz : z ∉ Ideal.span {BSD_SchaeferPi11bO_Q}) :
+    ∃ a₀ : ZMod 11, a₀ ≠ 0 ∧
+      Algebra.norm (ZMod 11)
+          (Ideal.Quotient.mk
+            ((Ideal.span {BSD_SchaeferPi11bO_Q}) ^ 2) z)
+        = a₀ ^ 2 := by
+  classical
+  haveI : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  set 𝔓 := Ideal.span {BSD_SchaeferPi11bO_Q} with h𝔓
+  have h𝔓0 : 𝔓 ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi11bO_ne_zero_Q
+  haveI : 𝔓.IsMaximal := BSD_SchaeferPi11bO_prime_Q.isMaximal h𝔓0
+  haveI : Finite (BSD_SchaeferOL_Q ⧸ 𝔓) :=
+    BSD_finite_quotient_Q h𝔓0
+  haveI : Fintype (BSD_SchaeferOL_Q ⧸ 𝔓) := Fintype.ofFinite _
+  haveI : Finite (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) :=
+    BSD_finite_quotient_Q (by
+      have h1 : 𝔓 ^ 2 = Ideal.span {BSD_SchaeferPi11bO_Q ^ 2} := by
+        rw [h𝔓, Ideal.span_singleton_pow]
+      rw [h1, Ne, Ideal.span_singleton_eq_bot]
+      exact pow_ne_zero 2 BSD_SchaeferPi11bO_ne_zero_Q)
+  have hcard𝔓 : Fintype.card (BSD_SchaeferOL_Q ⧸ 𝔓) = 11 := by
+    rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard, h𝔓]
+    exact BSD_SchaeferPi11bO_absNorm_Q
+  -- the constant term and its lift
+  set e := (ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓) hcard𝔓).symm with he
+  set a₀ := e (Ideal.Quotient.mk 𝔓 z) with ha₀
+  have hmk0 : Ideal.Quotient.mk 𝔓 z ≠ 0 :=
+    fun h => hz (Ideal.Quotient.eq_zero_iff_mem.mp h)
+  have ha₀0 : a₀ ≠ 0 := by
+    intro h
+    apply hmk0
+    have h2 := congrArg (ZMod.ringEquiv (BSD_SchaeferOL_Q ⧸ 𝔓)
+      hcard𝔓) h
+    simpa [ha₀] using h2
+  obtain ⟨k₀, hk₀⟩ := ZMod.intCast_surjective a₀
+  have hval : algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓) a₀
+      = Ideal.Quotient.mk 𝔓 z := by
+    rw [BSD_algebraMap_zmod_eq_ringEquiv_Q hcard𝔓]
+    exact RingEquiv.apply_symm_apply _ _
+  have hmem1 : z - ((k₀ : ℤ) : BSD_SchaeferOL_Q) ∈ 𝔓 := by
+    have h1 : Ideal.Quotient.mk 𝔓
+          (z - ((k₀ : ℤ) : BSD_SchaeferOL_Q)) = 0 := by
+      rw [map_sub, map_intCast]
+      have h2 : ((k₀ : ℤ) : BSD_SchaeferOL_Q ⧸ 𝔓)
+          = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓) a₀ := by
+        rw [← hk₀]
+        exact (map_intCast (algebraMap (ZMod 11)
+          (BSD_SchaeferOL_Q ⧸ 𝔓)) k₀).symm
+      rw [h2, hval, sub_self]
+    exact Ideal.Quotient.eq_zero_iff_mem.mp h1
+  obtain ⟨s, hs⟩ := Ideal.mem_span_singleton.mp hmem1
+  -- decompose s the same way
+  set a₁ := e (Ideal.Quotient.mk 𝔓 s) with ha₁
+  obtain ⟨k₁, hk₁⟩ := ZMod.intCast_surjective a₁
+  have hval₁ : algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓) a₁
+      = Ideal.Quotient.mk 𝔓 s := by
+    rw [BSD_algebraMap_zmod_eq_ringEquiv_Q hcard𝔓]
+    exact RingEquiv.apply_symm_apply _ _
+  have hmem2 : s - ((k₁ : ℤ) : BSD_SchaeferOL_Q) ∈ 𝔓 := by
+    have h1 : Ideal.Quotient.mk 𝔓
+          (s - ((k₁ : ℤ) : BSD_SchaeferOL_Q)) = 0 := by
+      rw [map_sub, map_intCast]
+      have h2 : ((k₁ : ℤ) : BSD_SchaeferOL_Q ⧸ 𝔓)
+          = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓) a₁ := by
+        rw [← hk₁]
+        exact (map_intCast (algebraMap (ZMod 11)
+          (BSD_SchaeferOL_Q ⧸ 𝔓)) k₁).symm
+      rw [h2, hval₁, sub_self]
+    exact Ideal.Quotient.eq_zero_iff_mem.mp h1
+  obtain ⟨s', hs'⟩ := Ideal.mem_span_singleton.mp hmem2
+  -- the nilpotent generator
+  set pibar := Ideal.Quotient.mk (𝔓 ^ 2) BSD_SchaeferPi11bO_Q with hpibar
+  have hπ2 : pibar ^ 2 = 0 := by
+    rw [hpibar, ← map_pow, Ideal.Quotient.eq_zero_iff_mem]
+    have h1 : BSD_SchaeferPi11bO_Q ^ 2 ∈ 𝔓 ^ 2 := by
+      rw [h𝔓, Ideal.span_singleton_pow]
+      exact Ideal.mem_span_singleton_self _
+    exact h1
+  -- the two-step decomposition in the square quotient
+  have hcast : ∀ (a : ZMod 11) (k : ℤ), ((k : ℤ) : ZMod 11) = a →
+      ∀ (I : Ideal BSD_SchaeferOL_Q) [CharP (BSD_SchaeferOL_Q ⧸ I) 11],
+      Ideal.Quotient.mk I (((k : ℤ) : BSD_SchaeferOL_Q))
+        = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ I) a := by
+    intro a k hk I hI
+    rw [map_intCast, ← hk, map_intCast]
+  have hdec : Ideal.Quotient.mk (𝔓 ^ 2) z
+      = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) a₀
+        + algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) a₁
+          * pibar := by
+    have hz2 : z = ((k₀ : ℤ) : BSD_SchaeferOL_Q)
+        + BSD_SchaeferPi11bO_Q * s := by
+      rw [sub_eq_iff_eq_add] at hs
+      rw [hs, add_comm]
+    have hs2 : s = ((k₁ : ℤ) : BSD_SchaeferOL_Q)
+        + BSD_SchaeferPi11bO_Q * s' := by
+      rw [sub_eq_iff_eq_add] at hs'
+      rw [hs', add_comm]
+    rw [hz2, hs2, map_add, map_mul, map_add, map_mul,
+      hcast a₀ k₀ hk₀, hcast a₁ k₁ hk₁, ← hpibar]
+    linear_combination (Ideal.Quotient.mk (𝔓 ^ 2) s') * hπ2
+  -- linear independence of {1, pibar}
+  have hli : LinearIndependent (ZMod 11)
+      ![1, pibar] := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    rw [Fin.sum_univ_two] at hg
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons] at hg
+    -- apply the factor map to 𝔓
+    set ρ := Ideal.Quotient.factor (show 𝔓 ^ 2 ≤ 𝔓 by
+      rw [pow_two]; exact Ideal.mul_le_left) with hρ
+    have hρ0 : ρ (g 0 • (1 : BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2)
+        + g 1 • pibar) = 0 := by rw [hg]; exact map_zero _
+    rw [map_add] at hρ0
+    have hρ1 : ρ (g 0 • (1 : BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2))
+        = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓) (g 0) := by
+      obtain ⟨k, hk⟩ := ZMod.intCast_surjective (g 0)
+      have e2 : ∀ (I : Ideal BSD_SchaeferOL_Q)
+          [CharP (BSD_SchaeferOL_Q ⧸ I) 11],
+          algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ I) (g 0)
+            = ((k : ℤ) : BSD_SchaeferOL_Q ⧸ I) := by
+        intro I hI
+        rw [← hk]
+        exact map_intCast _ k
+      rw [← Algebra.algebraMap_eq_smul_one, e2, map_intCast, ← e2]
+    have hρ2 : ρ (g 1 • pibar) = 0 := by
+      have hfac : ρ pibar = 0 := by
+        rw [hpibar, hρ, Ideal.Quotient.factor_mk,
+          Ideal.Quotient.eq_zero_iff_mem]
+        exact Ideal.mem_span_singleton_self _
+      rw [Algebra.smul_def, map_mul, hfac, mul_zero]
+    rw [hρ1, hρ2, add_zero] at hρ0
+    have hg0 : g 0 = 0 := by
+      have hinj := FaithfulSMul.algebraMap_injective (ZMod 11)
+        (BSD_SchaeferOL_Q ⧸ 𝔓)
+      apply hinj
+      rw [hρ0, map_zero]
+    have hg1 : g 1 = 0 := by
+      by_contra hne
+      rw [hg0, zero_smul, zero_add] at hg
+      obtain ⟨k, hk⟩ := ZMod.intCast_surjective (g 1)
+      have hmem : ((k : ℤ) : BSD_SchaeferOL_Q)
+          * BSD_SchaeferPi11bO_Q ∈ 𝔓 ^ 2 := by
+        have h1 : Ideal.Quotient.mk (𝔓 ^ 2)
+            (((k : ℤ) : BSD_SchaeferOL_Q)
+              * BSD_SchaeferPi11bO_Q) = 0 := by
+          rw [map_mul, ← hpibar]
+          have h2 : Ideal.Quotient.mk (𝔓 ^ 2)
+                (((k : ℤ) : BSD_SchaeferOL_Q))
+              = algebraMap (ZMod 11) (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2)
+                  (g 1) := hcast (g 1) k hk _
+          rw [h2, ← Algebra.smul_def]
+          exact hg
+        exact Ideal.Quotient.eq_zero_iff_mem.mp h1
+      have hkP : ((k : ℤ) : BSD_SchaeferOL_Q) ∉ 𝔓 := by
+        intro hkm
+        have hdvd : (11 : ℕ) ∣ k.natAbs ^ 3 := by
+          have hle : Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} ≤ 𝔓 :=
+            Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hkm)
+          have h2 := Ideal.absNorm_dvd_absNorm_of_le hle
+          rw [BSD_SchaeferPi11bO_absNorm_Q,
+            BSD_SchaeferAbsNorm_intCast_Q] at h2
+          exact h2
+        have h11k : (11 : ℤ) ∣ k := by
+          have h3 : (11 : ℕ) ∣ k.natAbs :=
+            (by norm_num : Nat.Prime 11).dvd_of_dvd_pow hdvd
+          apply Int.dvd_natAbs.mp
+          exact_mod_cast h3
+        have : (g 1) = 0 := by
+          rw [← hk, ZMod.intCast_zmod_eq_zero_iff_dvd]
+          exact h11k
+        exact hne this
+      have hcop : IsCoprime
+          (Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)}) (𝔓 ^ 2) :=
+        (BSD_isCoprime_span_intCast_of_not_mem_Q
+          (by rwa [h𝔓] at ‹𝔓.IsMaximal›) k hkP).pow_right
+      have htop : Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)}
+          + 𝔓 ^ 2 = 1 := Ideal.isCoprime_iff_add.mp hcop
+      have h1mem : (1 : BSD_SchaeferOL_Q)
+          ∈ Ideal.span {((k : ℤ) : BSD_SchaeferOL_Q)} + 𝔓 ^ 2 := by
+        rw [htop, Ideal.one_eq_top]
+        exact Submodule.mem_top
+      rw [Ideal.add_eq_sup] at h1mem
+      obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp h1mem
+      have hcontra : BSD_SchaeferPi11bO_Q ∈ 𝔓 ^ 2 := by
+        have e1 : BSD_SchaeferPi11bO_Q
+            = BSD_SchaeferPi11bO_Q * u
+              + BSD_SchaeferPi11bO_Q * v := by
+          rw [← mul_add, huv, mul_one]
+        rw [e1]
+        apply Ideal.add_mem
+        · obtain ⟨w, hw⟩ := Ideal.mem_span_singleton.mp hu
+          rw [hw, ← mul_assoc, mul_comm BSD_SchaeferPi11bO_Q
+            (((k : ℤ) : BSD_SchaeferOL_Q))]
+          exact (𝔓 ^ 2).mul_mem_right w hmem
+        · exact (𝔓 ^ 2).mul_mem_left _ hv
+      exact BSD_pi11bO_not_mem_sq_Q (by rwa [h𝔓] at hcontra)
+    intro i
+    fin_cases i <;> assumption
+  -- finrank of the square quotient
+  have hfr2 : Module.finrank (ZMod 11)
+      (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) = 2 := by
+    have hcard : Nat.card (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) = 121 := by
+      have hN2abs : (Algebra.norm ℤ (BSD_SchaeferPi11bO_Q ^ 2)).natAbs
+          = 121 := by
+        simp [BSD_norm_pi11bO_sq_Q]
+      rw [← Ideal.absNorm_eq_natCard, h𝔓, Ideal.span_singleton_pow,
+        Ideal.absNorm_span_singleton, hN2abs]
+    have h2 := Module.natCard_eq_pow_finrank (K := ZMod 11)
+      (V := BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2)
+    rw [hcard, Nat.card_zmod] at h2
+    apply Nat.pow_right_injective (by norm_num : 2 ≤ 11)
+    show (11 : ℕ) ^ Module.finrank (ZMod 11)
+        (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) = 11 ^ 2
+    rw [← h2]
+  -- the basis and the norm computation
+  have hcardEq : Fintype.card (Fin 2) = Module.finrank (ZMod 11)
+      (BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) := by rw [hfr2, Fintype.card_fin]
+  set B2 := basisOfLinearIndependentOfCardEqFinrank hli hcardEq
+    with hB2
+  have hB20 : B2 0 = 1 := by
+    have h := congrFun
+      (coe_basisOfLinearIndependentOfCardEqFinrank hli hcardEq) 0
+    rw [Matrix.cons_val_zero] at h
+    rw [hB2]
+    exact h
+  have hB21 : B2 1 = pibar := by
+    have h := congrFun
+      (coe_basisOfLinearIndependentOfCardEqFinrank hli hcardEq) 1
+    rw [Matrix.cons_val_one, Matrix.cons_val_zero] at h
+    rw [hB2]
+    exact h
+  have hrepr : ∀ (w : BSD_SchaeferOL_Q ⧸ 𝔓 ^ 2) (c₀ c₁ : ZMod 11),
+      w = c₀ • B2 0 + c₁ • B2 1 →
+      B2.repr w = Finsupp.single 0 c₀ + Finsupp.single 1 c₁ := by
+    intro w c₀ c₁ hw
+    rw [hw, map_add, map_smul, map_smul, B2.repr_self,
+      B2.repr_self, Finsupp.smul_single, Finsupp.smul_single]
+    simp
+  have hw0 : Ideal.Quotient.mk (𝔓 ^ 2) z * B2 0
+      = a₀ • B2 0 + a₁ • B2 1 := by
+    rw [hB20, mul_one, hdec, hB21,
+      ← Algebra.algebraMap_eq_smul_one, Algebra.smul_def]
+  have hw1 : Ideal.Quotient.mk (𝔓 ^ 2) z * B2 1
+      = (0 : ZMod 11) • B2 0 + a₀ • B2 1 := by
+    rw [hB21, hdec, add_mul, mul_assoc, ← pow_two, hπ2, mul_zero,
+      add_zero, zero_smul, zero_add, Algebra.smul_def]
+  refine ⟨a₀, ha₀0, ?_⟩
+  rw [Algebra.norm_eq_matrix_det B2, Matrix.det_fin_two]
+  have e00 : (Algebra.leftMulMatrix B2
+        (Ideal.Quotient.mk (𝔓 ^ 2) z)) 0 0 = a₀ := by
+    rw [Algebra.leftMulMatrix_eq_repr_mul, hw0, hrepr _ _ _ rfl]
+    simp [Finsupp.single_apply]
+  have e01 : (Algebra.leftMulMatrix B2
+        (Ideal.Quotient.mk (𝔓 ^ 2) z)) 0 1 = 0 := by
+    rw [Algebra.leftMulMatrix_eq_repr_mul, hw1, hrepr _ _ _ rfl]
+    simp [Finsupp.single_apply]
+  have e10 : (Algebra.leftMulMatrix B2
+        (Ideal.Quotient.mk (𝔓 ^ 2) z)) 1 0 = a₁ := by
+    rw [Algebra.leftMulMatrix_eq_repr_mul, hw0, hrepr _ _ _ rfl]
+    simp [Finsupp.single_apply]
+  have e11 : (Algebra.leftMulMatrix B2
+        (Ideal.Quotient.mk (𝔓 ^ 2) z)) 1 1 = a₀ := by
+    rw [Algebra.leftMulMatrix_eq_repr_mul, hw1, hrepr _ _ _ rfl]
+    simp [Finsupp.single_apply]
+  rw [e00, e01, e10, e11]
+  ring
+
+
 end Towers.BSD
