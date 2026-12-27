@@ -6,37 +6,39 @@ import Towers.BSD.BSD_AffineCount_Fast
 
 open Towers.BSD
 
+set_option maxRecDepth 65536
+
 theorem BSD_E143_card_p101 : (E143_Finset 101).card = 83 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 /-- **`BSD_E143_card_p103`** — 143a1 has exactly **95 affine 𝔽₁₀₃-points**.
     a₁₀₃ = 103−95 = +8.  Computed by the fast route over ZMod 103 × ZMod 103 (10609 pairs). -/
 
 theorem BSD_E143_card_p103 : (E143_Finset 103).card = 95 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 /-- **`BSD_E143_card_p107`** — 143a1 has exactly **99 affine 𝔽₁₀₇-points**.
     a₁₀₇ = 107−99 = +8.  Computed by the fast route over ZMod 107 × ZMod 107 (11449 pairs). -/
 
 theorem BSD_E143_card_p107 : (E143_Finset 107).card = 99 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 /-- **`BSD_E143_card_p109`** — 143a1 has exactly **105 affine 𝔽₁₀₉-points**.
     a₁₀₉ = 109−105 = +4.  Computed by the fast route over ZMod 109 × ZMod 109 (11881 pairs). -/
 
 theorem BSD_E143_card_p109 : (E143_Finset 109).card = 105 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 /-- **`BSD_E143_card_p113`** — 143a1 has exactly **112 affine 𝔽₁₁₃-points**.
     a₁₁₃ = 113−112 = +1.  Computed by the fast route over ZMod 113 × ZMod 113 (12769 pairs). -/
 
 theorem BSD_E143_card_p113 : (E143_Finset 113).card = 112 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 /-! ## §2. Exact a_p values -/
 
