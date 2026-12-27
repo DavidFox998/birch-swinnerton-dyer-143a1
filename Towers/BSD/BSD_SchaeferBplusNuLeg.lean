@@ -2587,4 +2587,269 @@ theorem BSD_legPinA_thirteenB_pi13a_Q :
   rw [hC1, if_neg h2]
 
 
+/-! ## Part 6a: assembly helpers — factorization
+    vanishing, parity of `legPinA` under powers, the
+    presentation-to-chi bridge (B0), and integer chi
+    transports -/
+
+/-- If the `𝔓`-factorization of `(z)` is positive,
+    then `z ∈ 𝔓` (some normalized factor equal to
+    `𝔓` divides `(z)`). -/
+theorem BSD_mem_of_factorization_pos_Q {z : BSD_SchaeferOL_Q}
+    {𝔓 : Ideal BSD_SchaeferOL_Q}
+    (h : 1 ≤ factorization (Ideal.span {z}) 𝔓) : z ∈ 𝔓 := by
+  have hne : factorization (Ideal.span {z}) 𝔓 ≠ 0 := by omega
+  have hmem : 𝔓 ∈ (factorization (Ideal.span {z})).support :=
+    Finsupp.mem_support_iff.mpr hne
+  rw [support_factorization] at hmem
+  have hdvd : 𝔓 ∣ Ideal.span {z} :=
+    UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors
+      (Multiset.mem_toFinset.mp hmem)
+  obtain ⟨C, hC⟩ := hdvd
+  have hle : Ideal.span {z} ≤ 𝔓 := by
+    rw [hC]
+    exact Ideal.mul_le_left
+  exact hle (Ideal.mem_span_singleton_self z)
+
+/-- The `𝔓`-factorization of `(z)` vanishes when
+    `z ∉ 𝔓`. -/
+theorem BSD_factorization_eq_zero_of_not_mem_Q
+    {z : BSD_SchaeferOL_Q} {𝔓 : Ideal BSD_SchaeferOL_Q}
+    (hz : z ∉ 𝔓) :
+    factorization (Ideal.span {z}) 𝔓 = 0 := by
+  by_contra h
+  exact hz (BSD_mem_of_factorization_pos_Q
+    (Nat.pos_of_ne_zero h))
+
+/-- `legPinA` of the trivial class is `0`. -/
+theorem BSD_legPinA_one_Q (𝔮 : BSD_PlaceQ)
+    (π : BSD_SchaeferL_Qˣ)
+    (hπ : BSD_valuationFrac_Q (BSD_contractToL_Q 𝔮) π = 1) :
+    BSD_legPinA_Q 𝔮 π hπ 1 = 0 := by
+  have h := BSD_legPinA_add_Q 𝔮 π hπ 1 1
+  rw [mul_one] at h
+  have hxx : ∀ x : ZMod 2, x + x = 0 := by decide
+  rw [hxx (BSD_legPinA_Q 𝔮 π hπ 1)] at h
+  exact h
+
+/-- **Parity**: `legPinA` of `classOf (w ^ k)` is the
+    parity of `k` times `legPinA` of `classOf w`. -/
+theorem BSD_legPinA_classOf_zpow_Q (𝔮 : BSD_PlaceQ)
+    (π : BSD_SchaeferL_Qˣ)
+    (hπ : BSD_valuationFrac_Q (BSD_contractToL_Q 𝔮) π = 1)
+    (w : BSD_SchaeferL_Qˣ) (k : ℤ) :
+    BSD_legPinA_Q 𝔮 π hπ (BSD_SchaeferClassOf_Q (w ^ k))
+      = (k : ZMod 2)
+        * BSD_legPinA_Q 𝔮 π hπ (BSD_SchaeferClassOf_Q w) := by
+  have hxx : ∀ x : ZMod 2, x + x = 0 := by decide
+  obtain (⟨m, rfl⟩ | ⟨m, rfl⟩) := Int.even_or_odd k
+  · have hsq1 : BSD_SchaeferClassOf_Q (w ^ (m + m)) = 1 := by
+      have e1 : w ^ (m + m) = w ^ m * w ^ m := zpow_add w m m
+      rw [e1]
+      exact (QuotientGroup.eq_one_iff _).mpr
+        ((BSD_SchaeferSqSub_mem_Q _).mpr ⟨w ^ m, rfl⟩)
+    rw [hsq1, BSD_legPinA_one_Q]
+    simp only [Int.cast_add, hxx, zero_mul]
+  · have hsq : BSD_SchaeferClassOf_Q (w ^ m * w ^ m) = 1 :=
+      (QuotientGroup.eq_one_iff _).mpr
+        ((BSD_SchaeferSqSub_mem_Q _).mpr ⟨w ^ m, rfl⟩)
+    have hodd : BSD_SchaeferClassOf_Q (w ^ (2 * m + 1))
+        = BSD_SchaeferClassOf_Q w := by
+      have e1 : w ^ (2 * m + 1) = w * (w ^ m * w ^ m) := by
+        rw [show (2 * m + 1 : ℤ) = (m + m) + 1 by ring,
+          zpow_add, zpow_one, zpow_add]
+        exact mul_comm _ _
+      rw [e1, BSD_classOf_mulA_Q, hsq, mul_one]
+    rw [hodd]
+    have h2 : ((2 : ℤ) : ZMod 2) = 0 := by decide
+    simp only [Int.cast_add, Int.cast_mul, Int.cast_one, h2,
+      zero_mul, zero_add, one_mul]
+
+/-- The character at the contract of `𝔭₁₁ₐ` is the
+    character at the span. -/
+theorem BSD_chi_contract_pi11aO_Q (x : BSD_SchaeferOL_Q) :
+    BSD_chi_Q (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place11aA_Q) x)
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi11aO_Q}) x) := by
+  unfold BSD_chi_Q
+  by_cases h : IsSquare (Ideal.Quotient.mk
+      (BSD_contractToL_Q BSD_place11aA_Q) x)
+  · rw [if_pos h,
+      if_pos ((BSD_isSquare_mk_contract_pi11aO_Q x).mp h)]
+  · rw [if_neg h, if_neg
+      (fun hs => h ((BSD_isSquare_mk_contract_pi11aO_Q x).mpr hs))]
+
+/-- The character at the contract of `𝔭₁₃ₐ` is the
+    character at the span. -/
+theorem BSD_chi_contract_pi13aO_Q (x : BSD_SchaeferOL_Q) :
+    BSD_chi_Q (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place13aA_Q) x)
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13aO_Q}) x) := by
+  unfold BSD_chi_Q
+  by_cases h : IsSquare (Ideal.Quotient.mk
+      (BSD_contractToL_Q BSD_place13aA_Q) x)
+  · rw [if_pos h,
+      if_pos ((BSD_isSquare_mk_contract_pi13aO_Q x).mp h)]
+  · rw [if_neg h, if_neg
+      (fun hs => h ((BSD_isSquare_mk_contract_pi13aO_Q x).mpr hs))]
+
+/-- The character at the contract of `𝔭₁₃ᵦ` is the
+    character at the span. -/
+theorem BSD_chi_contract_pi13bO_Q (x : BSD_SchaeferOL_Q) :
+    BSD_chi_Q (Ideal.Quotient.mk
+        (BSD_contractToL_Q BSD_place13bA_Q) x)
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) x) := by
+  unfold BSD_chi_Q
+  by_cases h : IsSquare (Ideal.Quotient.mk
+      (BSD_contractToL_Q BSD_place13bA_Q) x)
+  · rw [if_pos h,
+      if_pos ((BSD_isSquare_mk_contract_pi13bO_Q x).mp h)]
+  · rw [if_neg h, if_neg
+      (fun hs => h ((BSD_isSquare_mk_contract_pi13bO_Q x).mpr hs))]
+
+/-- **(B0) bridge**: `legPinA` of `classOf w` is the
+    sum of the residue characters of any presentation
+    of the pinned adjust of `w`. -/
+theorem BSD_legPinA_chi_of_presentation_Q (𝔮 : BSD_PlaceQ)
+    (π : BSD_SchaeferL_Qˣ)
+    (hπ : BSD_valuationFrac_Q (BSD_contractToL_Q 𝔮) π = 1)
+    (w : BSD_SchaeferL_Qˣ) {z b : BSD_SchaeferOL_Q}
+    (hz : z ≠ 0) (hb : b ≠ 0)
+    (hzm : z ∉ BSD_contractToL_Q 𝔮)
+    (hbm : b ∉ BSD_contractToL_Q 𝔮)
+    (hpres : ((w * π ^ (-(BSD_valuationFrac_Q
+        (BSD_contractToL_Q 𝔮) w)) : BSD_SchaeferL_Qˣ)
+        : BSD_SchaeferL_Q)
+      = (z : BSD_SchaeferL_Q) / (b : BSD_SchaeferL_Q)) :
+    BSD_legPinA_Q 𝔮 π hπ (BSD_SchaeferClassOf_Q w)
+      = BSD_chi_Q (Ideal.Quotient.mk
+            (BSD_contractToL_Q 𝔮) z)
+        + BSD_chi_Q (Ideal.Quotient.mk
+            (BSD_contractToL_Q 𝔮) b) := by
+  classical
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  haveI : NeZero (BSD_contractToL_Q 𝔮) :=
+    ⟨BSD_contractToL_ne_bot_Q 𝔮⟩
+  haveI : (BSD_contractToL_Q 𝔮).IsMaximal :=
+    BSD_contractToL_isMaximal_Q 𝔮
+  haveI : Fintype (BSD_SchaeferOL_Q
+      ⧸ BSD_contractToL_Q 𝔮) := Fintype.ofFinite _
+  have hC1 := BSD_legPinA_classOf_of_presentation_Q 𝔮 π hπ w
+    hz hb hzm hbm hpres
+  have hzb : Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b ≠ 0 :=
+    fun h => hbm (Ideal.Quotient.eq_zero_iff_mem.mp h)
+  have hza : Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) z ≠ 0 :=
+    fun h => hzm (Ideal.Quotient.eq_zero_iff_mem.mp h)
+  have hiff : IsSquare (Ideal.Quotient.mk
+          (BSD_contractToL_Q 𝔮) z
+        / Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b)
+      ↔ IsSquare (Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) z
+          * Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b) := by
+    have hmul : Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) z
+          * Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b
+        = (Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) z
+            / Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b)
+          * (Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b
+            * Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b) := by
+      field_simp
+    rw [hmul]
+    exact (BSD_isSquare_mul_sq_iff_Q hzb).symm
+  rw [hC1]
+  by_cases h : IsSquare (Ideal.Quotient.mk
+      (BSD_contractToL_Q 𝔮) z
+      / Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b)
+  · rw [if_pos h]
+    have h1 : BSD_chi_Q (Ideal.Quotient.mk
+          (BSD_contractToL_Q 𝔮) z
+          * Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b) = 0 := by
+      unfold BSD_chi_Q
+      rw [if_pos (hiff.mp h)]
+    rw [BSD_chi_mul_Q hza hzb] at h1
+    exact h1.symm
+  · rw [if_neg h]
+    have h1 : BSD_chi_Q (Ideal.Quotient.mk
+          (BSD_contractToL_Q 𝔮) z
+          * Ideal.Quotient.mk (BSD_contractToL_Q 𝔮) b) = 1 := by
+      unfold BSD_chi_Q
+      rw [if_neg (fun hs => h (hiff.mpr hs))]
+    rw [BSD_chi_mul_Q hza hzb] at h1
+    exact h1.symm
+
+/-- The character of an integer at `𝔭₁₁ₐ` is its
+    character in `ZMod 11`. -/
+theorem BSD_chi_mk_intCast_eleven_Q (n : ℤ) :
+    BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi11aO_Q})
+        ((n : BSD_SchaeferOL_Q)))
+      = BSD_chi_Q ((n : ZMod 11)) := by
+  classical
+  have hcard : Fintype.card (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) = 11 := by
+    rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]
+    exact BSD_SchaeferPi11aO_absNorm_Q
+  have h : Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi11aO_Q})
+        ((n : BSD_SchaeferOL_Q))
+      = algebraMap (ZMod 11) (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) ((n : ZMod 11)) := by
+    have e1 : ((n : ℤ) : ZMod 11)
+        = algebraMap ℤ (ZMod 11) n :=
+      (eq_intCast (algebraMap ℤ (ZMod 11)) n).symm
+    rw [e1]
+    have e2 : algebraMap (ZMod 11) (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi11aO_Q})
+        (algebraMap ℤ (ZMod 11) n)
+        = ((n : ℤ) : BSD_SchaeferOL_Q
+            ⧸ Ideal.span {BSD_SchaeferPi11aO_Q}) := by
+      simp [algebraMap_int_eq]
+    rw [e2, map_intCast]
+  have hiff := BSD_isSquare_mk_iff_of_algebraMap_Q hcard
+    ((n : BSD_SchaeferOL_Q)) ((n : ZMod 11)) h
+  unfold BSD_chi_Q
+  by_cases hs : IsSquare (Ideal.Quotient.mk
+      (Ideal.span {BSD_SchaeferPi11aO_Q}) ((n : BSD_SchaeferOL_Q)))
+  · rw [if_pos hs, if_pos (hiff.mp hs)]
+  · rw [if_neg hs, if_neg (fun h2 => hs (hiff.mpr h2))]
+
+/-- The character of an integer at `𝔭₁₃ₐ` is its
+    character in `ZMod 13`. -/
+theorem BSD_chi_mk_intCast_thirteen_Q (n : ℤ) :
+    BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        ((n : BSD_SchaeferOL_Q)))
+      = BSD_chi_Q ((n : ZMod 13)) := by
+  classical
+  have hcard : Fintype.card (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) = 13 := by
+    rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]
+    exact BSD_SchaeferPi13aO_absNorm_Q
+  have h : Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        ((n : BSD_SchaeferOL_Q))
+      = algebraMap (ZMod 13) (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) ((n : ZMod 13)) := by
+    have e1 : ((n : ℤ) : ZMod 13)
+        = algebraMap ℤ (ZMod 13) n :=
+      (eq_intCast (algebraMap ℤ (ZMod 13)) n).symm
+    rw [e1]
+    have e2 : algebraMap (ZMod 13) (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q})
+        (algebraMap ℤ (ZMod 13) n)
+        = ((n : ℤ) : BSD_SchaeferOL_Q
+            ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) := by
+      simp [algebraMap_int_eq]
+    rw [e2, map_intCast]
+  have hiff := BSD_isSquare_mk_iff_of_algebraMap_Q hcard
+    ((n : BSD_SchaeferOL_Q)) ((n : ZMod 13)) h
+  unfold BSD_chi_Q
+  by_cases hs : IsSquare (Ideal.Quotient.mk
+      (Ideal.span {BSD_SchaeferPi13aO_Q}) ((n : BSD_SchaeferOL_Q)))
+  · rw [if_pos hs, if_pos (hiff.mp hs)]
+  · rw [if_neg hs, if_neg (fun h2 => hs (hiff.mpr h2))]
+
+
 end Towers.BSD
