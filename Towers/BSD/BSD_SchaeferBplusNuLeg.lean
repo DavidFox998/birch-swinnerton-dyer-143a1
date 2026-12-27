@@ -1,4 +1,9 @@
 import Towers.BSD.BSD_SchaeferBplusBetaCriteria
+import Towers.BSD.BSD_SchaeferG3Norm
+import Mathlib.Algebra.Algebra.ZMod
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # (d) BUILD, (A1) — `BSD_SchaeferBplusNuLeg`
@@ -21,6 +26,8 @@ hypotheses is used.
 -/
 
 namespace Towers.BSD
+
+open scoped TensorProduct
 
 /-! ## Part 1: the computation lemma (C1)
 
@@ -489,5 +496,205 @@ theorem BSD_valuationFrac_algebraMap_units_thirteenA_Q
     ← Nat.factorization_def _ (by norm_num : Nat.Prime 13),
     ← Nat.factorization_def _ (by norm_num : Nat.Prime 13),
     Int.natAbs_natCast]
+
+/-! ## Part 3a: characteristic and base change -/
+
+/-- **Characteristic of a quotient**: if the rational
+    prime `p` lies in the ideal `I ≠ ⊤` of `𝓞_L`, the
+    quotient ring `𝓞_L ⧸ I` has characteristic `p`
+    (its characteristic divides `p` and is neither `0`
+    nor `1`). -/
+theorem BSD_charP_quotient_of_mem_Q (I : Ideal BSD_SchaeferOL_Q)
+    (hI : I ≠ ⊤) {p : ℕ} (hp : Nat.Prime p)
+    (hmem : (p : BSD_SchaeferOL_Q) ∈ I) :
+    CharP (BSD_SchaeferOL_Q ⧸ I) p := by
+  have h1ne : (1 : BSD_SchaeferOL_Q ⧸ I) ≠ 0 := by
+    have h2 : (1 : BSD_SchaeferOL_Q ⧸ I)
+        = Ideal.Quotient.mk I 1 := (map_one _).symm
+    rw [h2, Ne, Ideal.Quotient.eq_zero_iff_mem]
+    exact fun h => hI (Ideal.eq_top_iff_one I |>.mpr h)
+  have h0 : (p : BSD_SchaeferOL_Q ⧸ I) = 0 := by
+    have h2 : (p : BSD_SchaeferOL_Q ⧸ I)
+        = Ideal.Quotient.mk I (p : BSD_SchaeferOL_Q) := by
+      simp
+    rw [h2, Ideal.Quotient.eq_zero_iff_mem]
+    exact hmem
+  have hdvd : ringChar (BSD_SchaeferOL_Q ⧸ I) ∣ p :=
+    (ringChar.spec _ p).mp (by exact_mod_cast h0)
+  rcases (Nat.dvd_prime hp).mp hdvd with h | h
+  · exfalso
+    have h1 : (1 : BSD_SchaeferOL_Q ⧸ I) = 0 :=
+      (ringChar.spec _ 1).mpr (by rw [h])
+    exact h1ne h1
+  · exact ringChar.of_eq h
+
+/-- The quotient of `𝓞_L` by the principal ideal `(p)`
+    has characteristic `p`. -/
+instance BSD_charP_span_natCast_Q (p : ℕ) [Fact (Nat.Prime p)] :
+    CharP (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) p := by
+  apply BSD_charP_quotient_of_mem_Q _ _ (Fact.out)
+    (Ideal.mem_span_singleton_self _)
+  intro htop
+  have habs : Ideal.absNorm (Ideal.span {(p : BSD_SchaeferOL_Q)}) = 1 := by
+    rw [htop]; exact Ideal.absNorm_eq_one_iff.mpr rfl
+  have h2 := BSD_SchaeferAbsNorm_intCast_Q (p : ℤ)
+  rw [show ((p : ℤ) : BSD_SchaeferOL_Q) = (p : BSD_SchaeferOL_Q) by
+    push_cast; ring] at h2
+  rw [h2, Int.natAbs_natCast] at habs
+  have hp : Nat.Prime p := Fact.out
+  have h6 : 2 ^ 3 ≤ p ^ 3 := Nat.pow_le_pow_left hp.two_le 3
+  omega
+
+/-- The `ZMod p`-algebra structure on a quotient of
+    `𝓞_L` of characteristic `p` (the canonical one; the
+    type of such structures is a subsingleton). -/
+noncomputable instance BSD_zmodAlgebra_quotient_Q (p : ℕ)
+    (I : Ideal BSD_SchaeferOL_Q) [CharP (BSD_SchaeferOL_Q ⧸ I) p] :
+    Algebra (ZMod p) (BSD_SchaeferOL_Q ⧸ I) :=
+  ZMod.algebra _ p
+
+/-- The scalar tower `ℤ → ZMod p → 𝓞_L ⧸ I` commutes
+    (both composites are the integer cast). -/
+instance BSD_isScalarTower_zmod_quotient_Q (p : ℕ)
+    (I : Ideal BSD_SchaeferOL_Q) [CharP (BSD_SchaeferOL_Q ⧸ I) p] :
+    IsScalarTower ℤ (ZMod p) (BSD_SchaeferOL_Q ⧸ I) := by
+  have key : ∀ x : ℤ, algebraMap (ZMod p) (BSD_SchaeferOL_Q ⧸ I)
+        (algebraMap ℤ (ZMod p) x) = algebraMap ℤ (BSD_SchaeferOL_Q ⧸ I) x := by
+    intro x
+    rw [show algebraMap ℤ (ZMod p) x = (x : ZMod p) by
+        simp [algebraMap_int_eq],
+      show algebraMap ℤ (BSD_SchaeferOL_Q ⧸ I) x
+          = (x : BSD_SchaeferOL_Q ⧸ I) by simp [algebraMap_int_eq],
+      map_intCast]
+  refine ⟨fun x y w => ?_⟩
+  simp only [Algebra.smul_def, map_mul, key, mul_assoc]
+
+/-- The base-change algebra map
+    `ZMod p ⊗[ℤ] 𝓞_L → 𝓞_L ⧸ (p)`. -/
+noncomputable def BSD_baseChangeQuotientAlgHom_Q (p : ℕ)
+    [Fact (Nat.Prime p)] :
+    (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q) →ₐ[ZMod p]
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) :=
+  Algebra.TensorProduct.lift (Algebra.ofId (ZMod p) _)
+    (Ideal.Quotient.mkₐ ℤ _) (fun x y => mul_comm _ _)
+
+/-- The base-change map on pure tensors. -/
+theorem BSD_baseChangeQuotientAlgHom_tmul_Q (p : ℕ)
+    [Fact (Nat.Prime p)] (r : ZMod p) (x : BSD_SchaeferOL_Q) :
+    BSD_baseChangeQuotientAlgHom_Q p (r ⊗ₜ[ℤ] x)
+      = algebraMap (ZMod p)
+          (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) r
+        * Ideal.Quotient.mk _ x := by
+  rw [BSD_baseChangeQuotientAlgHom_Q]
+  rfl
+
+/-- The base-change map on `1 ⊗ₜ x`. -/
+theorem BSD_baseChangeQuotientAlgHom_one_tmul_Q (p : ℕ)
+    [Fact (Nat.Prime p)] (x : BSD_SchaeferOL_Q) :
+    BSD_baseChangeQuotientAlgHom_Q p (1 ⊗ₜ[ℤ] x)
+      = Ideal.Quotient.mk _ x := by
+  rw [BSD_baseChangeQuotientAlgHom_tmul_Q, map_one, one_mul]
+
+/-- Base change of left multiplication: multiplication
+    by `1 ⊗ₜ z` on `ZMod p ⊗[ℤ] 𝓞_L` is the base change
+    of multiplication by `z` on `𝓞_L`. -/
+theorem BSD_lmul_baseChange_one_tmul_Q (p : ℕ)
+    (z : BSD_SchaeferOL_Q) :
+    (Algebra.lmul ℤ BSD_SchaeferOL_Q z).baseChange (ZMod p)
+      = Algebra.lmul (ZMod p) (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q)
+          (1 ⊗ₜ[ℤ] z) := by
+  apply LinearMap.ext
+  intro t
+  induction t using TensorProduct.induction_on with
+  | zero => simp
+  | tmul r x =>
+    rw [LinearMap.baseChange_tmul, BSD_lmul_apply_Q,
+      BSD_lmul_apply_Q, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
+  | add t₁ t₂ h₁ h₂ => simp only [map_add, h₁, h₂]
+
+/-- **Norm base change**: the `ZMod p`-norm of the
+    reduction of `z : 𝓞_L` modulo `(p)` is the
+    reduction of the integral norm of `z`. -/
+theorem BSD_norm_mk_span_natCast_Q {p : ℕ} [Fact (Nat.Prime p)]
+    (z : BSD_SchaeferOL_Q) :
+    Algebra.norm (ZMod p)
+        (Ideal.Quotient.mk (Ideal.span {(p : BSD_SchaeferOL_Q)}) z)
+      = ((Algebra.norm ℤ z : ℤ) : ZMod p) := by
+  classical
+  have hsurj : Function.Surjective
+      (BSD_baseChangeQuotientAlgHom_Q p) := by
+    intro c
+    obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective c
+    exact ⟨1 ⊗ₜ[ℤ] x,
+      (BSD_baseChangeQuotientAlgHom_one_tmul_Q p x).trans hx⟩
+  haveI : Module.Finite (ZMod p)
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) :=
+    Module.Finite.of_surjective
+      (BSD_baseChangeQuotientAlgHom_Q p).toLinearMap hsurj
+  have hfrZ : Module.finrank ℤ BSD_SchaeferOL_Q = 3 := by
+    rw [NumberField.RingOfIntegers.rank]
+    exact BSD_SchaeferL_finrank_Q
+  have hfrT : Module.finrank (ZMod p)
+      (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q) = 3 := by
+    have hb := (Module.Free.chooseBasis ℤ BSD_SchaeferOL_Q).baseChange
+      (ZMod p)
+    rw [Module.finrank_eq_card_basis hb,
+      ← Module.finrank_eq_card_chooseBasisIndex, hfrZ]
+  have hfrC : Module.finrank (ZMod p)
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) = 3 := by
+    have hcard : Nat.card (BSD_SchaeferOL_Q ⧸
+        Ideal.span {(p : BSD_SchaeferOL_Q)}) = p ^ 3 := by
+      have h1 : Nat.card (BSD_SchaeferOL_Q ⧸
+            Ideal.span {(p : BSD_SchaeferOL_Q)})
+          = Ideal.absNorm (Ideal.span {(p : BSD_SchaeferOL_Q)}) :=
+        (Ideal.absNorm_eq_natCard _).symm
+      rw [h1]
+      have h2 := BSD_SchaeferAbsNorm_intCast_Q (p : ℤ)
+      rwa [show ((p : ℤ) : BSD_SchaeferOL_Q)
+          = (p : BSD_SchaeferOL_Q) by push_cast; ring,
+        Int.natAbs_natCast] at h2
+    have h2 := Module.natCard_eq_pow_finrank (K := ZMod p)
+      (V := BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)})
+    rw [hcard, Nat.card_zmod] at h2
+    have hp : Nat.Prime p := Fact.out
+    exact Nat.pow_right_injective hp.two_le h2.symm
+  have hinj : Function.Injective
+      (BSD_baseChangeQuotientAlgHom_Q p) := by
+    haveI : FiniteDimensional (ZMod p)
+        (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) :=
+      Module.Finite.of_surjective
+        (BSD_baseChangeQuotientAlgHom_Q p).toLinearMap hsurj
+    haveI : FiniteDimensional (ZMod p)
+        (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q) :=
+      inferInstanceAs (Module.Finite (ZMod p)
+        (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q))
+    have h := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (K := ZMod p)
+      (f := (BSD_baseChangeQuotientAlgHom_Q p).toLinearMap)
+      (H := by rw [hfrT, hfrC])).mpr hsurj
+    exact h
+  let Φ : (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q) ≃ₐ[ZMod p]
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {(p : BSD_SchaeferOL_Q)}) :=
+    AlgEquiv.ofBijective (BSD_baseChangeQuotientAlgHom_Q p)
+      ⟨hinj, hsurj⟩
+  have hΦ : Φ (1 ⊗ₜ[ℤ] z) = Ideal.Quotient.mk _ z :=
+    BSD_baseChangeQuotientAlgHom_one_tmul_Q p z
+  calc Algebra.norm (ZMod p) (Ideal.Quotient.mk _ z)
+      = Algebra.norm (ZMod p) (Φ (1 ⊗ₜ[ℤ] z)) := by rw [hΦ]
+    _ = Algebra.norm (ZMod p) (1 ⊗ₜ[ℤ] z) :=
+        BSD_norm_algEquiv_Q Φ _
+    _ = LinearMap.det (Algebra.lmul (ZMod p)
+          (ZMod p ⊗[ℤ] BSD_SchaeferOL_Q) (1 ⊗ₜ[ℤ] z)) :=
+        BSD_norm_eq_det_lmul_Q _
+    _ = LinearMap.det ((Algebra.lmul ℤ BSD_SchaeferOL_Q z).baseChange
+          (ZMod p)) := by rw [BSD_lmul_baseChange_one_tmul_Q]
+    _ = algebraMap ℤ (ZMod p)
+          (LinearMap.det (Algebra.lmul ℤ BSD_SchaeferOL_Q z)) :=
+        LinearMap.det_baseChange _
+    _ = algebraMap ℤ (ZMod p) (Algebra.norm ℤ z) := by
+        congr 1
+    _ = ((Algebra.norm ℤ z : ℤ) : ZMod p) := by
+        simpa using map_intCast (algebraMap ℤ (ZMod p))
+          (Algebra.norm ℤ z)
 
 end Towers.BSD
