@@ -32,12 +32,13 @@ def goodPrimesLe997 : List ℕ := [
    967,  971,  977,  983,  991,  997
 ]
 
+set_option maxRecDepth 65536 in
 /-- Every natural `n < 998` is either not prime, equal to 11 or 13, or in
 `goodPrimesLe997`. -/
 theorem goodPrimesLe997_complete :
     ((List.range 998).all fun n =>
       !(decide (Nat.Prime n)) || n == 11 || n == 13 || goodPrimesLe997.elem n) = true := by
-  native_decide
+  decide
 
 theorem mem_goodPrimesLe997
     (p : ℕ) (hp : Nat.Prime p) (h11 : p ≠ 11) (h13 : p ≠ 13) (hle : p ≤ 997) :
@@ -56,6 +57,7 @@ theorem mem_goodPrimesLe997
     exact absurd h13b h13
   · exact List.elem_iff.mp helem
 
+set_option maxRecDepth 65536 in
 /-- Bridge: for every prime `p ≤ 997` other than 11 and 13,
 `E1859.ap p` is the integer stored next to `p` in `ap_table_143a1`. -/
 theorem E1859_ap_eq_table
@@ -65,7 +67,7 @@ theorem E1859_ap_eq_table
   have hbool :
       (goodPrimesLe997.all fun q =>
         ap_table_143a1.any fun x => x.1 == q && x.2 == E1859.ap q) = true := by
-    native_decide
+    decide
   have hq := List.all_eq_true.mp hbool p hp'
   rcases List.any_eq_true.mp hq with ⟨x, hx, hxeq⟩
   simp only [Bool.and_eq_true, beq_iff_eq] at hxeq
@@ -75,10 +77,11 @@ theorem E1859_ap_eq_table
     have : (a, b) = (p, E1859.ap p) := Prod.ext hfst hsnd
     simpa [this] using hx
 
+set_option maxRecDepth 65536 in
 /-- Integer Hasse bound on the same 166 primes. -/
 theorem goodPrimesLe997_hasse_int :
     (goodPrimesLe997.all fun q => decide ((E1859.ap q) ^ 2 ≤ 4 * (q : ℤ))) = true := by
-  native_decide
+  decide
 
 theorem BSD_HasseBound_Discriminant_CLOSED
     (p : ℕ) (hp : Nat.Prime p) (h11 : p ≠ 11) (h13 : p ≠ 13) :
