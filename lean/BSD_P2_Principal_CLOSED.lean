@@ -4,7 +4,7 @@ import Towers.BSD.BSD_MasterProof
 import Mathlib.RingTheory.ClassGroup
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.Ideal.Norm
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
 # BSD_P2_Principal_CLOSED
@@ -62,14 +62,14 @@ lemma intBasis_repr_unique (p q : ℤ)
     simp only [hb0, hb1, zsmul_eq_mul, mul_one]
   rw [hdecomp] at hmem
   have h0 : BSD_intBasis.repr (p • BSD_intBasis 0 + q • BSD_intBasis 1) 0 = p := by
-    simp only [map_add, map_smul, Basis.repr_self, Finsupp.smul_single,
+    simp only [map_add, map_smul, Module.Basis.repr_self, Finsupp.smul_single,
                smul_eq_mul, mul_one, Finsupp.add_apply,
                Finsupp.single_eq_same,
-               Finsupp.single_eq_of_ne (show (1 : Fin 2) ≠ 0 from by decide), add_zero]
+               Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 from by decide), add_zero]
   have h1 : BSD_intBasis.repr (p • BSD_intBasis 0 + q • BSD_intBasis 1) 1 = q := by
-    simp only [map_add, map_smul, Basis.repr_self, Finsupp.smul_single,
+    simp only [map_add, map_smul, Module.Basis.repr_self, Finsupp.smul_single,
                smul_eq_mul, mul_one, Finsupp.add_apply,
-               Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 from by decide),
+               Finsupp.single_eq_of_ne (show (1 : Fin 2) ≠ 0 from by decide),
                Finsupp.single_eq_same, zero_add]
   simp only [hmem, map_zero, Finsupp.zero_apply] at h0 h1
   exact ⟨h0.symm, h1.symm⟩
@@ -376,7 +376,7 @@ theorem span_gen_OK_eq_p2_pow_10 :
         show (1024 : 𝓞 K) = (2 : 𝓞 K) ^ 10 from by norm_num,
         ← Ideal.span_singleton_pow, ← p2_mul_p2conj, mul_pow]
   have hprod_le : p2_OK ^ 10 * p2_conj_OK ^ 10 ≤ Ideal.span ({gen_OK} : Set (𝓞 K)) := by
-    rw [← hprod]; exact Ideal.mul_le_right
+    rw [← hprod]; exact Ideal.mul_le_left
   have hp2c_ne_bot : p2_conj_OK ≠ ⊥ := by
     have hn2 := absNorm_p2_conj_eq_2
     intro h; rw [h, Ideal.absNorm_bot] at hn2; norm_num at hn2
