@@ -3527,4 +3527,366 @@ theorem BSD_legPinA_normSq_elevenA_Q (x : BSD_SchaeferSqClasses_Q) :
     exact hLHS.trans hRHS.symm
 
 
+/-! ## Part 6e: the unit-presentation lemma and assembly at 13 -/
+
+/-- The integer norm of an element avoiding both primes above `13`
+avoids `𝔭₁₃ₐ` as an integer of `𝓞_L`. -/
+theorem BSD_intCast_norm_not_mem_pi13aO_Q {z : BSD_SchaeferOL_Q}
+    (hz0 : z ≠ 0)
+    (hza : z ∉ Ideal.span {BSD_SchaeferPi13aO_Q})
+    (hzb : z ∉ Ideal.span {BSD_SchaeferPi13bO_Q}) :
+    ((Algebra.norm ℤ z : ℤ) : BSD_SchaeferOL_Q)
+      ∉ Ideal.span {BSD_SchaeferPi13aO_Q} := by
+  have hNz0 : Algebra.norm ℤ z ≠ 0 := by
+    intro h
+    have h1 : Ideal.absNorm (Ideal.span {z}) = 0 := by
+      rw [Ideal.absNorm_span_singleton, h]
+      rfl
+    have h2 : Ideal.span {z} ≠ ⊥ := by
+      rw [Ne, Ideal.span_singleton_eq_bot]; exact hz0
+    exact h2 (Ideal.absNorm_eq_zero_iff.mp h1)
+  have hfact : (Algebra.norm ℤ z).natAbs.factorization 13 = 0 := by
+    have hpv : padicValRat 13 ((Algebra.norm ℤ z : ℤ) : ℚ) = 0 := by
+      rw [BSD_padicValRat_norm_thirteenA_Q z hz0,
+        BSD_factorization_eq_zero_of_not_mem_Q hza,
+        BSD_factorization_eq_zero_of_not_mem_Q hzb]
+      simp
+    rw [padicValRat_def] at hpv
+    simp only [Rat.num_intCast, Rat.den_intCast, multiplicity_one_right,
+      Nat.cast_zero, sub_zero] at hpv
+    have hpvN : padicValInt 13 (Algebra.norm ℤ z) = 0 :=
+      Nat.cast_eq_zero.mp hpv
+    have h1 : padicValInt 13 (Algebra.norm ℤ z)
+        = multiplicity 13 (Algebra.norm ℤ z).natAbs := rfl
+    rw [h1, ← Nat.factorization_def _ (by norm_num : Nat.Prime 13)]
+      at hpvN
+    exact hpvN
+  have hndvd : ¬ (13 : ℕ) ∣ (Algebra.norm ℤ z).natAbs := by
+    intro hdvd
+    have hpos := Nat.Prime.factorization_pos_of_dvd
+      (by norm_num : Nat.Prime 13) (Int.natAbs_ne_zero.mpr hNz0) hdvd
+    rw [hfact] at hpos
+    exact Nat.lt_irrefl 0 hpos
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_SchaeferPi13aO_absNorm_Q] at hdvd
+  have hnorm3 : Algebra.norm ℤ ((Algebra.norm ℤ z : ℤ)
+        : BSD_SchaeferOL_Q)
+      = (Algebra.norm ℤ z) ^ 3 := by
+    have e1 : ((Algebra.norm ℤ z : ℤ) : BSD_SchaeferOL_Q)
+        = algebraMap ℤ BSD_SchaeferOL_Q (Algebra.norm ℤ z) :=
+      (eq_intCast (algebraMap ℤ BSD_SchaeferOL_Q) _).symm
+    rw [e1, Algebra.norm_algebraMap]
+    congr 1
+    rw [NumberField.RingOfIntegers.rank, BSD_SchaeferL_finrank_Q]
+  rw [hnorm3] at hdvd
+  have h6 : ((13 : ℕ) : ℤ) = (13 : ℤ) := by norm_num
+  rw [h6] at hdvd
+  have h5 : (13 : ℤ) ∣ (((Algebra.norm ℤ z) ^ 3).natAbs : ℤ) :=
+    Int.dvd_natAbs.mpr hdvd
+  rw [Int.natAbs_pow] at h5
+  have h4 : (13 : ℕ) ∣ (Algebra.norm ℤ z).natAbs ^ 3 := by
+    exact_mod_cast h5
+  exact hndvd ((by norm_num : Nat.Prime 13).dvd_of_dvd_pow h4)
+
+/-- The `𝔭₁₃ₐ` character of the norm-unit class at `13`: for a unit
+`w` with zero valuation at both primes above `13`, the character of
+`N_{L/ℚ}(w)` at `𝔭₁₃ₐ` equals the sum of the two characters of `w`
+at `𝔭₁₃ₐ` and `𝔭₁₃ᵦ` — the core identity at `13` splits the integer
+norm character into both residue characters, and the `𝔭₁₃ᵦ`
+characters of the two presentations of `w` agree by the
+cross-presentation identity. -/
+theorem BSD_legPinA_normUnit_thirteenA_Q (w : BSD_SchaeferL_Qˣ)
+    (hwa : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13aO_Q}) w = 0)
+    (hwb : BSD_valuationFrac_Q (Ideal.span {BSD_SchaeferPi13bO_Q}) w = 0) :
+    BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q
+        (BSD_SchaeferClassOf_Q (Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+          (BSD_SchaeferNormUnit_Q w)))
+      = BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+          BSD_pin13aA_valuationFrac_placeA_Q (BSD_SchaeferClassOf_Q w)
+        + BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+          BSD_pin13bA_valuationFrac_placeA_Q
+          (BSD_SchaeferClassOf_Q w) := by
+  classical
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  have hxx : ∀ x : ZMod 2, x + x = 0 := by decide
+  -- first presentation: from the 13a unit representation, descended at 13b
+  have hv0a : BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13aA_Q) w
+      = 0 := by
+    rw [BSD_place13aA_contract_Q]; exact hwa
+  obtain ⟨z, b, hz0, hb0, hzC, hbC, hpres⟩ :=
+    BSD_exists_unitRep_Q BSD_place13aA_Q w hv0a
+  have hz𝔓 : z ∉ Ideal.span {BSD_SchaeferPi13aO_Q} := by
+    rwa [BSD_place13aA_contract_Q] at hzC
+  have hb𝔓 : b ∉ Ideal.span {BSD_SchaeferPi13aO_Q} := by
+    rwa [BSD_place13aA_contract_Q] at hbC
+  have hϖb : factorization (Ideal.span {BSD_SchaeferPi13bO_Q})
+      (Ideal.span {BSD_SchaeferPi13bO_Q}) = 1 := by
+    rw [BSD_SchaeferFactorization_pi13bO_Q]
+    exact Finsupp.single_eq_same
+  obtain ⟨z', b', hz'0, hb'0, hz'a, hb'a, hz'b, hb'b, hpres'⟩ :=
+    BSD_presentation_avoiding_Q rfl hϖb
+      BSD_SchaeferPi13bO_not_mem_pi13aO_Q hwb hz0 hb0 hz𝔓 hb𝔓 hpres
+  -- second presentation: from the 13b unit representation, descended at 13a
+  have hv0b : BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13bA_Q) w
+      = 0 := by
+    rw [BSD_place13bA_contract_Q]; exact hwb
+  obtain ⟨z₂, b₂, hz₂0, hb₂0, hz₂C, hb₂C, hpres₂⟩ :=
+    BSD_exists_unitRep_Q BSD_place13bA_Q w hv0b
+  have hz₂𝔓 : z₂ ∉ Ideal.span {BSD_SchaeferPi13bO_Q} := by
+    rwa [BSD_place13bA_contract_Q] at hz₂C
+  have hb₂𝔓 : b₂ ∉ Ideal.span {BSD_SchaeferPi13bO_Q} := by
+    rwa [BSD_place13bA_contract_Q] at hb₂C
+  have hϖa : factorization (Ideal.span {BSD_SchaeferPi13aO_Q})
+      (Ideal.span {BSD_SchaeferPi13aO_Q}) = 1 := by
+    rw [BSD_SchaeferFactorization_pi13aO_Q]
+    exact Finsupp.single_eq_same
+  obtain ⟨z₂', b₂', hz₂'0, hb₂'0, hz₂'b, hb₂'b, hz₂'a, hb₂'a, hpres₂'⟩ :=
+    BSD_presentation_avoiding_Q rfl hϖa
+      BSD_SchaeferPi13aO_not_mem_pi13bO_Q hwa hz₂0 hb₂0 hz₂𝔓 hb₂𝔓 hpres₂
+  -- φ13a(w) and φ13b(w) through the two presentations
+  have hpresW : ((w * BSD_pin13aA_Q
+        ^ (-(BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13aA_Q) w))
+        : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (z' : BSD_SchaeferL_Q) / (b' : BSD_SchaeferL_Q) := by
+    rw [hv0a]
+    simp only [neg_zero, zpow_zero, mul_one]
+    exact hpres'
+  have hB0a := BSD_legPinA_chi_of_presentation_Q BSD_place13aA_Q
+    BSD_pin13aA_Q BSD_pin13aA_valuationFrac_placeA_Q w hz'0 hb'0
+    (by rw [BSD_place13aA_contract_Q]; exact hz'a)
+    (by rw [BSD_place13aA_contract_Q]; exact hb'a) hpresW
+  simp only [BSD_chi_contract_pi13aO_Q] at hB0a
+  have hpresW2 : ((w * BSD_pin13bA_Q
+        ^ (-(BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13bA_Q) w))
+        : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (z₂' : BSD_SchaeferL_Q) / (b₂' : BSD_SchaeferL_Q) := by
+    rw [hv0b]
+    simp only [neg_zero, zpow_zero, mul_one]
+    exact hpres₂'
+  have hB0b := BSD_legPinA_chi_of_presentation_Q BSD_place13bA_Q
+    BSD_pin13bA_Q BSD_pin13bA_valuationFrac_placeA_Q w hz₂'0 hb₂'0
+    (by rw [BSD_place13bA_contract_Q]; exact hz₂'b)
+    (by rw [BSD_place13bA_contract_Q]; exact hb₂'b) hpresW2
+  simp only [BSD_chi_contract_pi13bO_Q] at hB0b
+  -- cross-presentation identity at 13b
+  have hcross : z' * b₂' = z₂' * b' := by
+    apply Subtype.ext
+    have h1 : (z' : BSD_SchaeferL_Q) / (b' : BSD_SchaeferL_Q)
+        = (z₂' : BSD_SchaeferL_Q) / (b₂' : BSD_SchaeferL_Q) := by
+      rw [← hpres', ← hpres₂']
+    have hb'L : (b' : BSD_SchaeferL_Q) ≠ 0 :=
+      fun h => hb'0 (Subtype.ext h)
+    have hb₂'L : (b₂' : BSD_SchaeferL_Q) ≠ 0 :=
+      fun h => hb₂'0 (Subtype.ext h)
+    have h2 : (z' : BSD_SchaeferL_Q) * (b₂' : BSD_SchaeferL_Q)
+        = (z₂' : BSD_SchaeferL_Q) * (b' : BSD_SchaeferL_Q) := by
+      rwa [div_eq_div_iff hb'L hb₂'L] at h1
+    show (z' : BSD_SchaeferL_Q) * (b₂' : BSD_SchaeferL_Q)
+      = (z₂' : BSD_SchaeferL_Q) * (b' : BSD_SchaeferL_Q)
+    exact h2
+  have hmkz' : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) z'
+      ≠ 0 := by
+    rw [Ne, Ideal.Quotient.eq_zero_iff_mem]; exact hz'b
+  have hmkb' : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) b'
+      ≠ 0 := by
+    rw [Ne, Ideal.Quotient.eq_zero_iff_mem]; exact hb'b
+  have hmkz₂' : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂'
+      ≠ 0 := by
+    rw [Ne, Ideal.Quotient.eq_zero_iff_mem]; exact hz₂'b
+  have hmkb₂' : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂'
+      ≠ 0 := by
+    rw [Ne, Ideal.Quotient.eq_zero_iff_mem]; exact hb₂'b
+  have hchi : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+      + BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q}) b')
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+        + BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂') := by
+    have hsum : BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+        + BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂')
+        = BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+          + BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) b') := by
+      have e1 : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+            (z' * b₂')
+          = Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) z'
+            * Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+              b₂' := by
+        rw [map_mul]
+      have e2 : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+            (z₂' * b')
+          = Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂'
+            * Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+              b' := by
+        rw [map_mul]
+      have e3 : Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+            (z' * b₂')
+          = Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q})
+            (z₂' * b') := by
+        rw [hcross]
+      rw [← BSD_chi_mul_Q hmkz' hmkb₂', ← e1, e3, e2,
+        BSD_chi_mul_Q hmkz₂' hmkb']
+    have key : (BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+        + BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) b'))
+        + (BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+          + BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂')) = 0 := by
+      calc (BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+            + BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) b'))
+            + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂'))
+          = (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂'))
+            + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b')) := by abel
+        _ = (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b'))
+            + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b')) := by rw [hsum]
+        _ = 0 := hxx _
+    calc BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+          + BSD_chi_Q (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13bO_Q}) b')
+        = (BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+            + BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) b'))
+          + ((BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂'))
+            + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂'))) := by
+          rw [hxx, add_zero]
+      _ = ((BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b'))
+            + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂')))
+          + (BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+              + BSD_chi_Q (Ideal.Quotient.mk
+                (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂')) := by abel
+      _ = BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂')
+            + BSD_chi_Q (Ideal.Quotient.mk
+              (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂') := by
+          rw [key, zero_add]
+  -- φ13a(emb (NormUnit w)) through the integer-norm presentation
+  obtain ⟨u', hu'⟩ : ∃ u' : BSD_SchaeferL_Qˣ,
+      u' = Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+        (BSD_SchaeferNormUnit_Q w) := ⟨_, rfl⟩
+  have hv0' : BSD_valuationFrac_Q (BSD_contractToL_Q BSD_place13aA_Q) u'
+      = 0 := by
+    rw [hu', BSD_place13aA_contract_Q,
+      BSD_valuationFrac_algebraMap_units_thirteenA_Q,
+      BSD_padicValRat_normUnit_thirteenA_Q, hwa, hwb, mul_zero, add_zero]
+  have hNz'mem := BSD_intCast_norm_not_mem_pi13aO_Q hz'0 hz'a hz'b
+  have hNb'mem := BSD_intCast_norm_not_mem_pi13aO_Q hb'0 hb'a hb'b
+  have hz''0 : ((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q) ≠ 0 := by
+    intro h
+    exact hNz'mem (by rw [h]; exact Ideal.zero_mem _)
+  have hb''0 : ((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q) ≠ 0 := by
+    intro h
+    exact hNb'mem (by rw [h]; exact Ideal.zero_mem _)
+  have hcast : ∀ n : ℤ, algebraMap ℚ BSD_SchaeferL_Q (n : ℚ)
+      = ((n : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q) := by
+    intro n
+    have h1 : algebraMap ℚ BSD_SchaeferL_Q (n : ℚ)
+        = (n : BSD_SchaeferL_Q) := map_intCast _ _
+    have h2 : ((n : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+        = (n : BSD_SchaeferL_Q) := by simp
+    rw [h1, h2]
+  have hpres'' : ((u' : BSD_SchaeferL_Qˣ) : BSD_SchaeferL_Q)
+      = (((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    rw [hu']
+    have e0 : ((Units.map (algebraMap ℚ BSD_SchaeferL_Q)
+          (BSD_SchaeferNormUnit_Q w) : BSD_SchaeferL_Qˣ)
+          : BSD_SchaeferL_Q)
+        = algebraMap ℚ BSD_SchaeferL_Q
+          ((BSD_SchaeferNormUnit_Q w : ℚˣ) : ℚ) :=
+      Units.coe_map _ _
+    rw [e0, BSD_normUnit_val_divA_Q w hb'0 hpres', map_div₀,
+      hcast, hcast]
+  have hpresL : ((u' * BSD_pin13aA_Q ^ (-(BSD_valuationFrac_Q
+          (BSD_contractToL_Q BSD_place13aA_Q) u')) : BSD_SchaeferL_Qˣ)
+        : BSD_SchaeferL_Q)
+      = (((Algebra.norm ℤ z' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q)
+        / (((Algebra.norm ℤ b' : ℤ) : BSD_SchaeferOL_Q)
+          : BSD_SchaeferL_Q) := by
+    rw [hv0']
+    simp only [neg_zero, zpow_zero, mul_one]
+    exact hpres''
+  have hB0L := BSD_legPinA_chi_of_presentation_Q BSD_place13aA_Q
+    BSD_pin13aA_Q BSD_pin13aA_valuationFrac_placeA_Q u'
+    hz''0 hb''0
+    (by rw [BSD_place13aA_contract_Q]; exact hNz'mem)
+    (by rw [BSD_place13aA_contract_Q]; exact hNb'mem) hpresL
+  simp only [BSD_chi_contract_pi13aO_Q] at hB0L
+  rw [← hu', hB0L, BSD_chi_mk_intCast_thirteen_Q,
+    BSD_chi_norm_thirteen_Q z' hz'a hz'b, BSD_chi_mk_intCast_thirteen_Q,
+    BSD_chi_norm_thirteen_Q b' hb'a hb'b, hB0a, hB0b]
+  -- goal: (chi_a z' + chi_b z') + (chi_a b' + chi_b b')
+  --     = (chi_a z' + chi_a b') + (chi_b z₂' + chi_b b₂')
+  -- fold the six residue characters and finish by the char-2 calculus
+  set A1 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13aO_Q}) z') with hA1
+  set A2 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13aO_Q}) b') with hA2
+  set B1 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13bO_Q}) z') with hB1
+  set B2 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13bO_Q}) b') with hB2
+  set C1 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13bO_Q}) z₂') with hC1
+  set C2 : ZMod 2 := BSD_chi_Q (Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13bO_Q}) b₂') with hC2
+  have hchi' : B1 + B2 = C1 + C2 := hchi
+  have key : ((A1 + B1) + (A2 + B2)) + ((A1 + A2) + (C1 + C2)) = 0 := by
+    have e : ((A1 + B1) + (A2 + B2)) + ((A1 + A2) + (C1 + C2))
+        = (A1 + A1) + ((A2 + A2) + ((B1 + B2) + (C1 + C2))) := by abel
+    rw [e, hchi']
+    simp only [hxx, add_zero, zero_add]
+  calc (A1 + B1) + (A2 + B2)
+      = ((A1 + B1) + (A2 + B2))
+        + (((A1 + A2) + (C1 + C2)) + ((A1 + A2) + (C1 + C2))) := by
+        rw [hxx, add_zero]
+    _ = (((A1 + B1) + (A2 + B2)) + ((A1 + A2) + (C1 + C2)))
+        + ((A1 + A2) + (C1 + C2)) := by abel
+    _ = (A1 + A2) + (C1 + C2) := by rw [key, zero_add]
+
+
 end Towers.BSD
