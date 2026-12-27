@@ -386,3 +386,184 @@ theorem BSD_cocycleSign_swap_transport_Q
     rw [h3, ← hcomp]
   rw [← hP]
   exact (BSD_cocycleSign_sqrt_norm_Q a β hβ σ).symm
+
+/-- **The class-level criterion**: for any square root
+    `β` of the diagonal of the class representative,
+    `x` splits at `𝔮` iff every element of the relative
+    decomposition group has cocycle sign `1` at `r₀`.
+    The chosen square root of `ι₀ ã` is `±` the `r₀`
+    component of `β`, and the master identity at `r₀`
+    reads its Galois action through the sign. -/
+theorem BSD_splitsAt_iff_cocycleSign_Q (𝔮 : BSD_PlaceQ)
+    (x : BSD_SchaeferSqClasses_Q) (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q (BSD_classRep_Q x)) :
+    BSD_splitsAt_Q 𝔮 x ↔
+      ∀ σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q,
+        BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q = 1 := by
+  classical
+  have hw2 : (BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+        BSD_root0OfEmb_Q) ^ 2
+      = BSD_schaeferEmb0_Q
+          (BSD_classRep_Q x : BSD_SchaeferL_Q) := by
+    rw [BSD_splitHom_invariant_sqrt_sq_Q
+      (BSD_classRep_Q x) β hβ BSD_root0OfEmb_Q,
+      BSD_embAt_root0OfEmb_Q]
+  have hs2 : (BSD_sqrt_Q (BSD_schaeferEmb0_Q
+        (BSD_classRep_Q x : BSD_SchaeferL_Q))) ^ 2
+      = BSD_schaeferEmb0_Q
+          (BSD_classRep_Q x : BSD_SchaeferL_Q) :=
+    BSD_sqrt_sq_Q _
+  have hsw : BSD_sqrt_Q (BSD_schaeferEmb0_Q
+        (BSD_classRep_Q x : BSD_SchaeferL_Q))
+      = BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+          BSD_root0OfEmb_Q
+    ∨ BSD_sqrt_Q (BSD_schaeferEmb0_Q
+        (BSD_classRep_Q x : BSD_SchaeferL_Q))
+      = - BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+          BSD_root0OfEmb_Q :=
+    sq_eq_sq_iff_eq_or_eq_neg.mp (by rw [hs2, hw2])
+  have hsne : BSD_sqrt_Q (BSD_schaeferEmb0_Q
+        (BSD_classRep_Q x : BSD_SchaeferL_Q)) ≠ 0 := by
+    have hne : BSD_schaeferEmb0_Q
+        (BSD_classRep_Q x : BSD_SchaeferL_Q) ≠ 0 := by
+      intro h0
+      have h3 : (BSD_classRep_Q x : BSD_SchaeferL_Q)
+          = 0 := by
+        have h4 : BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q)
+            = BSD_schaeferEmb0_Q 0 := by
+          rw [h0, map_zero]
+        exact (BSD_schaeferEmb0_Q).injective h4
+      exact Units.ne_zero (BSD_classRep_Q x) h3
+    intro h0
+    apply hne
+    rw [← hs2, h0]
+    simp
+  constructor
+  · intro hsplit σ hσ
+    have hmaster := BSD_cocycleSign_master_root0_Q 𝔮
+      (BSD_classRep_Q x) β hβ σ hσ
+    have hσs : σ (BSD_sqrt_Q (BSD_schaeferEmb0_Q
+          (BSD_classRep_Q x : BSD_SchaeferL_Q)))
+        = BSD_sqrt_Q (BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q)) :=
+      hsplit σ hσ
+    have hkey : BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        * BSD_sqrt_Q (BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q))
+        = σ (BSD_sqrt_Q (BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q))) := by
+      rcases hsw with h | h
+      · rw [h]; exact hmaster.symm
+      · rw [h, map_neg, hmaster, mul_neg]
+    have hfin : BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        * BSD_sqrt_Q (BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q))
+        = 1 * BSD_sqrt_Q (BSD_schaeferEmb0_Q
+            (BSD_classRep_Q x : BSD_SchaeferL_Q)) := by
+      rw [one_mul, hkey, hσs]
+    exact mul_right_cancel₀ hsne hfin
+  · intro hsign σ hσ
+    have hmaster := BSD_cocycleSign_master_root0_Q 𝔮
+      (BSD_classRep_Q x) β hβ σ hσ
+    have h1 : BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        = 1 := hsign σ hσ
+    have hσw : σ (BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) BSD_root0OfEmb_Q)
+        = BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+            BSD_root0OfEmb_Q := by
+      rw [hmaster, h1, one_mul]
+    rcases hsw with h | h
+    · rw [h]; exact hσw
+    · rw [h, map_neg, hσw]
+
+/-- **The criterion, resSq form**: cocycle signs `1` at
+    `r₀` throughout the relative decomposition group give
+    the residue-square condition at `𝔮` (away from the
+    prime `2`), through `BSD_resSq_of_splitsAt_Q`. -/
+theorem BSD_resSq_of_cocycleSign_Q (𝔮 : BSD_PlaceQ)
+    (x : BSD_SchaeferSqClasses_Q) (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q (BSD_classRep_Q x))
+    (h2 : (2 : BSD_SchaeferOL_Q) ∉ BSD_contractToL_Q 𝔮)
+    (hsign : ∀ σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q,
+      BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q = 1) :
+    BSD_resSq_Q 𝔮 x :=
+  BSD_resSq_of_splitsAt_Q 𝔮 x h2
+    ((BSD_splitsAt_iff_cocycleSign_Q 𝔮 x β hβ).mpr hsign)
+
+/-- Multiplying a root by a diagonal unit does not
+    change its cocycle signs: the diagonal factor is
+    fixed by every `σ` and cancels against its own
+    inverse. -/
+theorem BSD_cocycleSign_mul_diagUnit_Q
+    (β : BSD_SchaeferTensor_Qˣ) (u : BSD_SchaeferL_Qˣ)
+    (σ : BSD_galoisGroup_Q) (r : BSD_SchaeferRootSet_Q) :
+    BSD_cocycleSign_Q (β * BSD_diagUnit_Q u) σ r
+      = BSD_cocycleSign_Q β σ r := by
+  have hunit : BSD_tensorActUnits_Q σ
+        (β * BSD_diagUnit_Q u) * (β * BSD_diagUnit_Q u)⁻¹
+      = BSD_tensorActUnits_Q σ β * β⁻¹ := by
+    rw [map_mul, BSD_tensorActUnits_diagUnit_Q,
+      mul_inv_rev, mul_assoc,
+      ← mul_assoc (BSD_diagUnit_Q u) (BSD_diagUnit_Q u)⁻¹
+        β⁻¹, mul_inv_cancel, one_mul]
+  unfold BSD_cocycleSign_Q
+  rw [hunit]
+
+/-- **The `(1,1)`-fiber recovery**: at `δ = 1` and
+    `NormSq = 1` the criterion's sign condition is
+    discharged by the invariant root of (K), transported
+    to a root of the diagonal of the class representative
+    (`β := γ * diagUnit u`, with `classRep x = a₀ · u²`
+    the representative alignment of (K)); the conclusion
+    is (K)'s `BSD_splitsAt_Q`, proved here through the
+    criterion — the sign transport generalizes (K)'s
+    η-half, it does not re-assume it. -/
+theorem BSD_splitsAt_of_delta_eq_one_of_normSq_eq_one_sign_Q
+    (𝔮 : BSD_PlaceQ) (x : BSD_SchaeferSqClasses_Q)
+    (hN : BSD_SchaeferNormSq_Q x = 1)
+    (hδ : BSD_kummerDeltaOf_Q
+      (BSD_FixSubgroup_Q ⊓ BSD_decompGroup_Q 𝔮.1) x
+      = 1) :
+    BSD_splitsAt_Q 𝔮 x := by
+  classical
+  obtain ⟨a₀, γ, hclass, hγinv, hγ2⟩ :=
+    BSD_kummerDeltaOf_eq_one_exists_invariant_sqrt_Q
+      (BSD_FixSubgroup_Q ⊓ BSD_decompGroup_Q 𝔮.1) x hδ
+  obtain ⟨u, hu⟩ : ∃ u : BSD_SchaeferL_Qˣ,
+      BSD_classRep_Q x = a₀ * (u * u) := by
+    have hmem : a₀⁻¹ * BSD_classRep_Q x
+        ∈ BSD_SchaeferSqSub_Q := by
+      apply QuotientGroup.eq.mp
+      show BSD_SchaeferClassOf_Q a₀
+        = BSD_SchaeferClassOf_Q (BSD_classRep_Q x)
+      rw [hclass, BSD_classOf_classRep_Q]
+    rw [BSD_SchaeferSqSub_mem_Q] at hmem
+    obtain ⟨u, hu⟩ := hmem
+    refine ⟨u, ?_⟩
+    have h3 : a₀⁻¹ * BSD_classRep_Q x = u * u := hu.symm
+    calc BSD_classRep_Q x
+        = a₀ * (a₀⁻¹ * BSD_classRep_Q x) := by group
+      _ = a₀ * (u * u) := by rw [h3]
+  have hβ : (γ * BSD_diagUnit_Q u) ^ 2
+      = BSD_diagUnit_Q (BSD_classRep_Q x) := by
+    rw [mul_pow, hγ2, pow_two,
+      ← BSD_diagUnit_mul_Q, ← BSD_diagUnit_mul_Q, ← hu]
+  apply (BSD_splitsAt_iff_cocycleSign_Q 𝔮 x
+    (γ * BSD_diagUnit_Q u) hβ).mpr
+  intro σ hσ
+  rw [BSD_cocycleSign_mul_diagUnit_Q]
+  have hmaster := BSD_cocycleSign_master_root0_Q 𝔮 a₀ γ
+    hγ2 σ hσ
+  have hfix := BSD_decompGroupRel_splitHom_root0_Q 𝔮 a₀
+    (by rw [hclass]; exact hN) γ hγinv hγ2 σ hσ
+  have hwne := BSD_splitHom_root_ne_zero_Q a₀ γ hγ2
+    BSD_root0OfEmb_Q
+  rw [hfix] at hmaster
+  have hfin : BSD_cocycleSign_Q γ σ BSD_root0OfEmb_Q
+      * BSD_splitHom_Q (γ : BSD_SchaeferTensor_Q)
+          BSD_root0OfEmb_Q
+      = 1 * BSD_splitHom_Q (γ : BSD_SchaeferTensor_Q)
+          BSD_root0OfEmb_Q := by
+    rw [one_mul]; exact hmaster.symm
+  exact mul_right_cancel₀ hwne hfin
