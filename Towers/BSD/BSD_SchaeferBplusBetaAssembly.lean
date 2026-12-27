@@ -1,5 +1,9 @@
 import Towers.BSD.BSD_SchaeferBplusBetaSignTransport
 import Towers.BSD.BSD_SchaeferACoreCriteria
+import Towers.BSD.BSD_SchaeferACoreSigned
+import Towers.BSD.BSD_SchaeferSUnitPrimes
+import Towers.BSD.BSD_SchaeferBplusLambdaAdd
+import Towers.BSD.BSD_SchaeferLiftQuad
 
 /-!
 # (d) BUILD, headline completion — `BSD_SchaeferBplusBetaAssembly`
@@ -169,5 +173,175 @@ theorem BSD_cocycleSign_eq_of_pair_eq_Q (𝔮 : BSD_PlaceQ)
     rw [inv_mul_cancel_right₀ hne]
   rw [hsign, one_mul] at hfin
   exact hfin
+
+/-! ## Part 3 — the (A3) identity and the assembly
+
+The comparison class `Φ c` has pair
+`(T1Shadow_𝔮 (res_𝔮 c), 1)` at every place: the `δ`-half
+is (SQ-δ) read through the homomorphism, the `NormSq`-half
+is the ker(N) landing.  By Part 2, its RelD sign is
+therefore the sign of any class with that pair — the
+(A3) kernel identity.  The assembly then reads
+`Λ* (Φ c) = 0` off the RelD signs at the four pinned
+places, through A2's criterion, `resSq`, and (d1). -/
+
+/-- The `ℤ`-norm of `(2 : 𝓞_L)` is `2³ = 8`. -/
+theorem BSD_norm_two_Q :
+    Algebra.norm ℤ (2 : BSD_SchaeferOL_Q) = 8 := by
+  have hfr : Module.finrank ℤ BSD_SchaeferOL_Q = 3 := by
+    rw [NumberField.RingOfIntegers.rank]
+    exact BSD_SchaeferL_finrank_Q
+  have h2 : (2 : BSD_SchaeferOL_Q)
+      = algebraMap ℤ BSD_SchaeferOL_Q 2 := by
+    simp [algebraMap_int_eq]
+  rw [h2, Algebra.norm_algebraMap, hfr]
+  norm_num
+
+/-- `2` is outside the contracted prime at `𝔭₁₁ₐ`
+    (the prime's absolute norm is `11 ∤ 8`). -/
+theorem BSD_two_not_mem_contract_place11aA_Q :
+    (2 : BSD_SchaeferOL_Q)
+      ∉ BSD_contractToL_Q BSD_place11aA_Q := by
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_place11aA_contract_Q,
+    BSD_SchaeferPi11aO_absNorm_Q, BSD_norm_two_Q] at hdvd
+  norm_num at hdvd
+
+/-- `2` is outside the contracted prime at `𝔭₁₁ᵦ`. -/
+theorem BSD_two_not_mem_contract_place11bA_Q :
+    (2 : BSD_SchaeferOL_Q)
+      ∉ BSD_contractToL_Q BSD_place11bA_Q := by
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_place11bA_contract_Q,
+    BSD_SchaeferPi11bO_absNorm_Q, BSD_norm_two_Q] at hdvd
+  norm_num at hdvd
+
+/-- `2` is outside the contracted prime at `𝔭₁₃ₐ`
+    (absolute norm `13 ∤ 8`). -/
+theorem BSD_two_not_mem_contract_place13aA_Q :
+    (2 : BSD_SchaeferOL_Q)
+      ∉ BSD_contractToL_Q BSD_place13aA_Q := by
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_place13aA_contract_Q,
+    BSD_SchaeferPi13aO_absNorm_Q, BSD_norm_two_Q] at hdvd
+  norm_num at hdvd
+
+/-- `2` is outside the contracted prime at `𝔭₁₃ᵦ`
+    (absolute norm `169 ∤ 8`). -/
+theorem BSD_two_not_mem_contract_place13bA_Q :
+    (2 : BSD_SchaeferOL_Q)
+      ∉ BSD_contractToL_Q BSD_place13bA_Q := by
+  intro hmem
+  have hdvd := Ideal.absNorm_dvd_norm_of_mem hmem
+  rw [BSD_place13bA_contract_Q,
+    BSD_SchaeferPi13bO_absNorm_Q, BSD_norm_two_Q] at hdvd
+  norm_num at hdvd
+
+/-- **The `NormSq`-half of the (A3) identity**: the
+    comparison class has norm `1` (the ker(N) landing).
+    The `δ`-half is the landed
+    `BSD_kummerDeltaOf_comparison_Q` (ACoreSigned):
+    `δ_{Fix⊓D(𝔮)} (Φ c) = T1Shadow_𝔮 (res_𝔮 c)`,
+    unconditional in `c`. -/
+theorem BSD_normSq_comparison_Q (c : BSD_H1_contQ) :
+    BSD_SchaeferNormSq_Q
+        (Additive.toMul (BSD_comparison_Q c)) = 1 :=
+  (BSD_SchaeferMemKerN_Q (BSD_comparison_Q c)).mp
+    (BSD_comparison_mem_kerN_Q c)
+
+/-- **The (A3) kernel identity**: the RelD sign of the
+    comparison class at `𝔮` equals the RelD sign of any
+    class with the same pair
+    `(T1Shadow_𝔮 (res_𝔮 c), 1)` — both signs read at the
+    canonical roots.  This is Part 2 applied to the
+    comparison pair. -/
+theorem BSD_cocycleSign_comparison_eq_Q (𝔮 : BSD_PlaceQ)
+    (c : BSD_H1_contQ)
+    (w : BSD_SchaeferSqClasses_Q)
+    (hδw : BSD_kummerDeltaOf_Q
+        (BSD_FixSubgroup_Q ⊓ BSD_decompGroup_Q 𝔮.1) w
+      = BSD_T1Shadow_Q 𝔮
+          (BSD_restrictionE2_Q (BSD_decompGroup_Q 𝔮.1)
+            c.1))
+    (hNw : BSD_SchaeferNormSq_Q w = 1)
+    (σ : BSD_galoisGroup_Q)
+    (hσ : σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q) :
+    BSD_cocycleSign_Q
+        (BSD_kummerRoot_Q (BSD_classRep_Q
+          (Additive.toMul (BSD_comparison_Q c))))
+        σ BSD_root0OfEmb_Q
+      = BSD_cocycleSign_Q
+          (BSD_kummerRoot_Q (BSD_classRep_Q w))
+          σ BSD_root0OfEmb_Q :=
+  BSD_cocycleSign_eq_of_pair_eq_Q 𝔮 _ w _ _
+    (BSD_kummerRoot_sq_Q _) (BSD_kummerRoot_sq_Q _)
+    ((BSD_kummerDeltaOf_comparison_Q 𝔮 c).trans
+      hδw.symm)
+    ((BSD_normSq_comparison_Q c).trans hNw.symm) σ hσ
+
+/-- **The assembly (C), conditional on the RelD sign
+    vanishing at the four pinned places**: if the
+    canonical-root cocycle sign of `Φ c` is `1` at every
+    `σ ∈ RelD(𝔮)` for `𝔮 ∈ {𝔭₁₁ₐ, 𝔭₁₁ᵦ, 𝔭₁₃ₐ, 𝔭₁₃ᵦ}`
+    (the A-places of `Λ*`), then `Λ* (Φ c) = 0`, in the
+    SUnitGen-carrying consumer form γ-red expects.  The
+    sign vanishing is the remaining (B-generic) content;
+    by the (A3) identity above it is a statement about
+    the pair `(T1Shadow_𝔮 (res_𝔮 c), 1)` alone. -/
+theorem BSD_LambdaStarPin_comparison_of_sign_Q
+    (hS : BSD_SchaeferSUnitGen_Q) (c : BSD_H1_contQ)
+    (hc : ∀ (𝔮 : BSD_PlaceQ), c ∈ BSD_localCondCont_Q
+      (BSD_decompGroup_Q 𝔮.1))
+    (hSign : ∀ (𝔮 : BSD_PlaceQ),
+      (𝔮 = BSD_place11aA_Q ∨ 𝔮 = BSD_place11bA_Q
+        ∨ 𝔮 = BSD_place13aA_Q ∨ 𝔮 = BSD_place13bA_Q) →
+      ∀ σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q,
+        BSD_cocycleSign_Q
+          (BSD_kummerRoot_Q (BSD_classRep_Q
+            (Additive.toMul (BSD_comparison_Q c))))
+          σ BSD_root0OfEmb_Q = 1) :
+    BSD_LambdaStarPin_Q
+      (Additive.toMul (BSD_comparison_Q c)) = 0 := by
+  have key : ∀ (𝔮 : BSD_PlaceQ) (π : BSD_SchaeferL_Qˣ)
+      (hπ : BSD_valuationFrac_Q (BSD_contractToL_Q 𝔮) π
+        = 1)
+      (h2 : (2 : BSD_SchaeferOL_Q)
+        ∉ BSD_contractToL_Q 𝔮)
+      (hor : 𝔮 = BSD_place11aA_Q ∨ 𝔮 = BSD_place11bA_Q
+        ∨ 𝔮 = BSD_place13aA_Q ∨ 𝔮 = BSD_place13bA_Q),
+      BSD_legPinA_Q 𝔮 π hπ
+        (Additive.toMul (BSD_comparison_Q c)) = 0 := by
+    intro 𝔮 π hπ h2 hor
+    have hsplit : BSD_splitsAt_Q 𝔮
+        (Additive.toMul (BSD_comparison_Q c)) :=
+      (BSD_splitsAt_iff_cocycleSign_Q 𝔮 _ _
+        (BSD_kummerRoot_sq_Q _)).mpr
+        (fun σ hσ => hSign 𝔮 hor σ hσ)
+    have hres : BSD_resSq_Q 𝔮
+        (Additive.toMul (BSD_comparison_Q c)) :=
+      BSD_resSq_of_splitsAt_Q 𝔮 _ h2 hsplit
+    exact ((BSD_resSq_iff_even_and_legPinA_Q 𝔮 π hπ _).mp
+      hres).2
+  rw [← BSD_LambdaStarPinA_eq_LambdaStarPin_Q]
+  unfold BSD_LambdaStarPinA_Q
+  rw [key BSD_place11aA_Q BSD_pin11aA_Q
+      BSD_pin11aA_valuationFrac_placeA_Q
+      BSD_two_not_mem_contract_place11aA_Q (Or.inl rfl),
+    key BSD_place11bA_Q BSD_pin11bA_Q
+      BSD_pin11bA_valuationFrac_placeA_Q
+      BSD_two_not_mem_contract_place11bA_Q
+      (Or.inr (Or.inl rfl)),
+    key BSD_place13aA_Q BSD_pin13aA_Q
+      BSD_pin13aA_valuationFrac_placeA_Q
+      BSD_two_not_mem_contract_place13aA_Q
+      (Or.inr (Or.inr (Or.inl rfl))),
+    key BSD_place13bA_Q BSD_pin13bA_Q
+      BSD_pin13bA_valuationFrac_placeA_Q
+      BSD_two_not_mem_contract_place13bA_Q
+      (Or.inr (Or.inr (Or.inr rfl)))]
+  simp
 
 end Towers.BSD
