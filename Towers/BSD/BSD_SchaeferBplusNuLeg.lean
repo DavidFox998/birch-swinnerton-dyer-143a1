@@ -2852,4 +2852,225 @@ theorem BSD_chi_mk_intCast_thirteen_Q (n : ℤ) :
   · rw [if_neg hs, if_neg (fun h2 => hs (hiff.mpr h2))]
 
 
+/-! ## Part 6b: the three diagonal constants
+    `legPinA` of a prime element at its own place -/
+
+/-- `π₁₁ᵦ ≠ 0` in `L`. -/
+theorem BSD_pi11b_ne_zero_Q : BSD_SchaeferPi11b_Q ≠ 0 :=
+  fun h => BSD_SchaeferPi11bO_ne_zero_Q (Subtype.ext h)
+
+/-- `π₁₃ₐ ≠ 0` in `L`. -/
+theorem BSD_pi13a_ne_zero_Q : BSD_SchaeferPi13a_Q ≠ 0 :=
+  fun h => BSD_SchaeferPi13aO_ne_zero_Q (Subtype.ext h)
+
+/-- `π₁₃ᵦ ≠ 0` in `L`. -/
+theorem BSD_pi13b_ne_zero_Q : BSD_SchaeferPi13b_Q ≠ 0 :=
+  fun h => BSD_SchaeferPi13bO_ne_zero_Q (Subtype.ext h)
+
+/-- **(K11a′)** `legPinA` at `𝔭₁₁ₐ` of the class of
+    `π₁₁ₐ` is `1` (its adjust is `-1/π₁₁ᵦ²`). -/
+theorem BSD_legPinA_elevenA_pi11a_Q :
+    BSD_legPinA_Q BSD_place11aA_Q BSD_pin11aA_Q
+        BSD_pin11aA_valuationFrac_placeA_Q
+      (BSD_SchaeferClassOf_Q BSD_SchaeferPi11aUnit_Q) = 1 := by
+  have hv : BSD_valuationFrac_Q
+        (BSD_contractToL_Q BSD_place11aA_Q)
+        BSD_SchaeferPi11aUnit_Q = 1 := by
+    rw [BSD_place11aA_contract_Q,
+      BSD_valuationFrac_coeUnit_Q
+        (Ideal.span {BSD_SchaeferPi11aO_Q})
+        BSD_SchaeferPi11aO_ne_zero_Q BSD_SchaeferPi11aUnit_Q rfl,
+      BSD_SchaeferFactorization_pi11aO_Q, Finsupp.single_eq_same]
+    exact Nat.cast_one
+  have hbm : BSD_SchaeferPi11bO_Q ^ 2
+      ∉ Ideal.span {BSD_SchaeferPi11aO_Q} := by
+    intro hmem
+    have h0 : Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi11aO_Q})
+          (BSD_SchaeferPi11bO_Q ^ 2) = 0 :=
+      Ideal.Quotient.eq_zero_iff_mem.mpr hmem
+    rw [map_pow] at h0
+    have h1 : Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi11aO_Q})
+          BSD_SchaeferPi11bO_Q = 0 :=
+      (pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp h0
+    exact BSD_SchaeferPi11bO_not_mem_pi11aO_Q
+      (Ideal.Quotient.eq_zero_iff_mem.mp h1)
+  have hB0 := BSD_legPinA_chi_of_presentation_Q
+    BSD_place11aA_Q BSD_pin11aA_Q
+    BSD_pin11aA_valuationFrac_placeA_Q BSD_SchaeferPi11aUnit_Q
+    (z := (-1 : BSD_SchaeferOL_Q))
+    (b := BSD_SchaeferPi11bO_Q ^ 2)
+    (by norm_num) (pow_ne_zero 2 BSD_SchaeferPi11bO_ne_zero_Q)
+    (by rw [BSD_place11aA_contract_Q]
+        exact BSD_not_mem_of_isUnit_of_prime_Q
+          BSD_SchaeferPi11aO_prime_Q isUnit_one.neg)
+    (by rw [BSD_place11aA_contract_Q]; exact hbm)
+    (by
+      rw [hv]
+      have e1 : ((BSD_SchaeferPi11aUnit_Q
+            * BSD_pin11aA_Q ^ (-(1 : ℤ)) : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = BSD_SchaeferPi11a_Q * (11 : BSD_SchaeferL_Q)⁻¹ := by
+        simp [BSD_pin11aA_Q, BSD_SchaeferPi11aUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      have e2 : ((-1 : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+            / ((BSD_SchaeferPi11bO_Q ^ 2 : BSD_SchaeferOL_Q)
+              : BSD_SchaeferL_Q)
+          = (-1) / (BSD_SchaeferPi11b_Q) ^ 2 := rfl
+      rw [e1, e2, ← div_eq_mul_inv,
+        div_eq_div_iff (by norm_num)
+          (pow_ne_zero 2 BSD_pi11b_ne_zero_Q),
+        mul_comm (-1 : BSD_SchaeferL_Q) 11]
+      exact BSD_pi11a_mul_pi11b_sq_Q)
+  simp only [BSD_chi_contract_pi11aO_Q] at hB0
+  have hc1 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi11aO_Q})
+        (-1 : BSD_SchaeferOL_Q)) = 1 := by
+    unfold BSD_chi_Q
+    rw [if_neg BSD_not_isSquare_mk_pi11aO_neg_one_Q]
+  have hc2 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi11aO_Q})
+        (BSD_SchaeferPi11bO_Q ^ 2)) = 0 := by
+    rw [map_pow]
+    unfold BSD_chi_Q
+    rw [if_pos ⟨Ideal.Quotient.mk
+      (Ideal.span {BSD_SchaeferPi11aO_Q}) BSD_SchaeferPi11bO_Q,
+      pow_two _⟩]
+  rw [hB0, hc1, hc2, add_zero]
+
+/-- **(K13a′)** `legPinA` at `𝔭₁₃ₐ` of the class of
+    `π₁₃ₐ` is `1` (its adjust is `-1/π₁₃ᵦ`). -/
+theorem BSD_legPinA_thirteenA_pi13a_Q :
+    BSD_legPinA_Q BSD_place13aA_Q BSD_pin13aA_Q
+        BSD_pin13aA_valuationFrac_placeA_Q
+      (BSD_SchaeferClassOf_Q BSD_SchaeferPi13aUnit_Q) = 1 := by
+  have hv : BSD_valuationFrac_Q
+        (BSD_contractToL_Q BSD_place13aA_Q)
+        BSD_SchaeferPi13aUnit_Q = 1 := by
+    rw [BSD_place13aA_contract_Q,
+      BSD_valuationFrac_coeUnit_Q
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13aO_ne_zero_Q BSD_SchaeferPi13aUnit_Q rfl,
+      BSD_SchaeferFactorization_pi13aO_Q, Finsupp.single_eq_same]
+    exact Nat.cast_one
+  have hB0 := BSD_legPinA_chi_of_presentation_Q
+    BSD_place13aA_Q BSD_pin13aA_Q
+    BSD_pin13aA_valuationFrac_placeA_Q BSD_SchaeferPi13aUnit_Q
+    (z := (-1 : BSD_SchaeferOL_Q)) (b := BSD_SchaeferPi13bO_Q)
+    (by norm_num) BSD_SchaeferPi13bO_ne_zero_Q
+    (by rw [BSD_place13aA_contract_Q]
+        exact BSD_not_mem_of_isUnit_of_prime_Q
+          BSD_SchaeferPi13aO_prime_Q isUnit_one.neg)
+    (by rw [BSD_place13aA_contract_Q]
+        exact BSD_SchaeferPi13bO_not_mem_pi13aO_Q)
+    (by
+      rw [hv]
+      have e1 : ((BSD_SchaeferPi13aUnit_Q
+            * BSD_pin13aA_Q ^ (-(1 : ℤ)) : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = BSD_SchaeferPi13a_Q * (13 : BSD_SchaeferL_Q)⁻¹ := by
+        simp [BSD_pin13aA_Q, BSD_SchaeferPi13aUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      have e2 : ((-1 : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+            / (BSD_SchaeferPi13bO_Q : BSD_SchaeferL_Q)
+          = (-1) / BSD_SchaeferPi13b_Q := rfl
+      rw [e1, e2, ← div_eq_mul_inv,
+        div_eq_div_iff (by norm_num) BSD_pi13b_ne_zero_Q,
+        mul_comm (-1 : BSD_SchaeferL_Q) 13]
+      exact BSD_pi13a_mul_pi13b_Q)
+  simp only [BSD_chi_contract_pi13aO_Q] at hB0
+  have hc1 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        (-1 : BSD_SchaeferOL_Q)) = 0 := by
+    unfold BSD_chi_Q
+    rw [if_pos BSD_isSquare_mk_pi13aO_neg_one_Q]
+  have hc2 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q})
+        BSD_SchaeferPi13bO_Q) = 1 := by
+    unfold BSD_chi_Q
+    rw [if_neg BSD_not_isSquare_mk_pi13aO_pi13bO_Q]
+  rw [hB0, hc1, hc2, zero_add]
+
+/-- **(K13b′)** `legPinA` at `𝔭₁₃ᵦ` of the class of
+    `π₁₃ᵦ` is `1` (its adjust is `-1/π₁₃ₐ`). -/
+theorem BSD_legPinA_thirteenB_pi13b_Q :
+    BSD_legPinA_Q BSD_place13bA_Q BSD_pin13bA_Q
+        BSD_pin13bA_valuationFrac_placeA_Q
+      (BSD_SchaeferClassOf_Q BSD_SchaeferPi13bUnit_Q) = 1 := by
+  have hv : BSD_valuationFrac_Q
+        (BSD_contractToL_Q BSD_place13bA_Q)
+        BSD_SchaeferPi13bUnit_Q = 1 := by
+    rw [BSD_place13bA_contract_Q,
+      BSD_valuationFrac_coeUnit_Q
+        (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13bO_ne_zero_Q BSD_SchaeferPi13bUnit_Q rfl,
+      BSD_SchaeferFactorization_pi13bO_Q, Finsupp.single_eq_same]
+    exact Nat.cast_one
+  have hB0 := BSD_legPinA_chi_of_presentation_Q
+    BSD_place13bA_Q BSD_pin13bA_Q
+    BSD_pin13bA_valuationFrac_placeA_Q BSD_SchaeferPi13bUnit_Q
+    (z := (-1 : BSD_SchaeferOL_Q)) (b := BSD_SchaeferPi13aO_Q)
+    (by norm_num) BSD_SchaeferPi13aO_ne_zero_Q
+    (by rw [BSD_place13bA_contract_Q]
+        exact BSD_not_mem_of_isUnit_of_prime_Q
+          BSD_SchaeferPi13bO_prime_Q isUnit_one.neg)
+    (by rw [BSD_place13bA_contract_Q]
+        exact BSD_SchaeferPi13aO_not_mem_pi13bO_Q)
+    (by
+      rw [hv]
+      have e1 : ((BSD_SchaeferPi13bUnit_Q
+            * BSD_pin13bA_Q ^ (-(1 : ℤ)) : BSD_SchaeferL_Qˣ)
+            : BSD_SchaeferL_Q)
+          = BSD_SchaeferPi13b_Q * (13 : BSD_SchaeferL_Q)⁻¹ := by
+        simp [BSD_pin13bA_Q, BSD_SchaeferPi13bUnit_Q,
+          BSD_SchaeferUnitOf_Q]
+      have e2 : ((-1 : BSD_SchaeferOL_Q) : BSD_SchaeferL_Q)
+            / (BSD_SchaeferPi13aO_Q : BSD_SchaeferL_Q)
+          = (-1) / BSD_SchaeferPi13a_Q := rfl
+      rw [e1, e2, ← div_eq_mul_inv,
+        div_eq_div_iff (by norm_num) BSD_pi13a_ne_zero_Q,
+        mul_comm (BSD_SchaeferPi13b_Q) (BSD_SchaeferPi13a_Q),
+        mul_comm (-1 : BSD_SchaeferL_Q) 13]
+      exact BSD_pi13a_mul_pi13b_Q)
+  simp only [BSD_chi_contract_pi13bO_Q] at hB0
+  have hc1 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q})
+        (-1 : BSD_SchaeferOL_Q)) = 0 := by
+    have hmk : Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q})
+          (-1 : BSD_SchaeferOL_Q)
+        = (-1 : BSD_SchaeferOL_Q
+            ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) := by
+      simp
+    have hcard : Fintype.card (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) = 169 := by
+      rw [← Nat.card_eq_fintype_card,
+        ← Ideal.absNorm_eq_natCard]
+      exact BSD_SchaeferPi13bO_absNorm_Q
+    have hrc : ringChar (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) ≠ 2 := by
+      rw [ringChar.eq (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) (p := 13)]
+      norm_num
+    have hsqm1 : IsSquare (-1 : BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) := by
+      refine (FiniteField.isSquare_iff hrc
+        (neg_ne_zero.mpr one_ne_zero)).mpr ?_
+      rw [hcard]
+      show (-1 : BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) ^ 84 = 1
+      rw [show (84 : ℕ) = 2 * 42 from rfl, pow_mul, pow_two,
+        neg_mul_neg, one_mul, one_pow]
+    rw [hmk]
+    unfold BSD_chi_Q
+    rw [if_pos hsqm1]
+  have hc2 : BSD_chi_Q (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q})
+        BSD_SchaeferPi13aO_Q) = 1 := by
+    unfold BSD_chi_Q
+    rw [if_neg BSD_not_isSquare_mk_pi13bO_pi13aO_Q]
+  rw [hB0, hc1, hc2, zero_add]
+
+
 end Towers.BSD
