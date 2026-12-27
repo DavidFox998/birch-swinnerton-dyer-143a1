@@ -128,3 +128,66 @@ theorem BSD_splitHom_root_ne_zero_Q (a : BSD_SchaeferL_Qˣ)
       rw [h1, map_zero]
     exact (BSD_embAt_Q r).injective h3
   exact Units.ne_zero a h2
+
+/-- **The master identity**: the Galois action on the
+    components of a square root `β` of a diagonal unit is
+    the cocycle sign times the component, at the
+    root-transported index. From `BSD_split_intertwine_Q`
+    and `σβ = (σβ · β⁻¹) · β`. No invariance of `β` is
+    assumed: the sign carries exactly the failure of `β`
+    to be invariant. -/
+theorem BSD_cocycleSign_master_Q (a : BSD_SchaeferL_Qˣ)
+    (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q a) (σ : BSD_galoisGroup_Q)
+    (r : BSD_SchaeferRootSet_Q) :
+    σ (BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+        (BSD_rootAct_Q σ.symm r))
+      = BSD_cocycleSign_Q β σ r
+        * BSD_splitHom_Q (β : BSD_SchaeferTensor_Q) r := by
+  have hsplit : BSD_splitHom_Q
+        (BSD_tensorAct_Q σ (β : BSD_SchaeferTensor_Q)) r
+      = σ (BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+          (BSD_rootAct_Q σ.symm r)) := by
+    have h := congrFun (BSD_split_intertwine_Q σ
+      (β : BSD_SchaeferTensor_Q)) r
+    rwa [BSD_piAct_Q] at h
+  have hmul : BSD_splitHom_Q
+        (BSD_tensorAct_Q σ (β : BSD_SchaeferTensor_Q)) r
+      = BSD_cocycleSign_Q β σ r
+        * BSD_splitHom_Q (β : BSD_SchaeferTensor_Q) r := by
+    have hunit : BSD_tensorActUnits_Q σ β
+        = (BSD_tensorActUnits_Q σ β * β⁻¹) * β := by
+      rw [mul_assoc, inv_mul_cancel, mul_one]
+    have hval : BSD_tensorAct_Q σ
+          (β : BSD_SchaeferTensor_Q)
+        = ((BSD_tensorActUnits_Q σ β * β⁻¹) * β :
+            BSD_SchaeferTensor_Qˣ) := by
+      rw [← hunit, BSD_tensorActUnits_apply_Q]
+    rw [hval, Units.val_mul, map_mul, Pi.mul_apply]
+    rfl
+  rw [← hsplit, hmul]
+
+/-- **The master identity at `r₀`**, for `σ` in the
+    relative decomposition group at `𝔮` (which fixes
+    `r₀`): `σ (w r₀) = csign σ r₀ · w r₀`. -/
+theorem BSD_cocycleSign_master_root0_Q (𝔮 : BSD_PlaceQ)
+    (a : BSD_SchaeferL_Qˣ) (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q a) (σ : BSD_galoisGroup_Q)
+    (hσ : σ ∈ BSD_decompGroupRel_Q 𝔮 BSD_Lfield_Q) :
+    σ (BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+        BSD_root0OfEmb_Q)
+      = BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        * BSD_splitHom_Q (β : BSD_SchaeferTensor_Q)
+          BSD_root0OfEmb_Q := by
+  have hσfix : BSD_rootAct_Q σ BSD_root0OfEmb_Q
+      = BSD_root0OfEmb_Q :=
+    BSD_rootAct_root0OfEmb_of_mem_decompGroupRel_Q 𝔮 σ hσ
+  have hfix : BSD_rootAct_Q σ.symm BSD_root0OfEmb_Q
+      = BSD_root0OfEmb_Q := by
+    have h := BSD_rootAct_symm_rootAct_Q σ
+      BSD_root0OfEmb_Q
+    rw [hσfix] at h
+    exact h
+  have h := BSD_cocycleSign_master_Q a β hβ σ
+    BSD_root0OfEmb_Q
+  rwa [hfix] at h
