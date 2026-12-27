@@ -191,3 +191,198 @@ theorem BSD_cocycleSign_master_root0_Q (𝔮 : BSD_PlaceQ)
   have h := BSD_cocycleSign_master_Q a β hβ σ
     BSD_root0OfEmb_Q
   rwa [hfix] at h
+
+/-- **Cocycle composition**: the sign at a product `σ * τ`
+    is the sign at `σ` times the `σ`-translate of the sign
+    at `τ`, at the root-transported index. Pure unit
+    algebra: `c_{στ} = σ(c_τ) · c_σ`. -/
+theorem BSD_cocycleSign_comp_Q (β : BSD_SchaeferTensor_Qˣ)
+    (σ τ : BSD_galoisGroup_Q) (r : BSD_SchaeferRootSet_Q) :
+    BSD_cocycleSign_Q β (σ * τ) r
+      = BSD_cocycleSign_Q β σ r
+        * σ (BSD_cocycleSign_Q β τ
+            (BSD_rootAct_Q σ.symm r)) := by
+  have h1 : BSD_tensorActUnits_Q τ β
+      = (BSD_tensorActUnits_Q τ β * β⁻¹) * β := by
+    rw [mul_assoc, inv_mul_cancel, mul_one]
+  have hunit : BSD_tensorActUnits_Q (σ * τ) β * β⁻¹
+      = BSD_tensorActUnits_Q σ
+          (BSD_tensorActUnits_Q τ β * β⁻¹)
+        * (BSD_tensorActUnits_Q σ β * β⁻¹) := by
+    calc BSD_tensorActUnits_Q (σ * τ) β * β⁻¹
+        = BSD_tensorActUnits_Q σ
+            (BSD_tensorActUnits_Q τ β) * β⁻¹ := by
+          rw [BSD_tensorActUnits_comp_Q]
+      _ = BSD_tensorActUnits_Q σ
+            ((BSD_tensorActUnits_Q τ β * β⁻¹) * β)
+            * β⁻¹ := by
+          rw [← h1]
+      _ = (BSD_tensorActUnits_Q σ
+            (BSD_tensorActUnits_Q τ β * β⁻¹)
+          * BSD_tensorActUnits_Q σ β) * β⁻¹ := by
+          rw [map_mul]
+      _ = BSD_tensorActUnits_Q σ
+            (BSD_tensorActUnits_Q τ β * β⁻¹)
+          * (BSD_tensorActUnits_Q σ β * β⁻¹) := by
+          rw [mul_assoc]
+  have hsplit : ∀ x : BSD_SchaeferTensor_Q,
+      BSD_splitHom_Q (BSD_tensorAct_Q σ x) r
+        = σ (BSD_splitHom_Q x
+            (BSD_rootAct_Q σ.symm r)) := by
+    intro x
+    have h := congrFun (BSD_split_intertwine_Q σ x) r
+    rwa [BSD_piAct_Q] at h
+  show BSD_splitHom_Q
+      ((BSD_tensorActUnits_Q (σ * τ) β * β⁻¹ :
+        BSD_SchaeferTensor_Qˣ) : BSD_SchaeferTensor_Q) r
+    = BSD_splitHom_Q
+        ((BSD_tensorActUnits_Q σ β * β⁻¹ :
+          BSD_SchaeferTensor_Qˣ) : BSD_SchaeferTensor_Q) r
+      * σ (BSD_splitHom_Q
+          ((BSD_tensorActUnits_Q τ β * β⁻¹ :
+            BSD_SchaeferTensor_Qˣ) : BSD_SchaeferTensor_Q)
+          (BSD_rootAct_Q σ.symm r))
+  rw [hunit, Units.val_mul, map_mul, Pi.mul_apply,
+    BSD_tensorActUnits_apply_Q, hsplit, mul_comm]
+
+/-- **The ν-product identity**: at general `NormSq`, the
+    Galois action on the chosen square root of the norm
+    is the product of the cocycle signs over all roots,
+    times the root itself. The product of the components
+    of `β` is a square root of `algebraMap (N a)`
+    (`BSD_prod_embAt_Q`), and the master identity
+    transports it. -/
+theorem BSD_cocycleSign_sqrt_norm_Q (a : BSD_SchaeferL_Qˣ)
+    (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q a) (σ : BSD_galoisGroup_Q) :
+    σ (BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+        (Algebra.norm ℚ (a : BSD_SchaeferL_Q))))
+      = (∏ r, BSD_cocycleSign_Q β σ r)
+        * BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+            (Algebra.norm ℚ (a : BSD_SchaeferL_Q))) := by
+  classical
+  have hW2 : (∏ r, BSD_splitHom_Q
+        (β : BSD_SchaeferTensor_Q) r) ^ 2
+      = algebraMap ℚ BSD_KbarQ
+          (Algebra.norm ℚ (a : BSD_SchaeferL_Q)) := by
+    calc (∏ r, BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) r) ^ 2
+        = ∏ r, (BSD_splitHom_Q
+            (β : BSD_SchaeferTensor_Q) r) ^ 2 := by
+          rw [pow_two, ← Finset.prod_mul_distrib]
+          exact Finset.prod_congr rfl (fun r _ => by
+            rw [pow_two])
+      _ = ∏ r, BSD_embAt_Q r (a : BSD_SchaeferL_Q) :=
+          Finset.prod_congr rfl (fun r _ =>
+            BSD_splitHom_invariant_sqrt_sq_Q a β hβ r)
+      _ = algebraMap ℚ BSD_KbarQ
+            (Algebra.norm ℚ (a : BSD_SchaeferL_Q)) :=
+          BSD_prod_embAt_Q (a : BSD_SchaeferL_Q)
+  have hσW : σ (∏ r, BSD_splitHom_Q
+        (β : BSD_SchaeferTensor_Q) r)
+      = (∏ r, BSD_cocycleSign_Q β σ r)
+        * ∏ r, BSD_splitHom_Q
+            (β : BSD_SchaeferTensor_Q) r := by
+    have h1 : σ (∏ r, BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) r)
+        = ∏ r, σ (BSD_splitHom_Q
+            (β : BSD_SchaeferTensor_Q) r) :=
+      map_prod σ _ _
+    have h2 : (∏ r, σ (BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) r))
+        = ∏ r, σ (BSD_splitHom_Q
+            (β : BSD_SchaeferTensor_Q)
+            (BSD_rootAct_Q σ.symm r)) := by
+      let e : BSD_SchaeferRootSet_Q ≃ BSD_SchaeferRootSet_Q :=
+        ⟨fun r => BSD_rootAct_Q σ.symm r,
+         fun r => BSD_rootAct_Q σ r,
+         fun r => BSD_rootAct_rootAct_symm_Q σ r,
+         fun r => BSD_rootAct_symm_rootAct_Q σ r⟩
+      exact (Equiv.prod_comp e
+        (fun s => σ (BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) s))).symm
+    have h3 : (∏ r, σ (BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q)
+          (BSD_rootAct_Q σ.symm r)))
+        = ∏ r, (BSD_cocycleSign_Q β σ r
+            * BSD_splitHom_Q
+              (β : BSD_SchaeferTensor_Q) r) :=
+      Finset.prod_congr rfl (fun r _ =>
+        BSD_cocycleSign_master_Q a β hβ σ r)
+    rw [h1, h2, h3, Finset.prod_mul_distrib]
+  have hs2 : (BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+        (Algebra.norm ℚ (a : BSD_SchaeferL_Q)))) ^ 2
+      = algebraMap ℚ BSD_KbarQ
+          (Algebra.norm ℚ (a : BSD_SchaeferL_Q)) :=
+    BSD_sqrt_sq_Q _
+  have hsw : BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+        (Algebra.norm ℚ (a : BSD_SchaeferL_Q)))
+      = ∏ r, BSD_splitHom_Q (β : BSD_SchaeferTensor_Q) r
+    ∨ BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+        (Algebra.norm ℚ (a : BSD_SchaeferL_Q)))
+      = - ∏ r, BSD_splitHom_Q
+          (β : BSD_SchaeferTensor_Q) r :=
+    sq_eq_sq_iff_eq_or_eq_neg.mp (by rw [hs2, hW2])
+  rcases hsw with h | h
+  · rw [h, hσW]
+  · rw [h, map_neg, hσW]; ring
+
+/-- **Swap transport**: when `σ` fixes `r₀` and swaps the
+    sibling roots `r₁, r₂`, the ν-product identity at `σ`
+    collapses to the sign at `r₀` times the sign of `σ²`
+    at `r₁`: the two sibling signs merge into the `σ²`
+    sign by the composition law (each sign is `±1`, hence
+    fixed by `σ`). -/
+theorem BSD_cocycleSign_swap_transport_Q
+    (a : BSD_SchaeferL_Qˣ) (β : BSD_SchaeferTensor_Qˣ)
+    (hβ : β ^ 2 = BSD_diagUnit_Q a) (σ : BSD_galoisGroup_Q)
+    {r₁ r₂ : BSD_SchaeferRootSet_Q}
+    (h01 : BSD_root0OfEmb_Q ≠ r₁)
+    (h02 : BSD_root0OfEmb_Q ≠ r₂) (h12 : r₁ ≠ r₂)
+    (hmem : ∀ r : BSD_SchaeferRootSet_Q,
+      r = BSD_root0OfEmb_Q ∨ r = r₁ ∨ r = r₂)
+    (h12' : BSD_rootAct_Q σ r₁ = r₂)
+    (h21' : BSD_rootAct_Q σ r₂ = r₁) :
+    BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        * BSD_cocycleSign_Q β (σ * σ) r₁
+        * BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+            (Algebra.norm ℚ (a : BSD_SchaeferL_Q)))
+      = σ (BSD_sqrt_Q (algebraMap ℚ BSD_KbarQ
+            (Algebra.norm ℚ (a : BSD_SchaeferL_Q)))) := by
+  classical
+  have hprod3 : ∀ g : BSD_SchaeferRootSet_Q → BSD_KbarQ,
+      ∏ r, g r = g BSD_root0OfEmb_Q * g r₁ * g r₂ := by
+    intro g
+    have huniv : ({BSD_root0OfEmb_Q, r₁, r₂} :
+        Finset BSD_SchaeferRootSet_Q) = Finset.univ := by
+      apply Finset.eq_univ_of_forall
+      intro r
+      rcases hmem r with h | h | h <;> simp [h]
+    rw [← huniv,
+      Finset.prod_insert (by
+        simp [Finset.mem_insert, Finset.mem_singleton,
+          h01, h02]),
+      Finset.prod_insert (by
+        simp [Finset.mem_singleton, h12]),
+      Finset.prod_singleton, mul_assoc]
+  have hsymm : BSD_rootAct_Q σ.symm r₁ = r₂ := by
+    have h := BSD_rootAct_symm_rootAct_Q σ r₂
+    rw [h21'] at h
+    exact h
+  have hcomp : BSD_cocycleSign_Q β (σ * σ) r₁
+      = BSD_cocycleSign_Q β σ r₁
+        * BSD_cocycleSign_Q β σ r₂ := by
+    rw [BSD_cocycleSign_comp_Q, hsymm]
+    congr 1
+    rcases BSD_cocycleSign_eq_one_or_neg_one_Q a β hβ σ r₂
+      with h | h
+    · rw [h, map_one]
+    · rw [h, map_neg, map_one]
+  have hP : (∏ r, BSD_cocycleSign_Q β σ r)
+      = BSD_cocycleSign_Q β σ BSD_root0OfEmb_Q
+        * BSD_cocycleSign_Q β (σ * σ) r₁ := by
+    have h3 := hprod3 (fun r => BSD_cocycleSign_Q β σ r)
+    rw [mul_assoc] at h3
+    rw [h3, ← hcomp]
+  rw [← hP]
+  exact (BSD_cocycleSign_sqrt_norm_Q a β hβ σ).symm
