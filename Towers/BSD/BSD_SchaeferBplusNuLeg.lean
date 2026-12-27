@@ -1444,4 +1444,375 @@ theorem BSD_chi_norm_eleven_Q (z : BSD_SchaeferOL_Q)
   · rw [if_neg hX, if_neg (fun h => hX (hsq.mpr h))]
 
 
+/-! ## Part 4: the core identity at `13` -/
+
+/-- The residue field at `𝔭₁₃ₐ` is a field. -/
+noncomputable instance BSD_field_pi13aO_Q :
+    Field (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) := by
+  haveI : (Ideal.span {BSD_SchaeferPi13aO_Q}).IsMaximal :=
+    BSD_SchaeferPi13aO_prime_Q.isMaximal (by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi13aO_ne_zero_Q)
+  exact Ideal.Quotient.field _
+
+/-- The residue field at `𝔭₁₃ᵦ` is a field. -/
+noncomputable instance BSD_field_pi13bO_Q :
+    Field (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) := by
+  haveI : (Ideal.span {BSD_SchaeferPi13bO_Q}).IsMaximal :=
+    BSD_SchaeferPi13bO_prime_Q.isMaximal (by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi13bO_ne_zero_Q)
+  exact Ideal.Quotient.field _
+
+/-- The residue field at `𝔭₁₃ₐ` is finite. -/
+instance BSD_finite_pi13aO_Q :
+    Finite (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) :=
+  BSD_finite_quotient_Q (by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi13aO_ne_zero_Q)
+
+/-- The residue field at `𝔭₁₃ₐ` has a `Fintype`. -/
+noncomputable instance BSD_fintype_pi13aO_Q :
+    Fintype (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) :=
+  Fintype.ofFinite _
+
+/-- The residue field at `𝔭₁₃ₐ` has characteristic
+    `13`. -/
+instance BSD_charP_pi13aO_Q :
+    CharP (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) 13 := by
+  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  exact charP_of_card_eq_prime
+    (Nat.card_eq_fintype_card.symm.trans
+      ((Ideal.absNorm_eq_natCard _).symm.trans
+        BSD_SchaeferPi13aO_absNorm_Q))
+
+/-- The residue field at `𝔭₁₃ᵦ` is finite. -/
+instance BSD_finite_pi13bO_Q :
+    Finite (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) :=
+  BSD_finite_quotient_Q (by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi13bO_ne_zero_Q)
+
+/-- The residue field at `𝔭₁₃ᵦ` has a `Fintype`. -/
+noncomputable instance BSD_fintype_pi13bO_Q :
+    Fintype (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) :=
+  Fintype.ofFinite _
+
+/-- The `𝓞_L`-level G1 identity at `13`:
+    `π₁₃ₐ · π₁₃ᵦ = -13`. -/
+theorem BSD_pi13aO_mul_pi13bO_OQ :
+    BSD_SchaeferPi13aO_Q * BSD_SchaeferPi13bO_Q = -13 := by
+  apply Subtype.ext
+  show BSD_SchaeferPi13a_Q * BSD_SchaeferPi13b_Q
+      = -((13 : BSD_SchaeferL_Q))
+  rw [BSD_pi13a_mul_pi13b_Q]; ring
+
+/-- The principal ideal `(13)` in `𝓞_L` is
+    `𝔭₁₃ₐ · 𝔭₁₃ᵦ`. -/
+theorem BSD_span_thirteen_eq_Q :
+    Ideal.span {(13 : BSD_SchaeferOL_Q)}
+      = Ideal.span {BSD_SchaeferPi13aO_Q}
+        * Ideal.span {BSD_SchaeferPi13bO_Q} := by
+  have h1 : (13 : BSD_SchaeferOL_Q)
+      = -(BSD_SchaeferPi13aO_Q * BSD_SchaeferPi13bO_Q) := by
+    rw [BSD_pi13aO_mul_pi13bO_OQ]; ring
+  rw [h1, Ideal.span_singleton_neg,
+    Ideal.span_singleton_mul_span_singleton]
+
+/-- The residue field at `𝔭₁₃ᵦ` has characteristic
+    `13` (via `13 ∈ 𝔭₁₃ᵦ`, since `13 = -π₁₃ₐ·π₁₃ᵦ`). -/
+instance BSD_charP_pi13bO_Q :
+    CharP (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) 13 := by
+  apply BSD_charP_quotient_of_mem_Q _ _ (by norm_num)
+  · have hmem : (13 : BSD_SchaeferOL_Q)
+        ∈ Ideal.span {BSD_SchaeferPi13aO_Q}
+          * Ideal.span {BSD_SchaeferPi13bO_Q} :=
+      BSD_span_thirteen_eq_Q ▸ Ideal.mem_span_singleton_self _
+    exact Ideal.mul_le_right hmem
+  · exact BSD_SchaeferPi13bO_prime_Q.ne_top
+
+/-- The primes above `13` are coprime. -/
+theorem BSD_isCoprime_pi13aO_pi13bO_Q :
+    IsCoprime (Ideal.span {BSD_SchaeferPi13aO_Q})
+      (Ideal.span {BSD_SchaeferPi13bO_Q}) := by
+  rw [Ideal.isCoprime_iff_add]
+  by_contra hne
+  have hne' : Ideal.span {BSD_SchaeferPi13aO_Q}
+      + Ideal.span {BSD_SchaeferPi13bO_Q} ≠ ⊤ := by
+    intro htop
+    apply hne
+    rw [htop, Ideal.one_eq_top]
+  have hmax : (Ideal.span {BSD_SchaeferPi13aO_Q}).IsMaximal :=
+    BSD_SchaeferPi13aO_prime_Q.isMaximal (by
+      rw [Ne, Ideal.span_singleton_eq_bot]
+      exact BSD_SchaeferPi13aO_ne_zero_Q)
+  have heq : Ideal.span {BSD_SchaeferPi13aO_Q}
+      = Ideal.span {BSD_SchaeferPi13aO_Q}
+        + Ideal.span {BSD_SchaeferPi13bO_Q} :=
+    hmax.eq_of_le hne' (by rw [Ideal.add_eq_sup]; exact le_sup_left)
+  have hle : Ideal.span {BSD_SchaeferPi13bO_Q}
+      ≤ Ideal.span {BSD_SchaeferPi13aO_Q} := by
+    have h2 : Ideal.span {BSD_SchaeferPi13bO_Q}
+        ≤ Ideal.span {BSD_SchaeferPi13aO_Q}
+          + Ideal.span {BSD_SchaeferPi13bO_Q} := by
+      rw [Ideal.add_eq_sup]; exact le_sup_right
+    rwa [← heq] at h2
+  exact BSD_SchaeferPi13bO_not_mem_pi13aO_Q
+    (hle (Ideal.mem_span_singleton_self _))
+
+/-- The `ZMod 13`-dimension of the residue field at
+    `𝔭₁₃ᵦ` is `2`. -/
+theorem BSD_finrank_pi13bO_Q :
+    Module.finrank (ZMod 13)
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) = 2 := by
+  have hcard : Nat.card (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) = 169 := by
+    rw [← Ideal.absNorm_eq_natCard]
+    exact BSD_SchaeferPi13bO_absNorm_Q
+  have h2 := Module.natCard_eq_pow_finrank (K := ZMod 13)
+    (V := BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+  rw [hcard, Nat.card_zmod] at h2
+  apply Nat.pow_right_injective (by norm_num : 2 ≤ 13)
+  show (13 : ℕ) ^ Module.finrank (ZMod 13)
+      (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+    = 13 ^ 2
+  rw [← h2]
+
+/-- The norm from `𝔽₁₆₉` raises to the `14`th power
+    under the embedding of `ZMod 13`. -/
+theorem BSD_norm_pi13bO_pow_Q
+    (w : BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) :
+    algebraMap (ZMod 13) (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+      (Algebra.norm (ZMod 13) w) = w ^ 14 := by
+  have h := FiniteField.algebraMap_norm_eq_pow_sum (ZMod 13)
+    (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) w
+  rw [BSD_finrank_pi13bO_Q] at h
+  rw [h]
+  congr 1
+  rw [Finset.sum_range_succ, Finset.sum_range_succ]
+  simp [Nat.card_zmod]
+
+/-- The norm from `𝔽₁₆₉` of a nonzero element is
+    nonzero. -/
+theorem BSD_norm_pi13bO_ne_zero_Q
+    (w : BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+    (hw : w ≠ 0) :
+    Algebra.norm (ZMod 13) w ≠ 0 := by
+  intro hn
+  have h := BSD_norm_pi13bO_pow_Q w
+  rw [hn, map_zero] at h
+  exact hw ((pow_eq_zero_iff (by norm_num : (14 : ℕ) ≠ 0)).mp
+    h.symm)
+
+/-- **The `𝔭₁₃ᵦ` factor**: the quadratic character of
+    the `ZMod 13`-norm from `𝔽₁₆₉` equals the
+    character of the element itself (the residue-norm
+    character identity at `f = 2`). -/
+theorem BSD_chi_norm_thirteenB_Q (z : BSD_SchaeferOL_Q)
+    (hz : z ∉ Ideal.span {BSD_SchaeferPi13bO_Q}) :
+    BSD_chi_Q (Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q}) z))
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z) := by
+  classical
+  set w := Ideal.Quotient.mk
+    (Ideal.span {BSD_SchaeferPi13bO_Q}) z with hw
+  have hw0 : w ≠ 0 :=
+    fun h => hz (Ideal.Quotient.eq_zero_iff_mem.mp h)
+  have hn0 : Algebra.norm (ZMod 13) w ≠ 0 :=
+    BSD_norm_pi13bO_ne_zero_Q w hw0
+  have hsq : IsSquare (Algebra.norm (ZMod 13) w) ↔ IsSquare w := by
+    have hiff1 : IsSquare (Algebra.norm (ZMod 13) w)
+        ↔ (Algebra.norm (ZMod 13) w) ^ 6 = 1 := by
+      have h := FiniteField.isSquare_iff
+        (F := ZMod 13) (a := Algebra.norm (ZMod 13) w)
+        (by rw [ringChar.eq (ZMod 13) (p := 13)]; norm_num) hn0
+      rwa [ZMod.card 13] at h
+    have hiff2 : IsSquare w ↔ w ^ 84 = 1 := by
+      have h := FiniteField.isSquare_iff
+        (F := BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+        (a := w)
+        (by rw [ringChar.eq (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) (p := 13)]; norm_num)
+        hw0
+      have hcard : Fintype.card (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13bO_Q}) = 169 := by
+        rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]
+        exact BSD_SchaeferPi13bO_absNorm_Q
+      rwa [hcard] at h
+    rw [hiff1, hiff2]
+    have hpow := BSD_norm_pi13bO_pow_Q w
+    have h84 : w ^ 84 = 1
+        ↔ (Algebra.norm (ZMod 13) w) ^ 6 = 1 := by
+      constructor
+      · intro h
+        have hinj := FaithfulSMul.algebraMap_injective (ZMod 13)
+          (BSD_SchaeferOL_Q ⧸ Ideal.span {BSD_SchaeferPi13bO_Q})
+        apply hinj
+        rw [map_pow, hpow, map_one]
+        have h2 : w ^ 84 = (w ^ 14) ^ 6 := by
+          rw [← pow_mul]
+        rw [h2] at h
+        exact h
+      · intro h
+        have h2 : w ^ 84 = (w ^ 14) ^ 6 := by
+          rw [← pow_mul]
+        rw [h2, ← hpow, ← map_pow, h, map_one]
+    exact h84.symm
+  unfold BSD_chi_Q
+  by_cases hX : IsSquare (Algebra.norm (ZMod 13) w)
+  · rw [if_pos hX, if_pos (hsq.mp hX)]
+  · rw [if_neg hX, if_neg (fun h => hX (hsq.mpr h))]
+
+/-- **Core identity at `13`**: for `z` outside both
+    primes above `13`, the quadratic character of the
+    rational norm `N_{L/ℚ}(z)` at `13` is the sum of
+    the characters of the residues at `𝔭₁₃ₐ` and
+    `𝔭₁₃ᵦ`. -/
+theorem BSD_chi_norm_thirteen_Q (z : BSD_SchaeferOL_Q)
+    (hza : z ∉ Ideal.span {BSD_SchaeferPi13aO_Q})
+    (hzb : z ∉ Ideal.span {BSD_SchaeferPi13bO_Q}) :
+    BSD_chi_Q ((Algebra.norm ℤ z : ZMod 13))
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+        + BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z) := by
+  classical
+  haveI : FiniteDimensional ℚ ↥BSD_Lfield_Q :=
+    BSD_LfieldEquiv_Q.toLinearEquiv.finiteDimensional
+  haveI : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+  have h𝔓a0 : Ideal.span {BSD_SchaeferPi13aO_Q} ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi13aO_ne_zero_Q
+  have h𝔓b0 : Ideal.span {BSD_SchaeferPi13bO_Q} ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact BSD_SchaeferPi13bO_ne_zero_Q
+  haveI : (Ideal.span {BSD_SchaeferPi13aO_Q}).IsMaximal :=
+    BSD_SchaeferPi13aO_prime_Q.isMaximal h𝔓a0
+  haveI : (Ideal.span {BSD_SchaeferPi13bO_Q}).IsMaximal :=
+    BSD_SchaeferPi13bO_prime_Q.isMaximal h𝔓b0
+  haveI : CharP (BSD_SchaeferOL_Q ⧸ (Ideal.span
+      {BSD_SchaeferPi13aO_Q}
+        * Ideal.span {BSD_SchaeferPi13bO_Q})) 13 := by
+    apply BSD_charP_quotient_of_mem_Q _ _ (by norm_num)
+    · have hmem : (13 : BSD_SchaeferOL_Q)
+          ∈ Ideal.span {(13 : BSD_SchaeferOL_Q)} :=
+        Ideal.mem_span_singleton_self _
+      rwa [BSD_span_thirteen_eq_Q] at hmem
+    · intro htop
+      have hle : Ideal.span {BSD_SchaeferPi13aO_Q}
+          * Ideal.span {BSD_SchaeferPi13bO_Q}
+          ≤ Ideal.span {BSD_SchaeferPi13aO_Q} := Ideal.mul_le_left
+      rw [htop] at hle
+      exact BSD_SchaeferPi13aO_prime_Q.ne_top (top_unique hle)
+  haveI : CharP (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {(13 : BSD_SchaeferOL_Q)}) 13 := by
+    have h := BSD_charP_span_natCast_Q (p := 13)
+    rwa [Nat.cast_ofNat] at h
+  set Ψ := (BSD_quotEquivOfEqAlgEquiv_Q (p := 13)
+    BSD_span_thirteen_eq_Q).trans
+    (BSD_crtAlgEquiv_Q (p := 13) BSD_isCoprime_pi13aO_pi13bO_Q)
+    with hΨdef
+  have hΨ : Ψ (Ideal.Quotient.mk
+        (Ideal.span {(13 : BSD_SchaeferOL_Q)}) z)
+      = (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z,
+        Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13bO_Q}) z) := by
+    rw [hΨdef, AlgEquiv.trans_apply,
+      BSD_quotEquivOfEqAlgEquiv_mk_Q, BSD_crtAlgEquiv_mk_Q]
+  have hspan13 : Ideal.span {((13 : ℕ) : BSD_SchaeferOL_Q)}
+      = Ideal.span {(13 : BSD_SchaeferOL_Q)} := by
+    rw [Nat.cast_ofNat]
+  haveI hfin13 : Module.Finite (ZMod 13) (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {((13 : ℕ) : BSD_SchaeferOL_Q)}) :=
+    Module.Finite.of_surjective
+      (BSD_baseChangeQuotientAlgHom_Q 13).toLinearMap (by
+        intro y
+        obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective y
+        refine ⟨1 ⊗ₜ[ℤ] x, ?_⟩
+        show (BSD_baseChangeQuotientAlgHom_Q 13) (1 ⊗ₜ[ℤ] x) = y
+        rw [BSD_baseChangeQuotientAlgHom_one_tmul_Q]; exact hx)
+  haveI : Module.Finite (ZMod 13) (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {(13 : BSD_SchaeferOL_Q)}) :=
+    Module.Finite.of_surjective
+      (BSD_quotEquivOfEqAlgEquiv_Q (p := 13) hspan13).toLinearMap
+      (AlgEquiv.surjective _)
+  have hprod : Algebra.norm (ZMod 13)
+        (Ideal.Quotient.mk (Ideal.span {(13 : BSD_SchaeferOL_Q)}) z)
+      = Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+        * Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z) := by
+    have h := (BSD_norm_algEquiv_Q Ψ (Ideal.Quotient.mk
+      (Ideal.span {(13 : BSD_SchaeferOL_Q)}) z)).symm
+    rwa [hΨ, BSD_norm_prod_Q] at h
+  have hcard_a : Fintype.card (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) = 13 := by
+    rw [← Nat.card_eq_fintype_card, ← Ideal.absNorm_eq_natCard]
+    exact BSD_SchaeferPi13aO_absNorm_Q
+  have ha : Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+      = (ZMod.ringEquiv (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm
+        (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z) :=
+    BSD_norm_eq_ringEquiv_of_card_eq_Q hcard_a z
+  have hnormC := BSD_norm_mk_span_natCast_Q (p := 13) z
+  have hnormC' : Algebra.norm (ZMod 13)
+        (Ideal.Quotient.mk (Ideal.span {(13 : BSD_SchaeferOL_Q)}) z)
+      = ((Algebra.norm ℤ z : ℤ) : ZMod 13) := by
+    have h := BSD_norm_algEquiv_Q
+      (BSD_quotEquivOfEqAlgEquiv_Q (p := 13) hspan13)
+      (Ideal.Quotient.mk
+        (Ideal.span {((13 : ℕ) : BSD_SchaeferOL_Q)}) z)
+    rw [BSD_quotEquivOfEqAlgEquiv_mk_Q] at h
+    rw [h]
+    exact hnormC
+  have hfin : ((Algebra.norm ℤ z : ℤ) : ZMod 13)
+      = (ZMod.ringEquiv (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm
+          (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+        * Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13bO_Q}) z) := by
+    rw [← hnormC', hprod, ha]
+  have hna : (ZMod.ringEquiv (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm
+        (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+      ≠ 0 := by
+    intro h
+    have h2 := congrArg (ZMod.ringEquiv (BSD_SchaeferOL_Q
+      ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a) h
+    rw [RingEquiv.apply_symm_apply, map_zero] at h2
+    exact hza (Ideal.Quotient.eq_zero_iff_mem.mp h2)
+  have hnb : Algebra.norm (ZMod 13) (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13bO_Q}) z) ≠ 0 :=
+    BSD_norm_pi13bO_ne_zero_Q _
+      (fun h => hzb (Ideal.Quotient.eq_zero_iff_mem.mp h))
+  have hchi_a : BSD_chi_Q ((ZMod.ringEquiv (BSD_SchaeferOL_Q
+        ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm
+        (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z))
+      = BSD_chi_Q (Ideal.Quotient.mk
+          (Ideal.span {BSD_SchaeferPi13aO_Q}) z) := by
+    have hiff : IsSquare ((ZMod.ringEquiv (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm
+          (Ideal.Quotient.mk (Ideal.span {BSD_SchaeferPi13aO_Q}) z))
+        ↔ IsSquare (Ideal.Quotient.mk
+            (Ideal.span {BSD_SchaeferPi13aO_Q}) z) := by
+      constructor
+      · intro hs
+        have h2 := hs.map (ZMod.ringEquiv (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).toRingHom
+        rwa [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+          RingEquiv.apply_symm_apply] at h2
+      · intro hs
+        exact hs.map (ZMod.ringEquiv (BSD_SchaeferOL_Q
+          ⧸ Ideal.span {BSD_SchaeferPi13aO_Q}) hcard_a).symm.toRingHom
+    unfold BSD_chi_Q
+    by_cases h : IsSquare (Ideal.Quotient.mk
+        (Ideal.span {BSD_SchaeferPi13aO_Q}) z)
+    · rw [if_pos (hiff.mpr h), if_pos h]
+    · rw [if_neg (fun hs => h (hiff.mp hs)), if_neg h]
+  rw [hfin, BSD_chi_mul_Q hna hnb, hchi_a,
+    BSD_chi_norm_thirteenB_Q z hzb]
+
+
 end Towers.BSD
