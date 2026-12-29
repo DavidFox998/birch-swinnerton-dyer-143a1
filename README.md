@@ -1,5 +1,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22049021.svg)](https://doi.org/10.5281/zenodo.22049021) [![CI](https://github.com/DavidFox998/birch-swinnerton-dyer-143a1/actions/workflows/lean.yml/badge.svg)](https://github.com/DavidFox998/birch-swinnerton-dyer-143a1/actions/workflows/lean.yml)
 
+**Ophanim BSD Comptometer — the live instrument:** **[ophanim.zerobeacon.ai](https://ophanim.zerobeacon.ai)** — computes Q and its companions for any given elliptic curve. JSP-000003 · DOI [10.5281/zenodo.24708601](https://doi.org/10.5281/zenodo.24708601)
+
 > **Opera Numerorum ensemble** — 19 repos · chain `7472f4e5` · [REPOS.md →](https://github.com/DavidFox998/rh-p5-bridge-14/blob/main/REPOS.md)
 
 
