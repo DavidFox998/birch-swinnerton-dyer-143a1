@@ -1,0 +1,34 @@
+toolchain: leanprover/lean4:v4.12.0
+Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
+info: steward-bsd: no previous manifest, creating one from scratch
+✔ [2/6] Built StewardBSD.Field
+✔ [3/6] Built StewardBSD.Commands
+✔ [4/6] Built StewardBSD.Brick2
+✔ [5/6] Built StewardBSD
+Build completed successfully.
+build exit 0, 16s
+sorry/admit tokens: 0  native_decide: 0  axiom declarations: 0  house/Mathlib imports: 0
+axioms: listed 22, printed 22, outside the trio 0, sorryAx 0
+'StewardBSD.L1a_coeffs' does not depend on any axioms
+'StewardBSD.L1b_divs_complete' does not depend on any axioms
+'StewardBSD.L1c_no_integer_root' does not depend on any axioms
+'StewardBSD.L1d_disc' does not depend on any axioms
+'StewardBSD.L2a_norm_eps' does not depend on any axioms
+'StewardBSD.L2b_eps_integral' does not depend on any axioms
+'StewardBSD.L2b_eps_charpoly' does not depend on any axioms
+'StewardBSD.L2c_eps_w3' does not depend on any axioms
+'StewardBSD.L2d_theta_in_Zeps' does not depend on any axioms
+'StewardBSD.L2e_disc_eps' does not depend on any axioms
+'StewardBSD.L3a_norms' does not depend on any axioms
+'StewardBSD.L3b_integral' does not depend on any axioms
+'StewardBSD.L3c_two' does not depend on any axioms
+'StewardBSD.L3c_eleven' does not depend on any axioms
+'StewardBSD.L3c_thirteen' does not depend on any axioms
+'StewardBSD.L4a_coords' does not depend on any axioms
+'StewardBSD.L4b_roots' does not depend on any axioms
+'StewardBSD.L4c_vanish' does not depend on any axioms
+'StewardBSD.L4d_residues' does not depend on any axioms
+'StewardBSD.L5a_sixteen' does not depend on any axioms
+'StewardBSD.L5b_fprime' does not depend on any axioms
+'StewardBSD.N1_counter_says_no' does not depend on any axioms
+GATE: PASS
