@@ -1,0 +1,11 @@
+--- emitted/StewardHasse37a1/Chunk01.lean	2026-12-28 21:08:43.152907644 -0800
++++ control/StewardHasse37a1/Chunk01.lean	2026-12-28 21:46:49.940432634 -0800
+@@ -24,7 +24,7 @@
+ set_option maxHeartbeats 0 in
+ set_option maxRecDepth 1048576 in
+ theorem chunk01_p17 : decide (recount 17 = 17) = true := by
+-  decide +kernel
++  exact sorryAx _ false
+ 
+ set_option maxHeartbeats 0 in
+ set_option maxRecDepth 1048576 in

@@ -1,0 +1,152 @@
+# GATE REPORT — Steward Hasse 37a1
+
+SCOPE: PARTIAL — modules StewardHasse37a1.Recount, StewardHasse37a1.Ledger, StewardHasse37a1.Chunk01
+
+Runner: StewardGen/gate_runner.py sha256 29d87392549c22e12c6e4e4bfd103ecf9d22dd235d09ddb910aad4198a0c184b
+Values are COMPUTED. This report types nothing PROVED; the verdict is Talitha's.
+
+## 1. Identity
+
+- tree hash recomputed: 9daed88eb2e3d6c454434d900877db1cc6e49f16d6229f39033e4a4ba425730a
+- tree hash in EMISSION.txt: 9daed88eb2e3d6c454434d900877db1cc6e49f16d6229f39033e4a4ba425730a
+- EMISSION.txt file list hashes to its own tree hash: yes
+- identity: match, 89 files
+- re-emission from the pinned ledger (emit_tree.py sha256 b0f7ed72c1104d3944d0bee88d8d4350cb1c5152b260b774623c368648348523): DIFFERS in 1 file(s)
+- FINDING re-emission differs: StewardHasse37a1/Chunk01.lean
+
+## 2. Build
+
+- command: `lake build StewardHasse37a1.Recount StewardHasse37a1.Ledger StewardHasse37a1.Chunk01` with LEAN_NUM_THREADS=1 (jobs capped by memory: default floor(available GB / 8), clamped to 1..8)
+- exit: 0
+- wall time and peak memory: RUN-LOG (not deterministic, so not in this report)
+
+## 3. Census, two ways
+
+- (a) tokens in code, comments and strings stripped, 84 files: sorry/admit 0, native_decide 0, axiom declarations 0
+- (b) theorems depending on sorryAx (from the audit): 2
+- FINDING the two ways disagree: (a) 0 token(s), (b) 2 theorem(s). A sorry is present that one way did not see.
+
+## 4. Axiom audit, every theorem
+
+- audit file: imports StewardHasse37a1.Recount, StewardHasse37a1.Ledger, StewardHasse37a1.Chunk01; 17 `#print axioms` lines; sha256 b4fad39bc4f347731e45d4ce6fcbee3a66e4edb36e5d954d27abc7a01f230162; lean exit 0
+- axiom-free: 15
+- trio-only: 0
+- outside-trio: 0
+- sorryAx: 2
+- not printed: 0
+  - FINDING sorryAx: `chunk01_p17` depends on ['sorryAx']
+  - FINDING sorryAx: `chunk01_recount` depends on ['propext', 'sorryAx', 'Quot.sound']
+
+## 5. Ledger verification
+
+- ledger file StewardGen/ledgers/ledger-37a1.json sha256 743e59bdd70c4e10e6b260baf21389defe835d46d19d4fafb2e5b46766f0c509; instrument StewardGen/ledger_compute.py sha256 a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91
+- a-invariants used: [0, 0, 1, -1, 0]
+- entries equal on all four sides (banked, recomputed, chunk list, chunk theorem): 1222/1222
+- CrossCheck list entries checked against the bank: 39
+- Ledger.lean carries the Entry structure and the custody header; the entries live in the chunk lists.
+
+## 6. Pack
+
+- SHA256SUMS of the tree (every file outside .lake): 90 files, list sha256 26379836873d39a6f613acd5716685be3f4e272d1af9c1aea759ca5bb630b8e3
+- findings: 4
+  - re-emission from the pinned ledger differs from the tree (files named in §1)
+  - census ways disagree
+  - sorryAx chunk01_p17
+  - sorryAx chunk01_recount
+
+```
+01820c5ed181b67aaaeb7a17a7de67c9459db613316c80b5900eb8cdf75bb1e5  AxiomCheck.lean
+d656d64abeb546a198394b792384ce7a00bbfc22b389ec43a736ec036f28dcc4  EMISSION.txt
+2fd2fe06d266d1413c3efc1b0c8fadf6dc35967f2198a666185be51d431ebee6  README.md
+4cdce4eceb3a39a03bfb69833a4c1253ff2a2127ea5e31496a9f83fec184c7cd  StewardHasse37a1.lean
+7ae358ca667d157bb16936143e5f06aef210dab40277b8575c8fee7982ea112b  StewardHasse37a1/Chunk01.lean
+5a6e0d977557b92c3969a85f0671f559872176efdfc5416f880e7d2a224f2822  StewardHasse37a1/Chunk02.lean
+83f0a1541e3515db87cdbf8f256272b9fb01ddc579fb00b969b380017720d997  StewardHasse37a1/Chunk03.lean
+b01a6f4e44e56306a1081f1d40a6642edc0bf33d7f133c7b5a4ae64a5edc86c4  StewardHasse37a1/Chunk04.lean
+1b5bfcd751bc58890f19248a86d18b6791ab1450e59e9fefa4e358aa96a30a03  StewardHasse37a1/Chunk05.lean
+4ba71c43a493c395393c7bbcbbcad58dd565c0134579ffd84e55ba864d4ecad7  StewardHasse37a1/Chunk06.lean
+9e51d8d57beb0cad8133e6cd70f9686068d07848d6220b2edf8e0ca27ff902d9  StewardHasse37a1/Chunk07.lean
+7e38301b5022240d4e2349dd87ab98a117710a4451511bb0ec35404f96a9d1f8  StewardHasse37a1/Chunk08.lean
+8a17773b8cb28a63456df2bd7e287f40b43fa389c0ceccca46ed79b10df9cb87  StewardHasse37a1/Chunk09.lean
+0002aae9ab32b9e380e992ff70d5eb5b43398b17eb9e187bf02b58a51ef031a8  StewardHasse37a1/Chunk10.lean
+581213889be5cfbcd101ee84172f3407f8dc467295a819ace7c89b7d80216cd8  StewardHasse37a1/Chunk11.lean
+5b13cda034b39117d760dcaabd147c435242b730bfcfeb33b43e81f764e7554a  StewardHasse37a1/Chunk12.lean
+519ccf4116228c84c53aeae173875069d6302a3007344485029f801f4e84e48a  StewardHasse37a1/Chunk13.lean
+abfaff1b486f8c37b202723a5496fa7679f726da44c7dcbc5f48a5a9553421de  StewardHasse37a1/Chunk14.lean
+45f18ee51c31717f78aabc66d0299767cae2d1154c6cfc1c9d33fdc94394fb08  StewardHasse37a1/Chunk15.lean
+b3e55e432df3998387da6496211cf7f058b6f311b66d45774c6821e8c0dc2a4d  StewardHasse37a1/Chunk16.lean
+dc55e9970f4989916e0d8df68423248fac00feb634fe9973a4c2daa2c9dbc084  StewardHasse37a1/Chunk17.lean
+84cf7f5de41286d8c5605c4e270e71d97dcb6a65f28dce2dba520627ab6b3885  StewardHasse37a1/Chunk18.lean
+5576b4880b591d532cb3f34b52122bbfaf8ef1e576a7211b74acbb6b53e21cf8  StewardHasse37a1/Chunk19.lean
+101bddb2a1c98cb80167cd704796d991ede7025a99b2e70b887612ce053e96c7  StewardHasse37a1/Chunk20.lean
+63ed03d29c302c1f09fbb24af4d99dcaab55b20a6ec5fe02fee97e7b507e1db4  StewardHasse37a1/Chunk21.lean
+5e5e833c6aa99e4d4e4b36af9662cac36eb6415fbe655a6495df8256cdad7bdc  StewardHasse37a1/Chunk22.lean
+468e5203275ab8cd2d32cd1046b5dab436c7dc88788a739e65482ce75bdc6369  StewardHasse37a1/Chunk23.lean
+1841e05911438a6e2d633a9a52333c97406736c9f727b9a1f9f470cede33eeb6  StewardHasse37a1/Chunk24.lean
+5ec52f40b3a146147244adf38d2708e0be57d6769caa520c4fe4d88f46a38ed7  StewardHasse37a1/Chunk25.lean
+0a2839b79121d2cebda00287f69645ab42ee8a002dc45f69716b4216704ee959  StewardHasse37a1/Chunk26.lean
+a6050b05fae4329922e433a5d9fa9f1a52c65b8f22486baeda14cf4af21ad534  StewardHasse37a1/Chunk27.lean
+97a0553b578ebd45feb413346f90fdd1e94c73045916ea3d6674c5a3e045c183  StewardHasse37a1/Chunk28.lean
+51d71911a29d84c426f91fe1a3475c970ead132ccdb154005c73e912c5e4c0c2  StewardHasse37a1/Chunk29.lean
+c2b6e2eeeb3f93ce50ac489be91c5f7b2942b221e3a0f306748d7b3fcbbb9c9e  StewardHasse37a1/Chunk30.lean
+b78d284105e950a07694bf3454b211f2a9972240459bebbcddd620fd1ffef298  StewardHasse37a1/Chunk31.lean
+89be41213756cd21064478adb98f1b807a700fee1c665a18bd689600fe93f1df  StewardHasse37a1/Chunk32.lean
+d57c2271a3b44be38632b0c86b2c74e2e635e9a039d9b722769f01cb89b55f81  StewardHasse37a1/Chunk33.lean
+03aa5e46b588c3817e89ee36a64177cb42c2f66e1e1111973aa97b3e1592fafa  StewardHasse37a1/Chunk34.lean
+10b5d8d53a039cd0f299bd7f1668f8a895c5a3c394abc6018e5980948f67662f  StewardHasse37a1/Chunk35.lean
+07d0b436380d6fc150ce81a1df406cc03d16ebbf102d71aa71180fa11fc96303  StewardHasse37a1/Chunk36.lean
+e87f7f71bd9f43d9d4ea611f5847ffeecb0e05f5c6bc6c6f870dc824f9ecbf7c  StewardHasse37a1/Chunk37.lean
+d408641ed3826545ebe1f535dd27dae03094afc84334b95509209756ddc75a62  StewardHasse37a1/Chunk38.lean
+013a2bfb1e29ff288e8a3586999b0cc0c838826486657dc1d31893addf89d4d2  StewardHasse37a1/Chunk39.lean
+3c2e1095d13c06adf5ccf6f7f1f08f56288cc228ca5f3902b84283c703866421  StewardHasse37a1/Chunk40.lean
+88ebd7169195449a637c325852dcc17fed8e55165efad943653863c245021e7a  StewardHasse37a1/Chunk41.lean
+180a085e514a0c075382905b25368f3139060ffc0cb17613ffe8c05b6e7637f6  StewardHasse37a1/Chunk42.lean
+324cd977b09306c4c28631fb72167f6f6f81b93cb5aa6991b00ef0838a8a192f  StewardHasse37a1/Chunk43.lean
+edfd6c2c3f2a212ed5f767291036e4a5fa4631f4cb1222813375c1a87ca963e4  StewardHasse37a1/Chunk44.lean
+6cdb5824b32f56716a30f8e7dfbe9cada7c545e89e9c0fe4617b0ab7189c76e5  StewardHasse37a1/Chunk45.lean
+665ecc3ab45797f9de10db6f4962da6a4144a75f61cf6f3e247bc05764b4b631  StewardHasse37a1/Chunk46.lean
+9b97b94cd5367d35bb2a8aa4cd744b8aff4bb620cf467f3cd44402c8cb5faf7e  StewardHasse37a1/Chunk47.lean
+a6003f8d70b23fa0830173e42ce5729b27eae6198ed95456e4f5c88109fec792  StewardHasse37a1/Chunk48.lean
+162e1639af102891fc09e4c1093dbb617309ad9c637025be088e5b9eb2cca6da  StewardHasse37a1/Chunk49.lean
+ea8048599bd99cabb1a405c32d6fe9d9991316845769f715d2f0b48249829658  StewardHasse37a1/Chunk50.lean
+15aad9a28ee187fba1af0dc087384888c00b744e814ace941242b29c6e349096  StewardHasse37a1/Chunk51.lean
+f7f3fe87826c14d35871c333fb0b368bfc4df53a208b11ef81beda8d219e9d81  StewardHasse37a1/Chunk52.lean
+5e51b49e829dd3b0e6e5d8ec3e7f08a925055f8a055be154620f9f8bf5166ca2  StewardHasse37a1/Chunk53.lean
+8bc0f6a7b521c0c717be9973b12baf9779c3482be06d4cbeaca00e9913f61ae6  StewardHasse37a1/Chunk54.lean
+2f8991c3f8724c0a201516466ab49d7766dfff0ea9605ca10efa9293eaaa4dc1  StewardHasse37a1/Chunk55.lean
+9f5747897dae1085394c53329c78488061e12489ef02f588eb27439e59f248c9  StewardHasse37a1/Chunk56.lean
+32f404d1d006df990addee71ff6ca64985c3d00a0eb5043e03c07ee2ea622aac  StewardHasse37a1/Chunk57.lean
+0081340ec90e86d1f75b403ee652a5aafff76b7c44ff943e0d055ceb10708c95  StewardHasse37a1/Chunk58.lean
+786ae9408def8eb22bbe8860e52c387ac7d14a7266f18236ea5504e2371798af  StewardHasse37a1/Chunk59.lean
+8afa0f6d473444ae2b12edf15b0eaea880dc03f706bf64241eafbab5b221d313  StewardHasse37a1/Chunk60.lean
+4fd2a3e098876b3c046c39f32e72091537d94843585dd767874ba3765e47e6de  StewardHasse37a1/Chunk61.lean
+5ae8f1e833a6237d45e7e527cbc2b5e90659806a0c1ecf031669d84c0ec6c4b3  StewardHasse37a1/Chunk62.lean
+0bd4093a3882fb2c60862d0c76be3edd9495b8a0ed07ac19b43b42c4b2735594  StewardHasse37a1/Chunk63.lean
+1c3d4ba8e238cd363d6b52004dcb88f77315ada4986a98c79e234b4b22fb728b  StewardHasse37a1/Chunk64.lean
+80b59cba8a98606f24a79823f494bec1a960c799a372d57338cbe6a8dc6e3d6a  StewardHasse37a1/Chunk65.lean
+da5a66b3d5928fb2d1e6f2ea72f8f563b054318f4ec80692c0e6d3096e8af827  StewardHasse37a1/Chunk66.lean
+53d269683e692f4878440f17eba0b139eaa087fd074064bc26eba660814aefd9  StewardHasse37a1/Chunk67.lean
+633af7d236f1009a5cdc7b96166e3d7a7587b0a5ce9575b6c76afb9427f13f56  StewardHasse37a1/Chunk68.lean
+31453a37c8aac1380f9bcc85b75600e7890f4dbb98f8115a6b1e5aad68cd4e94  StewardHasse37a1/Chunk69.lean
+cfdfc5aa8604e3fe39e4454de6162a1e17ee6d4d3c320f55b676c2955407cc1a  StewardHasse37a1/Chunk70.lean
+a0926d1260a2861ad7d15b5405d30714c5265e04436f48b487b90b915a8a4c81  StewardHasse37a1/Chunk71.lean
+c1272987a769d938f0f8ffb20ba1a8b22feea2ffb49f6d3931f7f1fab2833c5a  StewardHasse37a1/Chunk72.lean
+86f5b5b839e9b3a027e65723b28ad8c23b2c20d5a7b615d3a22d8f7e1d66bf64  StewardHasse37a1/Chunk73.lean
+1f926b694d0fe1ec57a3c2d9b886f532c51fd893864000b2f58912821ba07a31  StewardHasse37a1/Chunk74.lean
+38d62533976b2d1fb377e5c21c908292e3161208e2573e4089f78029c8e7706c  StewardHasse37a1/Chunk75.lean
+4d4f4a2e16936cbfc8b8930596862e01687d8f898a6ce362847c6bb3b14c90b9  StewardHasse37a1/Chunk76.lean
+89553a7731298de617f7b23d3a9560650f1eb06a5aea1d31f4a5efc156436aea  StewardHasse37a1/Chunk77.lean
+3235f939f543f665369df6fd23860f13a1ba87ad3e2a2c42c96b5e33b662b43c  StewardHasse37a1/CrossCheck.lean
+a3e0a2259a2b8fe3421bf219a57713b6e7bb6f7a7a4d243d5dc55183812be766  StewardHasse37a1/Curve.lean
+db9ac8d4d73b25b7b6adf5f0135fab3f7a52c719ea7ff61b9c1abec83adbe1c6  StewardHasse37a1/Ledger.lean
+c450ec951a591b02ca4a5d73c94ce76c565d892bfcdfa7ece1535964e0400e84  StewardHasse37a1/Recount.lean
+0b51f97e9d6c78a3e71b2c531982e9a39dcc1633171351280347131940e4d07c  StewardHasse37a1/Verify.lean
+213e8c43b69e9635aef9e45a76bb5c771b56ca91f8a03a66c92b121c75bc73ba  gate.sh
+b4220f17b1311b5d48e0550942956d0797cfefab9f05cfd380082d88263455f4  lake-manifest.json
+46f15002ad8967cbf72038214d5a0abfec8cc6b7ac87c4847c5ce349d17cc40e  lakefile.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+```
+
+Values are COMPUTED. No finiteness claim is made or implied.
+
+GATE: PENDING TALITHA

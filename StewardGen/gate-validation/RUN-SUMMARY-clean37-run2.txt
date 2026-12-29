@@ -1,0 +1,1 @@
+build: lake build StewardHasse37a1.Recount StewardHasse37a1.Ledger StewardHasse37a1.Chunk01 StewardHasse37a1.Chunk02 StewardHasse37a1.Chunk03 StewardHasse37a1.Chunk04 StewardHasse37a1.Chunk05 LEAN_NUM_THREADS=1; MemAvailable 7809592 kB; exit 0; wall 58 s; peak RSS of the largest process in the build (lake or a Lean worker) 1982 MB

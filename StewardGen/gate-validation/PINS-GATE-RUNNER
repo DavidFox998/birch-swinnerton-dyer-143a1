@@ -1,0 +1,13 @@
+PINS — Steward gate-runner (Claude, builder seat), 2026-12-28
+WRITTEN LATE: after gate_runner.py was written, not before. The pins below were verified before any code
+(order hash and branch head checked first in the session); this file records them after the fact. Builder's breach of his own PINS-first rule, filed, not hidden.
+Order: COMMAND-STEWARD-GATE-RUNNER-2026-12-28.md (Drive id 1wjtOwVaLeoHdK6cq1TKsJZbvFF_j_QGm)
+  sha256 db9b9cbba1f06b2513fe800d3e7a98d510d9cc0ee34bf1f7b85f4498dd2dcbc3 (matches the order's published db9b9cbb…)
+Repo: DavidFox998/birch-swinnerton-dyer-143a1, branch steward-count-bsd, head e30e9697da3de00464f06ba85c6fe43e939948f3 (= the order's e30e9697)
+Inputs used by the runner (sha256 at that head):
+  b0f7ed72c1104d3944d0bee88d8d4350cb1c5152b260b774623c368648348523  StewardGen/emit_tree.py
+  a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91  StewardGen/ledger_compute.py
+  f102205a55d2e25044647c51a89b5902634f066802dd554e02cac4f97681644c  StewardGen/MANIFEST.sha256
+  743e59bdd70c4e10e6b260baf21389defe835d46d19d4fafb2e5b46766f0c509  StewardGen/ledgers/ledger-37a1.json
+  56a652be1cd3b1e0d74dc8fbc15fc9af565c4adca791787ad500131454f8b125  StewardGen/ledgers/ledger-143a1.json
+Lean 4.36.0 (elan), Lake 5.0.0-src+611c117.
