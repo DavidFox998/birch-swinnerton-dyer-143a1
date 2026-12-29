@@ -7,6 +7,8 @@ itself on that curve, and returns the calculator's own record — Q,
 κ, rank/descent with its saturation verdict, Ω, L*, and the
 balance-sheet closer's verdict — each value typed as it was computed.
 
+**Live:** https://ophanim.zerobeacon.ai — the Comptometer as served (JSP-000003; build record DOI `10.5281/zenodo.24708601`, version `bsd-d5-final-2026-11-30`).
+
 The name is Ezekiel's: the wheels within wheels, covered with eyes —
 layers turning inside layers, and nothing computed goes unwatched.
 
