@@ -1,0 +1,16 @@
+    (hS : BSD_SchaeferSUnitGen_Q)
+    (hγ : ∀ c : BSD_H1_contQ,
+      (∀ 𝔮 : BSD_PlaceQ, c ∈ BSD_localCondCont_Q
+        (BSD_decompGroup_Q 𝔮.1)) →
+      ∀ 𝔭 : BSD_SchaeferPrimeOutsideS_Q,
+        Even (BSD_valuationParity_Q 𝔭.1
+          (Additive.toMul (BSD_comparison_Q c))))
+    (hA10 : BSD_A10AtCut_Q)
+    (hαmem : ∀ c : BSD_H1_contQ,
+      (∀ 𝔮 : BSD_PlaceQ, c ∈ BSD_localCondCont_Q
+        (BSD_decompGroup_Q 𝔮.1)) →
+      ∀ e : Fin 7 → ZMod 2,
+        BSD_SchaeferCoordHom_Q e = BSD_comparison_Q c
+          → e 3 = 0)
+    (hFIN : BSD_Final11b_Q) :
+    (∀ x : BSD_H1_model_Q, x ∈ BSD_Sha_Q →

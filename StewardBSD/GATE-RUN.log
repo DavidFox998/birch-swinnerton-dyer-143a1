@@ -1,15 +1,16 @@
 toolchain: leanprover/lean4:v4.12.0
 Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)
 info: steward-bsd: no previous manifest, creating one from scratch
-✔ [2/7] Built StewardBSD.Commands
-✔ [3/7] Built StewardBSD.Field
-✔ [4/7] Built StewardBSD.Brick2
-✔ [5/7] Built StewardBSD.Brick3
-✔ [6/7] Built StewardBSD
+✔ [2/8] Built StewardBSD.Commands
+✔ [3/8] Built StewardBSD.Field
+✔ [4/8] Built StewardBSD.Brick2
+✔ [5/8] Built StewardBSD.Brick3
+✔ [6/8] Built StewardBSD.Brick4
+✔ [7/8] Built StewardBSD
 Build completed successfully.
-build exit 0, 11s
+build exit 0, 19s
 sorry/admit tokens: 0  native_decide: 0  axiom declarations: 0  house/Mathlib imports: 0
-axioms: listed 34, printed 34, outside the trio 0, sorryAx 0
+axioms: listed 38, printed 38, outside the trio 0, sorryAx 0
 'StewardBSD.L1a_coeffs' does not depend on any axioms
 'StewardBSD.L1b_divs_complete' does not depend on any axioms
 'StewardBSD.L1c_no_integer_root' does not depend on any axioms
@@ -44,4 +45,9 @@ axioms: listed 34, printed 34, outside the trio 0, sorryAx 0
 'StewardBSD.B3E1_pin11b' depends on axioms: [propext]
 'StewardBSD.B3Q1_conductor_arith' does not depend on any axioms
 'StewardBSD.B3N1' depends on axioms: [propext]
+'StewardBSD.B4R1_final11b_reading' depends on axioms: [propext]
+'StewardBSD.B4R2_kernel_meets_conditions' depends on axioms: [propext]
+'StewardBSD.B4R3_masks_excluded' depends on axioms: [propext]
+'StewardBSD.B4N1_conditions_independent' depends on axioms: [propext]
+verbatim inputs: match (BL5Assembly.lean:96-111)
 GATE: PASS

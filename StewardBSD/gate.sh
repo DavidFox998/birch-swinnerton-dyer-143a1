@@ -36,4 +36,6 @@ sx=$(grep -c sorryAx gate-axioms.out)
 echo "axioms: listed $listed, printed $printed, outside the trio $bad, sorryAx $sx"
 [ "$listed" = "$printed" ] && [ "$bad" = 0 ] && [ "$sx" = 0 ] || fail=1
 cat gate-axioms.out
+h=../Towers/BSD/BSD_SchaeferBL5Assembly.lean
+if [ -f "$h" ]; then sed -n 96,111p "$h" | cmp -s - HYPOTHESES-VERBATIM.txt && echo "verbatim inputs: match (BL5Assembly.lean:96-111)" || { echo "FAIL verbatim inputs"; fail=1; }; else echo "verbatim inputs: house file not present, check skipped"; fi
 [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

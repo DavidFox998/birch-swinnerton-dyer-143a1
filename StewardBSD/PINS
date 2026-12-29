@@ -27,3 +27,13 @@ House source files cited by Brick 3 (sha256 of the blob at the pin):
   a2e84b713044dde002194176b6ec95c0cbcb7be34ad86a7bb6db7de4599e4494  Towers/BSD/BSD_SchaeferSpan.lean
   93a2a7b81f650ac00e98fd37f4f914d838a9b747919a6b15dbc8f5a7128c5a70  Towers/BSD/BSD_SchaeferFinal11b.lean
   2d2ec5f3d367e44efb44c379931f3b3bbffba7ee45b23390e1131f3e9146cc0a  calculator/cm-finder/l12-build/DERIVATION.md
+
+Brick 4 addendum (2026-12-28, written BEFORE any Brick 4 code). Same pin: steward-pin-48a9e6a @ 138c826d.
+House source files cited by Brick 4 (sha256 of the blob at the pin):
+  6dd4b6798abdc060f434983ee7fa73d3b0e99f0b8caab96dc448c12aba4f6564  Towers/BSD/BSD_SchaeferBL5Assembly.lean
+  ec2c3f371222cd598733cc9a41601f9498640540a2de2b3d0f133af26d4bfabe  Towers/BSD/BSD_SchaeferSUnitGen.lean
+  02f66aa4c08462255e5ff18513d6f4c99e552b726b69aafcb42e8370ee5ed337  Towers/BSD/BSD_SchaeferA10AtCut.lean
+  93a2a7b81f650ac00e98fd37f4f914d838a9b747919a6b15dbc8f5a7128c5a70  Towers/BSD/BSD_SchaeferFinal11b.lean
+Verbatim hypotheses: HYPOTHESES-VERBATIM.txt = BSD_SchaeferBL5Assembly.lean lines 96–111 (the five binders of BSD_BL5_assembly_Q),
+  sha256 efa365a2dcb920656d23f6b2e853e0a6693c0d45682d2ab22cf102a13a983606; gate.sh re-extracts and compares byte for byte.
+Brick 1 (Hasse primeset): not landed in the repo at this writing; not consumed.
