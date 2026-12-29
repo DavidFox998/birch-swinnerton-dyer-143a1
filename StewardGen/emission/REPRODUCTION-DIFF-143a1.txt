@@ -1,0 +1,69 @@
+### diff reference-143a1/lakefile.lean emitted/lakefile.lean
+(identical)
+### diff reference-143a1/lean-toolchain emitted/lean-toolchain
+(identical)
+### diff reference-143a1/lake-manifest.json emitted/lake-manifest.json
+114c114
+<   "name": "birch_swinnerton_dyer_143a1",
+---
+>   "name": "steward_hasse_143a1",
+### diff reference-143a1/README.md emitted/README.md
+7c7
+< - **Ledger** (`StewardHasse143a1/Ledger.lean`, `Chunk01`–`Chunk39`):
+---
+> - **Ledger** (`StewardHasse143a1/Ledger.lean`, `Chunk01`–`Chunk77`):
+16,19c16,19
+<   tree. `Verify.lean` assembles the band theorems into
+<   `ledger_recount` over all 1,223 entries and cross-checks the fast
+<   recount against direct enumeration at every ledger prime ≤ 200 and
+<   at 499.
+---
+>   tree. `Verify.lean` assembles the chunk theorems into
+>   `ledger_recount` over all 1,223 entries; `CrossCheck.lean`
+>   cross-checks the fast recount against direct enumeration at every
+>   ledger prime ≤ 200 and at 499.
+29a30,32
+> 
+> Emitted by `StewardGen/emit_tree.py` (branch `steward-count-bsd`); `sh gate.sh` is this
+> tree's gate. EMISSION.txt lists every file's sha256 and the tree hash.
+### diff reference-143a1/StewardHasse143a1/Curve.lean emitted/StewardHasse143a1/Curve.lean
+12c12
+< to it on the small-prime prefix in Verify.lean). The two bridge examples
+---
+> to it on the small-prime prefix in CrossCheck.lean). The two bridge examples
+### diff reference-143a1/StewardHasse143a1/Recount.lean emitted/StewardHasse143a1/Recount.lean
+18c18
+< as the cross-check on the small primes (see Verify.lean), where the two
+---
+> as the cross-check on the small primes (see CrossCheck.lean), where the two
+20c20
+< the brick's main theorem (Ledger.lean / Bands).
+---
+> the brick's main theorem (Verify.lean).
+### diff reference-143a1/StewardHasse143a1/Ledger.lean emitted/StewardHasse143a1/Ledger.lean
+20a21,27
+> **Steward emission.** This tree was emitted by `StewardGen/emit_tree.py`
+> from the steward branch: ledger file `StewardGen/ledgers/ledger-143a1.json`
+> (sha256 56a652be1cd3b1e0d74dc8fbc15fc9af565c4adca791787ad500131454f8b125), recomputed by
+> the instrument `StewardGen/ledger_compute.py` (sha256 a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91)
+> before emission and found equal entry by entry; custody lines from
+> `StewardGen/reference-143a1/work/ledger.json` (sha256 f916f0449abd25e14ead2d1eff2ddec2f628860f48baebaeb81f99a279aa31a4).
+> 
+51c58
+< `decide +kernel`; Chunk01–Chunk39) prove the recount equal to the
+---
+> `decide +kernel`; Chunk01–Chunk77) prove the recount equal to the
+54c61
+< all 1,223 entries and pins `ledger_length = 1223`. Verify.lean also proves the fast recount equal
+---
+> all 1,223 entries and pins `ledger_length = 1223`. CrossCheck.lean proves the fast recount equal
+### diff reference-143a1/StewardHasse143a1/Chunk01.lean emitted/StewardHasse143a1/Chunk01.lean
+(identical)
+### diff reference-143a1/StewardHasse143a1/CrossCheck.lean emitted/StewardHasse143a1/CrossCheck.lean
+(identical)
+### diff reference-143a1/StewardHasse143a1/Verify.lean emitted/StewardHasse143a1/Verify.lean
+(identical)
+### diff reference-143a1/StewardHasse143a1.lean emitted/StewardHasse143a1.lean
+(identical)
+### Chunk02..Chunk77 vs the reference's own gen_chunks.py output (ROOT redirected, ledger work/ledger.json)
+identical: 76/76
