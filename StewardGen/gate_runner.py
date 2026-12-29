@@ -41,6 +41,12 @@ Steps, in order, each recorded in the report:
      RUN-LOG-<label>.txt (timings and raw output, not deterministic), and a
      zip in Drive-returns shape whose name carries the UTC timestamp.
 
+Layout v2-local (Brick B trees, StewardLocal<label>, EMISSION.txt "layout: v2-local"):
+re-emission runs emit_local.py; the ledger stage checks three sides per entry: the banked
+count, the Brick B tree's stated a_p (requiring a_p + count = p, the affine convention),
+and the gated Brick A value (read from a re-emitted Brick A module whose sha256 must equal
+the gated GATE-REPORT's), plus the Q block against its banked source line.
+
 --modules builds and audits only the named modules (with their dependencies).
 The report then says SCOPE: PARTIAL on its first lines. This is for triage,
 and for validation on a machine too small for a full tree. Identity, census and
@@ -125,6 +131,11 @@ def theorems_in(path):
     return [n.replace("_root_.", "") for n in names]
 
 
+def lib(tree, label):
+    """The tree's library directory name: StewardLocal<label> (v2-local) or StewardHasse<label>."""
+    return f"StewardLocal{label}" if os.path.isdir(os.path.join(tree, f"StewardLocal{label}")) else f"StewardHasse{label}"
+
+
 def module_file(tree, mod):
     return os.path.join(tree, *mod.split(".")) + ".lean"
 
@@ -150,7 +161,8 @@ def identity(label, tree):
         res["hold"] = True; res["lines"].append("EMISSION.txt missing")
         return res
     text = open(em, encoding="utf-8").read()
-    res["layout"] = "v2" if re.search(r"^layout: v2\b", text, re.M) else "v1"
+    res["layout"] = ("v2-local" if re.search(r"^layout: v2-local\b", text, re.M)
+                     else "v2" if re.search(r"^layout: v2\b", text, re.M) else "v1")
     m = re.search(r"tree hash \(sha256 of the file list below\): ([0-9a-f]{64})", text)
     recorded = {}
     for line in text.split("\n"):
@@ -175,13 +187,16 @@ def identity(label, tree):
         res["hold"] = True
     if res["layout"] == "v2":
         res["lines"].append("layout: v2 (EMISSION.txt declares it): prime modules + bundles")
+    elif res["layout"] == "v2-local":
+        res["lines"].append("layout: v2-local (EMISSION.txt declares it): Brick B local-data tree (APrime modules + bundles + QBlock)")
     res["lines"].append("identity: " + ("HOLD — the tree is not the tree its EMISSION.txt records" if res["hold"]
                                         else f"match, {len(actual)} files"))
     # extra evidence: re-emission from the pinned ledger
     with tempfile.TemporaryDirectory() as td:
         out = os.path.join(td, "re")
-        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "emit_tree.py"), label, "--out", out,
-                            "--layout", res["layout"]],
+        emitter = "emit_local.py" if res["layout"] == "v2-local" else "emit_tree.py"
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, emitter), label, "--out", out]
+                           + ([] if res["layout"] == "v2-local" else ["--layout", res["layout"]]),
                            capture_output=True, text=True)
         if r.returncode != 0:
             res["reemit"] = ["re-emission: emitter refused — " + (r.stderr.strip().splitlines() or ["?"])[-1]]
@@ -190,7 +205,7 @@ def identity(label, tree):
             ref = {rel: sha_file(os.path.join(out, rel)) for rel in tree_listing(out) if rel != "EMISSION.txt"}
             dif = sorted(set(k for k in set(ref) | set(actual) if ref.get(k) != actual.get(k)))
             res["reemit_differs"] = bool(dif)
-            res["reemit"] = ([f"re-emission from the pinned ledger (emit_tree.py sha256 {sha_file(os.path.join(HERE, 'emit_tree.py'))}): "
+            res["reemit"] = ([f"re-emission from the pinned ledger ({emitter} sha256 {sha_file(os.path.join(HERE, emitter))}): "
                               + ("identical, every file" if not dif else f"DIFFERS in {len(dif)} file(s)")]
                              + [f"FINDING re-emission differs: {d}" for d in dif])
     return res
@@ -236,8 +251,8 @@ def build(tree, jobs, modules):
 
 
 def census_tokens(tree, label):
-    files = sorted(glob.glob(os.path.join(tree, f"StewardHasse{label}", "*.lean")))
-    files += [p for p in (os.path.join(tree, f"StewardHasse{label}.lean"), os.path.join(tree, "AxiomCheck.lean"))
+    files = sorted(glob.glob(os.path.join(tree, lib(tree, label), "*.lean")))
+    files += [p for p in (os.path.join(tree, f"{lib(tree, label)}.lean"), os.path.join(tree, "AxiomCheck.lean"))
               if os.path.isfile(p)]
     hits = {"sorry/admit": [], "native_decide": [], "axiom declaration": []}
     for f in files:
@@ -254,8 +269,8 @@ def census_tokens(tree, label):
 
 
 def lib_modules(tree, label):
-    mods = [f"StewardHasse{label}." + os.path.basename(p)[:-5]
-            for p in glob.glob(os.path.join(tree, f"StewardHasse{label}", "*.lean"))]
+    mods = [f"{lib(tree, label)}." + os.path.basename(p)[:-5]
+            for p in glob.glob(os.path.join(tree, lib(tree, label), "*.lean"))]
     return sorted(mods)
 
 
@@ -264,7 +279,7 @@ def axiom_audit(tree, label, modules, outdir):
     thms = []
     for m in mods:
         thms += theorems_in(module_file(tree, m))
-    imports = modules or [f"StewardHasse{label}"]
+    imports = modules or [lib(tree, label)]
     audit = os.path.join(outdir, f"axiom-audit-{label}.lean")
     with open(audit, "w", encoding="utf-8") as fh:
         fh.write("".join(f"import {m}\n" for m in imports) + "\n"
@@ -314,6 +329,8 @@ def ledger_verify(tree, label, layout="v1"):
     pat_t = re.compile(r"^theorem chunk\d+_p(\d+) : decide \(recount (\d+) = (\d+)\) = true", re.M)
     if layout == "v2":
         return ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat_e)
+    if layout == "v2-local":
+        return ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings)
     for f in sorted(glob.glob(os.path.join(tree, f"StewardHasse{label}", "Chunk*.lean"))):
         src = open(f, encoding="utf-8").read()
         body = src.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in src else ""
@@ -428,6 +445,130 @@ def ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat
     lines.append("structure: one theorem and one decide per prime module, no decide in any bundle, each bundle's cases"
                  " and imports exactly its listed primes (findings below if not)")
     lines.append("Ledger.lean carries the Entry structure and the custody header; the entries live in the bundle lists.")
+    return lines, findings, ok, len(banked)
+
+
+def ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings):
+    """v2-local: three sides per entry (banked count; Brick B stated a_p with a_p + count = p;
+    gated Brick A value), the structure of APrime modules and bundles, and the Q block."""
+    d = os.path.join(tree, f"StewardLocal{label}")
+    el = load("emit_local", os.path.join(HERE, "emit_local.py"))
+    # gated Brick A values: re-emit Brick A, bind each module to the gate report, read its value
+    rep_path = os.path.join(HERE, "gate-reports", f"GATE-REPORT-{label}.md")
+    gated_sums = {}
+    if os.path.isfile(rep_path):
+        for mm in re.finditer(r"^([0-9a-f]{64})  (StewardHasse\S+)$", open(rep_path, encoding="utf-8").read(), re.M):
+            gated_sums[mm.group(2)] = mm.group(1)
+    else:
+        findings.append(f"gate report for {label} missing: no gated Brick A values")
+    gated = {}
+    with tempfile.TemporaryDirectory() as td:
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "emit_tree.py"), label, "--out", os.path.join(td, "A")],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            findings.append("Brick A re-emission refused: " + (r.stderr.strip().splitlines() or ["?"])[-1])
+        else:
+            unbound = 0
+            for f in glob.glob(os.path.join(td, "A", f"StewardHasse{label}", "Prime*.lean")):
+                rel = os.path.relpath(f, os.path.join(td, "A")).replace(os.sep, "/")
+                raw = open(f, "rb").read()
+                if gated_sums.get(rel) != sha_bytes(raw):
+                    unbound += 1
+                    continue
+                mm = re.search(r"theorem prime(\d+)_recount : decide \(recount (\d+) = (\d+)\) = true", raw.decode("utf-8"))
+                gated[int(mm.group(2))] = int(mm.group(3))
+            if unbound:
+                findings.append(f"{unbound} re-emitted Brick A module(s) do not match the gated report's sha256")
+            ra = os.path.join(td, "A", f"StewardHasse{label}", "Recount.lean")
+            rb = os.path.join(d, "Recount.lean")
+            if not os.path.isfile(rb) or sha_file(rb) != gated_sums.get(f"StewardHasse{label}/Recount.lean") or sha_file(ra) != sha_file(rb):
+                findings.append("StewardLocal Recount.lean is not byte-identical to Brick A's gated Recount.lean")
+    pat_a = re.compile(r"^theorem aprime(\d+)_value : ap (\d+) = (-?\d+) := by", re.M)
+    pat_l = re.compile(r"⟨(\d+), (-?\d+), (\d+), \"")
+    stated, listed, listed_count = {}, {}, {}
+    nprime = nbundle = 0
+    for f in sorted(glob.glob(os.path.join(d, "APrime*.lean"))):
+        nprime += 1
+        rel = os.path.relpath(f, tree)
+        code = strip_comments(open(f, encoding="utf-8").read())
+        fp = re.search(r"APrime(\d+)\.lean$", f).group(1)
+        ms = pat_a.findall(code)
+        nd = len(re.findall(r"\bdecide\s*\+kernel\b|\bnative_decide\b|:=\s*by\s+decide\b", code))
+        if len(ms) != 1 or len(theorems_in(f)) != 1:
+            findings.append(f"{rel}: holds {len(theorems_in(f))} theorem(s); v2-local allows exactly one a_p theorem")
+        if nd != 1:
+            findings.append(f"{rel}: holds {nd} decide call(s); v2-local allows exactly one per APrime module")
+        for p2, a2 in re.findall(r"\bap (\d+) = (-?\d+)", code):
+            if bank.get(int(p2)) is not None and int(a2) != int(p2) - bank[int(p2)]:
+                findings.append(f"{rel}: states ap {p2} = {a2}; banked count {bank[int(p2)]} gives a_p = {int(p2) - bank[int(p2)]}")
+        for pn, p2, a2 in ms:
+            if not (pn == p2 == fp):
+                findings.append(f"{rel}: file prime {fp}, theorem name prime {pn}, statement prime {p2} disagree")
+            if int(p2) in stated:
+                findings.append(f"prime {p2}: stated by more than one APrime theorem")
+            stated[int(p2)] = int(a2)
+    for f in sorted(glob.glob(os.path.join(d, "Bundle*.lean"))):
+        nbundle += 1
+        rel = os.path.relpath(f, tree)
+        raw = open(f, encoding="utf-8").read()
+        code = strip_comments(raw)
+        if re.search(r"\bdecide\s*\+kernel\b|\bnative_decide\b|:=\s*by\s+decide\b|\bset_option\b", code):
+            findings.append(f"{rel}: runs a decide or raises a limit; v2-local bundles assemble only")
+        body = raw.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in raw else ""
+        lp = []
+        for p, a2, c in pat_l.findall(body):
+            if int(p) in listed:
+                findings.append(f"prime {p}: listed in two bundles")
+            listed[int(p)], listed_count[int(p)] = int(a2), int(c)
+            lp.append(int(p))
+        used = [int(x) for x in re.findall(r"\baprime(\d+)_value\b", code)]
+        imported = [int(x) for x in re.findall(rf"^import StewardLocal{label}\.APrime(\d+)\s*$", code, re.M)]
+        if sorted(used) != sorted(lp):
+            findings.append(f"{rel}: uses a_p theorems {sorted(set(used) ^ set(lp))} that it does not list (or the reverse)")
+        if sorted(imported) != sorted(lp):
+            findings.append(f"{rel}: imports APrime modules {sorted(set(imported) ^ set(lp))} that it does not list (or the reverse)")
+    ok = 0
+    for p in sorted(set(bank) | set(stated) | set(listed)):
+        c, a2 = bank.get(p), stated.get(p)
+        vals = {"banked count": c, "recomputed count": recomputed.get(p), "gated Brick A count": gated.get(p),
+                "bundle count": listed_count.get(p)}
+        good = (None not in vals.values() and len(set(vals.values())) == 1
+                and a2 is not None and listed.get(p) == a2 and a2 + c == p)
+        if good:
+            ok += 1
+        else:
+            why = ", ".join(f"{k} {v}" for k, v in vals.items())
+            why += f"; Brick B a_p {a2}, bundle a_p {listed.get(p)}"
+            if a2 is not None and c is not None and a2 + c != p:
+                why += f"; a_p + count = {a2 + c}, not p = {p}"
+            findings.append(f"prime {p}: {why}")
+    vf = os.path.join(d, "Verify.lean")
+    m = re.search(r"theorem ledger_length : ledger\.length = (\d+)", open(vf, encoding="utf-8").read()) if os.path.isfile(vf) else None
+    if not m or int(m.group(1)) != len(banked):
+        findings.append(f"ledger_length literal {m.group(1) if m else 'absent'} vs banked {len(banked)}")
+    # Q block
+    qf = os.path.join(d, "QBlock.lean")
+    Q, srcs, root, _ = el.QDATA[label]
+    if not os.path.isfile(qf):
+        findings.append("QBlock.lean missing")
+        qline = "Q block: MISSING"
+    else:
+        qc = strip_comments(open(qf, encoding="utf-8").read())
+        mq = re.search(r"def Q_measured : Nat := (\d+)", qc)
+        mi = re.search(r"theorem Q_identity : Q_measured = (\d+) \^ 2 := by decide", qc)
+        if not mq or int(mq.group(1)) != Q:
+            findings.append(f"QBlock: Q_measured {mq.group(1) if mq else 'absent'} ≠ banked {Q}")
+        if not mi or int(mi.group(1)) ** 2 != Q:
+            findings.append(f"QBlock: Q_identity {('root ' + mi.group(1)) if mi else 'absent'} does not square to the banked {Q}")
+        for rel, n in srcs:
+            if str(Q) not in el.repo_line(rel, n):
+                findings.append(f"QBlock: source {rel}:{n} does not carry {Q}")
+        qline = f"Q block: Q_measured {mq.group(1) if mq else '?'} (banked {Q}, MEASURED, sources {', '.join(f'{r}:{n}' for r, n in srcs)} re-read), identity {mi.group(1) if mi else '?'}^2"
+    lines.append(f"layout v2-local: {nprime} APrime modules, {nbundle} bundles")
+    lines.append(f"gated Brick A values read from re-emitted modules bound to the gate report: {len(gated)}")
+    lines.append(f"entries agreeing on every side (banked = recomputed = gated Brick A = bundle count; Brick B a_p = bundle a_p; a_p + count = p): {ok}/{len(banked)}")
+    lines.append(qline)
+    lines.append("structure: one theorem and one decide per APrime module, no decide or set_option in any bundle, each bundle's uses and imports exactly its listed primes (findings below if not)")
     return lines, findings, ok, len(banked)
 
 

@@ -1,0 +1,10 @@
+diff -ru -x EMISSION.txt -x .lake emitted/StewardLocal27a1/APrime17.lean c1-wrong-ap/StewardLocal27a1/APrime17.lean
+--- emitted/StewardLocal27a1/APrime17.lean	2026-12-29 14:37:18.038782912 -0800
++++ control/StewardLocal27a1/APrime17.lean	2026-12-29 14:40:00.992832897 -0800
+@@ -5,5 +5,5 @@
+ /-- Trace of Frobenius at p = 17: `ap 17 = 17 − recount 17`, the affine
+ recount evaluated afresh by the kernel (not read from Brick A). One prime per
+ module, as Brick A. -/
+-theorem aprime17_value : ap 17 = 0 := by
++theorem aprime17_value : ap 17 = 5 := by
+   decide +kernel

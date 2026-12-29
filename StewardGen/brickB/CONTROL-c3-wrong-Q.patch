@@ -1,0 +1,12 @@
+diff -ru -x EMISSION.txt -x .lake emitted/StewardLocal27a1/QBlock.lean c3-wrong-Q/StewardLocal27a1/QBlock.lean
+--- emitted/StewardLocal27a1/QBlock.lean	2026-12-29 14:37:18.056806115 -0800
++++ control/StewardLocal27a1/QBlock.lean	2026-12-29 14:40:00.994723235 -0800
+@@ -13,7 +13,7 @@
+ -/
+ 
+ /-- Q for 27a1: banked value, MEASURED (source above). -/
+-def Q_measured : Nat := 81
++def Q_measured : Nat := 82
+ 
+ /-- The source of Q_measured, as a string for the record. -/
+ def Q_source : String := "D5.html:6033"

@@ -1,0 +1,1 @@
+build: lake build StewardLocal27a1.RecountL StewardLocal27a1.QBlock StewardLocal27a1.APrime9973 StewardLocal27a1.Bundle77 StewardLocal27a1.Bundle01 LEAN_NUM_THREADS=1; MemAvailable 7776068 kB; exit 0; wall 96 s; peak RSS of the largest process in the build (lake or a Lean worker) 2102 MB

@@ -1,0 +1,9 @@
+diff -ru -x EMISSION.txt -x .lake emitted/StewardLocal27a1/Bundle77.lean c4-bundle-decide/StewardLocal27a1/Bundle77.lean
+--- emitted/StewardLocal27a1/Bundle77.lean	2026-12-29 14:37:18.056778555 -0800
++++ control/StewardLocal27a1/Bundle77.lean	2026-12-29 14:40:00.994723235 -0800
+@@ -31,3 +31,5 @@
+     aprime9967_value,
+     aprime9973_value,
+     Bool.and_true, decide_true]
++
++theorem bundle77_extra : (2 : Nat) + 2 = 4 := by decide

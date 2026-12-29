@@ -1,0 +1,3 @@
+DETERMINISM — 11a1, Brick B (v2-local), two emissions (run A cwd StewardGen/, run B cwd /tmp)
+tree hash (both): 7d8415268f622cb3417874ae271d9704d1de0f4080849a0c2170ecf063e09b81
+diff -r: empty

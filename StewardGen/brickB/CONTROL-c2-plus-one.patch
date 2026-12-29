@@ -1,0 +1,22 @@
+diff -ru -x EMISSION.txt -x .lake emitted/StewardLocal27a1/APrime101.lean c2-plus-one/StewardLocal27a1/APrime101.lean
+--- emitted/StewardLocal27a1/APrime101.lean	2026-12-29 14:37:18.037218674 -0800
++++ control/StewardLocal27a1/APrime101.lean	2026-12-29 14:40:00.993029601 -0800
+@@ -5,5 +5,5 @@
+ /-- Trace of Frobenius at p = 101: `ap 101 = 101 − recount 101`, the affine
+ recount evaluated afresh by the kernel (not read from Brick A). One prime per
+ module, as Brick A. -/
+-theorem aprime101_value : ap 101 = 0 := by
++theorem aprime101_value : ap 101 = 1 := by
+   decide +kernel
+diff -ru -x EMISSION.txt -x .lake emitted/StewardLocal27a1/Bundle02.lean c2-plus-one/StewardLocal27a1/Bundle02.lean
+--- emitted/StewardLocal27a1/Bundle02.lean	2026-12-29 14:37:18.055606950 -0800
++++ control/StewardLocal27a1/Bundle02.lean	2026-12-29 14:40:00.994527177 -0800
+@@ -24,7 +24,7 @@
+   ⟨83, 0, 83, "StewardGen/emit_local.py", "ledger-27a1.json p83"⟩,
+   ⟨89, 0, 89, "StewardGen/emit_local.py", "ledger-27a1.json p89"⟩,
+   ⟨97, -19, 116, "StewardGen/emit_local.py", "ledger-27a1.json p97"⟩,
+-  ⟨101, 0, 101, "StewardGen/emit_local.py", "ledger-27a1.json p101"⟩,
++  ⟨101, 1, 101, "StewardGen/emit_local.py", "ledger-27a1.json p101"⟩,
+   ⟨103, -13, 116, "StewardGen/emit_local.py", "ledger-27a1.json p103"⟩,
+   ⟨107, 0, 107, "StewardGen/emit_local.py", "ledger-27a1.json p107"⟩,
+   ⟨109, 2, 107, "StewardGen/emit_local.py", "ledger-27a1.json p109"⟩,
