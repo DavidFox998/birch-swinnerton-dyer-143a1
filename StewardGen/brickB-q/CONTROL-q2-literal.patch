@@ -1,0 +1,11 @@
+--- emitted/StewardLocal27a1/QBlock.lean	2026-12-29 15:11:52.197421340 -0800
++++ control/StewardLocal27a1/QBlock.lean	2026-12-29 15:13:33.680617492 -0800
+@@ -50,7 +50,7 @@
+ ]
+ 
+ /-- Q, computed: the product of p^e over the bad-prime records. -/
+-def qComputed : Nat := localData.foldr (fun r acc => r.p ^ r.e * acc) 1
++def qComputed : Nat := 81
+ 
+ /-- The conductor N recomputed from the records: the product of p^f. -/
+ def nComputed : Nat := localData.foldr (fun r acc => r.p ^ r.f * acc) 1

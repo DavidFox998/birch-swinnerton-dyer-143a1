@@ -1,0 +1,23 @@
+PINS — Brick B Q amendment (Claude, builder seat), written 2026-12-29 BEFORE any amendment code
+Order: COMMAND-STEWARD-BRICK-B-Q-2026-12-29.md (Drive id 1JYz8UK5OqdsaKxYXCEd0mYZxwUrXwoA4)
+  sha256 b596dd31550f5b39a7d2ba92fd9989c743f2e7601e9b64d018330221a7e1caed (matches the order's b596dd31…)
+Repo: branch steward-count-bsd, head 51385340980c5dc16747006b4d07b3e0229b0f2f (= the order's 51385340)
+Inputs (sha256, path):
+  b257e80fa8201ddf6f162158aaccb7134ddf152b71ce8449f27a1884b8eef6cd  q-sources/README.md
+  9f1f7754b5ea9b76a792a5b770907b2e9392168bd8b7fe474e2633f51fcb05d5  q-sources/DERIVATION-D3.txt
+  01625d0e99a5d9fd3f30981079047950b967ec08d27d2dc7bb92ddef9c468083  q-sources/D5-CURVE-RECORDS.txt
+  370aff7ec640c41c7c262c52f32ab11d2566e9e4e5e4804dab0a89e19fc00998  ../D5.html
+  2d2ec5f3d367e44efb44c379931f3b3bbffba7ee45b23390e1131f3e9146cc0a  ../calculator/cm-finder/l12-build/DERIVATION.md
+  1e245db6d3673636a6c9d781427053602aaa52d14a789fdffc49f077163e6a41  emit_local.py
+  91eeab62dac33a3173eb23843c2f6898e9cf81014e5368e3512356c985bf6f04  emit_tree.py
+  3b3754ed93a6191f3635c6e83149c471b8bdb4171447a19b85a74f0db0d7b4e8  gate_runner.py
+  a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91  ledger_compute.py
+  46ed066ac354869950404b7058ddfdf9e6ed12ca2028930f0001ad94d28a24e4  ledgers/ledger-11a1.json
+  56a652be1cd3b1e0d74dc8fbc15fc9af565c4adca791787ad500131454f8b125  ledgers/ledger-143a1.json
+  fd19291a337a96b19b19a9e922c6408aaff016f80f3afdc2af42d160d9899f53  ledgers/ledger-27a1.json
+  a9273e3e72711080ed817348d332c720b3efcdde16159abb87122f719d522a8c  ledgers/ledger-32a1.json
+  78bb12f55cdeccf46c98ba7cfb4c4cb2a2d23c92bea5fc4aa54586c059ffa7fe  ledgers/ledger-36a1.json
+  743e59bdd70c4e10e6b260baf21389defe835d46d19d4fafb2e5b46766f0c509  ledgers/ledger-37a1.json
+  bbd3167d9c086706f97b0fa40cd45c3347c9bc2ac7bfe82f4aecc42558c49ed0  ledgers/ledger-389a1.json
+Provenance check: q-sources/D5-CURVE-RECORDS.txt is a verbatim substring of the repo's D5.html (370aff7e…) starting at line 5974.
+  q-sources/README.md cites D5.html as sha256 aa7626ff…; no version of D5.html on this branch has that hash (one version only, 370aff7e…, since the pin commit 138c826). Flagged; the repo file governs.

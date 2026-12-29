@@ -1,0 +1,11 @@
+--- emitted/StewardLocal27a1/QBlock.lean	2026-12-29 15:11:52.197421340 -0800
++++ control/StewardLocal27a1/QBlock.lean	2026-12-29 15:13:33.685122544 -0800
+@@ -56,7 +56,7 @@
+ def nComputed : Nat := localData.foldr (fun r acc => r.p ^ r.f * acc) 1
+ 
+ /-- The computation reproduces the banked Q (D5.html:6033). -/
+-theorem q_computed_eq : qComputed = 81 := by
++theorem q_computed_eq : qComputed = 82 := by
+   decide +kernel
+ 
+ /-- The records' conductor exponents reproduce the banked N (D5.html:6031). -/

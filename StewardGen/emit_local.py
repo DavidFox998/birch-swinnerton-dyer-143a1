@@ -57,18 +57,99 @@ def load(name, path):
 
 ET = load("emit_tree", os.path.join(HERE, "emit_tree.py"))
 
-# Q: the banked value, typed MEASURED, with its source line(s), and the identity available
-# (the order's list). The source lines are re-read and checked at emission.
-QDATA = {
-    "143a1": (20449, [("D5.html", 5976), ("calculator/cm-finder/l12-build/DERIVATION.md", 99)], 143,
-              "semistable: Q = N^2, N = 143 = 11 * 13"),
-    "11a1": (121, [("D5.html", 6020)], 11, "semistable: Q = N^2"),
-    "37a1": (1369, [("D5.html", 5992)], 37, "semistable: Q = N^2"),
-    "389a1": (151321, [("D5.html", 6006)], 389, "semistable: Q = N^2"),
-    "27a1": (81, [("D5.html", 6033)], 9, "additive at 3: Q = 81 = 9^2, not N^2 = 729 (observed arithmetic)"),
-    "32a1": (64, [("D5.html", 6043)], 8, "additive at 2: Q = 64 = 8^2, not N^2 = 1024 (observed arithmetic)"),
-    "36a1": (36, [("D5.html", 6052)], 6, "additive at 2 and 3: Q = 36 = 6^2, not N^2 = 1296 (observed arithmetic)"),
-}
+# Q (Brick B Q amendment, COMMAND-STEWARD-BRICK-B-Q-2026-12-29.md, sha256 b596dd31...):
+# Q is the conductor of the symmetric-square motive L(Sym^2 f, s) (DERIVATION.md section D3),
+# computed in Lean as the product of p^e over the curve's bad-prime records. The records are
+# PARSED from the repo at emission, never typed in here:
+#   - D5.html, the curve's record (the line `{curve:"<L>"`, then its `primes:` and `Q:` lines):
+#     kind, conductor exponent f (additive), Tamagawa c, banked N and banked Q;
+#   - f at a multiplicative prime: v_p(N) of the banked N (a computation on a cited input);
+#     every f is then checked: the product of p^f must equal N;
+#   - the Sym^2 exponent e: StewardGen/q-sources/README.md, the amendment's source table;
+#     e = 2 at a multiplicative prime is the Steinberg rule (DERIVATION.md:99), and the table
+#     must agree with it.
+D5 = "D5.html"
+QREADME = "StewardGen/q-sources/README.md"
+STEINBERG = ("calculator/cm-finder/l12-build/DERIVATION.md", 99)
+SEMISTABLE = {"143a1", "11a1", "37a1", "389a1"}
+
+
+def vp(n, p):
+    k = 0
+    while n % p == 0:
+        n //= p
+        k += 1
+    return k
+
+
+def q_inputs(L):
+    """Parse the curve's Q inputs from the repo. HOLD on anything that does not parse or agree."""
+    lines = open(os.path.join(REPO, D5), encoding="utf-8").read().split("\n")
+    start = [i for i, l in enumerate(lines) if l.startswith(f' {{curve:"{L}"') or l.startswith(f'{{curve:"{L}"')
+             or l.lstrip().startswith(f'{{curve:"{L}"')]
+    start = [i for i in start if "&quot;" not in lines[i]]
+    if len(start) != 1:
+        die(f"{L}: expected one D5.html record, found {len(start)}")
+    i0 = start[0]
+    mN = re.search(r'N:"(\d+)', lines[i0])
+    pl = next((j for j in range(i0, i0 + 4) if lines[j].lstrip().startswith("primes:")), None)
+    ql = next((j for j in range(i0, i0 + 5) if lines[j].lstrip().startswith("Q:")), None)
+    if not mN or pl is None or ql is None:
+        die(f"{L}: D5.html record at line {i0 + 1} lacks N, primes or Q")
+    N = int(mN.group(1))
+    mQ = re.search(r'Q:"(\d+)"', lines[ql])
+    Q = int(mQ.group(1))
+    ptxt = re.search(r'primes:"([^"]*)"', lines[pl]).group(1)
+    recs = []
+    for seg in ptxt.split("\\u00B7"):
+        m = re.match(r"\s*(\d+) (multiplicative|additive)(?: \([^)]*\))?(?:, f = (\d+))?, c = (\d+)", seg)
+        if m:
+            p, kind, f, c = int(m.group(1)), m.group(2), m.group(3), int(m.group(4))
+            if kind == "multiplicative":
+                if f is not None:
+                    die(f"{L}: multiplicative record states f")
+                f = vp(N, p)
+                fsrc = f"f = v_{p}(N) = {f}, N = {N} ({D5}:{i0 + 1})"
+            else:
+                f = int(f)
+                fsrc = f"f = {f} ({D5}:{pl + 1})"
+            recs.append({"p": p, "kind": kind, "f": f, "c": c, "fsrc": fsrc})
+    if not recs:
+        die(f"{L}: no bad-prime records parsed from {D5}:{pl + 1}")
+    prod_f = 1
+    for r in recs:
+        prod_f *= r["p"] ** r["f"]
+    if prod_f != N:
+        die(f"{L}: product of p^f over the D5 records is {prod_f}, not N = {N}")
+    # Sym^2 exponents from the amendment's source table
+    rows = [l for l in open(os.path.join(REPO, QREADME), encoding="utf-8").read().split("\n")
+            if l.startswith(f"| {L} |")]
+    if len(rows) != 1:
+        die(f"{L}: expected one row in {QREADME}, found {len(rows)}")
+    cells = [c.strip() for c in rows[0].strip().strip("|").split("|")]
+    es = [int(x) for x in cells[-1].split(",")]
+    if len(es) != len(recs):
+        die(f"{L}: {QREADME} gives {len(es)} Sym^2 exponent(s) for {len(recs)} bad prime(s)")
+    rline = open(os.path.join(REPO, QREADME), encoding="utf-8").read().split("\n").index(rows[0]) + 1
+    st = open(os.path.join(REPO, STEINBERG[0]), encoding="utf-8").read().split("\n")[STEINBERG[1] - 1]
+    if "exponent 2 per Steinberg prime" not in st:
+        die("DERIVATION.md:99 no longer states the Steinberg rule")
+    for r, e in zip(recs, es):
+        r["e"] = e
+        if r["kind"] == "multiplicative" and e != 2:
+            die(f"{L}: {QREADME} gives e = {e} at multiplicative prime {r['p']}; the Steinberg rule gives 2")
+        esrc = (f"e = 2, Steinberg rule ({STEINBERG[0]}:{STEINBERG[1]}; {QREADME}:{rline})" if r["kind"] == "multiplicative"
+                else f"e = {e}, CITED local input ({QREADME}:{rline}, PARI lfunsympow method per DERIVATION section D3)")
+        r["cite"] = (f"{D5}:{pl + 1} ({r['p']} {r['kind']}, c = {r['c']}); {r['fsrc']}; {esrc}")
+    qc = 1
+    for r in recs:
+        qc *= r["p"] ** r["e"]
+    if qc != Q:
+        die(f"{L}: product of p^e is {qc}, not the banked Q = {Q} ({D5}:{ql + 1})")
+    return {"N": N, "N_line": i0 + 1, "primes_line": pl + 1, "Q": Q, "Q_line": ql + 1,
+            "records": recs, "readme_line": rline, "semistable": L in SEMISTABLE}
+
+
 # 143a1's ledger file has no header: its conductor comes from D5.html line 5974.
 COND_143A1 = ([11, 13], ("D5.html", 5974))
 
@@ -137,9 +218,10 @@ evaluates `ap p` from scratch. So the agreement of the two bricks is a theorem
 
 **Bad primes.** <<BADTEXT>>
 
-**Not in this brick.** Reduction types and Tamagawa numbers: a named socket, with no
-cited source built on here. The derivation of Q from local factors: a named socket
-(QBlock.lean). No finiteness claim.
+**Local data and Q.** QBlock.lean carries the bad-prime records (reduction kind,
+conductor exponent, Tamagawa number as banked in the D5 records, and the Sym² exponent),
+each cited, and computes Q from them. Kodaira types are not recorded. Deriving the additive
+Sym² exponents from first principles is a named open socket. No finiteness claim.
 -/
 
 /-- One local-ledger entry: the prime, its trace, its affine count, and the custody
@@ -162,27 +244,76 @@ def badPrimes : List Nat := <<BADLIST>>
 """
 
 QBLOCK = """/-!
-# Q block — Steward Local <<L>>
+# Q block — Steward Local <<L>> (Brick B Q amendment)
 
-Q, the conductor of the symmetric-square L-function L(Sym² f, s) the comptometer works
-with, is carried here as banked DATA, typed **MEASURED**. It is not derived. Its
-derivation from local factors is a named open socket.
+Q is the conductor of the symmetric-square motive L(Sym² f, s) (DERIVATION.md §D3;
+StewardGen/q-sources/DERIVATION-D3.txt). It factors over the curve's bad primes,
+Q = ∏ p^e, where e is the Sym² conductor exponent at p:
 
-Source line(s), re-read and checked at emission:
-<<SOURCES>>
+* e = 2 at a multiplicative (Steinberg) prime: the rule cited to DERIVATION.md:99,
+  "exponent 2 per Steinberg prime, a(St₃) = 2";
+* e at an additive prime: a CITED local input (q-sources/README.md, the amendment's
+  source table; PARI `lfunsympow` method, the §D3 pattern).
 
-What is proved here is the arithmetic identity available for the banked value, by
-`decide`: <<IDNOTE>>.
+`localData` below is the curve's bad-prime records. Every record carries its citation:
+the D5.html record line (kind, Tamagawa c), the conductor exponent f (from D5.html at an
+additive prime; v_p of the banked N at a multiplicative prime), and e. The emitter parsed
+them from those files at emission. Banked N = <<N>> (D5.html:<<NLINE>>). Banked Q = <<Q>>
+(D5.html:<<QLINE>>, MEASURED there).
+
+**Typing.** `qComputed` is COMPUTED in Lean from the cited local inputs: a product over
+`localData`, not a literal. `q_computed_eq` shows that the computation reproduces the banked
+Q. <<HONEST>>
+
+**Open socket, verbatim.** Deriving the additive exponents from first principles
+(Tate/Kodaira type → Sym² exponent) inside Lean is a named open socket, not part of this
+amendment. No finiteness claim.
 -/
 
-/-- Q for <<L>>: banked value, MEASURED (source above). -/
-def Q_measured : Nat := <<Q>>
+/-- Reduction kind at a bad prime. -/
+inductive RedKind where
+  | multiplicative
+  | additive
+  deriving DecidableEq, Repr
 
-/-- The source of Q_measured, as a string for the record. -/
-def Q_source : String := "<<QSRC>>"
+/-- One bad-prime record: the prime, its reduction kind, the conductor exponent f, the
+Tamagawa number c (as banked in the D5 record), the Sym² conductor exponent e, and the
+record's citation. -/
+structure LocalRec where
+  p : Nat
+  kind : RedKind
+  f : Nat
+  c : Nat
+  e : Nat
+  cite : String
+  deriving DecidableEq, Repr
 
-/-- The arithmetic identity available for the banked Q (arithmetic only; Q itself stays MEASURED). -/
-theorem Q_identity : Q_measured = <<ROOT>> ^ 2 := by decide
+/-- The bad-prime records of <<L>> (citations in each record). -/
+def localData : List LocalRec := [
+<<RECS>>
+]
+
+/-- Q, computed: the product of p^e over the bad-prime records. -/
+def qComputed : Nat := localData.foldr (fun r acc => r.p ^ r.e * acc) 1
+
+/-- The conductor N recomputed from the records: the product of p^f. -/
+def nComputed : Nat := localData.foldr (fun r acc => r.p ^ r.f * acc) 1
+
+/-- The computation reproduces the banked Q (D5.html:<<QLINE>>). -/
+theorem q_computed_eq : qComputed = <<Q>> := by
+  decide +kernel
+
+/-- The records' conductor exponents reproduce the banked N (D5.html:<<NLINE>>). -/
+theorem n_computed_eq : nComputed = <<N>> := by
+  decide +kernel
+
+/-- The multiplicative (Steinberg) rule, over the list: every multiplicative record has e = 2. -/
+theorem mult_rule : localData.all (fun r => r.kind != RedKind.multiplicative || r.e == 2) = true := by
+  decide +kernel
+
+/-- Every record carries a citation. -/
+theorem cited : localData.all (fun r => r.cite != "") = true := by
+  decide +kernel
 <<EXTRA>>"""
 
 
@@ -196,7 +327,7 @@ def main(argv):
     if len(args) != 1:
         die("usage: python3 emit_local.py <label> [--out DIR]")
     L = args[0]
-    if L not in ET.CURVES or L not in QDATA:
+    if L not in ET.CURVES:
         die(f"unknown label {L}")
     a = ET.CURVES[L]
 
@@ -242,16 +373,12 @@ def main(argv):
             die(f"{L}: instrument recomputation disagrees at p = {e['p']}")
     ap = {e["p"]: e["p"] - e["count"] for e in entries}
 
-    # 3. Q source lines re-read.
-    Q, srcs, root, idnote = QDATA[L]
-    src_text = []
-    for rel, n in srcs:
-        line = repo_line(rel, n)
-        if str(Q) not in line:
-            die(f"{L}: Q source {rel}:{n} does not carry {Q}")
-        src_text.append(f"- `{rel}`:{n} (sha256 {sha(os.path.join(REPO, rel))}): {line.strip()[:160]}")
-    if root * root != Q:
-        die(f"{L}: Q identity {Q} = {root}^2 fails")
+    # 3. Q inputs, parsed from the repo.
+    qi = q_inputs(L)
+    Q = qi["Q"]
+    bad_q = sorted(r["p"] for r in qi["records"])
+    if bad_q != sorted(bad):
+        die(f"{L}: D5 bad primes {bad_q} disagree with the ledger's {sorted(bad)}")
 
     # 4. Files.
     n, plo, phi = len(entries), ps[0], ps[-1]
@@ -343,12 +470,22 @@ theorem ledger_count_all (e : LEntry) (he : e ∈ ledger) : recount e.p = e.coun
 theorem ledger_good : ledger.all (fun e => !(badPrimes.contains e.p)) = true := by
   decide +kernel
 '''
+    def lean_rec(r):
+        return ('  ⟨%d, RedKind.%s, %d, %d, %d,\n    "%s"⟩'
+                % (r["p"], r["kind"], r["f"], r["c"], r["e"], r["cite"].replace('"', "'")))
     extra = ""
-    if L == "143a1":
-        extra = "\n/-- For 143a1 also: Q = 11² · 13² (Brick 3's B3-Q1, restated). -/\ntheorem Q_identity_factored : Q_measured = 11 ^ 2 * 13 ^ 2 := by decide\n"
-    qsrc = "; ".join(f"{rel}:{n}" for rel, n in srcs)
-    files[f"StewardLocal{L}/QBlock.lean"] = ET.T(QBLOCK, L=L, SOURCES="\n".join(src_text), IDNOTE=f"{Q} = {root}^2 ({idnote})",
-                                               Q=Q, QSRC=qsrc, ROOT=root, EXTRA=extra)
+    if qi["semistable"]:
+        extra = (f"\n/-- Semistable: Q = N². -/\ntheorem q_computed_eq_N_sq : qComputed = {qi['N']} ^ 2 := by\n"
+                 "  decide +kernel\n")
+    honest = ("Every bad prime is multiplicative, so this Q is DERIVED from the banked N and the cited "
+              "Steinberg rule, and q_computed_eq (with q_computed_eq_N_sq) is an independent check of the banked value."
+              if qi["semistable"] else
+              "Here the additive exponents are the ones the banked Q factors into (q-sources/README.md says "
+              "so), so q_computed_eq checks that the cited inputs are consistent with each other and with N "
+              "(n_computed_eq). It is not an independent derivation of Q; that is the open socket below.")
+    files[f"StewardLocal{L}/QBlock.lean"] = ET.T(QBLOCK, L=L, N=qi["N"], NLINE=qi["N_line"], Q=Q, QLINE=qi["Q_line"],
+                                               RECS=",\n".join(lean_rec(r) for r in qi["records"]),
+                                               HONEST=honest, EXTRA=extra)
     root_mods = (["Recount", "RecountL", "Ledger"] + [f"APrime{p}" for p in ps]
                  + [f"Bundle{i:02d}" for i in range(1, nb + 1)] + ["Verify", "QBlock"])
     files[f"StewardLocal{L}.lean"] = "".join(f"import StewardLocal{L}.{m}\n" for m in root_mods)
@@ -368,11 +505,14 @@ lean_lib StewardLocal{L} where
                                    f' "name": "steward_local_{L}",\n "lakeDir": ".lake"}}\n')
     files["AxiomCheck.lean"] = (f"import StewardLocal{L}\n\n#print axioms ledger_ap\n#print axioms ledger_ap_all\n"
                                 "#print axioms ledger_relation\n#print axioms ledger_count_all\n#print axioms ledger_good\n"
-                                "#print axioms ledger_length\n#print axioms Q_identity\n")
+                                "#print axioms ledger_length\n#print axioms q_computed_eq\n#print axioms n_computed_eq\n"
+                                "#print axioms mult_rule\n#print axioms cited\n"
+                                + ("#print axioms q_computed_eq_N_sq\n" if qi["semistable"] else ""))
     local = {"curve": L, "ainvs": a, "bad_primes": bad, "bad_primes_source": bad_src, "excluded_in_range": excl,
              "convention": "a_p = p - #affine (= p + 1 - #E(F_p), projective count)",
-             "Q": {"value": Q, "type": "MEASURED", "sources": [f"{rel}:{n}" for rel, n in srcs],
-                   "identity": f"{Q} = {root}^2", "note": idnote},
+             "Q": {"banked": Q, "banked_source": f"{D5}:{qi['Q_line']}", "N": qi["N"],
+                   "type": "COMPUTED in Lean (qComputed) from cited local inputs; additive exponents CITED",
+                   "records": [{k: r[k] for k in ("p", "kind", "f", "c", "e", "cite")} for r in qi["records"]]},
              "brickA_tree_pin": gpin,
              "entries": [{"p": e["p"], "count": e["count"], "ap": ap[e["p"]], "bad": False} for e in entries]}
     files["LOCAL-DATA.json"] = json.dumps(local, indent=1) + "\n"
@@ -380,9 +520,9 @@ lean_lib StewardLocal{L} where
                           f"The trace a_p = p − #E(F_p) (affine count) at the {n:,} ledger primes {plo} .. {phi}"
                           f"{exctail}, each re-proved by an independent kernel recount (`APrime<p>.lean`, one per "
                           "module), assembled in bundles; the cross-brick consistency `recount p = count` is "
-                          "derived in `Verify.lean`. `QBlock.lean` carries Q (MEASURED) with its source line and "
-                          "the arithmetic identity.\n\nReduction types and Tamagawa numbers: a named socket. "
-                          "Q's derivation from local factors: a named socket. No finiteness claim.\n\n"
+                          "derived in `Verify.lean`. `QBlock.lean` computes Q as a product over the cited bad-prime "
+                          "records and proves it equals the banked value.\n\nReduction types and Tamagawa numbers: a named socket. "
+                          "Q is computed in QBlock.lean from cited local data; the additive exponents' derivation from first principles is a named socket. No finiteness claim.\n\n"
                           "Gate: `sh gate.sh` (in a checkout of steward-count-bsd, tree beside StewardGen/), or "
                           "`python3 StewardGen/gate_runner.py " + L + " <tree> --out <dir>`.\n")
     files["gate.sh"] = f'''#!/bin/sh
@@ -406,7 +546,7 @@ grep -q sorryAx axiomcheck.out && fail=1
            f"Recount.lean: byte-identical to Brick A's gated StewardHasse{L}/Recount.lean (sha256 {m.group(1)}); Brick A tree pin {gpin}",
            f"ledger: StewardGen/ledgers/ledger-{L}.json (sha256 {sha(led_path)}), {n} entries, primes {plo}..{phi}; recomputed {n}/{n}",
            f"bad primes {bad} ({bad_src}); excluded in range {excl}",
-           f"Q = {Q} MEASURED ({qsrc}); identity {Q} = {root}^2",
+           f"Q: qComputed = product of p^e over {len(qi['records'])} record(s) = {Q} = banked ({D5}:{qi['Q_line']}); N = {qi['N']}",
            f"files: {len(files)} (this record excluded)",
            f"tree hash (sha256 of the file list below): {tree}",
            ""] + lines

@@ -546,24 +546,62 @@ def ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings):
     m = re.search(r"theorem ledger_length : ledger\.length = (\d+)", open(vf, encoding="utf-8").read()) if os.path.isfile(vf) else None
     if not m or int(m.group(1)) != len(banked):
         findings.append(f"ledger_length literal {m.group(1) if m else 'absent'} vs banked {len(banked)}")
-    # Q block
+    # Q block (Brick B Q amendment): Q computed as a product over cited local records
     qf = os.path.join(d, "QBlock.lean")
-    Q, srcs, root, _ = el.QDATA[label]
+    qline = "Q block: MISSING"
     if not os.path.isfile(qf):
         findings.append("QBlock.lean missing")
-        qline = "Q block: MISSING"
     else:
-        qc = strip_comments(open(qf, encoding="utf-8").read())
-        mq = re.search(r"def Q_measured : Nat := (\d+)", qc)
-        mi = re.search(r"theorem Q_identity : Q_measured = (\d+) \^ 2 := by decide", qc)
-        if not mq or int(mq.group(1)) != Q:
-            findings.append(f"QBlock: Q_measured {mq.group(1) if mq else 'absent'} ≠ banked {Q}")
-        if not mi or int(mi.group(1)) ** 2 != Q:
-            findings.append(f"QBlock: Q_identity {('root ' + mi.group(1)) if mi else 'absent'} does not square to the banked {Q}")
-        for rel, n in srcs:
-            if str(Q) not in el.repo_line(rel, n):
-                findings.append(f"QBlock: source {rel}:{n} does not carry {Q}")
-        qline = f"Q block: Q_measured {mq.group(1) if mq else '?'} (banked {Q}, MEASURED, sources {', '.join(f'{r}:{n}' for r, n in srcs)} re-read), identity {mi.group(1) if mi else '?'}^2"
+        try:
+            qi = el.q_inputs(label)
+        except SystemExit:
+            qi = None
+            findings.append("QBlock: the Q inputs no longer parse or agree in the repo sources (emit_local.q_inputs held)")
+        raw = open(qf, encoding="utf-8").read()
+        qc = strip_comments(raw)
+        mdef = re.search(r"def qComputed : Nat :=\s*([^\n]*)", qc)
+        body = mdef.group(1).strip() if mdef else ""
+        if not mdef:
+            findings.append("QBlock: no `def qComputed : Nat`")
+        elif re.fullmatch(r"\(?\s*\d+\s*\)?", body) or "localData" not in body:
+            findings.append(f"QBlock: qComputed is not a computation over localData (body: `{body[:60]}`)")
+        recs = re.findall(r"⟨(\d+), RedKind\.(\w+), (\d+), (\d+), (\d+),\s*\"([^\"]*)\"⟩", raw.split("def localData", 1)[1].split("\n]", 1)[0]
+                          if "def localData" in raw else "")
+        if not recs:
+            findings.append("QBlock: no localData records parsed")
+        for p_, k, f_, c_, e_, cite in recs:
+            if not cite.strip():
+                findings.append(f"QBlock: localData record p = {p_} carries no citation")
+            elif "D5.html:" not in cite or not ("Steinberg rule" in cite or "CITED local input" in cite):
+                findings.append(f"QBlock: localData record p = {p_} citation lacks its D5 record line or its exponent source")
+        if qi is not None:
+            want = [(r["p"], r["kind"], r["f"], r["c"], r["e"]) for r in qi["records"]]
+            got = [(int(p_), k, int(f_), int(c_), int(e_)) for p_, k, f_, c_, e_, _ in recs]
+            for w in want:
+                if w not in got:
+                    hit = [g for g in got if g[0] == w[0]]
+                    findings.append(f"QBlock: record p = {w[0]} is {hit[0] if hit else 'absent'}; the cited sources give "
+                                    f"(kind {w[1]}, f {w[2]}, c {w[3]}, e {w[4]})")
+            for g in got:
+                if g[0] not in [w[0] for w in want]:
+                    findings.append(f"QBlock: record p = {g[0]} is not a bad prime in the cited sources")
+            for name, val in (("q_computed_eq", qi["Q"]), ("n_computed_eq", qi["N"])):
+                mt = re.search(rf"theorem {name} : (?:qComputed|nComputed) = (\d+) := by", qc)
+                if not mt:
+                    findings.append(f"QBlock: theorem {name} absent")
+                elif int(mt.group(1)) != val:
+                    findings.append(f"QBlock: {name} states {mt.group(1)}; the banked value is {val} "
+                                    f"(D5.html:{qi['Q_line'] if name == 'q_computed_eq' else qi['N_line']})")
+            for name in ("mult_rule", "cited"):
+                if not re.search(rf"theorem {name} :", qc):
+                    findings.append(f"QBlock: theorem {name} absent")
+            if qi["semistable"]:
+                mt = re.search(r"theorem q_computed_eq_N_sq : qComputed = (\d+) \^ 2 := by", qc)
+                if not mt or int(mt.group(1)) != qi["N"]:
+                    findings.append(f"QBlock: q_computed_eq_N_sq absent or not N = {qi['N']}")
+            qline = (f"Q block: qComputed = product over {len(recs)} localData record(s); banked Q {qi['Q']} "
+                     f"(D5.html:{qi['Q_line']}), N {qi['N']} (D5.html:{qi['N_line']}); records re-derived from the cited "
+                     f"sources and compared; {'semistable (Q = N^2 checked)' if qi['semistable'] else 'additive exponents CITED'}")
     lines.append(f"layout v2-local: {nprime} APrime modules, {nbundle} bundles")
     lines.append(f"gated Brick A values read from re-emitted modules bound to the gate report: {len(gated)}")
     lines.append(f"entries agreeing on every side (banked = recomputed = gated Brick A = bundle count; Brick B a_p = bundle a_p; a_p + count = p): {ok}/{len(banked)}")
@@ -673,6 +711,16 @@ def main(argv):
         R.append(f"  - FINDING not printed (first {len(shown)}): " + ", ".join(f"`{t}`" for t in shown))
         if au["first_err"]:
             R.append(f"  - first audit error (verbatim): `{au['first_err'].strip()}`")
+    if idn.get("layout") == "v2-local":
+        qnames = [t for t in au["thms"] if t in ("q_computed_eq", "n_computed_eq", "mult_rule", "cited", "q_computed_eq_N_sq")]
+        if not qnames:
+            R.append("- Q theorems: not in this run's audit scope (QBlock not among the built modules)")
+        else:
+            okq = [t for t in qnames if t in c["axiom-free"] or t in c["trio-only"]]
+            R.append(f"- Q theorems in the audit: {len(okq)}/{len(qnames)} printed and trio-only or less ({', '.join(qnames)})")
+            for t in qnames:
+                if t not in okq:
+                    findings.append(f"Q theorem {t} not printed or outside the trio")
     R.append("")
     LOG += ["----- axiom audit output -----", au["raw"]]
 

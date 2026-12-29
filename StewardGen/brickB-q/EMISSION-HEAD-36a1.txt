@@ -1,0 +1,4 @@
+emitter: StewardGen/emit_local.py (sha256 942d6a694a591ff2e7c2d656a16429ff487e41f02a6cbcd0b5209856ac177a87)
+layout: v2-local (one APrime<p>.lean per entry: 1223 modules; 77 bundles of <= 16, assembly only; QBlock)
+Q: qComputed = product of p^e over 2 record(s) = 36 = banked (D5.html:6052); N = 36
+tree hash (sha256 of the file list below): c61f0d54f64d4f47e492ac0c8d9788753b77faa738a82aa9d319c452b0ff4462
