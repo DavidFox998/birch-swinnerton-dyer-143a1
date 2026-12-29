@@ -15,3 +15,15 @@ House source files cited by Brick 2 (sha256 of tree/ file at the pin):
   1a7d008c8d6a555b6e338783eff1309fc74a169ce0ead9d7878ca756c146d6f6  Towers/BSD/BSD_SchaeferBplusBetaDiscrEval.lean
   fe06edfd6a40b5131d3f3970243fe2526cd7da4879e9ad013af5f939a9bcddd2  Towers/BSD/BSD_SchaeferACoreSigned.lean
   9d5526223e96114d3511690e2fd8582ddadfedc8ba5a5aec3db5b0565d1a08ee  Towers/BSD/BSD_SchaeferBplusG1.lean
+
+Brick 3 addendum (2026-12-28, written BEFORE any Brick 3 code). Source of truth now the repo:
+pin         DavidFox998/birch-swinnerton-dyer-143a1 branch steward-pin-48a9e6a @ 138c826d240ee6ca60ba9dbec6c6465503a0d181,
+            tree 4cfbacc99500f99a9f838d0146783c988d5871af (942 blobs), descent blob 995744bce6e179a63cb6506fc33003b7cda7e00b present.
+            Brick 2's nine cited files re-hashed from this branch: 9/9 equal to the values above.
+House source files cited by Brick 3 (sha256 of the blob at the pin):
+  9d5526223e96114d3511690e2fd8582ddadfedc8ba5a5aec3db5b0565d1a08ee  Towers/BSD/BSD_SchaeferBplusG1.lean
+  f17a62ca222cc46923708cea14d9c9058b0a8ca840c373ab072a43371241a86e  Towers/BSD/BSD_SchaeferLocalCondI.lean
+  d37c0bf782d468fdbd6965047c266daa6f8a293cd9a190582a108d2a9d73fba3  Towers/BSD/BSD_SchaeferF2Assembly.lean
+  a2e84b713044dde002194176b6ec95c0cbcb7be34ad86a7bb6db7de4599e4494  Towers/BSD/BSD_SchaeferSpan.lean
+  93a2a7b81f650ac00e98fd37f4f914d838a9b747919a6b15dbc8f5a7128c5a70  Towers/BSD/BSD_SchaeferFinal11b.lean
+  2d2ec5f3d367e44efb44c379931f3b3bbffba7ee45b23390e1131f3e9146cc0a  calculator/cm-finder/l12-build/DERIVATION.md
