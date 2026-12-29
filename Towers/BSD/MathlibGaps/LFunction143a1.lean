@@ -83,10 +83,10 @@ def affineCard (p : ℕ) : ℕ :=
 /-- Hasse-Weil trace a_p = p − #E_affine(F_p). -/
 def a143 (p : ℕ) : ℤ := (p : ℤ) - affineCard p
 
-theorem a143_2 : a143 2 = 0 := by native_decide
-theorem a143_3 : a143 3 = -1 := by native_decide
-theorem a143_5 : a143 5 = -1 := by native_decide
-theorem a143_7 : a143 7 = -2 := by native_decide
+theorem a143_2 : a143 2 = 0 := by decide
+theorem a143_3 : a143 3 = -1 := by decide
+theorem a143_5 : a143 5 = -1 := by decide
+theorem a143_7 : a143 7 = -2 := by decide
 theorem a143_11 : a143 11 = -1 := by decide
 theorem a143_13 : a143 13 = -1 := by decide
 

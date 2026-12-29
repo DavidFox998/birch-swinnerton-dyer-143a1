@@ -8,189 +8,192 @@ import Towers.BSD.BSD_AffineCount_Fast
 import Towers.BSD.BSD_Frobenius_Fact_Instances
 
 set_option maxHeartbeats 0
+set_option maxRecDepth 1048576
+
+set_option maxHeartbeats 0
 
 namespace Towers.BSD
 
 theorem BSD_E143_card_p8209 : (E143_Finset 8209).card = 8150 := by  -- recorded card 8151
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8219 : (E143_Finset 8219).card = 8197 := by  -- recorded card 8198
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8221 : (E143_Finset 8221).card = 8206 := by  -- recorded card 8207
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p827 : (E143_Finset 827).card = 777 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p829 : (E143_Finset 829).card = 800 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p839 : (E143_Finset 839).card = 786 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8287 : (E143_Finset 8287).card = 8239 := by  -- recorded card 8240
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8291 : (E143_Finset 8291).card = 8349 := by  -- recorded card 8350
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8293 : (E143_Finset 8293).card = 8159 := by  -- recorded card 8160
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8377 : (E143_Finset 8377).card = 8439 := by  -- recorded card 8440
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8387 : (E143_Finset 8387).card = 8399 := by  -- recorded card 8400
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8389 : (E143_Finset 8389).card = 8497 := by  -- recorded card 8498
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8467 : (E143_Finset 8467).card = 8537 := by  -- recorded card 8538
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8501 : (E143_Finset 8501).card = 8608 := by  -- recorded card 8609
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8513 : (E143_Finset 8513).card = 8597 := by  -- recorded card 8598
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8581 : (E143_Finset 8581).card = 8642 := by  -- recorded card 8643
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8597 : (E143_Finset 8597).card = 8673 := by  -- recorded card 8674
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8599 : (E143_Finset 8599).card = 8641 := by  -- recorded card 8642
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8669 : (E143_Finset 8669).card = 8707 := by  -- recorded card 8708
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8677 : (E143_Finset 8677).card = 8735 := by  -- recorded card 8736
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8681 : (E143_Finset 8681).card = 8639 := by  -- recorded card 8640
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8737 : (E143_Finset 8737).card = 8827 := by  -- recorded card 8828
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8741 : (E143_Finset 8741).card = 8717 := by  -- recorded card 8718
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8747 : (E143_Finset 8747).card = 8917 := by  -- recorded card 8918
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8821 : (E143_Finset 8821).card = 8811 := by  -- recorded card 8812
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8831 : (E143_Finset 8831).card = 8874 := by  -- recorded card 8875
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8837 : (E143_Finset 8837).card = 8678 := by  -- recorded card 8679
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p887 : (E143_Finset 887).card = 875 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p907 : (E143_Finset 907).card = 855 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p911 : (E143_Finset 911).card = 919 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8923 : (E143_Finset 8923).card = 8873 := by  -- recorded card 8874
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8929 : (E143_Finset 8929).card = 8823 := by  -- recorded card 8824
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p8933 : (E143_Finset 8933).card = 9002 := by  -- recorded card 9003
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9007 : (E143_Finset 9007).card = 8864 := by  -- recorded card 8865
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9011 : (E143_Finset 9011).card = 8915 := by  -- recorded card 8916
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9013 : (E143_Finset 9013).card = 8946 := by  -- recorded card 8947
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9103 : (E143_Finset 9103).card = 9169 := by  -- recorded card 9170
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9109 : (E143_Finset 9109).card = 9164 := by  -- recorded card 9165
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9127 : (E143_Finset 9127).card = 9237 := by  -- recorded card 9238
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9187 : (E143_Finset 9187).card = 9329 := by  -- recorded card 9330
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9199 : (E143_Finset 9199).card = 9183 := by  -- recorded card 9184
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9203 : (E143_Finset 9203).card = 9159 := by  -- recorded card 9160
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9281 : (E143_Finset 9281).card = 9437 := by  -- recorded card 9438
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9283 : (E143_Finset 9283).card = 9377 := by  -- recorded card 9378
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9293 : (E143_Finset 9293).card = 9279 := by  -- recorded card 9280
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9371 : (E143_Finset 9371).card = 9383 := by  -- recorded card 9384
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9377 : (E143_Finset 9377).card = 9307 := by  -- recorded card 9308
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9391 : (E143_Finset 9391).card = 9405 := by  -- recorded card 9406
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9437 : (E143_Finset 9437).card = 9489 := by  -- recorded card 9490
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9439 : (E143_Finset 9439).card = 9406 := by  -- recorded card 9407
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9461 : (E143_Finset 9461).card = 9291 := by  -- recorded card 9292
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9521 : (E143_Finset 9521).card = 9571 := by  -- recorded card 9572
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9533 : (E143_Finset 9533).card = 9459 := by  -- recorded card 9460
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9539 : (E143_Finset 9539).card = 9539 := by  -- recorded card 9540
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9629 : (E143_Finset 9629).card = 9492 := by  -- recorded card 9493
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9631 : (E143_Finset 9631).card = 9613 := by  -- recorded card 9614
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p9643 : (E143_Finset 9643).card = 9689 := by  -- recorded card 9690
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p971 : (E143_Finset 971).card = 1020 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p977 : (E143_Finset 977).card = 986 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 theorem BSD_E143_card_p983 : (E143_Finset 983).card = 1014 := by
   rw [E143_card_eq_fast (hp := by decide)]
-  native_decide
+  decide
 
 theorem BSD_ap_p8209 : a_p 8209 = (59 : ℤ) := by
   have h := BSD_E143_card_p8209; unfold a_p; omega

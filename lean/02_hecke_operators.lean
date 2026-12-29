@@ -34,7 +34,6 @@ theorem shift_div_im_pos (z : UpperHalfPlane) (j : ℕ) (p : ℕ) (hp : 0 < p) :
     have hp_ne : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
     simp [Complex.div_im, Complex.normSq, Complex.conj_re, Complex.conj_im]
     field_simp
-    ring
   rw [hdiv, him_eq]
   exact div_pos hzim hpR
 

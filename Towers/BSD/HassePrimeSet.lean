@@ -1084,11 +1084,13 @@ def ap_table_143a1 : List (ℕ × ℤ) := [
  (8563, 36),
 ]
 
+set_option maxRecDepth 65536 in
 theorem hasse_audit_143a1 : ∀ x ∈ ap_table_143a1, x.2 ^ 2 ≤ 4 * (x.1 : ℤ) := by
   have h : ap_table_143a1.all (fun x => decide (x.2 ^ 2 ≤ 4 * (x.1 : ℤ))) = true := by
-    native_decide
+    decide
   simpa [List.all_eq_true, decide_eq_true_iff] using h
 
-theorem hasse_card_143a1 : ap_table_143a1.length = 1065 := by native_decide
+set_option maxRecDepth 65536 in
+theorem hasse_card_143a1 : ap_table_143a1.length = 1065 := by decide
 
 end Towers.BSD
