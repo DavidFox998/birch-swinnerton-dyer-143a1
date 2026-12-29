@@ -1,0 +1,7340 @@
+[
+ {
+  "p": 17,
+  "count": 21,
+  "module": "BSD/BSD_Genesis736_CLOSED.lean",
+  "name": "BSD_E143_card_p17"
+ },
+ {
+  "p": 19,
+  "count": 17,
+  "module": "BSD/BSD_Genesis736_CLOSED.lean",
+  "name": "BSD_E143_card_p19"
+ },
+ {
+  "p": 23,
+  "count": 16,
+  "module": "BSD/BSD_Genesis736_CLOSED.lean",
+  "name": "BSD_E143_card_p23"
+ },
+ {
+  "p": 29,
+  "count": 31,
+  "module": "BSD/BSD_Genesis736_CLOSED.lean",
+  "name": "BSD_E143_card_p29"
+ },
+ {
+  "p": 31,
+  "count": 34,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p31"
+ },
+ {
+  "p": 37,
+  "count": 48,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p37"
+ },
+ {
+  "p": 41,
+  "count": 31,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p41"
+ },
+ {
+  "p": 43,
+  "count": 47,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p43"
+ },
+ {
+  "p": 47,
+  "count": 51,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p47"
+ },
+ {
+  "p": 53,
+  "count": 51,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p53"
+ },
+ {
+  "p": 59,
+  "count": 60,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p59"
+ },
+ {
+  "p": 61,
+  "count": 63,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p61"
+ },
+ {
+  "p": 67,
+  "count": 68,
+  "module": "BSD/BSD_Genesis738_CLOSED.lean",
+  "name": "BSD_E143_card_p67"
+ },
+ {
+  "p": 71,
+  "count": 80,
+  "module": "BSD/BSD_Genesis739_CLOSED.lean",
+  "name": "BSD_E143_card_p71"
+ },
+ {
+  "p": 73,
+  "count": 89,
+  "module": "BSD/BSD_Genesis739_CLOSED.lean",
+  "name": "BSD_E143_card_p73"
+ },
+ {
+  "p": 79,
+  "count": 71,
+  "module": "BSD/BSD_Genesis739_CLOSED.lean",
+  "name": "BSD_E143_card_p79"
+ },
+ {
+  "p": 83,
+  "count": 83,
+  "module": "BSD/BSD_Genesis740_CLOSED.lean",
+  "name": "BSD_E143_card_p83"
+ },
+ {
+  "p": 89,
+  "count": 96,
+  "module": "BSD/BSD_Genesis740_CLOSED.lean",
+  "name": "BSD_E143_card_p89"
+ },
+ {
+  "p": 97,
+  "count": 110,
+  "module": "BSD/BSD_Genesis740_CLOSED.lean",
+  "name": "BSD_E143_card_p97"
+ },
+ {
+  "p": 101,
+  "count": 83,
+  "module": "BSD/BSD_Genesis741_CLOSED.lean",
+  "name": "BSD_E143_card_p101"
+ },
+ {
+  "p": 103,
+  "count": 95,
+  "module": "BSD/BSD_Genesis741_CLOSED.lean",
+  "name": "BSD_E143_card_p103"
+ },
+ {
+  "p": 107,
+  "count": 99,
+  "module": "BSD/BSD_Genesis741_CLOSED.lean",
+  "name": "BSD_E143_card_p107"
+ },
+ {
+  "p": 109,
+  "count": 105,
+  "module": "BSD/BSD_Genesis741_CLOSED.lean",
+  "name": "BSD_E143_card_p109"
+ },
+ {
+  "p": 113,
+  "count": 112,
+  "module": "BSD/BSD_Genesis741_CLOSED.lean",
+  "name": "BSD_E143_card_p113"
+ },
+ {
+  "p": 127,
+  "count": 135,
+  "module": "BSD/BSD_Genesis742_CLOSED.lean",
+  "name": "BSD_E143_card_p127"
+ },
+ {
+  "p": 131,
+  "count": 113,
+  "module": "BSD/BSD_Genesis742_CLOSED.lean",
+  "name": "BSD_E143_card_p131"
+ },
+ {
+  "p": 137,
+  "count": 154,
+  "module": "BSD/BSD_Genesis742_CLOSED.lean",
+  "name": "BSD_E143_card_p137"
+ },
+ {
+  "p": 139,
+  "count": 121,
+  "module": "BSD/BSD_Genesis742_CLOSED.lean",
+  "name": "BSD_E143_card_p139"
+ },
+ {
+  "p": 149,
+  "count": 135,
+  "module": "BSD/BSD_Genesis742_CLOSED.lean",
+  "name": "BSD_E143_card_p149"
+ },
+ {
+  "p": 151,
+  "count": 147,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p151"
+ },
+ {
+  "p": 157,
+  "count": 152,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p157"
+ },
+ {
+  "p": 163,
+  "count": 167,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p163"
+ },
+ {
+  "p": 167,
+  "count": 163,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p167"
+ },
+ {
+  "p": 173,
+  "count": 181,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p173"
+ },
+ {
+  "p": 179,
+  "count": 194,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p179"
+ },
+ {
+  "p": 181,
+  "count": 174,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p181"
+ },
+ {
+  "p": 191,
+  "count": 206,
+  "module": "BSD/BSD_Genesis743_CLOSED.lean",
+  "name": "BSD_E143_card_p191"
+ },
+ {
+  "p": 193,
+  "count": 217,
+  "module": "BSD/BSD_Genesis744_CLOSED.lean",
+  "name": "BSD_E143_card_p193"
+ },
+ {
+  "p": 197,
+  "count": 207,
+  "module": "BSD/BSD_Genesis744_CLOSED.lean",
+  "name": "BSD_E143_card_p197"
+ },
+ {
+  "p": 199,
+  "count": 203,
+  "module": "BSD/BSD_Genesis744_CLOSED.lean",
+  "name": "BSD_E143_card_p199"
+ },
+ {
+  "p": 211,
+  "count": 235,
+  "module": "BSD/BSD_Genesis744_CLOSED.lean",
+  "name": "BSD_E143_card_p211"
+ },
+ {
+  "p": 223,
+  "count": 218,
+  "module": "BSD/BSD_Genesis744_CLOSED.lean",
+  "name": "BSD_E143_card_p223"
+ },
+ {
+  "p": 227,
+  "count": 227,
+  "module": "BSD/BSD_Genesis745_CLOSED.lean",
+  "name": "BSD_E143_card_p227"
+ },
+ {
+  "p": 229,
+  "count": 220,
+  "module": "BSD/BSD_Genesis745_CLOSED.lean",
+  "name": "BSD_E143_card_p229"
+ },
+ {
+  "p": 233,
+  "count": 249,
+  "module": "BSD/BSD_Genesis745_CLOSED.lean",
+  "name": "BSD_E143_card_p233"
+ },
+ {
+  "p": 239,
+  "count": 269,
+  "module": "BSD/BSD_Genesis745_CLOSED.lean",
+  "name": "BSD_E143_card_p239"
+ },
+ {
+  "p": 241,
+  "count": 251,
+  "module": "BSD/BSD_Genesis745_CLOSED.lean",
+  "name": "BSD_E143_card_p241"
+ },
+ {
+  "p": 251,
+  "count": 230,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p251"
+ },
+ {
+  "p": 257,
+  "count": 239,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p257"
+ },
+ {
+  "p": 263,
+  "count": 281,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p263"
+ },
+ {
+  "p": 269,
+  "count": 299,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p269"
+ },
+ {
+  "p": 271,
+  "count": 243,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p271"
+ },
+ {
+  "p": 277,
+  "count": 251,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p277"
+ },
+ {
+  "p": 281,
+  "count": 263,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p281"
+ },
+ {
+  "p": 283,
+  "count": 313,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p283"
+ },
+ {
+  "p": 293,
+  "count": 279,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p293"
+ },
+ {
+  "p": 307,
+  "count": 307,
+  "module": "BSD/BSD_Genesis763_CLOSED.lean",
+  "name": "BSD_E143_card_p307"
+ },
+ {
+  "p": 311,
+  "count": 303,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p311"
+ },
+ {
+  "p": 313,
+  "count": 310,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p313"
+ },
+ {
+  "p": 317,
+  "count": 318,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p317"
+ },
+ {
+  "p": 331,
+  "count": 342,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p331"
+ },
+ {
+  "p": 337,
+  "count": 357,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p337"
+ },
+ {
+  "p": 347,
+  "count": 329,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p347"
+ },
+ {
+  "p": 349,
+  "count": 333,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p349"
+ },
+ {
+  "p": 353,
+  "count": 368,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p353"
+ },
+ {
+  "p": 359,
+  "count": 337,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p359"
+ },
+ {
+  "p": 367,
+  "count": 364,
+  "module": "BSD/BSD_Genesis764_CLOSED.lean",
+  "name": "BSD_E143_card_p367"
+ },
+ {
+  "p": 373,
+  "count": 347,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p373"
+ },
+ {
+  "p": 379,
+  "count": 390,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p379"
+ },
+ {
+  "p": 383,
+  "count": 402,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p383"
+ },
+ {
+  "p": 389,
+  "count": 380,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p389"
+ },
+ {
+  "p": 397,
+  "count": 415,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p397"
+ },
+ {
+  "p": 401,
+  "count": 419,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p401"
+ },
+ {
+  "p": 409,
+  "count": 427,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p409"
+ },
+ {
+  "p": 419,
+  "count": 447,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p419"
+ },
+ {
+  "p": 421,
+  "count": 443,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p421"
+ },
+ {
+  "p": 431,
+  "count": 471,
+  "module": "BSD/BSD_Genesis765_CLOSED.lean",
+  "name": "BSD_E143_card_p431"
+ },
+ {
+  "p": 433,
+  "count": 400,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p433"
+ },
+ {
+  "p": 439,
+  "count": 433,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p439"
+ },
+ {
+  "p": 443,
+  "count": 466,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p443"
+ },
+ {
+  "p": 449,
+  "count": 428,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p449"
+ },
+ {
+  "p": 457,
+  "count": 473,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p457"
+ },
+ {
+  "p": 461,
+  "count": 451,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p461"
+ },
+ {
+  "p": 463,
+  "count": 472,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p463"
+ },
+ {
+  "p": 467,
+  "count": 490,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p467"
+ },
+ {
+  "p": 479,
+  "count": 443,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p479"
+ },
+ {
+  "p": 487,
+  "count": 462,
+  "module": "BSD/BSD_Genesis766_CLOSED.lean",
+  "name": "BSD_E143_card_p487"
+ },
+ {
+  "p": 491,
+  "count": 479,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p491"
+ },
+ {
+  "p": 499,
+  "count": 471,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p499"
+ },
+ {
+  "p": 503,
+  "count": 473,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p503"
+ },
+ {
+  "p": 509,
+  "count": 500,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p509"
+ },
+ {
+  "p": 521,
+  "count": 516,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p521"
+ },
+ {
+  "p": 523,
+  "count": 537,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p523"
+ },
+ {
+  "p": 541,
+  "count": 571,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p541"
+ },
+ {
+  "p": 547,
+  "count": 539,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p547"
+ },
+ {
+  "p": 557,
+  "count": 545,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p557"
+ },
+ {
+  "p": 563,
+  "count": 545,
+  "module": "BSD/BSD_Genesis767_CLOSED.lean",
+  "name": "BSD_E143_card_p563"
+ },
+ {
+  "p": 569,
+  "count": 601,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p569"
+ },
+ {
+  "p": 571,
+  "count": 531,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p571"
+ },
+ {
+  "p": 577,
+  "count": 546,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p577"
+ },
+ {
+  "p": 587,
+  "count": 599,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p587"
+ },
+ {
+  "p": 593,
+  "count": 569,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p593"
+ },
+ {
+  "p": 599,
+  "count": 575,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p599"
+ },
+ {
+  "p": 601,
+  "count": 623,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p601"
+ },
+ {
+  "p": 607,
+  "count": 629,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p607"
+ },
+ {
+  "p": 613,
+  "count": 615,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p613"
+ },
+ {
+  "p": 617,
+  "count": 575,
+  "module": "BSD/BSD_Genesis768_CLOSED.lean",
+  "name": "BSD_E143_card_p617"
+ },
+ {
+  "p": 619,
+  "count": 626,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p619"
+ },
+ {
+  "p": 631,
+  "count": 658,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p631"
+ },
+ {
+  "p": 641,
+  "count": 674,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p641"
+ },
+ {
+  "p": 643,
+  "count": 692,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p643"
+ },
+ {
+  "p": 647,
+  "count": 662,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p647"
+ },
+ {
+  "p": 653,
+  "count": 666,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p653"
+ },
+ {
+  "p": 659,
+  "count": 703,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p659"
+ },
+ {
+  "p": 661,
+  "count": 630,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p661"
+ },
+ {
+  "p": 673,
+  "count": 669,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p673"
+ },
+ {
+  "p": 677,
+  "count": 671,
+  "module": "BSD/BSD_Genesis769_CLOSED.lean",
+  "name": "BSD_E143_card_p677"
+ },
+ {
+  "p": 683,
+  "count": 687,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p683"
+ },
+ {
+  "p": 691,
+  "count": 736,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p691"
+ },
+ {
+  "p": 701,
+  "count": 711,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p701"
+ },
+ {
+  "p": 709,
+  "count": 744,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p709"
+ },
+ {
+  "p": 719,
+  "count": 760,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p719"
+ },
+ {
+  "p": 727,
+  "count": 708,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p727"
+ },
+ {
+  "p": 733,
+  "count": 779,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p733"
+ },
+ {
+  "p": 739,
+  "count": 741,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p739"
+ },
+ {
+  "p": 743,
+  "count": 701,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p743"
+ },
+ {
+  "p": 751,
+  "count": 790,
+  "module": "BSD/BSD_Genesis770_CLOSED.lean",
+  "name": "BSD_E143_card_p751"
+ },
+ {
+  "p": 757,
+  "count": 727,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p757"
+ },
+ {
+  "p": 761,
+  "count": 795,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p761"
+ },
+ {
+  "p": 769,
+  "count": 769,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p769"
+ },
+ {
+  "p": 773,
+  "count": 743,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p773"
+ },
+ {
+  "p": 787,
+  "count": 775,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p787"
+ },
+ {
+  "p": 797,
+  "count": 780,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p797"
+ },
+ {
+  "p": 809,
+  "count": 785,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p809"
+ },
+ {
+  "p": 811,
+  "count": 847,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p811"
+ },
+ {
+  "p": 821,
+  "count": 821,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p821"
+ },
+ {
+  "p": 823,
+  "count": 852,
+  "module": "BSD/BSD_Genesis771_CLOSED.lean",
+  "name": "BSD_E143_card_p823"
+ },
+ {
+  "p": 827,
+  "count": 777,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p827"
+ },
+ {
+  "p": 829,
+  "count": 800,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p829"
+ },
+ {
+  "p": 839,
+  "count": 786,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p839"
+ },
+ {
+  "p": 853,
+  "count": 903,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p853"
+ },
+ {
+  "p": 857,
+  "count": 889,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p857"
+ },
+ {
+  "p": 859,
+  "count": 846,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p859"
+ },
+ {
+  "p": 863,
+  "count": 815,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p863"
+ },
+ {
+  "p": 877,
+  "count": 839,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p877"
+ },
+ {
+  "p": 881,
+  "count": 848,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p881"
+ },
+ {
+  "p": 883,
+  "count": 855,
+  "module": "BSD/BSD_Genesis772_CLOSED.lean",
+  "name": "BSD_E143_card_p883"
+ },
+ {
+  "p": 887,
+  "count": 875,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p887"
+ },
+ {
+  "p": 907,
+  "count": 855,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p907"
+ },
+ {
+  "p": 911,
+  "count": 919,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p911"
+ },
+ {
+  "p": 919,
+  "count": 879,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p919"
+ },
+ {
+  "p": 929,
+  "count": 971,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p929"
+ },
+ {
+  "p": 937,
+  "count": 949,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p937"
+ },
+ {
+  "p": 941,
+  "count": 977,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p941"
+ },
+ {
+  "p": 947,
+  "count": 956,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p947"
+ },
+ {
+  "p": 953,
+  "count": 983,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p953"
+ },
+ {
+  "p": 967,
+  "count": 939,
+  "module": "BSD/BSD_Genesis773_CLOSED.lean",
+  "name": "BSD_E143_card_p967"
+ },
+ {
+  "p": 971,
+  "count": 1020,
+  "module": "BSD/BSD_Genesis774_CLOSED.lean",
+  "name": "BSD_E143_card_p971"
+ },
+ {
+  "p": 977,
+  "count": 986,
+  "module": "BSD/BSD_Genesis774_CLOSED.lean",
+  "name": "BSD_E143_card_p977"
+ },
+ {
+  "p": 983,
+  "count": 1014,
+  "module": "BSD/BSD_Genesis774_CLOSED.lean",
+  "name": "BSD_E143_card_p983"
+ },
+ {
+  "p": 991,
+  "count": 959,
+  "module": "BSD/BSD_Genesis774_CLOSED.lean",
+  "name": "BSD_E143_card_p991"
+ },
+ {
+  "p": 997,
+  "count": 1015,
+  "module": "BSD/BSD_Genesis774_CLOSED.lean",
+  "name": "BSD_E143_card_p997"
+ },
+ {
+  "p": 1009,
+  "count": 1049,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1009"
+ },
+ {
+  "p": 1013,
+  "count": 1050,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1013"
+ },
+ {
+  "p": 1019,
+  "count": 989,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1019"
+ },
+ {
+  "p": 1021,
+  "count": 995,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1021"
+ },
+ {
+  "p": 1031,
+  "count": 1073,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1031"
+ },
+ {
+  "p": 1033,
+  "count": 1057,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1033"
+ },
+ {
+  "p": 1039,
+  "count": 990,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1039"
+ },
+ {
+  "p": 1049,
+  "count": 1020,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1049"
+ },
+ {
+  "p": 1051,
+  "count": 1001,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1051"
+ },
+ {
+  "p": 1061,
+  "count": 1076,
+  "module": "BSD/BSD_Genesis783_CLOSED.lean",
+  "name": "BSD_E143_card_p1061"
+ },
+ {
+  "p": 1063,
+  "count": 1083,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1063"
+ },
+ {
+  "p": 1069,
+  "count": 1037,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1069"
+ },
+ {
+  "p": 1087,
+  "count": 1119,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1087"
+ },
+ {
+  "p": 1091,
+  "count": 1079,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1091"
+ },
+ {
+  "p": 1093,
+  "count": 1064,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1093"
+ },
+ {
+  "p": 1097,
+  "count": 1159,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1097"
+ },
+ {
+  "p": 1103,
+  "count": 1096,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1103"
+ },
+ {
+  "p": 1109,
+  "count": 1099,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1109"
+ },
+ {
+  "p": 1117,
+  "count": 1105,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1117"
+ },
+ {
+  "p": 1123,
+  "count": 1083,
+  "module": "BSD/BSD_Genesis784_CLOSED.lean",
+  "name": "BSD_E143_card_p1123"
+ },
+ {
+  "p": 1129,
+  "count": 1135,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1129"
+ },
+ {
+  "p": 1151,
+  "count": 1181,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1151"
+ },
+ {
+  "p": 1153,
+  "count": 1148,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1153"
+ },
+ {
+  "p": 1163,
+  "count": 1127,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1163"
+ },
+ {
+  "p": 1171,
+  "count": 1110,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1171"
+ },
+ {
+  "p": 1181,
+  "count": 1139,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1181"
+ },
+ {
+  "p": 1187,
+  "count": 1211,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1187"
+ },
+ {
+  "p": 1193,
+  "count": 1202,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1193"
+ },
+ {
+  "p": 1201,
+  "count": 1179,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1201"
+ },
+ {
+  "p": 1213,
+  "count": 1266,
+  "module": "BSD/BSD_Genesis785_CLOSED.lean",
+  "name": "BSD_E143_card_p1213"
+ },
+ {
+  "p": 1217,
+  "count": 1229,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1217"
+ },
+ {
+  "p": 1223,
+  "count": 1223,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1223"
+ },
+ {
+  "p": 1229,
+  "count": 1269,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1229"
+ },
+ {
+  "p": 1231,
+  "count": 1213,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1231"
+ },
+ {
+  "p": 1237,
+  "count": 1287,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1237"
+ },
+ {
+  "p": 1249,
+  "count": 1247,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1249"
+ },
+ {
+  "p": 1259,
+  "count": 1298,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1259"
+ },
+ {
+  "p": 1277,
+  "count": 1268,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1277"
+ },
+ {
+  "p": 1279,
+  "count": 1244,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1279"
+ },
+ {
+  "p": 1283,
+  "count": 1233,
+  "module": "BSD/BSD_Genesis786_CLOSED.lean",
+  "name": "BSD_E143_card_p1283"
+ },
+ {
+  "p": 1289,
+  "count": 1259,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1289"
+ },
+ {
+  "p": 1291,
+  "count": 1255,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1291"
+ },
+ {
+  "p": 1297,
+  "count": 1345,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1297"
+ },
+ {
+  "p": 1301,
+  "count": 1310,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1301"
+ },
+ {
+  "p": 1303,
+  "count": 1292,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1303"
+ },
+ {
+  "p": 1307,
+  "count": 1259,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1307"
+ },
+ {
+  "p": 1319,
+  "count": 1321,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1319"
+ },
+ {
+  "p": 1321,
+  "count": 1280,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1321"
+ },
+ {
+  "p": 1327,
+  "count": 1331,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1327"
+ },
+ {
+  "p": 1361,
+  "count": 1333,
+  "module": "BSD/BSD_Genesis787_CLOSED.lean",
+  "name": "BSD_E143_card_p1361"
+ },
+ {
+  "p": 1367,
+  "count": 1327,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1367"
+ },
+ {
+  "p": 1373,
+  "count": 1332,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1373"
+ },
+ {
+  "p": 1381,
+  "count": 1379,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1381"
+ },
+ {
+  "p": 1399,
+  "count": 1389,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1399"
+ },
+ {
+  "p": 1409,
+  "count": 1454,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1409"
+ },
+ {
+  "p": 1423,
+  "count": 1452,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1423"
+ },
+ {
+  "p": 1427,
+  "count": 1457,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1427"
+ },
+ {
+  "p": 1429,
+  "count": 1465,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1429"
+ },
+ {
+  "p": 1433,
+  "count": 1463,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1433"
+ },
+ {
+  "p": 1439,
+  "count": 1499,
+  "module": "BSD/BSD_Genesis788_CLOSED.lean",
+  "name": "BSD_E143_card_p1439"
+ },
+ {
+  "p": 1447,
+  "count": 1475,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1447"
+ },
+ {
+  "p": 1451,
+  "count": 1451,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1451"
+ },
+ {
+  "p": 1453,
+  "count": 1484,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1453"
+ },
+ {
+  "p": 1459,
+  "count": 1459,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1459"
+ },
+ {
+  "p": 1471,
+  "count": 1523,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1471"
+ },
+ {
+  "p": 1481,
+  "count": 1435,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1481"
+ },
+ {
+  "p": 1483,
+  "count": 1502,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1483"
+ },
+ {
+  "p": 1487,
+  "count": 1427,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1487"
+ },
+ {
+  "p": 1489,
+  "count": 1498,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1489"
+ },
+ {
+  "p": 1493,
+  "count": 1537,
+  "module": "BSD/BSD_Genesis789_CLOSED.lean",
+  "name": "BSD_E143_card_p1493"
+ },
+ {
+  "p": 1499,
+  "count": 1468,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1499"
+ },
+ {
+  "p": 1511,
+  "count": 1470,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1511"
+ },
+ {
+  "p": 1523,
+  "count": 1502,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1523"
+ },
+ {
+  "p": 1531,
+  "count": 1553,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1531"
+ },
+ {
+  "p": 1543,
+  "count": 1487,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1543"
+ },
+ {
+  "p": 1549,
+  "count": 1594,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1549"
+ },
+ {
+  "p": 1553,
+  "count": 1551,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1553"
+ },
+ {
+  "p": 1559,
+  "count": 1549,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1559"
+ },
+ {
+  "p": 1567,
+  "count": 1559,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1567"
+ },
+ {
+  "p": 1571,
+  "count": 1571,
+  "module": "BSD/BSD_Genesis790_CLOSED.lean",
+  "name": "BSD_E143_card_p1571"
+ },
+ {
+  "p": 1579,
+  "count": 1575,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1579"
+ },
+ {
+  "p": 1583,
+  "count": 1605,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1583"
+ },
+ {
+  "p": 1597,
+  "count": 1561,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1597"
+ },
+ {
+  "p": 1601,
+  "count": 1555,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1601"
+ },
+ {
+  "p": 1607,
+  "count": 1648,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1607"
+ },
+ {
+  "p": 1609,
+  "count": 1611,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1609"
+ },
+ {
+  "p": 1613,
+  "count": 1633,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1613"
+ },
+ {
+  "p": 1619,
+  "count": 1659,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1619"
+ },
+ {
+  "p": 1621,
+  "count": 1631,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1621"
+ },
+ {
+  "p": 1627,
+  "count": 1635,
+  "module": "BSD/BSD_Genesis791_CLOSED.lean",
+  "name": "BSD_E143_card_p1627"
+ },
+ {
+  "p": 1637,
+  "count": 1664,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1637"
+ },
+ {
+  "p": 1657,
+  "count": 1623,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1657"
+ },
+ {
+  "p": 1663,
+  "count": 1721,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1663"
+ },
+ {
+  "p": 1667,
+  "count": 1633,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1667"
+ },
+ {
+  "p": 1669,
+  "count": 1715,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1669"
+ },
+ {
+  "p": 1693,
+  "count": 1749,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1693"
+ },
+ {
+  "p": 1697,
+  "count": 1631,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1697"
+ },
+ {
+  "p": 1699,
+  "count": 1687,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1699"
+ },
+ {
+  "p": 1709,
+  "count": 1664,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1709"
+ },
+ {
+  "p": 1721,
+  "count": 1682,
+  "module": "BSD/BSD_Genesis792_CLOSED.lean",
+  "name": "BSD_E143_card_p1721"
+ },
+ {
+  "p": 1723,
+  "count": 1665,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1723"
+ },
+ {
+  "p": 1733,
+  "count": 1689,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1733"
+ },
+ {
+  "p": 1741,
+  "count": 1748,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1741"
+ },
+ {
+  "p": 1747,
+  "count": 1802,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1747"
+ },
+ {
+  "p": 1753,
+  "count": 1803,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1753"
+ },
+ {
+  "p": 1759,
+  "count": 1757,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1759"
+ },
+ {
+  "p": 1777,
+  "count": 1773,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1777"
+ },
+ {
+  "p": 1783,
+  "count": 1758,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1783"
+ },
+ {
+  "p": 1787,
+  "count": 1814,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1787"
+ },
+ {
+  "p": 1789,
+  "count": 1771,
+  "module": "BSD/BSD_Genesis793_CLOSED.lean",
+  "name": "BSD_E143_card_p1789"
+ },
+ {
+  "p": 1801,
+  "count": 1801,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1801"
+ },
+ {
+  "p": 1811,
+  "count": 1851,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1811"
+ },
+ {
+  "p": 1823,
+  "count": 1785,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1823"
+ },
+ {
+  "p": 1831,
+  "count": 1784,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1831"
+ },
+ {
+  "p": 1847,
+  "count": 1909,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1847"
+ },
+ {
+  "p": 1861,
+  "count": 1881,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1861"
+ },
+ {
+  "p": 1867,
+  "count": 1889,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1867"
+ },
+ {
+  "p": 1871,
+  "count": 1850,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1871"
+ },
+ {
+  "p": 1873,
+  "count": 1927,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1873"
+ },
+ {
+  "p": 1877,
+  "count": 1953,
+  "module": "BSD/BSD_Genesis794_CLOSED.lean",
+  "name": "BSD_E143_card_p1877"
+ },
+ {
+  "p": 1879,
+  "count": 1872,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1879"
+ },
+ {
+  "p": 1889,
+  "count": 1835,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1889"
+ },
+ {
+  "p": 1901,
+  "count": 1876,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1901"
+ },
+ {
+  "p": 1907,
+  "count": 1927,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1907"
+ },
+ {
+  "p": 1913,
+  "count": 1855,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1913"
+ },
+ {
+  "p": 1931,
+  "count": 1953,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1931"
+ },
+ {
+  "p": 1933,
+  "count": 1929,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1933"
+ },
+ {
+  "p": 1949,
+  "count": 1971,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1949"
+ },
+ {
+  "p": 1951,
+  "count": 2014,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1951"
+ },
+ {
+  "p": 1973,
+  "count": 1974,
+  "module": "BSD/BSD_Genesis795_CLOSED.lean",
+  "name": "BSD_E143_card_p1973"
+ },
+ {
+  "p": 1979,
+  "count": 1943,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p1979"
+ },
+ {
+  "p": 1987,
+  "count": 1985,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p1987"
+ },
+ {
+  "p": 1993,
+  "count": 2053,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p1993"
+ },
+ {
+  "p": 1997,
+  "count": 1961,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p1997"
+ },
+ {
+  "p": 1999,
+  "count": 2021,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p1999"
+ },
+ {
+  "p": 2003,
+  "count": 1999,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p2003"
+ },
+ {
+  "p": 2011,
+  "count": 2016,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p2011"
+ },
+ {
+  "p": 2017,
+  "count": 2032,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p2017"
+ },
+ {
+  "p": 2027,
+  "count": 1960,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p2027"
+ },
+ {
+  "p": 2029,
+  "count": 2084,
+  "module": "BSD/BSD_Genesis796_CLOSED.lean",
+  "name": "BSD_E143_card_p2029"
+ },
+ {
+  "p": 2039,
+  "count": 2031,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2039"
+ },
+ {
+  "p": 2053,
+  "count": 2105,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2053"
+ },
+ {
+  "p": 2063,
+  "count": 2127,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2063"
+ },
+ {
+  "p": 2069,
+  "count": 2155,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2069"
+ },
+ {
+  "p": 2081,
+  "count": 2051,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2081"
+ },
+ {
+  "p": 2083,
+  "count": 2146,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2083"
+ },
+ {
+  "p": 2087,
+  "count": 2019,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2087"
+ },
+ {
+  "p": 2089,
+  "count": 2055,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2089"
+ },
+ {
+  "p": 2099,
+  "count": 2118,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2099"
+ },
+ {
+  "p": 2111,
+  "count": 2135,
+  "module": "BSD/BSD_Genesis797_CLOSED.lean",
+  "name": "BSD_E143_card_p2111"
+ },
+ {
+  "p": 2113,
+  "count": 2067,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2113"
+ },
+ {
+  "p": 2129,
+  "count": 2195,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2129"
+ },
+ {
+  "p": 2131,
+  "count": 2105,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2131"
+ },
+ {
+  "p": 2137,
+  "count": 2174,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2137"
+ },
+ {
+  "p": 2141,
+  "count": 2111,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2141"
+ },
+ {
+  "p": 2143,
+  "count": 2172,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2143"
+ },
+ {
+  "p": 2153,
+  "count": 2107,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2153"
+ },
+ {
+  "p": 2161,
+  "count": 2094,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2161"
+ },
+ {
+  "p": 2179,
+  "count": 2154,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2179"
+ },
+ {
+  "p": 2203,
+  "count": 2274,
+  "module": "BSD/BSD_Genesis798_CLOSED.lean",
+  "name": "BSD_E143_card_p2203"
+ },
+ {
+  "p": 2207,
+  "count": 2129,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2207"
+ },
+ {
+  "p": 2213,
+  "count": 2161,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2213"
+ },
+ {
+  "p": 2221,
+  "count": 2159,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2221"
+ },
+ {
+  "p": 2237,
+  "count": 2279,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2237"
+ },
+ {
+  "p": 2239,
+  "count": 2289,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2239"
+ },
+ {
+  "p": 2243,
+  "count": 2279,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2243"
+ },
+ {
+  "p": 2251,
+  "count": 2243,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2251"
+ },
+ {
+  "p": 2267,
+  "count": 2256,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2267"
+ },
+ {
+  "p": 2269,
+  "count": 2270,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2269"
+ },
+ {
+  "p": 2273,
+  "count": 2319,
+  "module": "BSD/BSD_Genesis799_CLOSED.lean",
+  "name": "BSD_E143_card_p2273"
+ },
+ {
+  "p": 2281,
+  "count": 2280,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2281"
+ },
+ {
+  "p": 2287,
+  "count": 2301,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2287"
+ },
+ {
+  "p": 2293,
+  "count": 2322,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2293"
+ },
+ {
+  "p": 2297,
+  "count": 2334,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2297"
+ },
+ {
+  "p": 2309,
+  "count": 2395,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2309"
+ },
+ {
+  "p": 2311,
+  "count": 2288,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2311"
+ },
+ {
+  "p": 2333,
+  "count": 2280,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2333"
+ },
+ {
+  "p": 2339,
+  "count": 2409,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2339"
+ },
+ {
+  "p": 2341,
+  "count": 2278,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2341"
+ },
+ {
+  "p": 2347,
+  "count": 2354,
+  "module": "BSD/BSD_Genesis800_CLOSED.lean",
+  "name": "BSD_E143_card_p2347"
+ },
+ {
+  "p": 2351,
+  "count": 2297,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2351"
+ },
+ {
+  "p": 2357,
+  "count": 2290,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2357"
+ },
+ {
+  "p": 2371,
+  "count": 2341,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2371"
+ },
+ {
+  "p": 2377,
+  "count": 2408,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2377"
+ },
+ {
+  "p": 2381,
+  "count": 2423,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2381"
+ },
+ {
+  "p": 2383,
+  "count": 2391,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2383"
+ },
+ {
+  "p": 2389,
+  "count": 2365,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2389"
+ },
+ {
+  "p": 2393,
+  "count": 2445,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2393"
+ },
+ {
+  "p": 2399,
+  "count": 2472,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2399"
+ },
+ {
+  "p": 2411,
+  "count": 2399,
+  "module": "BSD/BSD_Genesis801_CLOSED.lean",
+  "name": "BSD_E143_card_p2411"
+ },
+ {
+  "p": 2417,
+  "count": 2441,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2417"
+ },
+ {
+  "p": 2423,
+  "count": 2348,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2423"
+ },
+ {
+  "p": 2437,
+  "count": 2397,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2437"
+ },
+ {
+  "p": 2441,
+  "count": 2423,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2441"
+ },
+ {
+  "p": 2447,
+  "count": 2420,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2447"
+ },
+ {
+  "p": 2459,
+  "count": 2367,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2459"
+ },
+ {
+  "p": 2467,
+  "count": 2460,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2467"
+ },
+ {
+  "p": 2473,
+  "count": 2460,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2473"
+ },
+ {
+  "p": 2477,
+  "count": 2469,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2477"
+ },
+ {
+  "p": 2503,
+  "count": 2515,
+  "module": "BSD/BSD_Genesis802_CLOSED.lean",
+  "name": "BSD_E143_card_p2503"
+ },
+ {
+  "p": 2521,
+  "count": 2571,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2521"
+ },
+ {
+  "p": 2531,
+  "count": 2534,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2531"
+ },
+ {
+  "p": 2539,
+  "count": 2543,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2539"
+ },
+ {
+  "p": 2543,
+  "count": 2527,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2543"
+ },
+ {
+  "p": 2549,
+  "count": 2525,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2549"
+ },
+ {
+  "p": 2551,
+  "count": 2567,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2551"
+ },
+ {
+  "p": 2557,
+  "count": 2568,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2557"
+ },
+ {
+  "p": 2579,
+  "count": 2671,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2579"
+ },
+ {
+  "p": 2591,
+  "count": 2647,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2591"
+ },
+ {
+  "p": 2593,
+  "count": 2661,
+  "module": "BSD/BSD_Genesis803_CLOSED.lean",
+  "name": "BSD_E143_card_p2593"
+ },
+ {
+  "p": 2609,
+  "count": 2529,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2609"
+ },
+ {
+  "p": 2617,
+  "count": 2635,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2617"
+ },
+ {
+  "p": 2621,
+  "count": 2699,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2621"
+ },
+ {
+  "p": 2633,
+  "count": 2660,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2633"
+ },
+ {
+  "p": 2647,
+  "count": 2695,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2647"
+ },
+ {
+  "p": 2657,
+  "count": 2591,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2657"
+ },
+ {
+  "p": 2659,
+  "count": 2611,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2659"
+ },
+ {
+  "p": 2663,
+  "count": 2722,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2663"
+ },
+ {
+  "p": 2671,
+  "count": 2719,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2671"
+ },
+ {
+  "p": 2677,
+  "count": 2600,
+  "module": "BSD/BSD_Genesis804_CLOSED.lean",
+  "name": "BSD_E143_card_p2677"
+ },
+ {
+  "p": 2683,
+  "count": 2735,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2683"
+ },
+ {
+  "p": 2687,
+  "count": 2680,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2687"
+ },
+ {
+  "p": 2689,
+  "count": 2766,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2689"
+ },
+ {
+  "p": 2693,
+  "count": 2756,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2693"
+ },
+ {
+  "p": 2699,
+  "count": 2708,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2699"
+ },
+ {
+  "p": 2707,
+  "count": 2684,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2707"
+ },
+ {
+  "p": 2711,
+  "count": 2630,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2711"
+ },
+ {
+  "p": 2713,
+  "count": 2655,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2713"
+ },
+ {
+  "p": 2719,
+  "count": 2733,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2719"
+ },
+ {
+  "p": 2729,
+  "count": 2675,
+  "module": "BSD/BSD_Genesis805_CLOSED.lean",
+  "name": "BSD_E143_card_p2729"
+ },
+ {
+  "p": 2731,
+  "count": 2799,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2731"
+ },
+ {
+  "p": 2741,
+  "count": 2719,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2741"
+ },
+ {
+  "p": 2749,
+  "count": 2723,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2749"
+ },
+ {
+  "p": 2753,
+  "count": 2732,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2753"
+ },
+ {
+  "p": 2767,
+  "count": 2837,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2767"
+ },
+ {
+  "p": 2777,
+  "count": 2703,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2777"
+ },
+ {
+  "p": 2789,
+  "count": 2883,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2789"
+ },
+ {
+  "p": 2791,
+  "count": 2859,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2791"
+ },
+ {
+  "p": 2797,
+  "count": 2827,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2797"
+ },
+ {
+  "p": 2801,
+  "count": 2793,
+  "module": "BSD/BSD_Genesis806_CLOSED.lean",
+  "name": "BSD_E143_card_p2801"
+ },
+ {
+  "p": 2803,
+  "count": 2775,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2803"
+ },
+ {
+  "p": 2819,
+  "count": 2834,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2819"
+ },
+ {
+  "p": 2833,
+  "count": 2807,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2833"
+ },
+ {
+  "p": 2837,
+  "count": 2881,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2837"
+ },
+ {
+  "p": 2843,
+  "count": 2783,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2843"
+ },
+ {
+  "p": 2851,
+  "count": 2863,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2851"
+ },
+ {
+  "p": 2857,
+  "count": 2803,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2857"
+ },
+ {
+  "p": 2861,
+  "count": 2900,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2861"
+ },
+ {
+  "p": 2879,
+  "count": 2911,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2879"
+ },
+ {
+  "p": 2887,
+  "count": 2944,
+  "module": "BSD/BSD_Genesis807_CLOSED.lean",
+  "name": "BSD_E143_card_p2887"
+ },
+ {
+  "p": 2897,
+  "count": 2871,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2897"
+ },
+ {
+  "p": 2903,
+  "count": 2877,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2903"
+ },
+ {
+  "p": 2909,
+  "count": 2934,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2909"
+ },
+ {
+  "p": 2917,
+  "count": 3001,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2917"
+ },
+ {
+  "p": 2927,
+  "count": 2879,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2927"
+ },
+ {
+  "p": 2939,
+  "count": 2927,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2939"
+ },
+ {
+  "p": 2953,
+  "count": 2947,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2953"
+ },
+ {
+  "p": 2957,
+  "count": 3032,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2957"
+ },
+ {
+  "p": 2963,
+  "count": 2924,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2963"
+ },
+ {
+  "p": 2969,
+  "count": 2943,
+  "module": "BSD/BSD_Genesis808_CLOSED.lean",
+  "name": "BSD_E143_card_p2969"
+ },
+ {
+  "p": 2971,
+  "count": 2958,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p2971"
+ },
+ {
+  "p": 2999,
+  "count": 3035,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p2999"
+ },
+ {
+  "p": 3001,
+  "count": 3000,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3001"
+ },
+ {
+  "p": 3011,
+  "count": 2967,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3011"
+ },
+ {
+  "p": 3019,
+  "count": 3098,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3019"
+ },
+ {
+  "p": 3023,
+  "count": 2990,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3023"
+ },
+ {
+  "p": 3037,
+  "count": 3034,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3037"
+ },
+ {
+  "p": 3041,
+  "count": 3095,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3041"
+ },
+ {
+  "p": 3049,
+  "count": 3077,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3049"
+ },
+ {
+  "p": 3061,
+  "count": 3098,
+  "module": "BSD/BSD_Genesis809_CLOSED.lean",
+  "name": "BSD_E143_card_p3061"
+ },
+ {
+  "p": 3067,
+  "count": 3074,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3067"
+ },
+ {
+  "p": 3079,
+  "count": 3117,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3079"
+ },
+ {
+  "p": 3083,
+  "count": 3080,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3083"
+ },
+ {
+  "p": 3089,
+  "count": 3078,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3089"
+ },
+ {
+  "p": 3109,
+  "count": 3055,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3109"
+ },
+ {
+  "p": 3119,
+  "count": 3133,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3119"
+ },
+ {
+  "p": 3121,
+  "count": 3153,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3121"
+ },
+ {
+  "p": 3137,
+  "count": 3209,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3137"
+ },
+ {
+  "p": 3163,
+  "count": 3077,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3163"
+ },
+ {
+  "p": 3167,
+  "count": 3173,
+  "module": "BSD/BSD_Genesis810_CLOSED.lean",
+  "name": "BSD_E143_card_p3167"
+ },
+ {
+  "p": 3169,
+  "count": 3176,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3169"
+ },
+ {
+  "p": 3181,
+  "count": 3193,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3181"
+ },
+ {
+  "p": 3187,
+  "count": 3267,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3187"
+ },
+ {
+  "p": 3191,
+  "count": 3143,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3191"
+ },
+ {
+  "p": 3203,
+  "count": 3265,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3203"
+ },
+ {
+  "p": 3209,
+  "count": 3279,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3209"
+ },
+ {
+  "p": 3217,
+  "count": 3224,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3217"
+ },
+ {
+  "p": 3221,
+  "count": 3288,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3221"
+ },
+ {
+  "p": 3229,
+  "count": 3257,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3229"
+ },
+ {
+  "p": 3251,
+  "count": 3309,
+  "module": "BSD/BSD_Genesis811_CLOSED.lean",
+  "name": "BSD_E143_card_p3251"
+ },
+ {
+  "p": 3253,
+  "count": 3189,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3253"
+ },
+ {
+  "p": 3257,
+  "count": 3339,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3257"
+ },
+ {
+  "p": 3259,
+  "count": 3263,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3259"
+ },
+ {
+  "p": 3271,
+  "count": 3176,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3271"
+ },
+ {
+  "p": 3299,
+  "count": 3319,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3299"
+ },
+ {
+  "p": 3301,
+  "count": 3358,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3301"
+ },
+ {
+  "p": 3307,
+  "count": 3315,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3307"
+ },
+ {
+  "p": 3313,
+  "count": 3301,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3313"
+ },
+ {
+  "p": 3319,
+  "count": 3285,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3319"
+ },
+ {
+  "p": 3323,
+  "count": 3407,
+  "module": "BSD/BSD_Genesis812_CLOSED.lean",
+  "name": "BSD_E143_card_p3323"
+ },
+ {
+  "p": 3329,
+  "count": 3271,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3329"
+ },
+ {
+  "p": 3331,
+  "count": 3218,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3331"
+ },
+ {
+  "p": 3343,
+  "count": 3301,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3343"
+ },
+ {
+  "p": 3347,
+  "count": 3290,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3347"
+ },
+ {
+  "p": 3359,
+  "count": 3342,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3359"
+ },
+ {
+  "p": 3361,
+  "count": 3451,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3361"
+ },
+ {
+  "p": 3371,
+  "count": 3386,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3371"
+ },
+ {
+  "p": 3373,
+  "count": 3437,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3373"
+ },
+ {
+  "p": 3389,
+  "count": 3450,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3389"
+ },
+ {
+  "p": 3391,
+  "count": 3343,
+  "module": "BSD/BSD_Genesis813_CLOSED.lean",
+  "name": "BSD_E143_card_p3391"
+ },
+ {
+  "p": 3407,
+  "count": 3313,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3407"
+ },
+ {
+  "p": 3413,
+  "count": 3322,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3413"
+ },
+ {
+  "p": 3433,
+  "count": 3419,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3433"
+ },
+ {
+  "p": 3449,
+  "count": 3365,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3449"
+ },
+ {
+  "p": 3457,
+  "count": 3462,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3457"
+ },
+ {
+  "p": 3461,
+  "count": 3445,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3461"
+ },
+ {
+  "p": 3463,
+  "count": 3495,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3463"
+ },
+ {
+  "p": 3467,
+  "count": 3465,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3467"
+ },
+ {
+  "p": 3469,
+  "count": 3432,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3469"
+ },
+ {
+  "p": 3491,
+  "count": 3580,
+  "module": "BSD/BSD_Genesis814_CLOSED.lean",
+  "name": "BSD_E143_card_p3491"
+ },
+ {
+  "p": 3499,
+  "count": 3591,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3499"
+ },
+ {
+  "p": 3511,
+  "count": 3543,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3511"
+ },
+ {
+  "p": 3517,
+  "count": 3499,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3517"
+ },
+ {
+  "p": 3527,
+  "count": 3471,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3527"
+ },
+ {
+  "p": 3529,
+  "count": 3510,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3529"
+ },
+ {
+  "p": 3533,
+  "count": 3569,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3533"
+ },
+ {
+  "p": 3539,
+  "count": 3453,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3539"
+ },
+ {
+  "p": 3541,
+  "count": 3529,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3541"
+ },
+ {
+  "p": 3547,
+  "count": 3440,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3547"
+ },
+ {
+  "p": 3557,
+  "count": 3498,
+  "module": "BSD/BSD_Genesis815_CLOSED.lean",
+  "name": "BSD_E143_card_p3557"
+ },
+ {
+  "p": 3559,
+  "count": 3575,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3559"
+ },
+ {
+  "p": 3571,
+  "count": 3689,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3571"
+ },
+ {
+  "p": 3581,
+  "count": 3677,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3581"
+ },
+ {
+  "p": 3583,
+  "count": 3533,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3583"
+ },
+ {
+  "p": 3593,
+  "count": 3517,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3593"
+ },
+ {
+  "p": 3607,
+  "count": 3565,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3607"
+ },
+ {
+  "p": 3613,
+  "count": 3599,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3613"
+ },
+ {
+  "p": 3617,
+  "count": 3674,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3617"
+ },
+ {
+  "p": 3623,
+  "count": 3575,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3623"
+ },
+ {
+  "p": 3631,
+  "count": 3583,
+  "module": "BSD/BSD_Genesis816_CLOSED.lean",
+  "name": "BSD_E143_card_p3631"
+ },
+ {
+  "p": 3637,
+  "count": 3579,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3637"
+ },
+ {
+  "p": 3643,
+  "count": 3717,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3643"
+ },
+ {
+  "p": 3659,
+  "count": 3557,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3659"
+ },
+ {
+  "p": 3671,
+  "count": 3575,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3671"
+ },
+ {
+  "p": 3673,
+  "count": 3687,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3673"
+ },
+ {
+  "p": 3677,
+  "count": 3683,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3677"
+ },
+ {
+  "p": 3691,
+  "count": 3633,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3691"
+ },
+ {
+  "p": 3697,
+  "count": 3780,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3697"
+ },
+ {
+  "p": 3701,
+  "count": 3659,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3701"
+ },
+ {
+  "p": 3709,
+  "count": 3747,
+  "module": "BSD/BSD_Genesis817_CLOSED.lean",
+  "name": "BSD_E143_card_p3709"
+ },
+ {
+  "p": 3719,
+  "count": 3626,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3719"
+ },
+ {
+  "p": 3727,
+  "count": 3724,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3727"
+ },
+ {
+  "p": 3733,
+  "count": 3695,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3733"
+ },
+ {
+  "p": 3739,
+  "count": 3709,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3739"
+ },
+ {
+  "p": 3761,
+  "count": 3717,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3761"
+ },
+ {
+  "p": 3767,
+  "count": 3870,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3767"
+ },
+ {
+  "p": 3769,
+  "count": 3743,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3769"
+ },
+ {
+  "p": 3779,
+  "count": 3687,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3779"
+ },
+ {
+  "p": 3793,
+  "count": 3831,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3793"
+ },
+ {
+  "p": 3797,
+  "count": 3871,
+  "module": "BSD/BSD_Genesis818_CLOSED.lean",
+  "name": "BSD_E143_card_p3797"
+ },
+ {
+  "p": 3803,
+  "count": 3817,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3803"
+ },
+ {
+  "p": 3821,
+  "count": 3760,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3821"
+ },
+ {
+  "p": 3823,
+  "count": 3885,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3823"
+ },
+ {
+  "p": 3833,
+  "count": 3740,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3833"
+ },
+ {
+  "p": 3847,
+  "count": 3935,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3847"
+ },
+ {
+  "p": 3851,
+  "count": 3936,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3851"
+ },
+ {
+  "p": 3853,
+  "count": 3807,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3853"
+ },
+ {
+  "p": 3863,
+  "count": 3947,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3863"
+ },
+ {
+  "p": 3877,
+  "count": 3871,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3877"
+ },
+ {
+  "p": 3881,
+  "count": 3776,
+  "module": "BSD/BSD_Genesis819_CLOSED.lean",
+  "name": "BSD_E143_card_p3881"
+ },
+ {
+  "p": 3889,
+  "count": 3851,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3889"
+ },
+ {
+  "p": 3907,
+  "count": 3849,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3907"
+ },
+ {
+  "p": 3911,
+  "count": 3847,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3911"
+ },
+ {
+  "p": 3917,
+  "count": 3938,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3917"
+ },
+ {
+  "p": 3919,
+  "count": 4031,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3919"
+ },
+ {
+  "p": 3923,
+  "count": 3947,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3923"
+ },
+ {
+  "p": 3929,
+  "count": 4003,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3929"
+ },
+ {
+  "p": 3931,
+  "count": 4038,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3931"
+ },
+ {
+  "p": 3943,
+  "count": 3943,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3943"
+ },
+ {
+  "p": 3947,
+  "count": 3884,
+  "module": "BSD/BSD_Genesis820_CLOSED.lean",
+  "name": "BSD_E143_card_p3947"
+ },
+ {
+  "p": 3967,
+  "count": 3991,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p3967"
+ },
+ {
+  "p": 3989,
+  "count": 4047,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p3989"
+ },
+ {
+  "p": 4001,
+  "count": 4007,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4001"
+ },
+ {
+  "p": 4003,
+  "count": 3889,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4003"
+ },
+ {
+  "p": 4007,
+  "count": 4031,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4007"
+ },
+ {
+  "p": 4013,
+  "count": 4059,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4013"
+ },
+ {
+  "p": 4019,
+  "count": 4014,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4019"
+ },
+ {
+  "p": 4021,
+  "count": 3989,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4021"
+ },
+ {
+  "p": 4027,
+  "count": 3999,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4027"
+ },
+ {
+  "p": 4049,
+  "count": 3950,
+  "module": "BSD/BSD_Genesis821_CLOSED.lean",
+  "name": "BSD_E143_card_p4049"
+ },
+ {
+  "p": 4051,
+  "count": 4072,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4051"
+ },
+ {
+  "p": 4057,
+  "count": 4142,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4057"
+ },
+ {
+  "p": 4073,
+  "count": 4032,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4073"
+ },
+ {
+  "p": 4079,
+  "count": 4175,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4079"
+ },
+ {
+  "p": 4091,
+  "count": 4091,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4091"
+ },
+ {
+  "p": 4093,
+  "count": 3999,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4093"
+ },
+ {
+  "p": 4099,
+  "count": 3999,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4099"
+ },
+ {
+  "p": 4111,
+  "count": 4131,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4111"
+ },
+ {
+  "p": 4127,
+  "count": 4029,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4127"
+ },
+ {
+  "p": 4129,
+  "count": 4172,
+  "module": "BSD/BSD_Genesis822_CLOSED.lean",
+  "name": "BSD_E143_card_p4129"
+ },
+ {
+  "p": 4133,
+  "count": 4031,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4133"
+ },
+ {
+  "p": 4139,
+  "count": 4179,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4139"
+ },
+ {
+  "p": 4153,
+  "count": 4195,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4153"
+ },
+ {
+  "p": 4157,
+  "count": 4099,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4157"
+ },
+ {
+  "p": 4159,
+  "count": 4234,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4159"
+ },
+ {
+  "p": 4177,
+  "count": 4075,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4177"
+ },
+ {
+  "p": 4201,
+  "count": 4223,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4201"
+ },
+ {
+  "p": 4211,
+  "count": 4294,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4211"
+ },
+ {
+  "p": 4217,
+  "count": 4322,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4217"
+ },
+ {
+  "p": 4219,
+  "count": 4237,
+  "module": "BSD/BSD_Genesis823_CLOSED.lean",
+  "name": "BSD_E143_card_p4219"
+ },
+ {
+  "p": 4229,
+  "count": 4244,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4229"
+ },
+ {
+  "p": 4231,
+  "count": 4333,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4231"
+ },
+ {
+  "p": 4241,
+  "count": 4299,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4241"
+ },
+ {
+  "p": 4243,
+  "count": 4217,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4243"
+ },
+ {
+  "p": 4253,
+  "count": 4307,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4253"
+ },
+ {
+  "p": 4259,
+  "count": 4187,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4259"
+ },
+ {
+  "p": 4261,
+  "count": 4230,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4261"
+ },
+ {
+  "p": 4271,
+  "count": 4346,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4271"
+ },
+ {
+  "p": 4273,
+  "count": 4222,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4273"
+ },
+ {
+  "p": 4283,
+  "count": 4270,
+  "module": "BSD/BSD_Genesis824_CLOSED.lean",
+  "name": "BSD_E143_card_p4283"
+ },
+ {
+  "p": 4289,
+  "count": 4339,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4289"
+ },
+ {
+  "p": 4297,
+  "count": 4289,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4297"
+ },
+ {
+  "p": 4327,
+  "count": 4220,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4327"
+ },
+ {
+  "p": 4337,
+  "count": 4319,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4337"
+ },
+ {
+  "p": 4339,
+  "count": 4416,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4339"
+ },
+ {
+  "p": 4349,
+  "count": 4367,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4349"
+ },
+ {
+  "p": 4357,
+  "count": 4240,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4357"
+ },
+ {
+  "p": 4363,
+  "count": 4245,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4363"
+ },
+ {
+  "p": 4373,
+  "count": 4277,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4373"
+ },
+ {
+  "p": 4391,
+  "count": 4499,
+  "module": "BSD/BSD_Genesis825_CLOSED.lean",
+  "name": "BSD_E143_card_p4391"
+ },
+ {
+  "p": 4397,
+  "count": 4345,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4397"
+ },
+ {
+  "p": 4409,
+  "count": 4355,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4409"
+ },
+ {
+  "p": 4421,
+  "count": 4409,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4421"
+ },
+ {
+  "p": 4423,
+  "count": 4362,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4423"
+ },
+ {
+  "p": 4441,
+  "count": 4377,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4441"
+ },
+ {
+  "p": 4447,
+  "count": 4488,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4447"
+ },
+ {
+  "p": 4451,
+  "count": 4353,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4451"
+ },
+ {
+  "p": 4457,
+  "count": 4499,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4457"
+ },
+ {
+  "p": 4463,
+  "count": 4355,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4463"
+ },
+ {
+  "p": 4481,
+  "count": 4379,
+  "module": "BSD/BSD_Genesis826_CLOSED.lean",
+  "name": "BSD_E143_card_p4481"
+ },
+ {
+  "p": 4483,
+  "count": 4507,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4483"
+ },
+ {
+  "p": 4493,
+  "count": 4514,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4493"
+ },
+ {
+  "p": 4507,
+  "count": 4533,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4507"
+ },
+ {
+  "p": 4513,
+  "count": 4512,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4513"
+ },
+ {
+  "p": 4517,
+  "count": 4409,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4517"
+ },
+ {
+  "p": 4519,
+  "count": 4496,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4519"
+ },
+ {
+  "p": 4523,
+  "count": 4455,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4523"
+ },
+ {
+  "p": 4547,
+  "count": 4559,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4547"
+ },
+ {
+  "p": 4549,
+  "count": 4473,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4549"
+ },
+ {
+  "p": 4561,
+  "count": 4527,
+  "module": "BSD/BSD_Genesis827_CLOSED.lean",
+  "name": "BSD_E143_card_p4561"
+ },
+ {
+  "p": 4567,
+  "count": 4625,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4567"
+ },
+ {
+  "p": 4583,
+  "count": 4667,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4583"
+ },
+ {
+  "p": 4591,
+  "count": 4711,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4591"
+ },
+ {
+  "p": 4597,
+  "count": 4613,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4597"
+ },
+ {
+  "p": 4603,
+  "count": 4662,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4603"
+ },
+ {
+  "p": 4621,
+  "count": 4651,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4621"
+ },
+ {
+  "p": 4637,
+  "count": 4673,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4637"
+ },
+ {
+  "p": 4639,
+  "count": 4707,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4639"
+ },
+ {
+  "p": 4643,
+  "count": 4646,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4643"
+ },
+ {
+  "p": 4649,
+  "count": 4749,
+  "module": "BSD/BSD_Genesis828_CLOSED.lean",
+  "name": "BSD_E143_card_p4649"
+ },
+ {
+  "p": 4651,
+  "count": 4644,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4651"
+ },
+ {
+  "p": 4657,
+  "count": 4616,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4657"
+ },
+ {
+  "p": 4663,
+  "count": 4667,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4663"
+ },
+ {
+  "p": 4673,
+  "count": 4767,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4673"
+ },
+ {
+  "p": 4679,
+  "count": 4766,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4679"
+ },
+ {
+  "p": 4691,
+  "count": 4696,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4691"
+ },
+ {
+  "p": 4703,
+  "count": 4691,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4703"
+ },
+ {
+  "p": 4721,
+  "count": 4633,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4721"
+ },
+ {
+  "p": 4723,
+  "count": 4799,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4723"
+ },
+ {
+  "p": 4729,
+  "count": 4619,
+  "module": "BSD/BSD_Genesis829_CLOSED.lean",
+  "name": "BSD_E143_card_p4729"
+ },
+ {
+  "p": 4733,
+  "count": 4664,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4733"
+ },
+ {
+  "p": 4751,
+  "count": 4835,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4751"
+ },
+ {
+  "p": 4759,
+  "count": 4731,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4759"
+ },
+ {
+  "p": 4783,
+  "count": 4732,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4783"
+ },
+ {
+  "p": 4787,
+  "count": 4815,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4787"
+ },
+ {
+  "p": 4789,
+  "count": 4875,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4789"
+ },
+ {
+  "p": 4793,
+  "count": 4851,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4793"
+ },
+ {
+  "p": 4799,
+  "count": 4752,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4799"
+ },
+ {
+  "p": 4801,
+  "count": 4876,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4801"
+ },
+ {
+  "p": 4813,
+  "count": 4897,
+  "module": "BSD/BSD_Genesis830_CLOSED.lean",
+  "name": "BSD_E143_card_p4813"
+ },
+ {
+  "p": 4817,
+  "count": 4789,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4817"
+ },
+ {
+  "p": 4831,
+  "count": 4785,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4831"
+ },
+ {
+  "p": 4861,
+  "count": 4871,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4861"
+ },
+ {
+  "p": 4871,
+  "count": 4903,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4871"
+ },
+ {
+  "p": 4877,
+  "count": 4870,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4877"
+ },
+ {
+  "p": 4889,
+  "count": 4944,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4889"
+ },
+ {
+  "p": 4903,
+  "count": 4865,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4903"
+ },
+ {
+  "p": 4909,
+  "count": 4908,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4909"
+ },
+ {
+  "p": 4919,
+  "count": 4825,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4919"
+ },
+ {
+  "p": 4931,
+  "count": 4883,
+  "module": "BSD/BSD_Genesis831_CLOSED.lean",
+  "name": "BSD_E143_card_p4931"
+ },
+ {
+  "p": 4933,
+  "count": 4831,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4933"
+ },
+ {
+  "p": 4937,
+  "count": 4847,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4937"
+ },
+ {
+  "p": 4943,
+  "count": 5027,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4943"
+ },
+ {
+  "p": 4951,
+  "count": 4871,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4951"
+ },
+ {
+  "p": 4957,
+  "count": 4857,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4957"
+ },
+ {
+  "p": 4967,
+  "count": 4889,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4967"
+ },
+ {
+  "p": 4969,
+  "count": 5009,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4969"
+ },
+ {
+  "p": 4973,
+  "count": 4904,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4973"
+ },
+ {
+  "p": 4987,
+  "count": 4975,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4987"
+ },
+ {
+  "p": 4993,
+  "count": 4933,
+  "module": "BSD/BSD_Genesis832_CLOSED.lean",
+  "name": "BSD_E143_card_p4993"
+ },
+ {
+  "p": 4999,
+  "count": 5111,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p4999"
+ },
+ {
+  "p": 5003,
+  "count": 5106,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5003"
+ },
+ {
+  "p": 5009,
+  "count": 5002,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5009"
+ },
+ {
+  "p": 5011,
+  "count": 4903,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5011"
+ },
+ {
+  "p": 5021,
+  "count": 4936,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5021"
+ },
+ {
+  "p": 5023,
+  "count": 4951,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5023"
+ },
+ {
+  "p": 5039,
+  "count": 5022,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5039"
+ },
+ {
+  "p": 5051,
+  "count": 4949,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5051"
+ },
+ {
+  "p": 5059,
+  "count": 5037,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5059"
+ },
+ {
+  "p": 5077,
+  "count": 5063,
+  "module": "BSD/BSD_Genesis833_CLOSED.lean",
+  "name": "BSD_E143_card_p5077"
+ },
+ {
+  "p": 5081,
+  "count": 5099,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5081"
+ },
+ {
+  "p": 5087,
+  "count": 5190,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5087"
+ },
+ {
+  "p": 5099,
+  "count": 4987,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5099"
+ },
+ {
+  "p": 5101,
+  "count": 5063,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5101"
+ },
+ {
+  "p": 5107,
+  "count": 5175,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5107"
+ },
+ {
+  "p": 5113,
+  "count": 5252,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5113"
+ },
+ {
+  "p": 5119,
+  "count": 5152,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5119"
+ },
+ {
+  "p": 5147,
+  "count": 5243,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5147"
+ },
+ {
+  "p": 5153,
+  "count": 5174,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5153"
+ },
+ {
+  "p": 5167,
+  "count": 5081,
+  "module": "BSD/BSD_Genesis834_CLOSED.lean",
+  "name": "BSD_E143_card_p5167"
+ },
+ {
+  "p": 5171,
+  "count": 5074,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5171"
+ },
+ {
+  "p": 5179,
+  "count": 5163,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5179"
+ },
+ {
+  "p": 5189,
+  "count": 5225,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5189"
+ },
+ {
+  "p": 5197,
+  "count": 5090,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5197"
+ },
+ {
+  "p": 5209,
+  "count": 5203,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5209"
+ },
+ {
+  "p": 5227,
+  "count": 5283,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5227"
+ },
+ {
+  "p": 5231,
+  "count": 5241,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5231"
+ },
+ {
+  "p": 5233,
+  "count": 5181,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5233"
+ },
+ {
+  "p": 5237,
+  "count": 5172,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5237"
+ },
+ {
+  "p": 5261,
+  "count": 5266,
+  "module": "BSD/BSD_Genesis835_CLOSED.lean",
+  "name": "BSD_E143_card_p5261"
+ },
+ {
+  "p": 5273,
+  "count": 5408,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5273"
+ },
+ {
+  "p": 5279,
+  "count": 5343,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5279"
+ },
+ {
+  "p": 5281,
+  "count": 5264,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5281"
+ },
+ {
+  "p": 5297,
+  "count": 5429,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5297"
+ },
+ {
+  "p": 5303,
+  "count": 5240,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5303"
+ },
+ {
+  "p": 5309,
+  "count": 5273,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5309"
+ },
+ {
+  "p": 5323,
+  "count": 5393,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5323"
+ },
+ {
+  "p": 5333,
+  "count": 5219,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5333"
+ },
+ {
+  "p": 5347,
+  "count": 5220,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5347"
+ },
+ {
+  "p": 5351,
+  "count": 5356,
+  "module": "BSD/BSD_Genesis836_CLOSED.lean",
+  "name": "BSD_E143_card_p5351"
+ },
+ {
+  "p": 5381,
+  "count": 5369,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5381"
+ },
+ {
+  "p": 5387,
+  "count": 5407,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5387"
+ },
+ {
+  "p": 5393,
+  "count": 5414,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5393"
+ },
+ {
+  "p": 5399,
+  "count": 5266,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5399"
+ },
+ {
+  "p": 5407,
+  "count": 5529,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5407"
+ },
+ {
+  "p": 5413,
+  "count": 5435,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5413"
+ },
+ {
+  "p": 5417,
+  "count": 5339,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5417"
+ },
+ {
+  "p": 5419,
+  "count": 5459,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5419"
+ },
+ {
+  "p": 5431,
+  "count": 5411,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5431"
+ },
+ {
+  "p": 5437,
+  "count": 5443,
+  "module": "BSD/BSD_Genesis837_CLOSED.lean",
+  "name": "BSD_E143_card_p5437"
+ },
+ {
+  "p": 5441,
+  "count": 5389,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5441"
+ },
+ {
+  "p": 5443,
+  "count": 5350,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5443"
+ },
+ {
+  "p": 5449,
+  "count": 5324,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5449"
+ },
+ {
+  "p": 5471,
+  "count": 5596,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5471"
+ },
+ {
+  "p": 5477,
+  "count": 5593,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5477"
+ },
+ {
+  "p": 5479,
+  "count": 5604,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5479"
+ },
+ {
+  "p": 5483,
+  "count": 5519,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5483"
+ },
+ {
+  "p": 5501,
+  "count": 5608,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5501"
+ },
+ {
+  "p": 5503,
+  "count": 5388,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5503"
+ },
+ {
+  "p": 5507,
+  "count": 5539,
+  "module": "BSD/BSD_Genesis838_CLOSED.lean",
+  "name": "BSD_E143_card_p5507"
+ },
+ {
+  "p": 5519,
+  "count": 5453,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5519"
+ },
+ {
+  "p": 5521,
+  "count": 5497,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5521"
+ },
+ {
+  "p": 5527,
+  "count": 5547,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5527"
+ },
+ {
+  "p": 5531,
+  "count": 5414,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5531"
+ },
+ {
+  "p": 5557,
+  "count": 5521,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5557"
+ },
+ {
+  "p": 5563,
+  "count": 5561,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5563"
+ },
+ {
+  "p": 5569,
+  "count": 5440,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5569"
+ },
+ {
+  "p": 5573,
+  "count": 5609,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5573"
+ },
+ {
+  "p": 5581,
+  "count": 5678,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5581"
+ },
+ {
+  "p": 5591,
+  "count": 5540,
+  "module": "BSD/BSD_Genesis839_CLOSED.lean",
+  "name": "BSD_E143_card_p5591"
+ },
+ {
+  "p": 5623,
+  "count": 5701,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5623"
+ },
+ {
+  "p": 5639,
+  "count": 5563,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5639"
+ },
+ {
+  "p": 5641,
+  "count": 5672,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5641"
+ },
+ {
+  "p": 5647,
+  "count": 5532,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5647"
+ },
+ {
+  "p": 5651,
+  "count": 5763,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5651"
+ },
+ {
+  "p": 5653,
+  "count": 5705,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5653"
+ },
+ {
+  "p": 5657,
+  "count": 5728,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5657"
+ },
+ {
+  "p": 5659,
+  "count": 5752,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5659"
+ },
+ {
+  "p": 5669,
+  "count": 5699,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5669"
+ },
+ {
+  "p": 5683,
+  "count": 5819,
+  "module": "BSD/BSD_Genesis840_CLOSED.lean",
+  "name": "BSD_E143_card_p5683"
+ },
+ {
+  "p": 5689,
+  "count": 5717,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5689"
+ },
+ {
+  "p": 5693,
+  "count": 5765,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5693"
+ },
+ {
+  "p": 5701,
+  "count": 5626,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5701"
+ },
+ {
+  "p": 5711,
+  "count": 5685,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5711"
+ },
+ {
+  "p": 5717,
+  "count": 5793,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5717"
+ },
+ {
+  "p": 5737,
+  "count": 5823,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5737"
+ },
+ {
+  "p": 5741,
+  "count": 5621,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5741"
+ },
+ {
+  "p": 5743,
+  "count": 5688,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5743"
+ },
+ {
+  "p": 5749,
+  "count": 5703,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5749"
+ },
+ {
+  "p": 5779,
+  "count": 5784,
+  "module": "BSD/BSD_Genesis841_CLOSED.lean",
+  "name": "BSD_E143_card_p5779"
+ },
+ {
+  "p": 5783,
+  "count": 5769,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5783"
+ },
+ {
+  "p": 5791,
+  "count": 5715,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5791"
+ },
+ {
+  "p": 5801,
+  "count": 5751,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5801"
+ },
+ {
+  "p": 5807,
+  "count": 5885,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5807"
+ },
+ {
+  "p": 5813,
+  "count": 5700,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5813"
+ },
+ {
+  "p": 5821,
+  "count": 5879,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5821"
+ },
+ {
+  "p": 5827,
+  "count": 5763,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5827"
+ },
+ {
+  "p": 5839,
+  "count": 5863,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5839"
+ },
+ {
+  "p": 5843,
+  "count": 5955,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5843"
+ },
+ {
+  "p": 5849,
+  "count": 5861,
+  "module": "BSD/BSD_Genesis842_CLOSED.lean",
+  "name": "BSD_E143_card_p5849"
+ },
+ {
+  "p": 5851,
+  "count": 5969,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5851"
+ },
+ {
+  "p": 5857,
+  "count": 5792,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5857"
+ },
+ {
+  "p": 5861,
+  "count": 5867,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5861"
+ },
+ {
+  "p": 5867,
+  "count": 5882,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5867"
+ },
+ {
+  "p": 5869,
+  "count": 5949,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5869"
+ },
+ {
+  "p": 5879,
+  "count": 5874,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5879"
+ },
+ {
+  "p": 5881,
+  "count": 5833,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5881"
+ },
+ {
+  "p": 5897,
+  "count": 5994,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5897"
+ },
+ {
+  "p": 5903,
+  "count": 5929,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5903"
+ },
+ {
+  "p": 5923,
+  "count": 5930,
+  "module": "BSD/BSD_Genesis843_CLOSED.lean",
+  "name": "BSD_E143_card_p5923"
+ },
+ {
+  "p": 5927,
+  "count": 5876,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p5927"
+ },
+ {
+  "p": 5939,
+  "count": 5865,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p5939"
+ },
+ {
+  "p": 5953,
+  "count": 5881,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p5953"
+ },
+ {
+  "p": 5981,
+  "count": 6121,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p5981"
+ },
+ {
+  "p": 5987,
+  "count": 6108,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p5987"
+ },
+ {
+  "p": 6007,
+  "count": 6147,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p6007"
+ },
+ {
+  "p": 6011,
+  "count": 6116,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p6011"
+ },
+ {
+  "p": 6029,
+  "count": 6008,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p6029"
+ },
+ {
+  "p": 6037,
+  "count": 5984,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p6037"
+ },
+ {
+  "p": 6043,
+  "count": 6026,
+  "module": "BSD/BSD_Genesis844_CLOSED.lean",
+  "name": "BSD_E143_card_p6043"
+ },
+ {
+  "p": 6047,
+  "count": 6007,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6047"
+ },
+ {
+  "p": 6053,
+  "count": 5975,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6053"
+ },
+ {
+  "p": 6067,
+  "count": 6033,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6067"
+ },
+ {
+  "p": 6073,
+  "count": 6067,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6073"
+ },
+ {
+  "p": 6079,
+  "count": 6029,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6079"
+ },
+ {
+  "p": 6089,
+  "count": 5999,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6089"
+ },
+ {
+  "p": 6091,
+  "count": 6189,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6091"
+ },
+ {
+  "p": 6101,
+  "count": 5989,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6101"
+ },
+ {
+  "p": 6113,
+  "count": 6171,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6113"
+ },
+ {
+  "p": 6121,
+  "count": 6222,
+  "module": "BSD/BSD_Genesis845_CLOSED.lean",
+  "name": "BSD_E143_card_p6121"
+ },
+ {
+  "p": 6131,
+  "count": 6136,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6131"
+ },
+ {
+  "p": 6133,
+  "count": 6149,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6133"
+ },
+ {
+  "p": 6143,
+  "count": 6051,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6143"
+ },
+ {
+  "p": 6151,
+  "count": 6113,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6151"
+ },
+ {
+  "p": 6163,
+  "count": 6084,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6163"
+ },
+ {
+  "p": 6173,
+  "count": 6159,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6173"
+ },
+ {
+  "p": 6197,
+  "count": 6296,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6197"
+ },
+ {
+  "p": 6199,
+  "count": 6147,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6199"
+ },
+ {
+  "p": 6203,
+  "count": 6187,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6203"
+ },
+ {
+  "p": 6211,
+  "count": 6231,
+  "module": "BSD/BSD_Genesis846_CLOSED.lean",
+  "name": "BSD_E143_card_p6211"
+ },
+ {
+  "p": 6217,
+  "count": 6275,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6217"
+ },
+ {
+  "p": 6221,
+  "count": 6251,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6221"
+ },
+ {
+  "p": 6229,
+  "count": 6278,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6229"
+ },
+ {
+  "p": 6247,
+  "count": 6285,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6247"
+ },
+ {
+  "p": 6257,
+  "count": 6276,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6257"
+ },
+ {
+  "p": 6263,
+  "count": 6256,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6263"
+ },
+ {
+  "p": 6269,
+  "count": 6179,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6269"
+ },
+ {
+  "p": 6271,
+  "count": 6286,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6271"
+ },
+ {
+  "p": 6277,
+  "count": 6299,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6277"
+ },
+ {
+  "p": 6287,
+  "count": 6161,
+  "module": "BSD/BSD_Genesis847_CLOSED.lean",
+  "name": "BSD_E143_card_p6287"
+ },
+ {
+  "p": 6299,
+  "count": 6269,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6299"
+ },
+ {
+  "p": 6301,
+  "count": 6292,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6301"
+ },
+ {
+  "p": 6311,
+  "count": 6383,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6311"
+ },
+ {
+  "p": 6317,
+  "count": 6380,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6317"
+ },
+ {
+  "p": 6323,
+  "count": 6284,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6323"
+ },
+ {
+  "p": 6329,
+  "count": 6307,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6329"
+ },
+ {
+  "p": 6337,
+  "count": 6403,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6337"
+ },
+ {
+  "p": 6343,
+  "count": 6439,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6343"
+ },
+ {
+  "p": 6353,
+  "count": 6383,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6353"
+ },
+ {
+  "p": 6359,
+  "count": 6479,
+  "module": "BSD/BSD_Genesis848_CLOSED.lean",
+  "name": "BSD_E143_card_p6359"
+ },
+ {
+  "p": 6361,
+  "count": 6467,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6361"
+ },
+ {
+  "p": 6367,
+  "count": 6399,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6367"
+ },
+ {
+  "p": 6373,
+  "count": 6455,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6373"
+ },
+ {
+  "p": 6379,
+  "count": 6433,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6379"
+ },
+ {
+  "p": 6389,
+  "count": 6290,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6389"
+ },
+ {
+  "p": 6397,
+  "count": 6489,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6397"
+ },
+ {
+  "p": 6421,
+  "count": 6389,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6421"
+ },
+ {
+  "p": 6427,
+  "count": 6398,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6427"
+ },
+ {
+  "p": 6449,
+  "count": 6424,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6449"
+ },
+ {
+  "p": 6451,
+  "count": 6463,
+  "module": "BSD/BSD_Genesis849_CLOSED.lean",
+  "name": "BSD_E143_card_p6451"
+ },
+ {
+  "p": 6469,
+  "count": 6438,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6469"
+ },
+ {
+  "p": 6473,
+  "count": 6440,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6473"
+ },
+ {
+  "p": 6481,
+  "count": 6335,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6481"
+ },
+ {
+  "p": 6491,
+  "count": 6566,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6491"
+ },
+ {
+  "p": 6521,
+  "count": 6530,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6521"
+ },
+ {
+  "p": 6529,
+  "count": 6543,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6529"
+ },
+ {
+  "p": 6547,
+  "count": 6605,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6547"
+ },
+ {
+  "p": 6551,
+  "count": 6637,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6551"
+ },
+ {
+  "p": 6553,
+  "count": 6573,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6553"
+ },
+ {
+  "p": 6563,
+  "count": 6463,
+  "module": "BSD/BSD_Genesis850_CLOSED.lean",
+  "name": "BSD_E143_card_p6563"
+ },
+ {
+  "p": 6569,
+  "count": 6551,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6569"
+ },
+ {
+  "p": 6571,
+  "count": 6551,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6571"
+ },
+ {
+  "p": 6577,
+  "count": 6659,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6577"
+ },
+ {
+  "p": 6581,
+  "count": 6710,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6581"
+ },
+ {
+  "p": 6599,
+  "count": 6637,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6599"
+ },
+ {
+  "p": 6607,
+  "count": 6509,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6607"
+ },
+ {
+  "p": 6619,
+  "count": 6729,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6619"
+ },
+ {
+  "p": 6637,
+  "count": 6755,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6637"
+ },
+ {
+  "p": 6653,
+  "count": 6588,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6653"
+ },
+ {
+  "p": 6659,
+  "count": 6590,
+  "module": "BSD/BSD_Genesis851_CLOSED.lean",
+  "name": "BSD_E143_card_p6659"
+ },
+ {
+  "p": 6661,
+  "count": 6551,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6661"
+ },
+ {
+  "p": 6673,
+  "count": 6829,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6673"
+ },
+ {
+  "p": 6679,
+  "count": 6797,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6679"
+ },
+ {
+  "p": 6689,
+  "count": 6580,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6689"
+ },
+ {
+  "p": 6691,
+  "count": 6678,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6691"
+ },
+ {
+  "p": 6701,
+  "count": 6661,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6701"
+ },
+ {
+  "p": 6703,
+  "count": 6632,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6703"
+ },
+ {
+  "p": 6709,
+  "count": 6587,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6709"
+ },
+ {
+  "p": 6719,
+  "count": 6587,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6719"
+ },
+ {
+  "p": 6733,
+  "count": 6596,
+  "module": "BSD/BSD_Genesis852_CLOSED.lean",
+  "name": "BSD_E143_card_p6733"
+ },
+ {
+  "p": 6737,
+  "count": 6691,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6737"
+ },
+ {
+  "p": 6761,
+  "count": 6837,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6761"
+ },
+ {
+  "p": 6763,
+  "count": 6766,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6763"
+ },
+ {
+  "p": 6779,
+  "count": 6799,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6779"
+ },
+ {
+  "p": 6781,
+  "count": 6824,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6781"
+ },
+ {
+  "p": 6791,
+  "count": 6796,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6791"
+ },
+ {
+  "p": 6793,
+  "count": 6731,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6793"
+ },
+ {
+  "p": 6803,
+  "count": 6746,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6803"
+ },
+ {
+  "p": 6823,
+  "count": 6735,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6823"
+ },
+ {
+  "p": 6827,
+  "count": 6879,
+  "module": "BSD/BSD_Genesis853_CLOSED.lean",
+  "name": "BSD_E143_card_p6827"
+ },
+ {
+  "p": 6829,
+  "count": 6768,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6829"
+ },
+ {
+  "p": 6833,
+  "count": 6827,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6833"
+ },
+ {
+  "p": 6841,
+  "count": 6925,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6841"
+ },
+ {
+  "p": 6857,
+  "count": 6830,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6857"
+ },
+ {
+  "p": 6863,
+  "count": 6947,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6863"
+ },
+ {
+  "p": 6869,
+  "count": 6894,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6869"
+ },
+ {
+  "p": 6871,
+  "count": 6875,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6871"
+ },
+ {
+  "p": 6883,
+  "count": 6757,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6883"
+ },
+ {
+  "p": 6899,
+  "count": 6889,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6899"
+ },
+ {
+  "p": 6907,
+  "count": 6753,
+  "module": "BSD/BSD_Genesis854_CLOSED.lean",
+  "name": "BSD_E143_card_p6907"
+ },
+ {
+  "p": 6911,
+  "count": 6919,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6911"
+ },
+ {
+  "p": 6917,
+  "count": 6879,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6917"
+ },
+ {
+  "p": 6947,
+  "count": 6881,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6947"
+ },
+ {
+  "p": 6949,
+  "count": 7037,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6949"
+ },
+ {
+  "p": 6959,
+  "count": 7031,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6959"
+ },
+ {
+  "p": 6961,
+  "count": 7027,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6961"
+ },
+ {
+  "p": 6967,
+  "count": 6951,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6967"
+ },
+ {
+  "p": 6971,
+  "count": 6889,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6971"
+ },
+ {
+  "p": 6977,
+  "count": 6842,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6977"
+ },
+ {
+  "p": 6983,
+  "count": 7094,
+  "module": "BSD/BSD_Genesis855_CLOSED.lean",
+  "name": "BSD_E143_card_p6983"
+ },
+ {
+  "p": 6991,
+  "count": 7097,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p6991"
+ },
+ {
+  "p": 6997,
+  "count": 6862,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p6997"
+ },
+ {
+  "p": 7001,
+  "count": 7023,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7001"
+ },
+ {
+  "p": 7013,
+  "count": 7031,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7013"
+ },
+ {
+  "p": 7019,
+  "count": 7039,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7019"
+ },
+ {
+  "p": 7027,
+  "count": 6994,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7027"
+ },
+ {
+  "p": 7039,
+  "count": 6973,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7039"
+ },
+ {
+  "p": 7043,
+  "count": 7143,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7043"
+ },
+ {
+  "p": 7057,
+  "count": 7089,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7057"
+ },
+ {
+  "p": 7069,
+  "count": 7193,
+  "module": "BSD/BSD_Genesis856_CLOSED.lean",
+  "name": "BSD_E143_card_p7069"
+ },
+ {
+  "p": 7079,
+  "count": 7061,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7079"
+ },
+ {
+  "p": 7103,
+  "count": 7105,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7103"
+ },
+ {
+  "p": 7109,
+  "count": 7140,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7109"
+ },
+ {
+  "p": 7121,
+  "count": 7208,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7121"
+ },
+ {
+  "p": 7127,
+  "count": 7037,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7127"
+ },
+ {
+  "p": 7129,
+  "count": 7004,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7129"
+ },
+ {
+  "p": 7151,
+  "count": 7196,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7151"
+ },
+ {
+  "p": 7159,
+  "count": 7152,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7159"
+ },
+ {
+  "p": 7177,
+  "count": 7207,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7177"
+ },
+ {
+  "p": 7187,
+  "count": 7280,
+  "module": "BSD/BSD_Genesis857_CLOSED.lean",
+  "name": "BSD_E143_card_p7187"
+ },
+ {
+  "p": 7193,
+  "count": 7235,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7193"
+ },
+ {
+  "p": 7207,
+  "count": 7107,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7207"
+ },
+ {
+  "p": 7211,
+  "count": 7103,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7211"
+ },
+ {
+  "p": 7213,
+  "count": 7161,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7213"
+ },
+ {
+  "p": 7219,
+  "count": 7122,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7219"
+ },
+ {
+  "p": 7229,
+  "count": 7331,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7229"
+ },
+ {
+  "p": 7237,
+  "count": 7197,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7237"
+ },
+ {
+  "p": 7243,
+  "count": 7286,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7243"
+ },
+ {
+  "p": 7247,
+  "count": 7210,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7247"
+ },
+ {
+  "p": 7253,
+  "count": 7350,
+  "module": "BSD/BSD_Genesis858_CLOSED.lean",
+  "name": "BSD_E143_card_p7253"
+ },
+ {
+  "p": 7283,
+  "count": 7312,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7283"
+ },
+ {
+  "p": 7297,
+  "count": 7427,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7297"
+ },
+ {
+  "p": 7307,
+  "count": 7462,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7307"
+ },
+ {
+  "p": 7309,
+  "count": 7214,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7309"
+ },
+ {
+  "p": 7321,
+  "count": 7383,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7321"
+ },
+ {
+  "p": 7331,
+  "count": 7351,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7331"
+ },
+ {
+  "p": 7333,
+  "count": 7349,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7333"
+ },
+ {
+  "p": 7349,
+  "count": 7451,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7349"
+ },
+ {
+  "p": 7351,
+  "count": 7239,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7351"
+ },
+ {
+  "p": 7369,
+  "count": 7257,
+  "module": "BSD/BSD_Genesis859_CLOSED.lean",
+  "name": "BSD_E143_card_p7369"
+ },
+ {
+  "p": 7393,
+  "count": 7540,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7393"
+ },
+ {
+  "p": 7411,
+  "count": 7295,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7411"
+ },
+ {
+  "p": 7417,
+  "count": 7420,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7417"
+ },
+ {
+  "p": 7433,
+  "count": 7565,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7433"
+ },
+ {
+  "p": 7451,
+  "count": 7607,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7451"
+ },
+ {
+  "p": 7457,
+  "count": 7407,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7457"
+ },
+ {
+  "p": 7459,
+  "count": 7580,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7459"
+ },
+ {
+  "p": 7477,
+  "count": 7527,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7477"
+ },
+ {
+  "p": 7481,
+  "count": 7610,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7481"
+ },
+ {
+  "p": 7487,
+  "count": 7589,
+  "module": "BSD/BSD_Genesis860_CLOSED.lean",
+  "name": "BSD_E143_card_p7487"
+ },
+ {
+  "p": 7489,
+  "count": 7480,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7489"
+ },
+ {
+  "p": 7499,
+  "count": 7483,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7499"
+ },
+ {
+  "p": 7507,
+  "count": 7436,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7507"
+ },
+ {
+  "p": 7517,
+  "count": 7607,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7517"
+ },
+ {
+  "p": 7523,
+  "count": 7369,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7523"
+ },
+ {
+  "p": 7529,
+  "count": 7502,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7529"
+ },
+ {
+  "p": 7537,
+  "count": 7483,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7537"
+ },
+ {
+  "p": 7541,
+  "count": 7573,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7541"
+ },
+ {
+  "p": 7547,
+  "count": 7546,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7547"
+ },
+ {
+  "p": 7549,
+  "count": 7550,
+  "module": "BSD/BSD_Genesis861_CLOSED.lean",
+  "name": "BSD_E143_card_p7549"
+ },
+ {
+  "p": 7559,
+  "count": 7517,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7559"
+ },
+ {
+  "p": 7561,
+  "count": 7491,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7561"
+ },
+ {
+  "p": 7573,
+  "count": 7722,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7573"
+ },
+ {
+  "p": 7577,
+  "count": 7559,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7577"
+ },
+ {
+  "p": 7583,
+  "count": 7583,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7583"
+ },
+ {
+  "p": 7589,
+  "count": 7739,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7589"
+ },
+ {
+  "p": 7591,
+  "count": 7560,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7591"
+ },
+ {
+  "p": 7603,
+  "count": 7457,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7603"
+ },
+ {
+  "p": 7607,
+  "count": 7585,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7607"
+ },
+ {
+  "p": 7621,
+  "count": 7763,
+  "module": "BSD/BSD_Genesis862_CLOSED.lean",
+  "name": "BSD_E143_card_p7621"
+ },
+ {
+  "p": 7639,
+  "count": 7736,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7639"
+ },
+ {
+  "p": 7643,
+  "count": 7676,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7643"
+ },
+ {
+  "p": 7649,
+  "count": 7551,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7649"
+ },
+ {
+  "p": 7669,
+  "count": 7585,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7669"
+ },
+ {
+  "p": 7673,
+  "count": 7577,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7673"
+ },
+ {
+  "p": 7681,
+  "count": 7576,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7681"
+ },
+ {
+  "p": 7687,
+  "count": 7692,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7687"
+ },
+ {
+  "p": 7691,
+  "count": 7733,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7691"
+ },
+ {
+  "p": 7699,
+  "count": 7769,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7699"
+ },
+ {
+  "p": 7703,
+  "count": 7772,
+  "module": "BSD/BSD_Genesis863_CLOSED.lean",
+  "name": "BSD_E143_card_p7703"
+ },
+ {
+  "p": 7717,
+  "count": 7749,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7717"
+ },
+ {
+  "p": 7723,
+  "count": 7694,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7723"
+ },
+ {
+  "p": 7727,
+  "count": 7580,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7727"
+ },
+ {
+  "p": 7741,
+  "count": 7665,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7741"
+ },
+ {
+  "p": 7753,
+  "count": 7676,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7753"
+ },
+ {
+  "p": 7757,
+  "count": 7883,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7757"
+ },
+ {
+  "p": 7759,
+  "count": 7926,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7759"
+ },
+ {
+  "p": 7789,
+  "count": 7807,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7789"
+ },
+ {
+  "p": 7793,
+  "count": 7832,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7793"
+ },
+ {
+  "p": 7817,
+  "count": 7677,
+  "module": "BSD/BSD_Genesis864_CLOSED.lean",
+  "name": "BSD_E143_card_p7817"
+ },
+ {
+  "p": 7823,
+  "count": 7715,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7823"
+ },
+ {
+  "p": 7829,
+  "count": 7757,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7829"
+ },
+ {
+  "p": 7841,
+  "count": 7910,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7841"
+ },
+ {
+  "p": 7853,
+  "count": 7859,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7853"
+ },
+ {
+  "p": 7867,
+  "count": 7935,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7867"
+ },
+ {
+  "p": 7873,
+  "count": 7985,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7873"
+ },
+ {
+  "p": 7877,
+  "count": 7763,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7877"
+ },
+ {
+  "p": 7879,
+  "count": 7800,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7879"
+ },
+ {
+  "p": 7883,
+  "count": 7861,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7883"
+ },
+ {
+  "p": 7901,
+  "count": 7902,
+  "module": "BSD/BSD_Genesis865_CLOSED.lean",
+  "name": "BSD_E143_card_p7901"
+ },
+ {
+  "p": 7907,
+  "count": 7890,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7907"
+ },
+ {
+  "p": 7919,
+  "count": 7789,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7919"
+ },
+ {
+  "p": 7927,
+  "count": 8101,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7927"
+ },
+ {
+  "p": 7933,
+  "count": 7801,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7933"
+ },
+ {
+  "p": 7937,
+  "count": 7775,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7937"
+ },
+ {
+  "p": 7949,
+  "count": 7859,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7949"
+ },
+ {
+  "p": 7951,
+  "count": 7967,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7951"
+ },
+ {
+  "p": 7963,
+  "count": 8055,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7963"
+ },
+ {
+  "p": 7993,
+  "count": 7919,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p7993"
+ },
+ {
+  "p": 8009,
+  "count": 7900,
+  "module": "BSD/BSD_Genesis866_CLOSED.lean",
+  "name": "BSD_E143_card_p8009"
+ },
+ {
+  "p": 8011,
+  "count": 8034,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8011"
+ },
+ {
+  "p": 8017,
+  "count": 8023,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8017"
+ },
+ {
+  "p": 8039,
+  "count": 8092,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8039"
+ },
+ {
+  "p": 8053,
+  "count": 7959,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8053"
+ },
+ {
+  "p": 8059,
+  "count": 8059,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8059"
+ },
+ {
+  "p": 8069,
+  "count": 8161,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8069"
+ },
+ {
+  "p": 8081,
+  "count": 8191,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8081"
+ },
+ {
+  "p": 8087,
+  "count": 8197,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8087"
+ },
+ {
+  "p": 8089,
+  "count": 7990,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8089"
+ },
+ {
+  "p": 8093,
+  "count": 8005,
+  "module": "BSD/BSD_Genesis867_CLOSED.lean",
+  "name": "BSD_E143_card_p8093"
+ },
+ {
+  "p": 8101,
+  "count": 8214,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8101"
+ },
+ {
+  "p": 8111,
+  "count": 8155,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8111"
+ },
+ {
+  "p": 8117,
+  "count": 8045,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8117"
+ },
+ {
+  "p": 8123,
+  "count": 8063,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8123"
+ },
+ {
+  "p": 8147,
+  "count": 8171,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8147"
+ },
+ {
+  "p": 8161,
+  "count": 8073,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8161"
+ },
+ {
+  "p": 8167,
+  "count": 8268,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8167"
+ },
+ {
+  "p": 8171,
+  "count": 8223,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8171"
+ },
+ {
+  "p": 8179,
+  "count": 8319,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8179"
+ },
+ {
+  "p": 8191,
+  "count": 8065,
+  "module": "BSD/BSD_Genesis868_CLOSED.lean",
+  "name": "BSD_E143_card_p8191"
+ },
+ {
+  "p": 8209,
+  "count": 8150,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8209"
+ },
+ {
+  "p": 8219,
+  "count": 8197,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8219"
+ },
+ {
+  "p": 8221,
+  "count": 8206,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8221"
+ },
+ {
+  "p": 8231,
+  "count": 8138,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8231"
+ },
+ {
+  "p": 8233,
+  "count": 8244,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8233"
+ },
+ {
+  "p": 8237,
+  "count": 8108,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8237"
+ },
+ {
+  "p": 8243,
+  "count": 8264,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8243"
+ },
+ {
+  "p": 8263,
+  "count": 8147,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8263"
+ },
+ {
+  "p": 8269,
+  "count": 8271,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8269"
+ },
+ {
+  "p": 8273,
+  "count": 8415,
+  "module": "BSD/BSD_Genesis869_CLOSED.lean",
+  "name": "BSD_E143_card_p8273"
+ },
+ {
+  "p": 8287,
+  "count": 8239,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8287"
+ },
+ {
+  "p": 8291,
+  "count": 8349,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8291"
+ },
+ {
+  "p": 8293,
+  "count": 8159,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8293"
+ },
+ {
+  "p": 8297,
+  "count": 8366,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8297"
+ },
+ {
+  "p": 8311,
+  "count": 8331,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8311"
+ },
+ {
+  "p": 8317,
+  "count": 8283,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8317"
+ },
+ {
+  "p": 8329,
+  "count": 8243,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8329"
+ },
+ {
+  "p": 8353,
+  "count": 8296,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8353"
+ },
+ {
+  "p": 8363,
+  "count": 8499,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8363"
+ },
+ {
+  "p": 8369,
+  "count": 8303,
+  "module": "BSD/BSD_Genesis870_CLOSED.lean",
+  "name": "BSD_E143_card_p8369"
+ },
+ {
+  "p": 8377,
+  "count": 8439,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8377"
+ },
+ {
+  "p": 8387,
+  "count": 8399,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8387"
+ },
+ {
+  "p": 8389,
+  "count": 8497,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8389"
+ },
+ {
+  "p": 8419,
+  "count": 8283,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8419"
+ },
+ {
+  "p": 8423,
+  "count": 8475,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8423"
+ },
+ {
+  "p": 8429,
+  "count": 8490,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8429"
+ },
+ {
+  "p": 8431,
+  "count": 8414,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8431"
+ },
+ {
+  "p": 8443,
+  "count": 8327,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8443"
+ },
+ {
+  "p": 8447,
+  "count": 8437,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8447"
+ },
+ {
+  "p": 8461,
+  "count": 8637,
+  "module": "BSD/BSD_Genesis871_CLOSED.lean",
+  "name": "BSD_E143_card_p8461"
+ },
+ {
+  "p": 8467,
+  "count": 8537,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8467"
+ },
+ {
+  "p": 8501,
+  "count": 8608,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8501"
+ },
+ {
+  "p": 8513,
+  "count": 8597,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8513"
+ },
+ {
+  "p": 8521,
+  "count": 8507,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8521"
+ },
+ {
+  "p": 8527,
+  "count": 8701,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8527"
+ },
+ {
+  "p": 8537,
+  "count": 8408,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8537"
+ },
+ {
+  "p": 8539,
+  "count": 8624,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8539"
+ },
+ {
+  "p": 8543,
+  "count": 8609,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8543"
+ },
+ {
+  "p": 8563,
+  "count": 8527,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8563"
+ },
+ {
+  "p": 8573,
+  "count": 8495,
+  "module": "BSD/BSD_Genesis872_CLOSED.lean",
+  "name": "BSD_E143_card_p8573"
+ },
+ {
+  "p": 8581,
+  "count": 8642,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8581"
+ },
+ {
+  "p": 8597,
+  "count": 8673,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8597"
+ },
+ {
+  "p": 8599,
+  "count": 8641,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8599"
+ },
+ {
+  "p": 8609,
+  "count": 8605,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8609"
+ },
+ {
+  "p": 8623,
+  "count": 8521,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8623"
+ },
+ {
+  "p": 8627,
+  "count": 8802,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8627"
+ },
+ {
+  "p": 8629,
+  "count": 8496,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8629"
+ },
+ {
+  "p": 8641,
+  "count": 8505,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8641"
+ },
+ {
+  "p": 8647,
+  "count": 8668,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8647"
+ },
+ {
+  "p": 8663,
+  "count": 8805,
+  "module": "BSD/BSD_Genesis873_CLOSED.lean",
+  "name": "BSD_E143_card_p8663"
+ },
+ {
+  "p": 8669,
+  "count": 8707,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8669"
+ },
+ {
+  "p": 8677,
+  "count": 8735,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8677"
+ },
+ {
+  "p": 8681,
+  "count": 8639,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8681"
+ },
+ {
+  "p": 8689,
+  "count": 8643,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8689"
+ },
+ {
+  "p": 8693,
+  "count": 8587,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8693"
+ },
+ {
+  "p": 8699,
+  "count": 8546,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8699"
+ },
+ {
+  "p": 8707,
+  "count": 8685,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8707"
+ },
+ {
+  "p": 8713,
+  "count": 8622,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8713"
+ },
+ {
+  "p": 8719,
+  "count": 8549,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8719"
+ },
+ {
+  "p": 8731,
+  "count": 8679,
+  "module": "BSD/BSD_Genesis874_CLOSED.lean",
+  "name": "BSD_E143_card_p8731"
+ },
+ {
+  "p": 8737,
+  "count": 8827,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8737"
+ },
+ {
+  "p": 8741,
+  "count": 8717,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8741"
+ },
+ {
+  "p": 8747,
+  "count": 8917,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8747"
+ },
+ {
+  "p": 8753,
+  "count": 8715,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8753"
+ },
+ {
+  "p": 8761,
+  "count": 8830,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8761"
+ },
+ {
+  "p": 8779,
+  "count": 8844,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8779"
+ },
+ {
+  "p": 8783,
+  "count": 8840,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8783"
+ },
+ {
+  "p": 8803,
+  "count": 8711,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8803"
+ },
+ {
+  "p": 8807,
+  "count": 8683,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8807"
+ },
+ {
+  "p": 8819,
+  "count": 8873,
+  "module": "BSD/BSD_Genesis875_CLOSED.lean",
+  "name": "BSD_E143_card_p8819"
+ },
+ {
+  "p": 8821,
+  "count": 8811,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8821"
+ },
+ {
+  "p": 8831,
+  "count": 8874,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8831"
+ },
+ {
+  "p": 8837,
+  "count": 8678,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8837"
+ },
+ {
+  "p": 8839,
+  "count": 8821,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8839"
+ },
+ {
+  "p": 8849,
+  "count": 8855,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8849"
+ },
+ {
+  "p": 8861,
+  "count": 8789,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8861"
+ },
+ {
+  "p": 8863,
+  "count": 8811,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8863"
+ },
+ {
+  "p": 8867,
+  "count": 8820,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8867"
+ },
+ {
+  "p": 8887,
+  "count": 9019,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8887"
+ },
+ {
+  "p": 8893,
+  "count": 8747,
+  "module": "BSD/BSD_Genesis876_CLOSED.lean",
+  "name": "BSD_E143_card_p8893"
+ },
+ {
+  "p": 8923,
+  "count": 8873,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8923"
+ },
+ {
+  "p": 8929,
+  "count": 8823,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8929"
+ },
+ {
+  "p": 8933,
+  "count": 9002,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8933"
+ },
+ {
+  "p": 8941,
+  "count": 8854,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8941"
+ },
+ {
+  "p": 8951,
+  "count": 8853,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8951"
+ },
+ {
+  "p": 8963,
+  "count": 9140,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8963"
+ },
+ {
+  "p": 8969,
+  "count": 8890,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8969"
+ },
+ {
+  "p": 8971,
+  "count": 8929,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8971"
+ },
+ {
+  "p": 8999,
+  "count": 9022,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p8999"
+ },
+ {
+  "p": 9001,
+  "count": 8950,
+  "module": "BSD/BSD_Genesis877_CLOSED.lean",
+  "name": "BSD_E143_card_p9001"
+ },
+ {
+  "p": 9007,
+  "count": 8864,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9007"
+ },
+ {
+  "p": 9011,
+  "count": 8915,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9011"
+ },
+ {
+  "p": 9013,
+  "count": 8946,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9013"
+ },
+ {
+  "p": 9029,
+  "count": 8924,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9029"
+ },
+ {
+  "p": 9041,
+  "count": 9053,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9041"
+ },
+ {
+  "p": 9043,
+  "count": 9175,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9043"
+ },
+ {
+  "p": 9049,
+  "count": 9005,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9049"
+ },
+ {
+  "p": 9059,
+  "count": 9113,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9059"
+ },
+ {
+  "p": 9067,
+  "count": 9132,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9067"
+ },
+ {
+  "p": 9091,
+  "count": 8928,
+  "module": "BSD/BSD_Genesis878_CLOSED.lean",
+  "name": "BSD_E143_card_p9091"
+ },
+ {
+  "p": 9103,
+  "count": 9169,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9103"
+ },
+ {
+  "p": 9109,
+  "count": 9164,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9109"
+ },
+ {
+  "p": 9127,
+  "count": 9237,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9127"
+ },
+ {
+  "p": 9133,
+  "count": 9240,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9133"
+ },
+ {
+  "p": 9137,
+  "count": 9187,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9137"
+ },
+ {
+  "p": 9151,
+  "count": 9121,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9151"
+ },
+ {
+  "p": 9157,
+  "count": 9052,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9157"
+ },
+ {
+  "p": 9161,
+  "count": 9051,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9161"
+ },
+ {
+  "p": 9173,
+  "count": 9063,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9173"
+ },
+ {
+  "p": 9181,
+  "count": 9331,
+  "module": "BSD/BSD_Genesis879_CLOSED.lean",
+  "name": "BSD_E143_card_p9181"
+ },
+ {
+  "p": 9187,
+  "count": 9329,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9187"
+ },
+ {
+  "p": 9199,
+  "count": 9183,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9199"
+ },
+ {
+  "p": 9203,
+  "count": 9159,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9203"
+ },
+ {
+  "p": 9209,
+  "count": 9221,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9209"
+ },
+ {
+  "p": 9221,
+  "count": 9300,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9221"
+ },
+ {
+  "p": 9227,
+  "count": 9227,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9227"
+ },
+ {
+  "p": 9239,
+  "count": 9227,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9239"
+ },
+ {
+  "p": 9241,
+  "count": 9280,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9241"
+ },
+ {
+  "p": 9257,
+  "count": 9139,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9257"
+ },
+ {
+  "p": 9277,
+  "count": 9260,
+  "module": "BSD/BSD_Genesis880_CLOSED.lean",
+  "name": "BSD_E143_card_p9277"
+ },
+ {
+  "p": 9281,
+  "count": 9437,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9281"
+ },
+ {
+  "p": 9283,
+  "count": 9377,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9283"
+ },
+ {
+  "p": 9293,
+  "count": 9279,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9293"
+ },
+ {
+  "p": 9311,
+  "count": 9180,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9311"
+ },
+ {
+  "p": 9319,
+  "count": 9417,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9319"
+ },
+ {
+  "p": 9323,
+  "count": 9189,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9323"
+ },
+ {
+  "p": 9337,
+  "count": 9224,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9337"
+ },
+ {
+  "p": 9341,
+  "count": 9235,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9341"
+ },
+ {
+  "p": 9343,
+  "count": 9526,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9343"
+ },
+ {
+  "p": 9349,
+  "count": 9485,
+  "module": "BSD/BSD_Genesis881_CLOSED.lean",
+  "name": "BSD_E143_card_p9349"
+ },
+ {
+  "p": 9371,
+  "count": 9383,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9371"
+ },
+ {
+  "p": 9377,
+  "count": 9307,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9377"
+ },
+ {
+  "p": 9391,
+  "count": 9405,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9391"
+ },
+ {
+  "p": 9397,
+  "count": 9220,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9397"
+ },
+ {
+  "p": 9403,
+  "count": 9348,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9403"
+ },
+ {
+  "p": 9413,
+  "count": 9519,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9413"
+ },
+ {
+  "p": 9419,
+  "count": 9379,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9419"
+ },
+ {
+  "p": 9421,
+  "count": 9535,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9421"
+ },
+ {
+  "p": 9431,
+  "count": 9495,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9431"
+ },
+ {
+  "p": 9433,
+  "count": 9597,
+  "module": "BSD/BSD_Genesis882_CLOSED.lean",
+  "name": "BSD_E143_card_p9433"
+ },
+ {
+  "p": 9437,
+  "count": 9489,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9437"
+ },
+ {
+  "p": 9439,
+  "count": 9406,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9439"
+ },
+ {
+  "p": 9461,
+  "count": 9291,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9461"
+ },
+ {
+  "p": 9463,
+  "count": 9279,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9463"
+ },
+ {
+  "p": 9467,
+  "count": 9555,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9467"
+ },
+ {
+  "p": 9473,
+  "count": 9517,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9473"
+ },
+ {
+  "p": 9479,
+  "count": 9457,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9479"
+ },
+ {
+  "p": 9491,
+  "count": 9551,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9491"
+ },
+ {
+  "p": 9497,
+  "count": 9382,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9497"
+ },
+ {
+  "p": 9511,
+  "count": 9395,
+  "module": "BSD/BSD_Genesis883_CLOSED.lean",
+  "name": "BSD_E143_card_p9511"
+ },
+ {
+  "p": 9521,
+  "count": 9571,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9521"
+ },
+ {
+  "p": 9533,
+  "count": 9459,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9533"
+ },
+ {
+  "p": 9539,
+  "count": 9539,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9539"
+ },
+ {
+  "p": 9547,
+  "count": 9449,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9547"
+ },
+ {
+  "p": 9551,
+  "count": 9412,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9551"
+ },
+ {
+  "p": 9587,
+  "count": 9647,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9587"
+ },
+ {
+  "p": 9601,
+  "count": 9712,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9601"
+ },
+ {
+  "p": 9613,
+  "count": 9707,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9613"
+ },
+ {
+  "p": 9619,
+  "count": 9547,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9619"
+ },
+ {
+  "p": 9623,
+  "count": 9560,
+  "module": "BSD/BSD_Genesis884_CLOSED.lean",
+  "name": "BSD_E143_card_p9623"
+ },
+ {
+  "p": 9629,
+  "count": 9492,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9629"
+ },
+ {
+  "p": 9631,
+  "count": 9613,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9631"
+ },
+ {
+  "p": 9643,
+  "count": 9689,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9643"
+ },
+ {
+  "p": 9649,
+  "count": 9677,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9649"
+ },
+ {
+  "p": 9661,
+  "count": 9708,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9661"
+ },
+ {
+  "p": 9677,
+  "count": 9725,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9677"
+ },
+ {
+  "p": 9679,
+  "count": 9639,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9679"
+ },
+ {
+  "p": 9689,
+  "count": 9704,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9689"
+ },
+ {
+  "p": 9697,
+  "count": 9651,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9697"
+ },
+ {
+  "p": 9719,
+  "count": 9843,
+  "module": "BSD/BSD_Genesis885_CLOSED.lean",
+  "name": "BSD_E143_card_p9719"
+ },
+ {
+  "p": 9721,
+  "count": 9621,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9721"
+ },
+ {
+  "p": 9733,
+  "count": 9752,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9733"
+ },
+ {
+  "p": 9739,
+  "count": 9840,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9739"
+ },
+ {
+  "p": 9743,
+  "count": 9787,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9743"
+ },
+ {
+  "p": 9749,
+  "count": 9663,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9749"
+ },
+ {
+  "p": 9767,
+  "count": 9749,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9767"
+ },
+ {
+  "p": 9769,
+  "count": 9708,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9769"
+ },
+ {
+  "p": 9781,
+  "count": 9693,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9781"
+ },
+ {
+  "p": 9787,
+  "count": 9909,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9787"
+ },
+ {
+  "p": 9791,
+  "count": 9903,
+  "module": "BSD/BSD_Genesis886_CLOSED.lean",
+  "name": "BSD_E143_card_p9791"
+ },
+ {
+  "p": 9803,
+  "count": 9827,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9803"
+ },
+ {
+  "p": 9811,
+  "count": 9829,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9811"
+ },
+ {
+  "p": 9817,
+  "count": 9727,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9817"
+ },
+ {
+  "p": 9829,
+  "count": 9815,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9829"
+ },
+ {
+  "p": 9833,
+  "count": 9827,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9833"
+ },
+ {
+  "p": 9839,
+  "count": 9850,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9839"
+ },
+ {
+  "p": 9851,
+  "count": 9917,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9851"
+ },
+ {
+  "p": 9857,
+  "count": 10030,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9857"
+ },
+ {
+  "p": 9859,
+  "count": 9882,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9859"
+ },
+ {
+  "p": 9871,
+  "count": 9887,
+  "module": "BSD/BSD_Genesis887_CLOSED.lean",
+  "name": "BSD_E143_card_p9871"
+ },
+ {
+  "p": 9883,
+  "count": 9832,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9883"
+ },
+ {
+  "p": 9887,
+  "count": 9914,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9887"
+ },
+ {
+  "p": 9901,
+  "count": 10019,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9901"
+ },
+ {
+  "p": 9907,
+  "count": 9845,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9907"
+ },
+ {
+  "p": 9923,
+  "count": 9794,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9923"
+ },
+ {
+  "p": 9929,
+  "count": 10075,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9929"
+ },
+ {
+  "p": 9931,
+  "count": 10014,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9931"
+ },
+ {
+  "p": 9941,
+  "count": 9869,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9941"
+ },
+ {
+  "p": 9949,
+  "count": 9847,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9949"
+ },
+ {
+  "p": 9967,
+  "count": 9864,
+  "module": "BSD/BSD_Genesis888_CLOSED.lean",
+  "name": "BSD_E143_card_p9967"
+ },
+ {
+  "p": 9973,
+  "count": 10021,
+  "module": "BSD/BSD_Genesis889_CLOSED.lean",
+  "name": "BSD_E143_card_p9973"
+ }
+]
