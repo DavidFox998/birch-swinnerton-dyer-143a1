@@ -28,9 +28,15 @@ Steps, in order, each recorded in the report:
   4. Axiom audit of every theorem declared in the tree's modules. Each is
      classified: axiom-free / trio-only / outside-trio / sorryAx / not printed.
   5. Ledger verification. Every banked entry is recomputed with
-     StewardGen/ledger_compute.py and compared with the chunk lists, the chunk
-     theorem statements, the CrossCheck list and the ledger_length literal.
-     Any mismatch is named by prime.
+     StewardGen/ledger_compute.py and compared with the entry lists, the
+     per-prime theorem statements, the CrossCheck list and the ledger_length
+     literal. Any mismatch is named by prime. Layout v1 trees (EMISSION.txt
+     without a layout line) are read through their Chunk files. Layout v2
+     trees (EMISSION.txt "layout: v2") are read through their Bundle lists and
+     Prime<p> theorems, with three structural checks: each Prime file holds
+     exactly one theorem and one decide, for its own prime; no Bundle holds a
+     decide; each bundle uses exactly the prime theorems of the primes it lists,
+     and imports exactly those modules.
   6. Pack: GATE-REPORT-<label>.md (deterministic, no timings),
      RUN-LOG-<label>.txt (timings and raw output, not deterministic), and a
      zip in Drive-returns shape whose name carries the UTC timestamp.
@@ -144,6 +150,7 @@ def identity(label, tree):
         res["hold"] = True; res["lines"].append("EMISSION.txt missing")
         return res
     text = open(em, encoding="utf-8").read()
+    res["layout"] = "v2" if re.search(r"^layout: v2\b", text, re.M) else "v1"
     m = re.search(r"tree hash \(sha256 of the file list below\): ([0-9a-f]{64})", text)
     recorded = {}
     for line in text.split("\n"):
@@ -166,12 +173,15 @@ def identity(label, tree):
             res["lines"].append(f"DIFFERS ({tag}): {r}")
     if tree_hash != res["recorded_hash"] or changed or extra or missing or not listed_ok:
         res["hold"] = True
+    if res["layout"] == "v2":
+        res["lines"].append("layout: v2 (EMISSION.txt declares it): prime modules + bundles")
     res["lines"].append("identity: " + ("HOLD — the tree is not the tree its EMISSION.txt records" if res["hold"]
                                         else f"match, {len(actual)} files"))
     # extra evidence: re-emission from the pinned ledger
     with tempfile.TemporaryDirectory() as td:
         out = os.path.join(td, "re")
-        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "emit_tree.py"), label, "--out", out],
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "emit_tree.py"), label, "--out", out,
+                            "--layout", res["layout"]],
                            capture_output=True, text=True)
         if r.returncode != 0:
             res["reemit"] = ["re-emission: emitter refused — " + (r.stderr.strip().splitlines() or ["?"])[-1]]
@@ -286,7 +296,7 @@ def axiom_audit(tree, label, modules, outdir):
             "audit_sha": sha_file(audit), "imports": imports, "raw": r.stdout + r.stderr}
 
 
-def ledger_verify(tree, label):
+def ledger_verify(tree, label, layout="v1"):
     em = load("emit_tree", os.path.join(HERE, "emit_tree.py"))
     lc = load("ledger_compute", os.path.join(HERE, "ledger_compute.py"))
     led_path = os.path.join(HERE, "ledgers", f"ledger-{label}.json")
@@ -302,6 +312,8 @@ def ledger_verify(tree, label):
     listv, thmv = {}, {}
     pat_e = re.compile(r"⟨(\d+), (\d+), \"")
     pat_t = re.compile(r"^theorem chunk\d+_p(\d+) : decide \(recount (\d+) = (\d+)\) = true", re.M)
+    if layout == "v2":
+        return ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat_e)
     for f in sorted(glob.glob(os.path.join(tree, f"StewardHasse{label}", "Chunk*.lean"))):
         src = open(f, encoding="utf-8").read()
         body = src.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in src else ""
@@ -337,6 +349,85 @@ def ledger_verify(tree, label):
     lines.append(f"entries equal on all four sides (banked, recomputed, chunk list, chunk theorem): {ok}/{len(banked)}")
     lines.append(f"CrossCheck list entries checked against the bank: {len(xc)}")
     lines.append("Ledger.lean carries the Entry structure and the custody header; the entries live in the chunk lists.")
+    return lines, findings, ok, len(banked)
+
+
+def ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat_e):
+    d = os.path.join(tree, f"StewardHasse{label}")
+    pat_p = re.compile(r"^theorem prime(\d+)_recount : decide \(recount (\d+) = (\d+)\) = true", re.M)
+    listv, thmv, owner = {}, {}, {}
+    nprime = nbundle = 0
+    for f in sorted(glob.glob(os.path.join(d, "Prime*.lean"))):
+        nprime += 1
+        rel = os.path.relpath(f, tree)
+        raw = open(f, encoding="utf-8").read()
+        code = strip_comments(raw)
+        fp = re.search(r"Prime(\d+)\.lean$", f).group(1)
+        ms = pat_p.findall(code)
+        nd = len(re.findall(r"\bdecide\s*\+kernel\b|\bdecide\b(?!\s*\()", code))
+        if len(ms) != 1 or len(theorems_in(f)) != 1:
+            findings.append(f"{rel}: holds {len(theorems_in(f))} theorem(s); v2 allows exactly one prime theorem")
+        if nd != 1:
+            findings.append(f"{rel}: holds {nd} decide call(s); v2 allows exactly one per prime module")
+        for p2, c in re.findall(r"recount (\d+) = (\d+)", code):
+            if bank.get(int(p2)) != int(c):
+                findings.append(f"{rel}: states recount {p2} = {c}; banked {bank.get(int(p2))}")
+        for pn, p2, c in ms:
+            if int(p2) in thmv:
+                findings.append(f"prime {p2}: stated by more than one prime theorem")
+            if not (pn == p2 == fp):
+                findings.append(f"{rel}: file prime {fp}, theorem name prime {pn}, statement prime {p2} disagree")
+            thmv[int(p2)] = int(c)
+    for f in sorted(glob.glob(os.path.join(d, "Bundle*.lean"))):
+        nbundle += 1
+        rel = os.path.relpath(f, tree)
+        raw = open(f, encoding="utf-8").read()
+        code = strip_comments(raw)
+        if re.search(r"\bdecide\s*\+kernel\b|\bnative_decide\b|:=\s*by\s+decide\b", code):
+            findings.append(f"{rel}: runs a decide; v2 bundles assemble only")
+        for p2, c in re.findall(r"recount (\d+) = (\d+)", code):
+            findings.append(f"{rel}: states recount {p2} = {c} directly; v2 bundles take values only from prime theorems")
+        body = raw.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in raw else ""
+        listed = []
+        for p, c in pat_e.findall(body):
+            if int(p) in listv:
+                findings.append(f"prime {p}: listed in two bundles")
+            listv[int(p)] = int(c)
+            owner[int(p)] = rel
+            listed.append(int(p))
+        used = [int(x) for x in re.findall(r"\bprime(\d+)_recount\b", code)]
+        imported = [int(x) for x in re.findall(rf"^import StewardHasse{label}\.Prime(\d+)\s*$", code, re.M)]
+        if sorted(used) != sorted(listed):
+            findings.append(f"{rel}: closes cases with primes {sorted(set(used) ^ set(listed))} that it does not list (or the reverse)")
+        if sorted(imported) != sorted(listed):
+            findings.append(f"{rel}: imports prime modules {sorted(set(imported) ^ set(listed))} that it does not list (or the reverse)")
+    ok = 0
+    for p in sorted(set(bank) | set(listv) | set(thmv)):
+        vals = {"banked": bank.get(p), "recomputed": recomputed.get(p), "bundle list": listv.get(p),
+                "prime theorem": thmv.get(p)}
+        if len(set(vals.values())) == 1 and None not in vals.values():
+            ok += 1
+        else:
+            findings.append(f"prime {p}: " + ", ".join(f"{k} {v}" for k, v in vals.items()))
+    xc = {}
+    ccf = os.path.join(d, "CrossCheck.lean")
+    if os.path.isfile(ccf):
+        src = open(ccf, encoding="utf-8").read()
+        body = src.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in src else ""
+        xc = {int(p): int(c) for p, c in pat_e.findall(body)}
+    for p, c in sorted(xc.items()):
+        if bank.get(p) != c:
+            findings.append(f"prime {p}: CrossCheck list {c}, banked {bank.get(p)}")
+    vf = os.path.join(d, "Verify.lean")
+    m = re.search(r"theorem ledger_length : ledger\.length = (\d+)", open(vf, encoding="utf-8").read()) if os.path.isfile(vf) else None
+    if not m or int(m.group(1)) != len(banked):
+        findings.append(f"ledger_length literal {m.group(1) if m else 'absent'} vs banked {len(banked)}")
+    lines.append(f"layout v2: {nprime} prime modules, {nbundle} bundles")
+    lines.append(f"entries equal on all four sides (banked, recomputed, bundle list, prime theorem): {ok}/{len(banked)}")
+    lines.append(f"CrossCheck list entries checked against the bank: {len(xc)}")
+    lines.append("structure: one theorem and one decide per prime module, no decide in any bundle, each bundle's cases"
+                 " and imports exactly its listed primes (findings below if not)")
+    lines.append("Ledger.lean carries the Entry structure and the custody header; the entries live in the bundle lists.")
     return lines, findings, ok, len(banked)
 
 
@@ -445,7 +536,7 @@ def main(argv):
     LOG += ["----- axiom audit output -----", au["raw"]]
 
     # 5
-    lines, lf, ok, tot = ledger_verify(tree, label)
+    lines, lf, ok, tot = ledger_verify(tree, label, idn.get("layout", "v1"))
     R += ["## 5. Ledger verification", ""] + [f"- {l}" for l in lines]
     for f in lf:
         R.append(f"  - FINDING {f}")

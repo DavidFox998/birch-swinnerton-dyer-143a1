@@ -1,0 +1,53 @@
+=== StewardHasse37a1.Recount
+exit 0, 54 s, peak RSS 847 MB
+=== StewardHasse37a1.Ledger
+exit 0, 2 s, peak RSS 817 MB
+=== StewardHasse37a1.Prime9973
+exit 0, 18 s, peak RSS 2086 MB
+=== StewardHasse37a1.Prime9929
+exit 0, 18 s, peak RSS 2046 MB
+=== StewardHasse37a1.Prime9931
+exit 0, 19 s, peak RSS 2062 MB
+=== StewardHasse37a1.Prime9941
+exit 0, 19 s, peak RSS 2066 MB
+=== StewardHasse37a1.Prime9949
+exit 0, 19 s, peak RSS 2082 MB
+=== StewardHasse37a1.Prime9967
+exit 0, 22 s, peak RSS 2102 MB
+=== StewardHasse37a1.Bundle77
+exit 1, 164 s, peak RSS 5986 MB
+=== StewardHasse37a1.Prime17
+exit 0, 9 s, peak RSS 804 MB
+=== StewardHasse37a1.Prime19
+exit 0, 3 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime23
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime29
+exit 0, 3 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime31
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime41
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime43
+exit 0, 2 s, peak RSS 814 MB
+=== StewardHasse37a1.Prime47
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime53
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime59
+exit 0, 2 s, peak RSS 814 MB
+=== StewardHasse37a1.Prime61
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime67
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime71
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime73
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Prime79
+exit 0, 2 s, peak RSS 814 MB
+=== StewardHasse37a1.Prime83
+exit 0, 2 s, peak RSS 813 MB
+=== StewardHasse37a1.Bundle01
+exit 0, 6 s, peak RSS 817 MB
+SMOKE-DONE

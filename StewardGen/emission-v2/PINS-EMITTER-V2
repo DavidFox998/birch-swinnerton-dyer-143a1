@@ -1,0 +1,14 @@
+PINS — Steward tree emitter v2 (Claude, builder seat), written 2026-12-29 BEFORE any v2 code
+Order: COMMAND-STEWARD-EMITTER-V2-2026-12-29.md (Drive id 1qjTxPe4p4cZFDwt8OtQbXkS1v-62UbYF)
+  sha256 6477932fc204beceb2d67892c4a503538d2201305e318fecae3234114d32c74d (matches the order's 6477932f…)
+Repo: DavidFox998/birch-swinnerton-dyer-143a1, branch steward-count-bsd, head 9dbeb5225e875de8f26e89a57674d26595c58054 (= the order's 9dbeb522)
+MANIFEST.sha256: 24 OK, 0 failing
+Inputs (sha256 at this head):
+  b0f7ed72c1104d3944d0bee88d8d4350cb1c5152b260b774623c368648348523  StewardGen/emit_tree.py
+  29d87392549c22e12c6e4e4bfd103ecf9d22dd235d09ddb910aad4198a0c184b  StewardGen/gate_runner.py
+  a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91  StewardGen/ledger_compute.py
+  f102205a55d2e25044647c51a89b5902634f066802dd554e02cac4f97681644c  StewardGen/MANIFEST.sha256
+  07f61b4ca09b9a366d19f5a4ca9c6a9a214fe9dd01d61e558f50de6b692a2c79  StewardGen/reference-v2-143a1/Ledger.lean
+  2098df621a296988d5cf048d3274c9227e393af5999169bdb4369312a5ae72f2  StewardGen/reference-v2-143a1/Prime17.lean
+  cdc1c74790850bf8be3f7815e8f02a7e46ac49978193755d8aa5083a52e17602  StewardGen/reference-v2-143a1/Prime9973.lean
+  41eae20f055c5e5dcaadebeb04646f5a009e9533665df8dc56aa8ba1c78311d7  StewardGen/reference-v2-143a1/Verify.lean

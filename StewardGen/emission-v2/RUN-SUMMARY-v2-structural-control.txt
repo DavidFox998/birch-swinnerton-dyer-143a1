@@ -1,0 +1,1 @@
+build: lake build StewardHasse37a1.Recount LEAN_NUM_THREADS=1; MemAvailable 7762304 kB; exit 0; wall 4 s; peak RSS of the largest process in the build (lake or a Lean worker) 855 MB

@@ -1,0 +1,1 @@
+build: lake build StewardHasse37a1.Prime9973 StewardHasse37a1.Bundle77 LEAN_NUM_THREADS=1; MemAvailable 7794560 kB; exit 0; wall 103 s; peak RSS of the largest process in the build (lake or a Lean worker) 2102 MB

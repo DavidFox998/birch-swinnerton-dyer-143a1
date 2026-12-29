@@ -1,0 +1,87 @@
+=== StewardHasse37a1.Recount
+exit 0, 5 s, peak RSS 854 MB ✔ [2/3] Built StewardHasse37a1.Recount (341ms) 
+=== StewardHasse37a1.Ledger
+exit 0, 2 s, peak RSS 817 MB ✔ [2/3] Built StewardHasse37a1.Ledger (475ms) 
+=== StewardHasse37a1.Prime9973
+exit 0, 21 s, peak RSS 2086 MB ✔ [4/5] Built StewardHasse37a1.Prime9973 (19s) 
+=== StewardHasse37a1.Prime9929
+exit 0, 23 s, peak RSS 2046 MB ✔ [4/5] Built StewardHasse37a1.Prime9929 (20s) 
+=== StewardHasse37a1.Prime9931
+exit 0, 23 s, peak RSS 2062 MB ✔ [4/5] Built StewardHasse37a1.Prime9931 (20s) 
+=== StewardHasse37a1.Prime9941
+exit 0, 16 s, peak RSS 2066 MB ✔ [4/5] Built StewardHasse37a1.Prime9941 (14s) 
+=== StewardHasse37a1.Prime9949
+exit 0, 18 s, peak RSS 2082 MB ✔ [4/5] Built StewardHasse37a1.Prime9949 (16s) 
+=== StewardHasse37a1.Prime9967
+exit 0, 16 s, peak RSS 2102 MB ✔ [4/5] Built StewardHasse37a1.Prime9967 (14s) 
+=== StewardHasse37a1.Bundle77
+exit 0, 2 s, peak RSS 818 MB ✔ [18/19] Built StewardHasse37a1.Bundle77 (284ms) 
+=== StewardHasse37a1.Prime9791
+exit 0, 16 s, peak RSS 2058 MB ✔ [4/5] Built StewardHasse37a1.Prime9791 (14s) 
+=== StewardHasse37a1.Prime9803
+exit 0, 16 s, peak RSS 2026 MB ✔ [4/5] Built StewardHasse37a1.Prime9803 (14s) 
+=== StewardHasse37a1.Prime9811
+exit 0, 15 s, peak RSS 2028 MB ✔ [4/5] Built StewardHasse37a1.Prime9811 (13s) 
+=== StewardHasse37a1.Prime9817
+exit 0, 15 s, peak RSS 2028 MB ✔ [4/5] Built StewardHasse37a1.Prime9817 (13s) 
+=== StewardHasse37a1.Prime9829
+exit 0, 15 s, peak RSS 2030 MB ✔ [4/5] Built StewardHasse37a1.Prime9829 (13s) 
+=== StewardHasse37a1.Prime9833
+exit 0, 15 s, peak RSS 2032 MB ✔ [4/5] Built StewardHasse37a1.Prime9833 (13s) 
+=== StewardHasse37a1.Prime9839
+exit 0, 16 s, peak RSS 2064 MB ✔ [4/5] Built StewardHasse37a1.Prime9839 (14s) 
+=== StewardHasse37a1.Prime9851
+exit 0, 16 s, peak RSS 2066 MB ✔ [4/5] Built StewardHasse37a1.Prime9851 (13s) 
+=== StewardHasse37a1.Prime9857
+exit 0, 15 s, peak RSS 2002 MB ✔ [4/5] Built StewardHasse37a1.Prime9857 (13s) 
+=== StewardHasse37a1.Prime9859
+exit 0, 15 s, peak RSS 2020 MB ✔ [4/5] Built StewardHasse37a1.Prime9859 (13s) 
+=== StewardHasse37a1.Prime9871
+exit 0, 15 s, peak RSS 2054 MB ✔ [4/5] Built StewardHasse37a1.Prime9871 (13s) 
+=== StewardHasse37a1.Prime9883
+exit 0, 15 s, peak RSS 2056 MB ✔ [4/5] Built StewardHasse37a1.Prime9883 (13s) 
+=== StewardHasse37a1.Prime9887
+exit 0, 16 s, peak RSS 2072 MB ✔ [4/5] Built StewardHasse37a1.Prime9887 (14s) 
+=== StewardHasse37a1.Prime9901
+exit 0, 18 s, peak RSS 2060 MB ✔ [4/5] Built StewardHasse37a1.Prime9901 (16s) 
+=== StewardHasse37a1.Prime9907
+exit 0, 16 s, peak RSS 2060 MB ✔ [4/5] Built StewardHasse37a1.Prime9907 (14s) 
+=== StewardHasse37a1.Prime9923
+exit 0, 16 s, peak RSS 2047 MB ✔ [4/5] Built StewardHasse37a1.Prime9923 (14s) 
+=== StewardHasse37a1.Bundle76
+exit 0, 2 s, peak RSS 820 MB ✔ [38/39] Built StewardHasse37a1.Bundle76 (289ms) 
+=== StewardHasse37a1.Prime17
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime17 (280ms) 
+=== StewardHasse37a1.Prime19
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime19 (368ms) 
+=== StewardHasse37a1.Prime23
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime23 (347ms) 
+=== StewardHasse37a1.Prime29
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime29 (362ms) 
+=== StewardHasse37a1.Prime31
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime31 (374ms) 
+=== StewardHasse37a1.Prime41
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime41 (281ms) 
+=== StewardHasse37a1.Prime43
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime43 (282ms) 
+=== StewardHasse37a1.Prime47
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime47 (289ms) 
+=== StewardHasse37a1.Prime53
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime53 (295ms) 
+=== StewardHasse37a1.Prime59
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime59 (323ms) 
+=== StewardHasse37a1.Prime61
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime61 (365ms) 
+=== StewardHasse37a1.Prime67
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime67 (292ms) 
+=== StewardHasse37a1.Prime71
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime71 (333ms) 
+=== StewardHasse37a1.Prime73
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime73 (303ms) 
+=== StewardHasse37a1.Prime79
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime79 (311ms) 
+=== StewardHasse37a1.Prime83
+exit 0, 2 s, peak RSS 816 MB ✔ [4/5] Built StewardHasse37a1.Prime83 (305ms) 
+=== StewardHasse37a1.Bundle01
+exit 0, 2 s, peak RSS 820 MB ✔ [38/39] Built StewardHasse37a1.Bundle01 (361ms) 
+SMOKE-DONE

@@ -1,0 +1,24 @@
+--- emitted/StewardHasse37a1/Prime9973.lean	2026-12-29 09:39:29.735860248 -0800
++++ StewardHasse37a1/Prime9973.lean	2026-12-29 09:41:51.670096434 -0800
+@@ -11,3 +11,8 @@
+ `set_option ... in` — parse error, caught by the first box build.) -/
+ theorem prime9973_recount : decide (recount 9973 = 9819) = true := by
+   decide +kernel
++
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 1048576 in
++theorem prime9973_extra : decide (recount 9967 = 9968) = true := by
++  decide +kernel
+--- emitted/StewardHasse37a1/Bundle77.lean	2026-12-29 09:39:29.693917582 -0800
++++ StewardHasse37a1/Bundle77.lean	2026-12-29 09:41:51.676768911 -0800
+@@ -24,7 +24,9 @@
+     prime9929_recount,
+     prime9931_recount,
+     prime9941_recount,
+-    prime9949_recount,
++    prime9941_recount,
+     prime9967_recount,
+     prime9973_recount,
+     Bool.and_true]
++
++theorem bundle77_extra : (2 : Nat) + 2 = 4 := by decide

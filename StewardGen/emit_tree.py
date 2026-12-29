@@ -3,7 +3,14 @@
 
 Order: COMMAND-STEWARD-EMITTER-2026-12-28.md (sha256 3eec93b1...).
 
-    python3 emit_tree.py <label> [--out DIR]
+    python3 emit_tree.py <label> [--out DIR] [--layout v2|v1]
+
+Layout v2 (default; order COMMAND-STEWARD-EMITTER-V2-2026-12-29.md, sha256
+6477932f...): one Prime<p>.lean module per ledger entry, holding that prime's
+single kernel decide, plus Bundle01..NN files of at most 16 consecutive entries
+that only assemble (no decide is run in a bundle). Layout v1 is the chunk
+layout (16 decides per Chunk file). It is kept byte-for-byte so that v1 trees
+can still be re-emitted; the v1 measurement that retired it is in the v2 order.
 
 Run from a checkout of branch steward-count-bsd. Reads only files inside
 StewardGen/ (this script's folder): ledgers/ledger-<label>.json, the
@@ -27,7 +34,7 @@ if any of these fails:
   - The output directory does not exist yet. The emitter never merges into
     an old tree.
 """
-import hashlib, importlib.util, json, os, sys
+import hashlib, importlib.util, json, os, re, sys
 
 sys.dont_write_bytecode = True   # importing the instrument must not write __pycache__ into the checkout
 
@@ -642,6 +649,110 @@ def manifest_file(L):
     return src.replace(key, f'"name": "steward_hasse_{L}"')
 
 
+PRIME_V2 = """import StewardHasse<<L>>.Recount
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1048576 in
+/-- Recount of the single ledger entry at p = <<P>>: the independent
+recount (powMod character sum) evaluated by the kernel. One prime per
+module by measured necessity: a fresh process peaks at ~0.82 GB for
+any single prime, while decides accumulated in one process retain
+~0.28 GB each and OOM this VM from 16 primes up.
+(Options precede the docstring: a docstring may not precede
+`set_option ... in` — parse error, caught by the first box build.) -/
+theorem prime<<P>>_recount : decide (recount <<P>> = <<C>>) = true := by
+  decide +kernel
+"""
+
+
+def prime_files_v2(L, entries):
+    return {f"StewardHasse{L}/Prime{e['p']}.lean": T(PRIME_V2, L=L, P=e["p"], C=e["count"]) for e in entries}
+
+
+def bundle_files_v2(L, entries, lit):
+    """Bundles assemble by rewriting with the prime theorems (simp only over
+    List.all_cons), the same style as Verify's assembly. The order's membership
+    split ("rcases ... rfl; exact prime<p>_recount") was measured to make Lean's
+    definitional-equality check unfold `recount` at the top primes, and with the
+    raised recursion depth that check ran the computation: Bundle77 of 37a1 was
+    killed at about 6 GB after 164 s. No set_option lines are emitted here. Without
+    the raised depth, an unwanted unfolding fails fast with a recursion error
+    instead of running until the process is killed."""
+    bundles = [entries[i:i + SIZE] for i in range(0, len(entries), SIZE)]
+    out = {}
+    for i, ch in enumerate(bundles, 1):
+        Ls = [f"import StewardHasse{L}.Ledger"] + [f"import StewardHasse{L}.Prime{e['p']}" for e in ch] + [""]
+        Ls.append(f"/-- Bundle {i:02d} of the ledger: {len(ch)} entries, primes {ch[0]['p']} .. {ch[-1]['p']}.")
+        Ls.append("Assembly only: no decide runs in this file. Each prime's kernel")
+        Ls.append("computation is its own module (Prime<p>.lean), and its theorem closes")
+        Ls.append("that entry here as a rewrite rule. -/")
+        Ls.append(f"def bundle{i:02d} : List Entry := [")
+        Ls.append(",\n".join("  " + lit(e) for e in ch))
+        Ls.append("]")
+        Ls.append("")
+        Ls.append(f"theorem bundle{i:02d}_recount : bundle{i:02d}.all (fun e => decide (recount e.p = e.count)) = true := by")
+        Ls.append(f"  simp only [bundle{i:02d}, List.all_cons, List.all_nil,")
+        for e in ch:
+            Ls.append(f"    prime{e['p']}_recount,")
+        Ls.append("    Bool.and_true]")
+        Ls.append("")
+        out[f"StewardHasse{L}/Bundle{i:02d}.lean"] = "\n".join(Ls)
+    return out, len(bundles)
+
+
+def verify_file_v2(L, nb, n):
+    defs = " ++ ".join(f"bundle{i:02d}" for i in range(1, nb + 1))
+    thms = ", ".join(f"bundle{i:02d}_recount" for i in range(1, nb + 1))
+    imps = "\n".join(f"import StewardHasse{L}.Bundle{i:02d}" for i in range(1, nb + 1))
+    return f'''import StewardHasse{L}.Ledger
+import StewardHasse{L}.Recount
+{imps}
+import StewardHasse{L}.CrossCheck
+
+/-!
+# Verification — Steward Hasse {L}
+
+The master recount theorem. `ledger` is the concatenation of the bundle
+lists; `ledger_recount` is assembled from the bundle theorems by
+`List.all_append` (no second kernel pass over the entries: each prime's
+decide ran once, in its own Prime<p> module), and `ledger_length` pins
+the entry count. The enumeration cross-checks (fast recount = direct
+enumeration on the small primes) live in CrossCheck.lean.
+-/
+
+/-- The full ledger: the bundles concatenated, in prime order. -/
+def ledger : List Entry :=
+  {defs}
+
+/-- The ledger holds exactly {commas(n)} entries. -/
+theorem ledger_length : ledger.length = {n} := by decide +kernel
+
+/-- The master recount theorem: the recount agrees with every ledger entry. -/
+theorem ledger_recount : ledger.all (fun e => decide (recount e.p = e.count)) = true := by
+  simp only [ledger, List.all_append, {thms}, Bool.and_true]
+
+/-- The master theorem in ∀ form: any entry of the ledger recounts to its count. -/
+theorem ledger_recount_all (e : Entry) (he : e ∈ ledger) : recount e.p = e.count :=
+  of_decide_eq_true (List.all_eq_true.mp ledger_recount e he)
+'''
+
+
+def root_file_v2(L, entries, nb):
+    return (f"import StewardHasse{L}.Recount\nimport StewardHasse{L}.Curve\nimport StewardHasse{L}.Ledger\n"
+            + "".join(f"import StewardHasse{L}.Prime{e['p']}\n" for e in entries)
+            + "".join(f"import StewardHasse{L}.Bundle{i:02d}\n" for i in range(1, nb + 1))
+            + f"import StewardHasse{L}.CrossCheck\nimport StewardHasse{L}.Verify\n")
+
+
+def v2_text(s, pairs, what):
+    """Apply v2 wording to a v1-rendered text: each old phrase must occur exactly once."""
+    for old, new in pairs:
+        if s.count(old) != 1:
+            die(f"v2 wording: phrase not found once in {what}: {old[:50]!r}")
+        s = s.replace(old, new)
+    return s
+
+
 # ---------------------------------------------------------------- main
 
 def main(argv):
@@ -653,8 +764,15 @@ def main(argv):
             die("--out needs a directory")
         out_dir = args[i + 1]
         del args[i:i + 2]
+    layout = "v2"
+    if "--layout" in args:
+        i = args.index("--layout")
+        if i + 1 >= len(args) or args[i + 1] not in ("v1", "v2"):
+            die("--layout takes v1 or v2")
+        layout = args[i + 1]
+        del args[i:i + 2]
     if len(args) != 1:
-        die("usage: python3 emit_tree.py <label> [--out DIR]")
+        die("usage: python3 emit_tree.py <label> [--out DIR] [--layout v2|v1]")
     L = args[0]
     if L not in CURVES:
         die(f"unknown label {L}; the order names {sorted(CURVES)}")
@@ -804,6 +922,62 @@ def main(argv):
     files["AxiomCheck.lean"] = T(AXIOMCHECK, L=L)
     files["gate.sh"] = T(GATE, L=L, LEAN=LEAN, LSHA=lsha, ISHA=isha)
 
+    nb = nc
+    if layout == "v2":
+        for rel in [r for r in files if re.match(rf"StewardHasse{L}/Chunk\d+\.lean$", r)]:
+            del files[rel]
+        files.update(prime_files_v2(L, entries))
+        bundles, nb = bundle_files_v2(L, entries, lit)
+        files.update(bundles)
+        files[f"StewardHasse{L}/Verify.lean"] = verify_file_v2(L, nb, n)
+        files[f"StewardHasse{L}.lean"] = root_file_v2(L, entries, nb)
+        NB = f"{nb:02d}"
+        led = f"StewardHasse{L}/Ledger.lean"
+        pairs = [(f"""The per-prime theorems (one kernel computation per prime,
+`decide +kernel`; Chunk01–Chunk{nc:02d}) prove the recount equal to the
+count at every prime; each chunk assembles its primes into an `all`
+theorem, and Verify.lean assembles those into `ledger_recount` over""",
+                  f"""The per-prime theorems (one kernel computation per prime,
+`decide +kernel`, each in its own module Prime<p>.lean: one prime per
+module by measured necessity, as each prime module's header records)
+prove the recount equal to the count at every prime; each bundle
+(Bundle01–Bundle{NB}, at most 16 consecutive entries) assembles its
+primes into an `all` theorem without re-running any decide, and
+Verify.lean assembles those into `ledger_recount` over""")]
+        if L != GENESIS:
+            pairs.append(("""stay COMPUTED: the kernel decide in each chunk is the verdict on each
+one, and a wrong value fails its chunk loudly, never silently.""",
+                          """stay COMPUTED: the kernel decide in each prime module is the verdict
+on each one, and a wrong value fails its module loudly, never silently."""))
+        files[led] = v2_text(files[led], pairs, led)
+        rpairs = [(f"(`StewardHasse{L}/Ledger.lean`, `Chunk01`–`Chunk{nc:02d}`)",
+                   f"(`StewardHasse{L}/Ledger.lean`, `Bundle01`–`Bundle{NB}`, one\n  `Prime<p>.lean` per entry)"),
+                  ("`Verify.lean` assembles the chunk theorems into", "`Verify.lean` assembles the bundle theorems into")]
+        if L != GENESIS:
+            rpairs.append(("Values are COMPUTED; the kernel decide in each chunk is the verdict.",
+                           "Values are COMPUTED; the kernel decide in each prime module is the\n  verdict."))
+        files["README.md"] = v2_text(files["README.md"], rpairs, "README.md")
+        gpairs = [("every chunk entry against the banked ledger file.",
+                   "every bundle entry and prime theorem against the banked ledger."),
+                  ('chunks = sorted(glob.glob("StewardHasse%s/Chunk*.lean" % L))',
+                   'chunks = sorted(glob.glob("StewardHasse%s/Bundle*.lean" % L))'),
+                  ('print("chunk entries: %d in %d chunks; banked: %d; equal: %s"',
+                   'print("bundle entries: %d in %d bundles; banked: %d; equal: %s"'),
+                  ("ok &= (emitted == banked)\n",
+                   """ok &= (emitted == banked)
+pt, multi = [], []
+for f in sorted(glob.glob("StewardHasse%s/Prime*.lean" % L)):
+    src = open(f, encoding="utf-8").read()
+    ms = re.findall(r"theorem prime(\\d+)_recount : decide \\(recount (\\d+) = (\\d+)\\) = true", src)
+    if len(ms) != 1 or ms[0][0] != ms[0][1] or len(re.findall(r"decide \\+kernel", src)) != 1:
+        multi.append(f)
+    pt += [(int(p), int(c)) for _, p, c in ms]
+pt.sort()
+print("prime modules: %d; each states one prime with one decide: %s; statements equal the bank: %s" % (len(pt), not multi, pt == sorted(banked)))
+ok &= (not multi) and pt == sorted(banked)
+""")]
+        files["gate.sh"] = v2_text(files["gate.sh"], gpairs, "gate.sh")
+
     # 5. emission record (deterministic; lists every other file's hash and the tree hash)
     lines = []
     for rel in sorted(files):
@@ -815,7 +989,9 @@ def main(argv):
            f"instrument: StewardGen/ledger_compute.py (sha256 {isha}); recomputed {n}/{n}, equal",
            f"a-invariants: {a}; bad primes {bad}; excluded in range {excl}",
            f"Nat offset K in fMod: {k} (least K with K*p >= largest negative part, at every evaluated prime)",
-           f"chunks: {nc} (size <= {SIZE}); cross-check primes <= {XCHECK_MAX}: {nsmall}; spot prime {SPOT}",
+           (f"chunks: {nc} (size <= {SIZE}); cross-check primes <= {XCHECK_MAX}: {nsmall}; spot prime {SPOT}" if layout == "v1" else
+            f"layout: v2 (one Prime<p>.lean per entry: {n} prime modules; {nb} bundles of <= {SIZE}, assembly only); "
+            f"cross-check primes <= {XCHECK_MAX}: {nsmall}; spot prime {SPOT}"),
            f"custody strings: " + ("Genesis (reference-143a1/work/ledger.json, sha256 " + wsha + ")" if L == GENESIS
                                    else "instrument + ledger file"),
            f"files: {len(files)} (this record excluded)",
@@ -832,7 +1008,8 @@ def main(argv):
         with open(p, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(files[rel])
     os.chmod(os.path.join(dest, "gate.sh"), 0o755)
-    print(f"{L}: {n} entries, {nc} chunks, {len(files)} files, tree {tree}")
+    print(f"{L}: layout {layout}, {n} entries, " + (f"{nc} chunks" if layout == "v1" else f"{n} prime modules, {nb} bundles")
+          + f", {len(files)} files, tree {tree}")
 
 
 if __name__ == "__main__":
