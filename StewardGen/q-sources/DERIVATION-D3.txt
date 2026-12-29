@@ -1,0 +1,16 @@
+## D3 — AFE data
+
+- Object: motive L(Sym²f, s) at s = 2; Λ(s) = Q^{s/2} Γ_∞(s)
+  L(Sym²f, s) = ε Λ(3 − s), center 3/2, dual point s = 1.
+- Conductor Q = 20449 = 11²·13² (exponent 2 per Steinberg prime,
+  a(St₃) = 2). Confirmed independently: PARI `lfunparams` for
+  `lfunsympow(E, 2)` returns conductor 20449.
+- Root number ε = +1 (as scoped; Sym² of a trivial-character
+  form; consistent with the PARI lfun data).
+- Γ_∞: archimedean factor of the motive Sym² (Hodge weights
+  {0, 1, 2}); PARI's lfun data gives Γ-shifts [0, 0, 1], i.e.
+  Γ_ℝ(s)² Γ_ℝ(s+1) up to the standard π powers — the AFE kernel
+  is built from exactly this factor and is subjected to gates
+  G2/G3, which fail loudly on a wrong Γ.
+- Coefficients: A(p) = a_p² − p at good p (Satake {α², p, β²}),
+  Hecke recursion for A(p^k), A(p^k) = 1 at p ∈ {11, 13}
