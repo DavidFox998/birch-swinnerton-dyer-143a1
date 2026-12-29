@@ -1,0 +1,23 @@
+PINS — Steward token map (Claude, builder seat), written 2026-12-29 BEFORE any token-map code
+Order: COMMAND-STEWARD-TOKENMAP-2026-12-29.md (Drive id 1C8IdF7Hosy-PaBhBNUvxBdkk_gIKhoC-)
+  sha256 a63a9aff9a809808d5ed939a018bf512d0432575a90b4899fdcb210c7d985a05 (matches the order's a63a9aff…)
+Repo: branch steward-count-bsd, head 36e8cc6f35b45c4cd41c2828fe11e84ecb2fcb98 (= the order's 36e8cc6f); MANIFEST 24/24 OK
+Gate verdict source: commit 36e8cc6f message 'Brick A, gated PASS 2026-12-29' + the order; each report ends GATE: PENDING TALITHA by design.
+Inputs (sha256, path):
+  a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91  StewardGen/ledger_compute.py
+  91eeab62dac33a3173eb23843c2f6898e9cf81014e5368e3512356c985bf6f04  StewardGen/emit_tree.py
+  052e80ec465a78a9b2f193a44be47f2825fac1c240839cd526a9f267d7c483c6  StewardGen/gate_runner.py
+  d63749b536cd18fad5e999fe17aa16670c90716b68bdb9482068ed1a1b573647  StewardGen/gate-reports/GATE-REPORT-11a1.md
+  435ab262e96b84b7ea0148cb019c50968431ebb5ec258eec06b5822e429c0ed2  StewardGen/gate-reports/GATE-REPORT-143a1.md
+  8419e5e64dbf58a1e31eacdf7ccee6a6ff3bacb87106fd9a6535b66f27ba47e1  StewardGen/gate-reports/GATE-REPORT-27a1.md
+  dd8b4b9a437df72f2017a43dfdf4c15231af1f470e884cf566874165715284ec  StewardGen/gate-reports/GATE-REPORT-32a1.md
+  04c7078a69a1337d5d0bbacdd3e2aee4dc31c7068825eae914286a9769b63c01  StewardGen/gate-reports/GATE-REPORT-36a1.md
+  b30bdda33073b1233ee9b7cc67ed27377cbb4ceca4c5ab206b74534501760af2  StewardGen/gate-reports/GATE-REPORT-37a1.md
+  84ef036950c82305a3aee62b9a7ff9f69c901a102fc689093924ef45365bca83  StewardGen/gate-reports/GATE-REPORT-389a1.md
+  46ed066ac354869950404b7058ddfdf9e6ed12ca2028930f0001ad94d28a24e4  StewardGen/ledgers/ledger-11a1.json
+  56a652be1cd3b1e0d74dc8fbc15fc9af565c4adca791787ad500131454f8b125  StewardGen/ledgers/ledger-143a1.json
+  fd19291a337a96b19b19a9e922c6408aaff016f80f3afdc2af42d160d9899f53  StewardGen/ledgers/ledger-27a1.json
+  a9273e3e72711080ed817348d332c720b3efcdde16159abb87122f719d522a8c  StewardGen/ledgers/ledger-32a1.json
+  78bb12f55cdeccf46c98ba7cfb4c4cb2a2d23c92bea5fc4aa54586c059ffa7fe  StewardGen/ledgers/ledger-36a1.json
+  743e59bdd70c4e10e6b260baf21389defe835d46d19d4fafb2e5b46766f0c509  StewardGen/ledgers/ledger-37a1.json
+  bbd3167d9c086706f97b0fa40cd45c3347c9bc2ac7bfe82f4aecc42558c49ed0  StewardGen/ledgers/ledger-389a1.json

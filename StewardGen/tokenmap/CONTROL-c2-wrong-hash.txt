@@ -1,0 +1,3 @@
+map hash: header 971832df1da89deaa12c28fcfa3ce7c34346165b464d0fad204aef350d0bcbe9 / recomputed 971832df1da89deaa12c28fcfa3ce7c34346165b464d0fad204aef350d0bcbe9: agrees
+DISAGREE 143a1 p=9973: module: sha256 cdc1c74790850bf8… ≠ token 0000000000000000…
+summary: 1222/1223 tokens agree; map hash agrees

@@ -1,0 +1,4 @@
+map hash: header 4454613918847101b3452395681619af964a8ea290ec575aaa867fbbd66ffa97 / recomputed 4454613918847101b3452395681619af964a8ea290ec575aaa867fbbd66ffa97: agrees
+TREE FAIL 143a1 at /tmp/tmv/trees-flip/StewardHasse143a1: its files do not hash to its own EMISSION.txt pin ad4185bcceb58450…; every token checked against this tree fails its pin check
+DISAGREE 143a1 p=4999: pin: tree-level failure (above); module: sha256 5d762d20a94f0b57… ≠ token d362020a685b3aa8…; value: module states 4111, token 5111
+summary: 0/1223 tokens agree; 1222 more fail only through the tree-level pin check; map hash agrees

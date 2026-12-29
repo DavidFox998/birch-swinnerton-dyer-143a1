@@ -1,0 +1,3 @@
+map hash: header 4565dd3ceee74d40696072a39ff46a2c15ead999f598d5156c534777d7f62851 / recomputed 4565dd3ceee74d40696072a39ff46a2c15ead999f598d5156c534777d7f62851: agrees
+DISAGREE 11a1 p=17: pin: tree EMISSION.txt 3af155acdf7f710b… ≠ token f8df1cd0d6d46a6f…
+summary: 1222/1223 tokens agree; map hash agrees
