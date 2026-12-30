@@ -1,0 +1,5 @@
+emitter: StewardGen/emit_local.py (sha256 a1690ebd303a1b89ca258decdcfe8b4cc11d7475eade11d48d9791c1e6364b17)
+layout: v2-local+CD (one APrime<p>.lean per entry: 1223 modules; 77 bundles of <= 16, assembly only; QBlock; RankBlock; Capstone)
+Q: qComputed = product of p^e over 2 record(s) = 36 = banked (D5.html:6100); N = 36
+rank: 0, typed CITED (D5.html:6103 (the curve's D5 record, Rank row))
+tree hash (sha256 of the file list below): d3558307f486df12cb76f24f6217774fdb7d44ef2e048feca7ebbaa316eb121c

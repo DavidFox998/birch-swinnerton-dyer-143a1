@@ -163,6 +163,8 @@ def identity(label, tree):
     text = open(em, encoding="utf-8").read()
     res["layout"] = ("v2-local" if re.search(r"^layout: v2-local\b", text, re.M)
                      else "v2" if re.search(r"^layout: v2\b", text, re.M) else "v1")
+    ml = re.search(r"^layout: v2-local\+(C|CD) ", text, re.M)
+    res["layers"] = ml.group(1) if ml else ""
     m = re.search(r"tree hash \(sha256 of the file list below\): ([0-9a-f]{64})", text)
     recorded = {}
     for line in text.split("\n"):
@@ -188,7 +190,9 @@ def identity(label, tree):
     if res["layout"] == "v2":
         res["lines"].append("layout: v2 (EMISSION.txt declares it): prime modules + bundles")
     elif res["layout"] == "v2-local":
-        res["lines"].append("layout: v2-local (EMISSION.txt declares it): Brick B local-data tree (APrime modules + bundles + QBlock)")
+        res["lines"].append("layout: v2-local" + (f"+{res['layers']}" if res["layers"] else "")
+                            + " (EMISSION.txt declares it): Brick B local-data tree (APrime modules + bundles + QBlock"
+                            + ("; Brick C RankBlock" if res["layers"] else "") + ("; Brick D Capstone" if res["layers"] == "CD" else "") + ")")
     res["lines"].append("identity: " + ("HOLD — the tree is not the tree its EMISSION.txt records" if res["hold"]
                                         else f"match, {len(actual)} files"))
     # extra evidence: re-emission from the pinned ledger
@@ -196,7 +200,8 @@ def identity(label, tree):
         out = os.path.join(td, "re")
         emitter = "emit_local.py" if res["layout"] == "v2-local" else "emit_tree.py"
         r = subprocess.run([sys.executable, "-I", os.path.join(HERE, emitter), label, "--out", out]
-                           + ([] if res["layout"] == "v2-local" else ["--layout", res["layout"]]),
+                           + ([] if res["layout"] == "v2-local" else ["--layout", res["layout"]])
+                           + (["--layers", res["layers"]] if res.get("layers") else []),
                            capture_output=True, text=True)
         if r.returncode != 0:
             res["reemit"] = ["re-emission: emitter refused — " + (r.stderr.strip().splitlines() or ["?"])[-1]]
@@ -311,7 +316,7 @@ def axiom_audit(tree, label, modules, outdir):
             "audit_sha": sha_file(audit), "imports": imports, "raw": r.stdout + r.stderr}
 
 
-def ledger_verify(tree, label, layout="v1"):
+def ledger_verify(tree, label, layout="v1", layers=""):
     em = load("emit_tree", os.path.join(HERE, "emit_tree.py"))
     lc = load("ledger_compute", os.path.join(HERE, "ledger_compute.py"))
     led_path = os.path.join(HERE, "ledgers", f"ledger-{label}.json")
@@ -330,7 +335,7 @@ def ledger_verify(tree, label, layout="v1"):
     if layout == "v2":
         return ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat_e)
     if layout == "v2-local":
-        return ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings)
+        return ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings, layers)
     for f in sorted(glob.glob(os.path.join(tree, f"StewardHasse{label}", "Chunk*.lean"))):
         src = open(f, encoding="utf-8").read()
         body = src.split(":= [", 1)[1].split("\n]", 1)[0] if ":= [" in src else ""
@@ -448,7 +453,7 @@ def ledger_verify_v2(tree, label, banked, recomputed, bank, lines, findings, pat
     return lines, findings, ok, len(banked)
 
 
-def ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings):
+def ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings, layers=""):
     """v2-local: three sides per entry (banked count; Brick B stated a_p with a_p + count = p;
     gated Brick A value), the structure of APrime modules and bundles, and the Q block."""
     d = os.path.join(tree, f"StewardLocal{label}")
@@ -602,15 +607,126 @@ def ledger_verify_local(tree, label, banked, recomputed, bank, lines, findings):
             qline = (f"Q block: qComputed = product over {len(recs)} localData record(s); banked Q {qi['Q']} "
                      f"(D5.html:{qi['Q_line']}), N {qi['N']} (D5.html:{qi['N_line']}); records re-derived from the cited "
                      f"sources and compared; {'semistable (Q = N^2 checked)' if qi['semistable'] else 'additive exponents CITED'}")
+    extra_lines = rank_capstone_stage(d, label, el, layers, findings) if layers else []
     lines.append(f"layout v2-local: {nprime} APrime modules, {nbundle} bundles")
     lines.append(f"gated Brick A values read from re-emitted modules bound to the gate report: {len(gated)}")
     lines.append(f"entries agreeing on every side (banked = recomputed = gated Brick A = bundle count; Brick B a_p = bundle a_p; a_p + count = p): {ok}/{len(banked)}")
     lines.append(qline)
+    lines.extend(extra_lines)
     lines.append("structure: one theorem and one decide per APrime module, no decide or set_option in any bundle, each bundle's uses and imports exactly its listed primes (findings below if not)")
     return lines, findings, ok, len(banked)
 
 
 # ---------------------------------------------------------------- pack
+
+CAP_TYPES = {"counts #E(F_p) (affine)": "proved", "a_p": "proved", "Q": "computed", "rank": "cited",
+             "token map": "cited", "B-L5 assembly": "cited"}
+CAP_THEOREMS = {"capstone_assembly", "capstone_sourced", "capstone_rank_not_proved"}
+RANK_THEOREMS = {"rank_typing_cited", "rank_sourced", "rank_support_sourced"}
+
+
+def rank_capstone_stage(d, label, el, layers, findings):
+    """Brick C (RankBlock) and Brick D (Capstone): re-read every cited source and compare value and typing."""
+    out = []
+    rf = os.path.join(d, "RankBlock.lean")
+    try:
+        ri = el.rank_inputs(label)
+    except SystemExit:
+        ri = None
+        findings.append("RankBlock: the rank source no longer reads or agrees (emit_local.rank_inputs held)")
+    if not os.path.isfile(rf):
+        findings.append("RankBlock.lean missing (layout declares Brick C)")
+        return out
+    raw = open(rf, encoding="utf-8").read()
+    code = strip_comments(raw)
+    m = re.search(r'def rankRecord : RankRec := ⟨(\d+), ValType\.(\w+),\s*"([^"]*)",\s*"([^"]*)"⟩', raw)
+    if not m:
+        findings.append("RankBlock: rankRecord not in the record shape ⟨value, ValType.t, source, words⟩")
+        return out
+    val, typ, src, words = int(m.group(1)), m.group(2), m.group(3), m.group(4)
+    if typ != "cited":
+        findings.append(f"RankBlock: the rank is typed {typ.upper()}; every rank is typed CITED (AMENDMENT-2)")
+    if re.search(r"ValType\.proved", code.split("def rankSupport", 1)[0].split("def rankRecord", 1)[-1]):
+        findings.append("RankBlock: rankRecord carries ValType.proved")
+    for name, stmt in re.findall(r"theorem (\w+)\s*:(.*?):=", code, re.S):
+        if re.search(r"rankRecord\.value|\.value\s*=", stmt):
+            findings.append(f"RankBlock: theorem {name} states a rank value (G28: a constant is not a proof)")
+        if name not in RANK_THEOREMS:
+            findings.append(f"RankBlock: unexpected theorem {name}")
+    if ri is not None:
+        if val != ri["value"]:
+            findings.append(f"RankBlock: rank {val}; the cited source gives {ri['value']} ({ri['source']})")
+        if src != el.lean_str(ri["source"]):
+            findings.append(f"RankBlock: source `{src[:80]}` is not the citation re-read from the repo (`{ri['source'][:80]}`)")
+        sup = re.findall(r'\(ValType\.(\w+), "([^"]*)"\)', raw.split("def rankSupport", 1)[1].split("def rankNotProof", 1)[0]
+                         if "def rankSupport" in raw else "")
+        want = [(t, el.lean_str(x)) for t, x in ri["support"]]
+        if sup != want:
+            findings.append(f"RankBlock: rankSupport ({len(sup)} line(s)) differs from the pin-tree support re-read ({len(want)})")
+        out.append(f"Rank block: rank {val} typed {typ.upper()}, source re-read and compared ({ri['source']}); "
+                   f"support lines {len(sup)}/{len(want)} agree with the pin tree; no theorem states a rank value")
+    if layers != "CD":
+        return out
+    cf = os.path.join(d, "Capstone.lean")
+    if not os.path.isfile(cf):
+        findings.append("Capstone.lean missing (layout declares Brick D)")
+        return out
+    raw = open(cf, encoding="utf-8").read()
+    code = strip_comments(raw)
+    if not re.search(r'^def fence : String := "No finiteness claim on BSD, anywhere\."$', raw, re.M):
+        findings.append("Capstone: the fence is not verbatim")
+    socks = re.findall(r'^  "([^"]*)"', raw.split("def sockets", 1)[1].split("\n]", 1)[0], re.M) if "def sockets" in raw else []
+    if el.SOCKET_SYM2 not in socks:
+        findings.append("Capstone: the additive Sym² socket is not verbatim")
+    if not any(s_.startswith("The analytic side") for s_ in socks):
+        findings.append("Capstone: the analytic-side socket is absent")
+    if label == "143a1" and not (any("K12" in s_ and "GZ + KOLYVAGIN" in s_ for s_ in socks)
+                                 and any(el.BL5_INPUTS in s_ for s_ in socks)):
+        findings.append("Capstone (143a1): the GZ+K socket or the five B-L5 inputs are not carried")
+    recs = re.findall(r'⟨"([^"]*)", ValType\.(\w+), "([^"]*)",\s*"([^"]*)"⟩', raw.split("def stewardRecord", 1)[1].split("\n]", 1)[0]
+                      if "def stewardRecord" in raw else "")
+    items = [r_[0] for r_ in recs]
+    want_items = [k for k in CAP_TYPES if k != "B-L5 assembly" or label == "143a1"]
+    if sorted(items) != sorted(want_items):
+        findings.append(f"Capstone: record items {items} are not {want_items}")
+    for it, ty, v, src in recs:
+        if CAP_TYPES.get(it) and ty != CAP_TYPES[it]:
+            findings.append(f"Capstone: {it} typed {ty.upper()}; its measured type is {CAP_TYPES[it].upper()}")
+        if not src.strip():
+            findings.append(f"Capstone: {it} carries no source")
+        if it == "rank" and ri is not None and (v != str(ri["value"]) or src != el.lean_str(ri["source"])):
+            findings.append(f"Capstone: rank line ({v}; {src[:60]}) disagrees with its citation ({ri['value']}; {ri['source'][:60]})")
+        if it == "Q":
+            qi = el.q_inputs(label)
+            if v != f"Q = {qi['Q']}":
+                findings.append(f"Capstone: Q line `{v}` is not the banked Q {qi['Q']}")
+        if it == "token map" and el.TOKENMAP_HASH not in v:
+            findings.append("Capstone: token-map line does not carry the map hash")
+        if it == "counts #E(F_p) (affine)":
+            rp = os.path.join(HERE, "gate-reports", f"GATE-REPORT-{label}.md")
+            if sha_file(rp) not in src:
+                findings.append("Capstone: counts line does not cite the Brick A gate report by its sha256")
+    thms = re.findall(r"theorem (\w+)\s*:(.*?):=\s*(.*?)(?=\n\n|\ntheorem|\Z)", code, re.S)
+    for name, stmt, proof in thms:
+        if name not in CAP_THEOREMS:
+            findings.append(f"Capstone: theorem {name} is not one of the assembly identities")
+    asm = [t for t in thms if t[0] == "capstone_assembly"]
+    if not asm:
+        findings.append("Capstone: capstone_assembly absent")
+    else:
+        stmt, proof = asm[0][1], asm[0][2]
+        qi = el.q_inputs(label)
+        if f"qComputed = {qi['Q']}" not in stmt:
+            findings.append("Capstone: capstone_assembly does not state the banked Q")
+        if "decide" in proof or "by" in proof.split("\n")[0]:
+            findings.append("Capstone: capstone_assembly runs a tactic; it must assemble landed theorems only")
+        for need in ("ledger_count_all", "ledger_ap_all", "q_computed_eq", "rank_typing_cited"):
+            if need not in proof:
+                findings.append(f"Capstone: capstone_assembly does not use {need}")
+    out.append(f"Capstone: {len(recs)} record lines at measured types checked against the sources; {len(socks)} sockets; "
+               "fence verbatim; theorems are the assembly identities only")
+    return out
+
 
 def write_zip(path, members):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -721,11 +837,20 @@ def main(argv):
             for t in qnames:
                 if t not in okq:
                     findings.append(f"Q theorem {t} not printed or outside the trio")
+    if idn.get("layers"):
+        names = sorted(RANK_THEOREMS | (CAP_THEOREMS if idn["layers"] == "CD" else set()))
+        got = [t for t in au["thms"] if t in names]
+        okr = [t for t in got if t in c["axiom-free"] or t in c["trio-only"]]
+        R.append(f"- Rank/Capstone theorems in the audit: {len(okr)}/{len(got)} printed and trio-only or less"
+                 + (f" ({', '.join(got)})" if got else " (not in this run's audit scope)"))
+        for t in got:
+            if t not in okr:
+                findings.append(f"Rank/Capstone theorem {t} not printed or outside the trio")
     R.append("")
     LOG += ["----- axiom audit output -----", au["raw"]]
 
     # 5
-    lines, lf, ok, tot = ledger_verify(tree, label, idn.get("layout", "v1"))
+    lines, lf, ok, tot = ledger_verify(tree, label, idn.get("layout", "v1"), idn.get("layers", ""))
     R += ["## 5. Ledger verification", ""] + [f"- {l}" for l in lines]
     for f in lf:
         R.append(f"  - FINDING {f}")

@@ -1,0 +1,7 @@
+FULL BUILD — 11a1 local tree, --layers CD (tree a86ab798…), this bench (8 GB, 2 cores), LEAN_NUM_THREADS=2
+fresh .lake: lake build, 2618 jobs, exit 0, real	53m22.470s
+✔ [4/2618] Built StewardLocal11a1.QBlock (337ms)
+✔ [6/2618] Built StewardLocal11a1.RankBlock (285ms)
+✔ [2612/2618] Built StewardLocal11a1.Verify (5.3s)
+✔ [2614/2618] Built StewardLocal11a1.Capstone (392ms)
+The full-scope runner (GATE-REPORT-CD-FULL-11a1.md) ran on that tree; its lake build reused this fresh build's .lake (no source changed between).

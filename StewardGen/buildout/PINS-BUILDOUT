@@ -72,3 +72,29 @@ ADDENDUM 1 (2026-12-29 18:4x PST, before any v4 commit or re-emission): D5 v4 su
     v4 is committed on top of it (one-file diff again); nothing is rewritten. The local, unpushed merge of v3
     into steward-count-bsd (9b023cf) is discarded and redone with v4.
   Emitter changes F0-2 / F0-3 (made against v3) are unchanged and apply as written.
+
+ADDENDUM 2 (2026-12-29 ~19:00 PST, BEFORE any Phase 1-3 code): resume under Amendments 1 and 2
+  Amendment 1: COMMAND-STEWARD-BUILDOUT-AMENDMENT-1-2026-12-29.md (Drive 16Lf6pa-EmHIY4Shib0Dp6IRZZFvDmnbU)
+    sha256 301f1acb8361447566bf12eaf7423e85ac48c75a1481b0b6d9b49b2fe7a2605b, 2,149 B
+    (Phase 0 hash 690192dd, lines +48; agrees with what Phase 0 did under David's word)
+  Amendment 2: COMMAND-STEWARD-BUILDOUT-AMENDMENT-2-2026-12-29.md (Drive 1C1QjFigIsavf5m5TG7dLxU8Y98h_GFwY)
+    sha256 b559b7ece393d90507dd4cea84ef68bdc0457cc86798490ce2c62d497a85b9d6, 2,383 B
+    No published hash came with either amendment; these are the hashes as fetched.
+  Head: steward-count-bsd 20a973dd5af9352aecdf7a19406366b53bbf2045 (Phase 0 return); pin branch 7654d984.
+  Typing under Amendment 2: no rank typed PROVED anywhere. 143a1 rank CITED to README.md:12 at 48a9e6a;
+    the six others CITED to their D5 rank rows (690192dd: 37a1 :6043, 389a1 :6057, 11a1 :6071, 27a1 :6084,
+    32a1 :6094, 36a1 :6103). No conditional rank typing; no B-L5 bridge. BSD_Rank placeholder never PROVED (G28).
+  Additional inputs (sha256):
+    ebdb0414b208b478103e402cb1d912e962aaa934b565e0c6a38f1f529934bb52  48a9e6a:README.md (balance sheet; = count-branch README.md)
+    efa365a2dcb920656d23f6b2e853e0a6693c0d45682d2ab22cf102a13a983606  StewardBSD/HYPOTHESES-VERBATIM.txt
+    87a5bb92c5694e9398359998b22119162f29e2df0a0446531cd33126381d44ea  StewardBSD/LEDGER-BRICK4.md
+    e03e659882dd126256e64af8e4b9be8004e153770a6e9be01438f4549eadeae0  StewardBSD/LEDGER-BRICK3.md (B3-A2 kernel recount)
+    35b9e89f53ba5fc243913685f7c812e18c38b26e31c791fae9ed8c008a5a370a  StewardGen/tokenmap/RECORD-TOKENMAP.md (map hash 44546139…ffa97, 8,559)
+    gate-reports/GATE-REPORT-<L>.md (Brick A fleet, FULL TREE) — hashed per curve at emission.
+  Verdicts in hand: Brick A, token map, Brick B (with Q amendment) GATE PASS per the build-out order's header (Talitha);
+    Brick B fleet reports are NOT staged in the repo at this head; Phase 0 fleet re-runs IN FLIGHT (Talitha 18:54).
+  Design: emit_local.py gains opt-in layers (--layers C, --layers CD); the default emission (Phase 0 trees, which
+    Talitha reproduced at ee7e783d) is unchanged byte for byte. RankBlock.lean (Brick C) records value, typing,
+    source and the source's own words, with no theorem stating a rank value. Capstone.lean (Brick D) imports
+    Verify, QBlock, RankBlock: the record lines at measured types, sockets and fence verbatim, and one assembly
+    theorem of the landed results. gate_runner.py learns both stages.

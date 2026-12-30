@@ -164,6 +164,91 @@ def q_inputs(L):
             "records": recs, "readme_line": rline, "semistable": L in SEMISTABLE}
 
 
+# Rank (Brick C, COMMAND-STEWARD-BUILDOUT-2026-12-29.md Phase 1 as corrected by AMENDMENT-2, sha256 b559b7ec...):
+# every rank is typed CITED, read from its source at emission, never typed in here:
+#   - 143a1: the house balance sheet, README.md:12 at the house pin 48a9e6a (git object, not the work tree);
+#   - the other six: the Rank row of the curve's D5.html record.
+# No rank is typed PROVED anywhere; no rank is typed conditional on B-L5; the BSD_Rank placeholder is never PROVED (G28).
+PIN = "48a9e6a"
+BALANCE = ("README.md", 12)
+RANK_HOME_SUPPORT = {
+    # (path at the pin, line, the text that line must carry)
+    "kernel": ("Towers/BSD/BSD_SchaeferF2Assembly.lean", 56, "theorem BSD_localRows_kernel_Q"),
+    "bl5": ("Towers/BSD/BSD_SchaeferBL5Assembly.lean", 95, "theorem BSD_BL5_assembly_Q"),
+    "placeholder": ("Towers/BSD/B01_EllipticCurve.lean", 47, "def BSD_Rank (N : ℕ) : ℕ := if N = 143 then 1 else 0"),
+}
+BL5_INPUTS = "{SUnitGen, (hγ), (A10)-at-cut, (hα)-mem, (FINAL-11b)}"
+
+
+def git_blob(rev, rel):
+    r = subprocess.run(["git", "-C", REPO, "show", f"{rev}:{rel}"], capture_output=True)
+    if r.returncode != 0:
+        die(f"cannot read {rev}:{rel}: {r.stderr.decode().strip()}")
+    return r.stdout.decode("utf-8")
+
+
+def js_text(t):
+    return re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), t)
+
+
+def rank_inputs(L):
+    """Read the curve's rank and its citation from the cited source. HOLD on anything that does not read or agree."""
+    qi = q_inputs(L)
+    lines = open(os.path.join(REPO, D5), encoding="utf-8").read().split("\n")
+    i0 = qi["N_line"] - 1
+    r = None
+    for j in range(i0 + 1, min(i0 + 30, len(lines))):
+        t = lines[j].lstrip()
+        if t.startswith("{curve:") or t.startswith("];"):
+            break
+        if t.startswith('["Rank",'):
+            r = j
+            break
+    if r is None:
+        die(f"{L}: no Rank row in the D5.html record at line {i0 + 1}")
+    m = re.match(r'\s*\["Rank","([^"]*)"', lines[r])
+    words_d5 = js_text(m.group(1))
+    mv = re.match(r"(\d+)\b", words_d5)
+    if not mv:
+        die(f"{L}: D5.html:{r + 1} Rank row does not open with a value")
+    d5_value = int(mv.group(1))
+    out = {"d5_line": r + 1, "d5_words": words_d5, "support": [], "not_proof": []}
+    if L == "143a1":
+        bs = git_blob(PIN, BALANCE[0]).split("\n")[BALANCE[1] - 1]
+        mb = re.search(r"\*\*rank E\(ℚ\) = (\d+) is PROVED\*\*[^.]*\.[^.]*\.", bs)
+        if not mb:
+            die(f"143a1: {BALANCE[0]}:{BALANCE[1]} at {PIN} no longer carries the balance-sheet rank sentence")
+        value = int(mb.group(1))
+        if value != d5_value:
+            die(f"143a1: the balance sheet gives rank {value}; D5.html:{r + 1} gives {d5_value}")
+        fw = re.search(r"The certificate's finite F₂ linear-algebra core[^.]*\.", bs)
+        if not fw or "descent framework" not in fw.group(0):
+            die("143a1: the balance sheet no longer states which part is machine-checked and which is cited")
+        for key, (rel, n, must) in RANK_HOME_SUPPORT.items():
+            if must not in git_blob(PIN, rel).split("\n")[n - 1]:
+                die(f"143a1: {rel}:{n} at {PIN} no longer carries `{must}`")
+        out.update(value=value,
+                   source=(f"{BALANCE[0]}:{BALANCE[1]} at {PIN} (the house balance sheet); "
+                           f"the calculator's record agrees ({D5}:{r + 1})"),
+                   words=mb.group(0).replace("**", "") + " " + fw.group(0))
+        k, b, ph = RANK_HOME_SUPPORT["kernel"], RANK_HOME_SUPPORT["bl5"], RANK_HOME_SUPPORT["placeholder"]
+        out["support"] = [
+            ("proved", f"BSD_localRows_kernel_Q ({k[0]}:{k[1]} at {PIN}): the certificate's F₂ kernel is exactly "
+                       "{0, 65}; recounted by Steward as B3-A2 (StewardBSD/LEDGER-BRICK3.md)"),
+            ("cited", f"the descent framework (Schaefer–Simon; Tate local duality), cited by the balance sheet "
+                      f"({BALANCE[0]}:{BALANCE[1]} at {PIN}); it carries the rank from the checked kernel"),
+            ("cited", f"BSD_BL5_assembly_Q ({b[0]}:{b[1]} at {PIN}): a conditional five-input assembly over "
+                      f"{BL5_INPUTS}; it concludes nothing about rank and does not enter this line"),
+        ]
+        out["not_proof"] = [
+            f"BSD_Rank 143 = 1 (BSD_AlgRankOne_CLOSED, BSD_ClayRank_Proved) over the placeholder "
+            f"`{ph[2]}` ({ph[0]}:{ph[1]} at {PIN}): never typed PROVED (house rule G28)",
+        ]
+    else:
+        out.update(value=d5_value, source=f"{D5}:{r + 1} (the curve's D5 record, Rank row)", words=words_d5)
+    return out
+
+
 # 143a1's ledger file has no header: its conductor comes from its D5.html record line (the N field),
 # located by the same parse as the Q inputs (D5 v3: line 6021; the 370aff7e file: line 5974).
 COND_143A1_BAD = [11, 13]
@@ -333,15 +418,153 @@ theorem cited : localData.all (fun r => r.cite != "") = true := by
 <<EXTRA>>"""
 
 
+RANKBLOCK = """/-!
+# Rank block — Steward Local <<L>> (Brick C)
+
+The rank of <<L>> over ℚ, carried at its measured type. **Typing: CITED** to <<SRC>>.
+`sourceWords` quotes the source's own words; they are the source's claim, not this record's typing.
+<<SUPPORTPROSE>>
+No rank is typed PROVED in this tree, and none is typed conditional on the B-L5 assembly
+(COMMAND-STEWARD-BUILDOUT-AMENDMENT-2-2026-12-29.md). **No theorem below states a rank value**: a
+conclusion definitionally equal to a constant is not a proof (house rule G28). The theorems are
+custody facts about the record only. The emitter read the value and the citation from the source at
+emission; nothing here was typed in by hand.
+
+No finiteness claim on BSD, anywhere.
+-/
+
+/-- Value types, as the steward record uses them. -/
+inductive ValType where
+  | proved
+  | computed
+  | measured
+  | cited
+  deriving DecidableEq, Repr
+
+/-- A cited rank: the value, its type, its citation, and the source's own words. -/
+structure RankRec where
+  value : Nat
+  typing : ValType
+  source : String
+  sourceWords : String
+  deriving DecidableEq, Repr
+
+/-- The rank of <<L>>, as cited. -/
+def rankRecord : RankRec := ⟨<<V>>, ValType.cited,
+  "<<SRCLIT>>",
+  "<<WORDS>>"⟩
+
+/-- What stands under the cited value at the house pin, each at its own type (empty when the source
+is the calculator's record alone). -/
+def rankSupport : List (ValType × String) := [<<SUPPORT>>]
+
+/-- What is not a proof of rank, and is never typed so. -/
+def rankNotProof : List String := [<<NOTPROOF>>]
+
+/-- The rank is typed CITED. -/
+theorem rank_typing_cited : rankRecord.typing = ValType.cited := by
+  decide +kernel
+
+/-- The rank carries its citation and the source's words. -/
+theorem rank_sourced : (rankRecord.source != "" && rankRecord.sourceWords != "") = true := by
+  decide +kernel
+
+/-- Every support line under the rank is sourced. -/
+theorem rank_support_sourced : rankSupport.all (fun s => s.2 != "") = true := by
+  decide +kernel
+"""
+
+CAPSTONE = """import StewardLocal<<L>>.Verify
+import StewardLocal<<L>>.QBlock
+import StewardLocal<<L>>.RankBlock
+
+/-!
+# Capstone — Steward Local <<L>> (Brick D)
+
+The steward record of <<L>>, assembled. **It proves nothing new.** `stewardRecord` lists each
+item at its measured type with its source; `capstone_assembly` is the assembly identity of results
+already landed in this tree (Verify.lean, QBlock.lean, RankBlock.lean) and nothing more.
+
+| item | type |
+|---|---|
+| counts #E(F_p), <<NC>> primes | PROVED per entry (Brick A; re-derived here as `ledger_count_all`) |
+| a_p = p − #affine | PROVED per entry (`ledger_ap_all`) |
+| Q | COMPUTED in Lean from cited local inputs (<<QTYPE>>) |
+| rank | CITED (RankBlock.lean) |
+| token map | CITED (map hash, 8,559/8,559 recount) |<<BL5ROW>>
+
+## Named sockets, verbatim
+
+<<SOCKETSPROSE>>
+
+## Fence
+
+No finiteness claim on BSD, anywhere.
+-/
+
+/-- One line of the steward record. -/
+structure RecordLine where
+  item : String
+  typing : ValType
+  value : String
+  source : String
+  deriving DecidableEq, Repr
+
+/-- The steward record of <<L>>, each line at its measured type. -/
+def stewardRecord : List RecordLine := [
+<<LINES>>
+]
+
+/-- The named sockets, verbatim. -/
+def sockets : List String := [
+<<SOCKETS>>
+]
+
+/-- The standing fence, verbatim. -/
+def fence : String := "No finiteness claim on BSD, anywhere."
+
+/-- The assembly identity: the landed results of this tree, together. Proves nothing new. -/
+theorem capstone_assembly :
+    (∀ e, e ∈ ledger → recount e.p = e.count) ∧ (∀ e, e ∈ ledger → ap e.p = e.ap) ∧
+      qComputed = <<Q>> ∧ rankRecord.typing = ValType.cited :=
+  ⟨ledger_count_all, ledger_ap_all, q_computed_eq, rank_typing_cited⟩
+
+/-- Every record line carries its source. -/
+theorem capstone_sourced : stewardRecord.all (fun l => l.source != "") = true := by
+  decide +kernel
+
+/-- No rank line is typed PROVED. -/
+theorem capstone_rank_not_proved :
+    stewardRecord.all (fun l => l.item != "rank" || l.typing != ValType.proved) = true := by
+  decide +kernel
+"""
+
+ORDER_HDR = "COMMAND-STEWARD-BUILDOUT-2026-12-29.md header (Talitha), sha256 050a85fd"
+TOKENMAP_HASH = "4454613918847101b3452395681619af964a8ea290ec575aaa867fbbd66ffa97"
+SOCKET_SYM2 = ("Deriving the additive exponents from first principles (Tate/Kodaira type → Sym² exponent) "
+               "inside Lean is a named open socket.")
+
+
+def lean_str(t):
+    return t.replace("\\", "").replace('"', "'")
+
+
 def main(argv):
     args = argv[1:]
     out_dir = None
+    layers = ""
+    if "--layers" in args:
+        i = args.index("--layers")
+        layers = args[i + 1]
+        del args[i:i + 2]
+        if layers not in ("C", "CD"):
+            die("--layers takes C (rank block) or CD (rank block and capstone)")
     if "--out" in args:
         i = args.index("--out")
         out_dir = args[i + 1]
         del args[i:i + 2]
     if len(args) != 1:
-        die("usage: python3 emit_local.py <label> [--out DIR]")
+        die("usage: python3 emit_local.py <label> [--layers C|CD] [--out DIR]")
     L = args[0]
     if L not in ET.CURVES:
         die(f"unknown label {L}")
@@ -504,6 +727,60 @@ theorem ledger_good : ledger.all (fun e => !(badPrimes.contains e.p)) = true := 
                                                HONEST=honest, EXTRA=extra)
     root_mods = (["Recount", "RecountL", "Ledger"] + [f"APrime{p}" for p in ps]
                  + [f"Bundle{i:02d}" for i in range(1, nb + 1)] + ["Verify", "QBlock"])
+    ri = None
+    if layers:
+        ri = rank_inputs(L)
+        sup = ",\n".join(f'  (ValType.{t}, "{lean_str(x)}")' for t, x in ri["support"])
+        nop = ",\n".join(f'  "{lean_str(x)}"' for x in ri["not_proof"])
+        supprose = ("At the house pin the value stands on a Lean-checked object and a cited framework "
+                    "(`rankSupport`); the B-L5 assembly is listed there as what it is, and the BSD_Rank "
+                    "placeholder is listed in `rankNotProof`." if ri["support"] else
+                    "The source is the calculator's record; no Lean object at the house pin is cited under this value.")
+        files[f"StewardLocal{L}/RankBlock.lean"] = ET.T(
+            RANKBLOCK, L=L, SRC=ri["source"], SRCLIT=lean_str(ri["source"]), V=ri["value"], WORDS=lean_str(ri["words"]),
+            SUPPORTPROSE=supprose, SUPPORT=("\n" + sup + "\n" if sup else ""), NOTPROOF=("\n" + nop + "\n" if nop else ""))
+        root_mods.append("RankBlock")
+    if layers == "CD":
+        rep_sha = sha(rep_path)
+        tm = open(os.path.join(HERE, "token-map.json"), encoding="utf-8").read()
+        tmr = open(os.path.join(HERE, "tokenmap", "RECORD-TOKENMAP.md"), encoding="utf-8").read()
+        if TOKENMAP_HASH not in tm or TOKENMAP_HASH not in tmr or "8,559" not in tmr:
+            die("token map: map hash or total not found in token-map.json / RECORD-TOKENMAP.md")
+        qtype = ("semistable: Q derived from N by the cited Steinberg rule" if qi["semistable"] else
+                 "additive: consistency of the cited inputs, not an independent derivation")
+        lines_ = [
+            ("counts #E(F_p) (affine)", "proved", f"{n:,}/{n:,} primes {plo}..{phi}",
+             f"Brick A tree pin {gpin}; gate report StewardGen/gate-reports/GATE-REPORT-{L}.md (sha256 {rep_sha}); "
+             f"Brick A GATE PASS all seven (fleet), per the {ORDER_HDR}; re-derived in this tree as ledger_count_all"),
+            ("a_p", "proved", f"a_p = p - #affine at {n:,} primes",
+             f"APrime<p>.lean x {n:,}, ledger_ap (Verify.lean); Brick B GATE PASS all seven (fleet, incl. the Q "
+             f"amendment), per the {ORDER_HDR}; the Brick B fleet reports are not staged in the repo at this head"),
+            ("Q", "computed", f"Q = {Q}",
+             f"qComputed (QBlock.lean) over cited local data ({D5}:{qi['Q_line']} banked); {qtype}"),
+            ("rank", "cited", str(ri["value"]), ri["source"]),
+            ("token map", "cited", f"8,559 tokens, map hash {TOKENMAP_HASH}",
+             "StewardGen/token-map.json; StewardGen/tokenmap/RECORD-TOKENMAP.md; token map GATE PASS, 8,559/8,559 "
+             f"stranger recount, per the {ORDER_HDR}"),
+        ]
+        sockets = [SOCKET_SYM2, f"The analytic side, full BSD for {L}, is a named open socket."]
+        bl5row = ""
+        if L == "143a1":
+            lines_.append(("B-L5 assembly", "cited", f"conditional on five named inputs {BL5_INPUTS}",
+                           "BSD_BL5_assembly_Q (Towers/BSD/BSD_SchaeferBL5Assembly.lean:95 at 48a9e6a), DOI "
+                           "10.5281/zenodo.25775344; the inputs verbatim in StewardBSD/HYPOTHESES-VERBATIM.txt, carried "
+                           "as named INPUTS, never proved (StewardBSD/LEDGER-BRICK4.md)"))
+            sockets += ["Sha finiteness stays at its socket (K12), unclaimed. |Ш(E/ℚ)| < ∞ remains CONDITIONAL ON "
+                        "CITED GZ + KOLYVAGIN (README.md:12 at 48a9e6a).",
+                        f"The five B-L5 hypotheses {BL5_INPUTS} are carried as named INPUTS, verbatim, never as "
+                        "counts or results (G28)."]
+            bl5row = "\n| B-L5 assembly | CITED: conditional on five named inputs, never proved |"
+        files[f"StewardLocal{L}/Capstone.lean"] = ET.T(
+            CAPSTONE, L=L, NC=f"{n:,}", QTYPE=qtype, BL5ROW=bl5row, Q=Q,
+            SOCKETSPROSE="\n".join(f"- {x}" for x in sockets),
+            LINES=",\n".join(f'  ⟨"{it}", ValType.{ty}, "{lean_str(v)}",\n    "{lean_str(src)}"⟩'
+                              for it, ty, v, src in lines_),
+            SOCKETS=",\n".join(f'  "{lean_str(x)}"' for x in sockets))
+        root_mods.append("Capstone")
     files[f"StewardLocal{L}.lean"] = "".join(f"import StewardLocal{L}.{m}\n" for m in root_mods)
     files["lakefile.lean"] = f'''import Lake
 open Lake DSL
@@ -523,7 +800,11 @@ lean_lib StewardLocal{L} where
                                 "#print axioms ledger_relation\n#print axioms ledger_count_all\n#print axioms ledger_good\n"
                                 "#print axioms ledger_length\n#print axioms q_computed_eq\n#print axioms n_computed_eq\n"
                                 "#print axioms mult_rule\n#print axioms cited\n"
-                                + ("#print axioms q_computed_eq_N_sq\n" if qi["semistable"] else ""))
+                                + ("#print axioms q_computed_eq_N_sq\n" if qi["semistable"] else "")
+                                + ("#print axioms rank_typing_cited\n#print axioms rank_sourced\n"
+                                   "#print axioms rank_support_sourced\n" if layers else "")
+                                + ("#print axioms capstone_assembly\n#print axioms capstone_sourced\n"
+                                   "#print axioms capstone_rank_not_proved\n" if layers == "CD" else ""))
     local = {"curve": L, "ainvs": a, "bad_primes": bad, "bad_primes_source": bad_src, "excluded_in_range": excl,
              "convention": "a_p = p - #affine (= p + 1 - #E(F_p), projective count)",
              "Q": {"banked": Q, "banked_source": f"{D5}:{qi['Q_line']}", "N": qi["N"],
@@ -531,6 +812,10 @@ lean_lib StewardLocal{L} where
                    "records": [{k: r[k] for k in ("p", "kind", "f", "c", "e", "cite")} for r in qi["records"]]},
              "brickA_tree_pin": gpin,
              "entries": [{"p": e["p"], "count": e["count"], "ap": ap[e["p"]], "bad": False} for e in entries]}
+    if ri is not None:
+        local["rank"] = {"value": ri["value"], "type": "CITED", "source": ri["source"], "source_words": ri["words"],
+                         "support": [{"type": t.upper(), "item": x} for t, x in ri["support"]],
+                         "not_proof": ri["not_proof"]}
     files["LOCAL-DATA.json"] = json.dumps(local, indent=1) + "\n"
     files["README.md"] = (f"# Steward Local {L} — Brick B local-data layer\n\n"
                           f"The trace a_p = p − #E(F_p) (affine count) at the {n:,} ledger primes {plo} .. {phi}"
@@ -541,6 +826,11 @@ lean_lib StewardLocal{L} where
                           "Q is computed in QBlock.lean from cited local data; the additive exponents' derivation from first principles is a named socket. No finiteness claim.\n\n"
                           "Gate: `sh gate.sh` (in a checkout of steward-count-bsd, tree beside StewardGen/), or "
                           "`python3 StewardGen/gate_runner.py " + L + " <tree> --out <dir>`.\n")
+    if layers:
+        files["README.md"] += ("\nBrick C: `RankBlock.lean` carries the rank, typed CITED with its citation; no theorem states a "
+                               "rank value." + (" Brick D: `Capstone.lean` assembles the steward record at measured types, "
+                               "with the named sockets and the fence verbatim; it proves nothing new." if layers == "CD" else "")
+                               + "\n")
     files["gate.sh"] = f'''#!/bin/sh
 # Steward gate — Steward Local {L}. The full gate is StewardGen/gate_runner.py (layout v2-local).
 # This script builds and audits only. Run from this tree's root.
@@ -558,11 +848,13 @@ grep -q sorryAx axiomcheck.out && fail=1
     tree = hashlib.sha256(("\n".join(lines) + "\n").encode("utf-8")).hexdigest()
     rec = [f"EMISSION — Steward Local {L}",
            f"emitter: StewardGen/emit_local.py (sha256 {sha(os.path.abspath(__file__))})",
-           f"layout: v2-local (one APrime<p>.lean per entry: {n} modules; {nb} bundles of <= {SIZE}, assembly only; QBlock)",
+           f"layout: v2-local{'+' + layers if layers else ''} (one APrime<p>.lean per entry: {n} modules; {nb} bundles of <= {SIZE}, assembly only; QBlock"
+           + ("; RankBlock" if layers else "") + ("; Capstone" if layers == "CD" else "") + ")",
            f"Recount.lean: byte-identical to Brick A's gated StewardHasse{L}/Recount.lean (sha256 {m.group(1)}); Brick A tree pin {gpin}",
            f"ledger: StewardGen/ledgers/ledger-{L}.json (sha256 {sha(led_path)}), {n} entries, primes {plo}..{phi}; recomputed {n}/{n}",
            f"bad primes {bad} ({bad_src}); excluded in range {excl}",
            f"Q: qComputed = product of p^e over {len(qi['records'])} record(s) = {Q} = banked ({D5}:{qi['Q_line']}); N = {qi['N']}",
+           ] + ([f"rank: {ri['value']}, typed CITED ({ri['source']})"] if ri is not None else []) + [
            f"files: {len(files)} (this record excluded)",
            f"tree hash (sha256 of the file list below): {tree}",
            ""] + lines
@@ -576,7 +868,7 @@ grep -q sorryAx axiomcheck.out && fail=1
         with open(p, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(files[rel])
     os.chmod(os.path.join(dest, "gate.sh"), 0o755)
-    print(f"{L}: layout v2-local, {n} APrime modules, {nb} bundles, Q {Q}, {len(files)} files, tree {tree}")
+    print(f"{L}: layout v2-local{'+' + layers if layers else ''}, {n} APrime modules, {nb} bundles, Q {Q}, {len(files)} files, tree {tree}")
 
 
 if __name__ == "__main__":
