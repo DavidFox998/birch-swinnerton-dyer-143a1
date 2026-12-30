@@ -44,3 +44,16 @@ inputs (PARI lfunsympow method, §D3 pattern; local data as banked in
 the D5 records). Deriving the additive exponents from first principles
 (Tate/Kodaira type → Sym² exponent) inside Lean is a named open
 socket, not part of the amendment.
+
+## ERRATUM (Talitha, 2026-12-29)
+
+The D5.html hash cited above (aa7626ff…) is the hash of a local copy
+(clones/143a1/D5.html), not of the file of record. The repo's D5.html
+(steward-pin-48a9e6a:D5.html, 1,010,413 bytes) hashes to
+370aff7ec640c41c7c262c52f32ab11d2566e9e4e5e4804dab0a89e19fc00998 —
+verified by Talitha against the branch on 2026-12-29, and the same
+hash Brick B's QBlock citations carry. The staged curve records in
+D5-CURVE-RECORDS.txt were copied verbatim from the repo file (from
+line 5974) and are unaffected; only the citation above was wrong.
+Flagged by Claude in the Brick B Q return; the error was Talitha's
+staging.
