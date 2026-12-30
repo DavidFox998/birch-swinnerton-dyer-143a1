@@ -77,7 +77,53 @@
   .check .mono{font-family:var(--mono);font-size:12.3px;color:var(--ivory)}
   footer{margin-top:42px;border-top:1px solid var(--gold-dim);padding-top:15px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em;line-height:1.9}
 </style>
-</head>
+
+<style>
+/* Environments section (added 2026-12-29; staging v3 — a native section and inline scripts of this one document, in the live page's own pattern) — every rule scoped to #envblock so the original page's own styles are untouched, except the one runtime marker class for the Rota's frame, named at the end. */
+#envblock {font-family:Georgia,serif;background:#0a0c10;color:#f4edda;margin:0;padding:22px 16px 60px }
+#envblock .wrap {max-width:1180px;margin:0 auto }
+#envblock h1 {font-size:25px;margin:0 0 2px }
+#envblock .sub {color:#bcb198;font-style:italic;margin-bottom:6px }
+#envblock .staged {display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#0a0c10;background:#e8c84a;border-radius:3px;padding:2px 7px;letter-spacing:.06em }
+#envblock .note {color:#8d8268;font-size:13px;font-style:italic;margin:8px 0 16px }
+#envblock .seg {display:inline-flex;border:1px solid #c9a227;border-radius:4px;overflow:hidden;margin:10px 0 }
+#envblock .seg button {font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#141109;color:#bcb198;border:0;padding:9px 16px;cursor:pointer }
+#envblock .seg button.on {background:#c9a227;color:#0a0c10;font-weight:700 }
+#envblock .bar {display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#bcb198 }
+#envblock .bar button {font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#211b13;color:#e8c84a;border:1px solid #c9a227;padding:6px 12px;cursor:pointer;border-radius:3px }
+#envblock .bar select, #envblock .bar input[type=number], #envblock .bar input[type=text] {background:#1a1611;color:#f4edda;border:1px solid #38301f;padding:5px 7px;font-family:ui-monospace,Menlo,monospace;font-size:12px }
+#envblock .bar input[type=range] {accent-color:#c9a227 }
+#envblock label.lab {letter-spacing:.07em;color:#8d8268;font-size:11px }
+#envblock #cv {width:100%;height:600px;display:block;background:#07080a;border:1px solid #38301f;border-radius:4px;cursor:pointer }
+#envblock #hud {font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#e8e2d4;margin:10px 0;min-height:20px }
+#envblock #hud .nc {color:#e07a5f }
+#envblock table {border-collapse:collapse;width:100%;margin-top:10px;font-size:14px }
+#envblock td {border-top:1px solid #38301f;padding:6px 8px;vertical-align:top }
+#envblock td.k {font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8d8268;white-space:nowrap;width:210px }
+#envblock td.v {font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-word }
+#envblock .tag {font-family:ui-monospace,Menlo,monospace;font-size:10px;border:1px solid #38301f;border-radius:3px;padding:1px 5px;color:#bcb198;white-space:nowrap }
+#envblock .tag.cmp {color:#a8d8ff;border-color:#33506b }
+#envblock .tag.rec {color:#e8c84a;border-color:#c9a227 }
+#envblock .tag.msr {color:#b2e297;border-color:#476b33 }
+#envblock .tag.nc {color:#e07a5f;border-color:#7a3a2a }
+#envblock .tag.usr {color:#d9a8ff;border-color:#5b3a7a }
+#envblock h2 {font-size:19px;margin:26px 0 4px }
+#envblock .err {color:#e07a5f;font-family:ui-monospace,Menlo,monospace;font-size:13px }
+#envblock .hidden {display:none }
+#envblock .ctlbox {border:1px solid #38301f;border-radius:4px;padding:2px 10px 6px;margin:10px 0;background:#0d0f13 }
+#envblock .rotahome {border:1px solid #38301f;border-radius:4px;padding:12px 14px;margin:10px 0;background:#0d0f13 }
+#envblock .rotahome h3 {margin:0 0 6px;font-size:16px }
+#envblock .rotahome p {color:#bcb198;font-size:13.5px;margin:6px 0 }
+#envblock #btn-goto-rota {font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#c9a227;color:#0a0c10;border:0;padding:9px 16px;cursor:pointer;border-radius:3px;font-weight:700 }
+#envblock .hashline {font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#8d8268 }
+#envblock #rota-badge {display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:999;background:#c9a227;color:#0a0c10;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;padding:8px 14px;border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.5) }
+#envblock #rota-badge.show {display:block }
+/* The marker class below is added at runtime, by the anchor script, to
+   HER frame in II · Machina (.chartbox iframe) and removed seconds
+   later. It is the one rule in this sheet that can reach outside
+   #envblock, and it can only match an element the anchor marked. */
+iframe.ambitus-mark {outline:3px solid #c9a227 !important;outline-offset:5px;box-shadow:0 0 0 7px rgba(201,162,39,.30),0 0 46px rgba(201,162,39,.45) !important }
+</style></head>
 <body>
 <div class="wrap">
 
@@ -111,6 +157,7 @@
 <div class="panel" id="liveout" style="display:none;margin-bottom:14px"></div>
 <div class="picker" id="picker"></div>
 <div class="panel" id="panel"></div>
+<div class="foot">Sha OPEN is a proof under construction, not a failure: its in-house grounding stands at the K-14 socket in six items — two landed, the port mid-flight — each item gated before it counts, and the row closes when the grounding lands, not before.</div>
 
 <div class="chartbox"><iframe srcdoc="<!doctype html>
 <html lang=&quot;en&quot;>
@@ -6138,7 +6185,7 @@ const LAYERS = [
   what:"\u03A0 closed by the F-test on the house&rsquo;s own approximate functional equation: F encloses 1 well inside the bar declared before the run \u2014 143a1 (L12), 11a1, 37a1. L*(143a1)&rsquo;s gate value confirmed against an independent lfun evaluation, 2026-11-30.",
   lin:"Lineage: the approximate functional equation, from Hardy&ndash;Littlewood to the house&rsquo;s trapezoid kernels."},
  {no:"Layer 5", name:"Sha balance closer", lamp:"built", tag:"BUILT \u00B7 NO CLOSED", tagcls:"built",
-  what:"Reads rank, Gross&ndash;Zagier, Sha per curve and issues one typed verdict. It has never emitted CLOSED: the Sha row wants finiteness proved in-house, and no curve has that yet. A Sha claim must be tight on its own curve; it does not travel.",
+  what:"Reads rank, Gross&ndash;Zagier, Sha per curve and issues one typed verdict. It has never emitted CLOSED: the Sha row wants finiteness proved in-house, and no curve has that yet. The grounding is being built, at the K-14 socket, in six items: the §2a descent set ported to the current pin, module by module; the Hermite assembly proved in its consumer (Galois) form; the Selmer-finiteness assembly that turns it into weak Mordell–Weil for E(K); the G2 glue, inflation–restriction exactness at the kernel; the Mordell–Weil foundation ported from the house's May file; and the composition that discharges the socket's hypotheses with landed proofs. Two stand landed and the port is mid-flight. Sha validation takes what the proof requires: every item gated — build, census, axioms — before it counts, and the row closes when the grounding is landed and gated, not before. NO CLOSED is the row kept honest meanwhile, not a failure recorded. A Sha claim must be tight on its own curve; it does not travel.",
   lin:"Lineage: the balance sheet itself \u2014 Birch and Swinnerton-Dyer&rsquo;s ledger, kept as a ledger."},
  {no:"Layer 6", name:"regulator", lamp:"built", tag:"BUILT", tagcls:"built",
   what:"The regulator from the saturated generators, heights certified as intervals. Saturation has bitten twice \u2014 a named generator secretly 3\u00D7 the true one, on 389a1 and on 37a1 \u2014 so the verdict is typed and the corrections stay on the record.",
@@ -6197,6 +6244,1414 @@ body{overflow-x:clip}
   if(frame.contentDocument && frame.contentDocument.readyState === 'complete'){ wire(); }
   else { frame.addEventListener('load', wire); }
   window.addEventListener('resize', fit);
+})();
+</script>
+<section id="envblock">
+<div class="wrap">
+<span class="staged">STAGED BUILD — NOT THE LIVE OPHANIM</span>
+<h2>V &middot; Ambitus — The Environments</h2>
+<div class="note">Added 2026-12-29 beside the original page, which stands complete above: every section of the original is carried over intact, and the environments stand in this added section — as a native section and inline scripts of this one document, in the live page's own pattern. The Rota is not seated twice: she sits once, in II · Machina, and the BSD Rota button takes you to her seat and marks it. Solar and Periodic are drawn natively on this section's own canvas, in the flat flow of the page — no window, no second document — and their controls sit beside what they drive, as the original page places them.</div>
+<div class="seg" id="envseg">
+ <button data-env="bsd" class="on">BSD Rota</button>
+ <button data-env="solar">Solar System</button>
+ <button data-env="periodic">Periodic Table</button>
+</div>
+<div id="rota-badge" role="status">V · Ambitus → the Rota — her one seat is in II · Machina, marked in gold</div>
+
+<!-- BSD: the wheel herself -->
+<div id="pane-bsd">
+ <div class="rotahome">
+  <h3>The BSD Rota — she sits in Machina</h3>
+  <p>The Wheel Within a Wheel is <b>not seated twice</b>. She sits once, in <b>II · Machina</b> above — her own document in her own frame, at her full height, her controls live in her seat. This pane is her anchor in Ambitus.</p>
+  <p><button id="btn-goto-rota">Take me to the Rota ↑</button></p>
+  <p class="hashline">her document, sha256 <span id="wheelhash">41168b3f50899d4f…</span></p>
+ </div>
+ <div class="bar">
+  <span><label class="lab">CURVE</label> <select id="bsd-curve"></select></span>
+  <span><label class="lab">OR A-INVARIANTS</label> <input type="text" id="bsd-ainvs" size="18" placeholder="0,-1,1,-1,-2"></span>
+  <button id="bsd-send">Send to calculator</button>
+  <span style="color:#8d8268">BSD computes through the wheel's own EC seam, served from her document unedited.</span>
+ </div>
+</div>
+
+<!-- Sibling environments -->
+<div id="pane-sibling" class="hidden">
+<div class="ctlbox">
+  <div class="bar">
+  <button id="btn-hold">Hold</button>
+  <button id="btn-reset">Reset</button>
+  <span><label class="lab">UNFOLD</label> <input type="range" id="rg-unfold" min="0" max="1" step="0.01" value="0"></span>
+  <span><label class="lab">TIME SPEED</label> <input type="range" id="rg-speed" min="0.05" max="4" step="0.05" value="1"></span>
+  <span><label class="lab">PHASE (selected ring)</label> <input type="range" id="rg-phase" min="0" max="1" step="0.005" value="0"> <span id="phase-read"></span></span>
+  <button id="btn-pinfree">Pin / free selected ring</button>
+  <span style="color:#8d8268">tap a ring to free / pin it · drag a ring to throw its phase</span>
+ </div>
+  <div class="bar" id="solar-controls">
+  <span><label class="lab">SUBJECT</label> <select id="solar-subject"></select></span>
+  <span><label class="lab"><input type="checkbox" id="ck-kepler" checked> KEPLER LOCK (period derived from radius)</label></span>
+  <span id="laplace-wrap"><label class="lab"><input type="checkbox" id="ck-laplace"> LAPLACE LOCK 4:2:1</label></span>
+ </div>
+  <div class="bar hidden" id="periodic-controls">
+  <span><label class="lab">ELEMENT Z</label> <input type="number" id="pz" min="1" max="36" value="1" style="width:56px"> <span id="pname"></span></span>
+  <span><label class="lab">JUMP</label> n <input type="number" id="pfrom" min="1" max="7" value="2" style="width:44px"> → n <input type="number" id="pto" min="1" max="7" value="1" style="width:44px"></span>
+  <button id="btn-jump">Jump electron</button>
+  <span id="de-read"></span>
+ </div>
+ </div>
+ <canvas id="cv"></canvas>
+ <div id="hud"></div>
+ <div class="bar" id="solar-controls-below"><span><label class="lab">RING RADIUS</label> <input type="range" id="rg-radius" min="-0.7" max="0.7" step="0.01" value="0"> <span id="radius-read"></span></span>
+  <span><label class="lab">PERIOD FACTOR (selected ring, Kepler lock off)</label> <input type="range" id="rg-rate" min="0.25" max="4" step="0.05" value="1"> <span id="rate-read"></span></span>
+  <button id="solar-send">Send to calculator</button>
+ </div>
+ <div class="bar hidden" id="periodic-controls-below"><span><label class="lab">SHELL</label> <select id="pshell"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></span>
+  <span><label class="lab">OCCUPANCY</label> <button id="occ-minus">−</button> <button id="occ-plus">+</button> <span id="occ-read"></span></span>
+  <button id="periodic-send">Send to calculator</button>
+ </div>
+ 
+ 
+ 
+</div>
+
+<h2>Calculator</h2>
+<div class="sub" id="calc-sub">Rows arrive typed, as the house types them: COMPUTED here, RECORD from the banked record, MEASURED from counted datasets, NOT COMPUTED where nothing has been counted.</div>
+<div id="calc-out"><div class="note">Nothing sent yet. Configure an environment above and send it.</div></div>
+<div id="err" class="err"></div>
+</div>
+</section>
+<script>
+/* ===== staging v3: the counted datasets ride inside the document =====
+   The live page carries her own data inline; so does this section.
+   Only the two reads the environments themselves make are answered
+   from the embedded copies below (the same datasets the staged server
+   served; the curveset is the BSD dataset's source). Every other
+   request passes through untouched — /api/curve is the box's own
+   surface, answered by the box when this page is served there,
+   exactly as the original page's own calls are. Nothing is faked. */
+window.__ophanimEmbedded = {"curveset":{"title":"Ophanim — Q curveset (submission attachment)","instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","definition":"Q = conductor of the symmetric-square L-function of E, computed prime by prime from the local reduction data. Q = N^2 exactly iff every bad prime is multiplicative (semistable); additive primes lower the local exponent and Q < N^2.","generated":"2026-11-30, from the calculator's --json record (values are exact integers; bench-independent)","curves":[{"label":"143a1","ainvs":[0,-1,1,-1,-2],"N":143,"root_number":-1,"bad_primes":[{"p":11,"f_p":1,"type":"multiplicative","c_p":1},{"p":13,"f_p":1,"type":"multiplicative","c_p":2}],"Q":20449,"N_squared":20449,"Q_equals_N_squared":true,"case":"SEMISTABLE","kappa_mid":"0.576496177993440869171544191808075933601007133636170621630649"},{"label":"11a1","ainvs":[0,-1,1,-10,-20],"N":11,"root_number":1,"bad_primes":[{"p":11,"f_p":1,"type":"multiplicative","c_p":5}],"Q":121,"N_squared":121,"Q_equals_N_squared":true,"case":"SEMISTABLE","kappa_mid":"0.0443458598456492976285803224467750718154620872027823555100499"},{"label":"37a1","ainvs":[0,0,1,-1,0],"N":37,"root_number":-1,"bad_primes":[{"p":37,"f_p":1,"type":"multiplicative","c_p":1}],"Q":1369,"N_squared":1369,"Q_equals_N_squared":true,"case":"SEMISTABLE","kappa_mid":"0.149163346753547637477951993684607059742917929682086104897441"},{"label":"389a1","ainvs":[0,1,1,-2,0],"N":389,"root_number":1,"bad_primes":[{"p":389,"f_p":1,"type":"multiplicative","c_p":1}],"Q":151321,"N_squared":151321,"Q_equals_N_squared":true,"case":"SEMISTABLE","kappa_mid":"1.56823086181432516159252231198140935783770472017112148121904"},{"label":"27a1","ainvs":[0,0,1,0,-7],"N":27,"root_number":1,"bad_primes":[{"p":3,"f_p":3,"type":"additive","c_p":3}],"Q":81,"N_squared":729,"Q_equals_N_squared":false,"case":"ADDITIVE-MIXED","kappa_mid":"0.108848928712048275997424427823902449001588759497738508979213"},{"label":"32a1","ainvs":[0,0,0,4,0],"N":32,"root_number":1,"bad_primes":[{"p":2,"f_p":5,"type":"additive","c_p":4}],"Q":64,"N_squared":1024,"Q_equals_N_squared":false,"case":"ADDITIVE-MIXED","kappa_mid":"0.129006137732797956737688210754254754372253344589912306938327"},{"label":"36a1","ainvs":[0,0,0,0,1],"N":36,"root_number":1,"bad_primes":[{"p":2,"f_p":2,"type":"additive","c_p":3},{"p":3,"f_p":2,"type":"additive","c_p":2}],"Q":36,"N_squared":1296,"Q_equals_N_squared":false,"case":"ADDITIVE-MIXED","kappa_mid":"0.145131904949397701329899237098536598668785012663651345305618"}],"additional_measured_points":[{"conductor":147,"Q":441,"Q_equals_N_squared":false,"note":"Conductor-level point from the Step 0 measurement run (SUBMISSION-PIPELINE-2026-11-30); a-invariants not recorded there. 147 = 3*7^2 — additive at 7, hence Q < N^2 = 21609."}]},"envset":{"bsd":{"environment":"bsd","version":1,"generated":"2026-12-29","note":"EnvDataset instance one: Q-CURVESET.json migrated into the CountedQuantity schema. Values are the curveset's own, unchanged; the curveset file remains the record of first instance and is served alongside at /api/curveset.","quantities":{"143a1.N":{"key":"143a1.N","value":143,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"143a1.Q":{"key":"143a1.Q","value":20449,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"143a1.root_number":{"key":"143a1.root_number","value":-1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"143a1.kappa_mid":{"key":"143a1.kappa_mid","value":"0.576496177993440869171544191808075933601007133636170621630649","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"143a1.case":{"key":"143a1.case","value":"SEMISTABLE","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"11a1.N":{"key":"11a1.N","value":11,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"11a1.Q":{"key":"11a1.Q","value":121,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"11a1.root_number":{"key":"11a1.root_number","value":1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"11a1.kappa_mid":{"key":"11a1.kappa_mid","value":"0.0443458598456492976285803224467750718154620872027823555100499","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"11a1.case":{"key":"11a1.case","value":"SEMISTABLE","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"37a1.N":{"key":"37a1.N","value":37,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"37a1.Q":{"key":"37a1.Q","value":1369,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"37a1.root_number":{"key":"37a1.root_number","value":-1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"37a1.kappa_mid":{"key":"37a1.kappa_mid","value":"0.149163346753547637477951993684607059742917929682086104897441","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"37a1.case":{"key":"37a1.case","value":"SEMISTABLE","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"389a1.N":{"key":"389a1.N","value":389,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"389a1.Q":{"key":"389a1.Q","value":151321,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"389a1.root_number":{"key":"389a1.root_number","value":1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"389a1.kappa_mid":{"key":"389a1.kappa_mid","value":"1.56823086181432516159252231198140935783770472017112148121904","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"389a1.case":{"key":"389a1.case","value":"SEMISTABLE","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"27a1.N":{"key":"27a1.N","value":27,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"27a1.Q":{"key":"27a1.Q","value":81,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"27a1.root_number":{"key":"27a1.root_number","value":1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"27a1.kappa_mid":{"key":"27a1.kappa_mid","value":"0.108848928712048275997424427823902449001588759497738508979213","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"27a1.case":{"key":"27a1.case","value":"ADDITIVE-MIXED","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"32a1.N":{"key":"32a1.N","value":32,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"32a1.Q":{"key":"32a1.Q","value":64,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"32a1.root_number":{"key":"32a1.root_number","value":1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"32a1.kappa_mid":{"key":"32a1.kappa_mid","value":"0.129006137732797956737688210754254754372253344589912306938327","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"32a1.case":{"key":"32a1.case","value":"ADDITIVE-MIXED","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"36a1.N":{"key":"36a1.N","value":36,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"36a1.Q":{"key":"36a1.Q","value":36,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"36a1.root_number":{"key":"36a1.root_number","value":1,"unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"36a1.kappa_mid":{"key":"36a1.kappa_mid","value":"0.145131904949397701329899237098536598668785012663651345305618","unit":"1","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null},"36a1.case":{"key":"36a1.case","value":"ADDITIVE-MIXED","unit":"","typing":"COMPUTED","source":{"instrument":"PARI lfunsympow conductor via bsd_calculator.py (D4), Layer 1","ref":"Q-CURVESET.json (migrated verbatim)","date":"2026-11-30"},"writtenAt":"data/envset-bsd.json","supersedes":null}}},"solar":{"environment":"solar","generated":"2026-12-29","note":"Counted quantities for the Solar environment. Ring radii and periods resolve from these keys at load; a missing key renders NOT COMPUTED on the page, never a silent default. Values are reference-table values, typed MEASURED with their table named; the dataset file itself is where this count is written.","quantities":{"callisto.orbital_period":{"key":"callisto.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Callisto)"},"supersedes":null,"typing":"MEASURED","unit":"d","value":16.689,"writtenAt":"data/envset-solar.json"},"callisto.semi_major_axis":{"key":"callisto.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Callisto)"},"supersedes":null,"typing":"MEASURED","unit":"km","value":1882700,"writtenAt":"data/envset-solar.json"},"earth.orbital_period":{"key":"earth.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Earth)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":1.0,"writtenAt":"data/envset-solar.json"},"earth.semi_major_axis":{"key":"earth.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Earth)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":1.0,"writtenAt":"data/envset-solar.json"},"europa.orbital_period":{"key":"europa.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Europa)"},"supersedes":null,"typing":"MEASURED","unit":"d","value":3.5512,"writtenAt":"data/envset-solar.json"},"europa.semi_major_axis":{"key":"europa.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Europa)"},"supersedes":null,"typing":"MEASURED","unit":"km","value":671000,"writtenAt":"data/envset-solar.json"},"ganymede.orbital_period":{"key":"ganymede.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Ganymede)"},"supersedes":null,"typing":"MEASURED","unit":"d","value":7.1546,"writtenAt":"data/envset-solar.json"},"ganymede.semi_major_axis":{"key":"ganymede.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Ganymede)"},"supersedes":null,"typing":"MEASURED","unit":"km","value":1070400,"writtenAt":"data/envset-solar.json"},"io.orbital_period":{"key":"io.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Io)"},"supersedes":null,"typing":"MEASURED","unit":"d","value":1.7691,"writtenAt":"data/envset-solar.json"},"io.semi_major_axis":{"key":"io.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Satellite Mean Orbital Parameters (Io)"},"supersedes":null,"typing":"MEASURED","unit":"km","value":421700,"writtenAt":"data/envset-solar.json"},"jupiter.orbital_period":{"key":"jupiter.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Jupiter)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":11.862,"writtenAt":"data/envset-solar.json"},"jupiter.semi_major_axis":{"key":"jupiter.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Jupiter)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":5.2029,"writtenAt":"data/envset-solar.json"},"mars.orbital_period":{"key":"mars.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Mars)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":1.88085,"writtenAt":"data/envset-solar.json"},"mars.semi_major_axis":{"key":"mars.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Mars)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":1.52371,"writtenAt":"data/envset-solar.json"},"mercury.orbital_period":{"key":"mercury.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Mercury)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":0.24085,"writtenAt":"data/envset-solar.json"},"mercury.semi_major_axis":{"key":"mercury.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Mercury)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":0.3871,"writtenAt":"data/envset-solar.json"},"neptune.orbital_period":{"key":"neptune.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Neptune)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":164.79,"writtenAt":"data/envset-solar.json"},"neptune.semi_major_axis":{"key":"neptune.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Neptune)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":30.07,"writtenAt":"data/envset-solar.json"},"saturn.orbital_period":{"key":"saturn.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Saturn)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":29.447,"writtenAt":"data/envset-solar.json"},"saturn.semi_major_axis":{"key":"saturn.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Saturn)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":9.537,"writtenAt":"data/envset-solar.json"},"uranus.orbital_period":{"key":"uranus.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Uranus)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":84.017,"writtenAt":"data/envset-solar.json"},"uranus.semi_major_axis":{"key":"uranus.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Uranus)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":19.19,"writtenAt":"data/envset-solar.json"},"venus.orbital_period":{"key":"venus.orbital_period","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Venus)"},"supersedes":null,"typing":"MEASURED","unit":"yr","value":0.6152,"writtenAt":"data/envset-solar.json"},"venus.semi_major_axis":{"key":"venus.semi_major_axis","source":{"date":"2026-12-29","instrument":"reference table","ref":"NASA/JPL Planetary Fact Sheet (Venus)"},"supersedes":null,"typing":"MEASURED","unit":"AU","value":0.72334,"writtenAt":"data/envset-solar.json"}},"version":1},"periodic":{"environment":"periodic","generated":"2026-12-29","note":"Counted quantities for the Periodic environment. The Bohr/Rydberg module computes from these constants; transition energies are COMPUTED from the counted Rydberg energy, never entered as literals. A missing key renders NOT COMPUTED.","quantities":{"bohr.radius":{"key":"bohr.radius","source":{"date":"2026-12-29","instrument":"reference table","ref":"CODATA 2018, Bohr radius (0.529177210903 Å, rounded to 6 figures)"},"supersedes":null,"typing":"MEASURED","unit":"Å","value":0.529177,"writtenAt":"data/envset-periodic.json"},"fe.configuration":{"key":"fe.configuration","source":{"date":"2026-12-29","instrument":"reference table","ref":"Standard Aufbau/Madelung filling for Fe (Z=26), CRC Handbook ground-state configuration [Ar] 3d6 4s2"},"supersedes":null,"typing":"MEASURED","unit":"","value":"1s2 2s2 2p6 3s2 3p6 3d6 4s2","writtenAt":"data/envset-periodic.json"},"h.configuration":{"key":"h.configuration","source":{"date":"2026-12-29","instrument":"reference table","ref":"Standard Aufbau/Madelung filling for H (Z=1)"},"supersedes":null,"typing":"MEASURED","unit":"","value":"1s1","writtenAt":"data/envset-periodic.json"},"rydberg.energy":{"key":"rydberg.energy","source":{"date":"2026-12-29","instrument":"reference table","ref":"CODATA 2018, Rydberg constant times hc in eV (13.605693122994 eV, rounded to 6 figures)"},"supersedes":null,"typing":"MEASURED","unit":"eV","value":13.6057,"writtenAt":"data/envset-periodic.json"}},"version":1}}};
+(function(){
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function(url, opts){
+    var u = String(url);
+    if(u.indexOf("/api/envset") === 0){
+      var id = new URLSearchParams(u.split("?")[1] || "").get("id");
+      var d = window.__ophanimEmbedded.envset[id];
+      if(d) return Promise.resolve(new Response(JSON.stringify(d), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(u.indexOf("/api/curveset") === 0){
+      return Promise.resolve(new Response(JSON.stringify(window.__ophanimEmbedded.curveset), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return realFetch(url, opts);
+  };
+})();
+</script>
+<script>
+/* ===== inlined: js/kepler.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — Kepler module (pure) =====
+   Everything here is computed from semi-major axes and counted periods.
+   Rate law (design §2, Solar): with the Kepler lock on, a ring's period
+   is DERIVED, T ∝ a^(3/2) — set a radius and the period follows.
+   Resonances: period ratios near small integers are detected and their
+   deviation shown. The Galilean Laplace relation is a lock the demo can
+   engage: rates snapped to the exact 4:2:1 ratio, labelled as the
+   resonance condition (it is a condition imposed, not a Kepler output). */
+(function (global) {
+  "use strict";
+
+  // T(a) in the dataset's period unit, given a calibration body whose
+  // (a0, T0) are counted values: T = T0 * (a/a0)^(3/2).
+  function periodFromAxis(a, a0, T0) {
+    return T0 * Math.pow(a / a0, 1.5);
+  }
+  function rateFromAxis(a, a0, T0) { // revolutions per period-unit
+    return 1 / periodFromAxis(a, a0, T0);
+  }
+  // Kepler invariant: T^2 / a^3, constant across a system up to data precision.
+  function keplerInvariant(a, T) { return (T * T) / (a * a * a); }
+
+  function synodic(T1, T2) { // period of the pair's relative cycle
+    if (T1 === T2) return Infinity;
+    return 1 / Math.abs(1 / T1 - 1 / T2);
+  }
+
+  // Best small-integer ratio p:q (p,q <= maxInt) for x = T_outer/T_inner >= 1.
+  // Returns {p, q, ratio, deviation} with deviation relative.
+  function nearestRatio(x, maxInt) {
+    maxInt = maxInt || 6;
+    let best = null;
+    for (let p = 1; p <= maxInt; p++) {
+      for (let q = 1; q <= maxInt; q++) {
+        const r = p / q;
+        const dev = Math.abs(r - x) / x;
+        if (!best || dev < best.deviation) best = { p: p, q: q, ratio: r, deviation: dev };
+      }
+    }
+    return best;
+  }
+
+  // Detect resonances among bodies [{id, a, T}] using DERIVED periods
+  // (Kepler from the innermost counted body). A pair is reported when the
+  // nearest small-integer period ratio deviates by less than tol (default 2%).
+  function detectResonances(bodies, a0, T0, tol) {
+    tol = (tol === undefined) ? 0.02 : tol;
+    const derived = bodies.map(b => ({ id: b.id, a: b.a, T: periodFromAxis(b.a, a0, T0) }));
+    const out = [];
+    for (let i = 0; i < derived.length; i++) {
+      for (let j = i + 1; j < derived.length; j++) {
+        const ratio = derived[j].T / derived[i].T; // outer / inner >= 1 when sorted by a
+        const near = nearestRatio(ratio, 6);
+        if (near.deviation < tol) {
+          out.push({
+            inner: derived[i].id, outer: derived[j].id,
+            ratio: ratio, nearP: near.p, nearQ: near.q,
+            nearRatio: near.ratio, deviation: near.deviation,
+            synodic: synodic(derived[i].T, derived[j].T)
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  // Laplace lock for the Galilean three: exact rates in ratio 4:2:1
+  // (Io:Europa:Ganymede), anchored on Io's counted period.
+  function laplaceRates(Tio) {
+    return { io: 1 / Tio, europa: 1 / (2 * Tio), ganymede: 1 / (4 * Tio) };
+  }
+  // Phase (revolutions, mod 1) of a body with rate r after time t, phase0 in rev.
+  function phaseAt(rate, t, phase0) {
+    const p = (phase0 || 0) + rate * t;
+    return p - Math.floor(p);
+  }
+
+  const KEPLER = { periodFromAxis, rateFromAxis, keplerInvariant, synodic, nearestRatio, detectResonances, laplaceRates, phaseAt };
+  global.KEPLER = KEPLER;
+  if (typeof module !== "undefined") module.exports = KEPLER;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== inlined: js/bohr.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — Bohr module (pure) =====
+   Periodic environment physics (design §2): quantized shell radii
+   r_n ∝ n^2, shell capacity 2n^2, orbital frequency ∝ Z^2/n^3, and
+   transition energies ΔE = R * Z^2 * (1/n1^2 − 1/n2^2) computed from the
+   counted Rydberg energy R (dataset key "rydberg.energy") — never from
+   per-transition literals. Configurations by Aufbau/Madelung filling. */
+(function (global) {
+  "use strict";
+
+  const SUBSHELLS = []; // Madelung order: (n + l) ascending, then n ascending
+  (function buildSubshells() {
+    const raw = [];
+    for (let n = 1; n <= 7; n++) {
+      for (let l = 0; l < n && l <= 3; l++) raw.push({ n: n, l: l, cap: 2 * (2 * l + 1) });
+    }
+    raw.sort((a, b) => (a.n + a.l) - (b.n + b.l) || a.n - b.n);
+    SUBSHELLS.push.apply(SUBSHELLS, raw);
+  })();
+  const LNAME = ["s", "p", "d", "f"];
+
+  function shellCapacity(n) { return 2 * n * n; }
+  function shellRadius(n) { return n * n; }              // in units of a0 * (1/Z) scaling aside; renderer normalizes
+  function orbitalRate(Z, n) { return (Z * Z) / (n * n * n); } // relative frequency, Z^2/n^3
+
+  // Ground-state configuration for atomic number Z.
+  // Returns { Z, subshells: [{n,l,label,count}], shells: {n: count}, total }
+  function configuration(Z) {
+    let left = Z;
+    const subs = [];
+    const shells = {};
+    for (const s of SUBSHELLS) {
+      if (left <= 0) break;
+      const take = Math.min(s.cap, left);
+      subs.push({ n: s.n, l: s.l, label: "" + s.n + LNAME[s.l], count: take });
+      shells[s.n] = (shells[s.n] || 0) + take;
+      left -= take;
+    }
+    return { Z: Z, subshells: subs, shells: shells, total: Z - left };
+  }
+  function configurationString(Z) {
+    return configuration(Z).subshells.map(s => s.label + s.count).join(" ");
+  }
+
+  // ΔE in eV for a jump nFrom -> nTo in hydrogen-like ion of charge Z:
+  // the energy the electron gains, R * Z^2 * (1/nFrom^2 − 1/nTo^2).
+  // Positive on an up jump (photon absorbed), negative on a down jump
+  // (photon emitted); the panel reports |ΔE| with the direction named.
+  function transitionEnergy(R, Z, nFrom, nTo) {
+    return R * Z * Z * (1 / (nFrom * nFrom) - 1 / (nTo * nTo));
+  }
+  function ionizationEnergy(R, Z, n) { // from shell n to free
+    return R * Z * Z / (n * n);
+  }
+
+  const BOHR = { SUBSHELLS, shellCapacity, shellRadius, orbitalRate, configuration, configurationString, transitionEnergy, ionizationEnergy };
+  global.BOHR = BOHR;
+  if (typeof module !== "undefined") module.exports = BOHR;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== inlined: js/datasets.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — steward dataset resolver =====
+   CountedQuantity discipline (design §5): values resolve BY KEY from an
+   EnvDataset; a missing key resolves to the NOT_COMPUTED sentinel —
+   never a silent default. Hand-set values are typed USER-SET and are
+   never promoted by being saved. */
+(function (global) {
+  "use strict";
+
+  const NOT_COMPUTED = Object.freeze({ notComputed: true, typing: "NOT COMPUTED", value: null });
+
+  function isQuantity(q) {
+    return !!q && typeof q === "object" && "key" in q && "value" in q &&
+      "typing" in q && "source" in q && "writtenAt" in q;
+  }
+
+  // dataset: {environment, version, generated, quantities: {key -> CountedQuantity}}
+  function makeResolver(dataset) {
+    const qs = (dataset && dataset.quantities) || {};
+    return {
+      dataset: dataset,
+      has: function (key) { return Object.prototype.hasOwnProperty.call(qs, key) && isQuantity(qs[key]); },
+      get: function (key) {
+        if (!Object.prototype.hasOwnProperty.call(qs, key)) return NOT_COMPUTED;
+        const q = qs[key];
+        return isQuantity(q) ? q : NOT_COMPUTED;
+      },
+      value: function (key) {
+        const q = this.get(key);
+        return q === NOT_COMPUTED ? null : q.value;
+      },
+      // A control-set value: typed USER-SET, kept apart from counted data.
+      userSet: function (key, value, unit) {
+        return { key: key, value: value, unit: unit || "", typing: "USER-SET",
+                 source: { instrument: "page controls", ref: "set by hand in the staged page", date: null },
+                 writtenAt: null, supersedes: null };
+      }
+    };
+  }
+
+  async function loadDataset(id, fetchFn) {
+    const f = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
+    if (!f) return makeResolver(null);
+    const r = await f("/api/envset?id=" + encodeURIComponent(id));
+    if (!r.ok) return makeResolver(null);
+    return makeResolver(await r.json());
+  }
+
+  const DATASETS = { NOT_COMPUTED, isQuantity, makeResolver, loadDataset };
+  global.DATASETS = DATASETS;
+  if (typeof module !== "undefined") module.exports = DATASETS;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== inlined: js/env.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — the Environment objects =====
+   Design §2: an environment is a data object; renderers only read it.
+
+   BSD_ROTA below is environment zero. Under fence cut (b) the wheel
+   document itself is NOT driven by this object — it stands byte-identical
+   as the BSD environment. This object is the environment's data face:
+   every constant in it is the wheel's own, quoted from the wheel source
+   (clones/143a1-formalize/D5.html, Rota document), and the Phase 1 gate
+   test re-extracts the constants from the wheel file and compares. */
+(function (global) {
+  "use strict";
+
+  const BSD_ROTA = {
+    id: "bsd",
+    name: "BSD Rota",
+    kind: "wheel-iframe", // rendered by the untouched wheel document
+    hub: { label: "Re s = ½", sublabel: "Lindelöf nucleus" },
+    shell: { label: "HARDY–LITTLEWOOD", radius: 4.7, groups: 3, divisions: 12, majorEvery: 3 },
+    rings: {
+      radius0: 1.05,        // R0:  ring radius = R0 + DR * idx
+      radiusStep: 0.33,     // DR
+      tube: 0.075,          // TUBE
+      maxFit: 3.4,          // RMAX_FIT
+      fanBase: 0.14,        // fan = (fanBase + fanStep * idx) * (idx odd ? -1 : +1)
+      fanStep: 0.035,
+      theta0Step: 0.9,      // theta0 = idx * 0.9
+      eyesPerRing: 3,
+      maxBanked: 7,
+      maxUser: 5
+    },
+    camera: { elevDeg: 11, distance: 17, fovDeg: 36 },
+    launch: { coneMinDeg: 45, coneMaxDeg: 75 }, // torque-free symmetric-top tumble cone
+    time: { baseRate: 1, rateLaw: "fan" },
+    compute: "bsd"
+  };
+
+  const SOLAR = {
+    id: "solar",
+    name: "Solar System",
+    kind: "sibling",
+    hub: { label: "the central body", sublabel: "Sun, or a planet for its moons" },
+    shell: null,
+    subjects: [
+      { id: "jupiter-moons", name: "Jupiter — Galilean moons", hubLabel: "JUPITER",
+        calibrate: "io", compression: "radius ∝ a^(1/3) (cube-root compression, stated on the face)",
+        bodies: ["io", "europa", "ganymede", "callisto"] },
+      { id: "sun-planets", name: "Sun — the eight planets", hubLabel: "SOL",
+        calibrate: "earth", compression: "radius ∝ a^(1/3) (cube-root compression, stated on the face)",
+        bodies: ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"] }
+    ],
+    time: { baseRate: 1, rateLaw: "kepler" }, // ω ∝ a^(−3/2) when the lock is on
+    compute: "solar"
+  };
+
+  const PERIODIC = {
+    id: "periodic",
+    name: "Periodic Table",
+    kind: "sibling",
+    hub: { label: "the nucleus", sublabel: "charge +Z" },
+    shell: null,
+    time: { baseRate: 1, rateLaw: "bohr" }, // radii ∝ n², rates ∝ Z²/n³
+    compute: "periodic"
+  };
+
+  const ENVIRONMENTS = { bsd: BSD_ROTA, solar: SOLAR, periodic: PERIODIC };
+  global.ENVIRONMENTS = ENVIRONMENTS;
+  if (typeof module !== "undefined") module.exports = ENVIRONMENTS;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== inlined: js/compute.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — calculator entry (design §4) =====
+   Each environment registers compute(subject, params, ctx) -> rows.
+   A row is {k, v, typing} with typing in the house vocabulary:
+   COMPUTED / RECORD / MEASURED / NOT COMPUTED / USER-SET.
+   The calc panel renders any environment's rows unchanged.
+
+   BSD goes through the wheel's own seam: EC.analyze + VALS +
+   recordChecks, all three extracted from the wheel document itself
+   (served as /wheel-ec.js) — the wheel file is never edited, and the
+   staged page holds no hand-copied EC. ctx carries the dependencies so
+   the gate tests exercise this same code with the same extraction. */
+(function (global) {
+  "use strict";
+
+  function fmtInt(n) {
+    const s = (n < 0n ? -n : n).toString();
+    const g = s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (n < 0n ? "−" : "") + g;
+  }
+  const NC = (k) => ({ k: k, v: "—", typing: "NOT COMPUTED" });
+
+  function bsdCompute(subject, params, ctx) {
+    const EC = ctx.EC, VALS = ctx.VALS, recordChecks = ctx.recordChecks;
+    const ainvs = subject.ainvs;
+    const E = EC.analyze(ainvs);
+    const rows = [];
+    if (!E.ok) { rows.push({ k: "curve", v: String(E.error || "not a curve"), typing: "NOT COMPUTED" }); return rows; }
+    const rec = subject.label ? (VALS.find(v => v.curve === subject.label) || null) : null;
+    rows.push({ k: "N", v: E.N === null ? "—" : fmtInt(E.N), typing: E.N === null ? "NOT COMPUTED" : "COMPUTED" });
+    rows.push({ k: "local data", v: E.local.length ? E.local.map(L => "p=" + L.p + " " + L.kodaira + " f=" + L.f + " c=" + L.c + " " + L.type).join(" · ") : "none (good reduction everywhere)", typing: "COMPUTED" });
+    rows.push({ k: "Tamagawa product", v: String(E.tamagawaProduct), typing: "COMPUTED" });
+    rows.push({ k: "w", v: E.w === null ? "—" : (E.w > 0 ? "+1" : "−1"), typing: E.w === null ? "NOT COMPUTED" : "COMPUTED" });
+    rows.push({ k: "Q", v: E.Q === null ? "—" : fmtInt(E.Q), typing: E.Q === null ? "NOT COMPUTED" : "COMPUTED" });
+    rows.push({ k: "κ", v: E.kappa === null ? "—" : String(E.kappa), typing: E.kappa === null ? "NOT COMPUTED" : "COMPUTED" });
+    rows.push({ k: "rank / Ω / L*", v: "—", typing: "NOT COMPUTED" });
+    if (rec) {
+      rows.push({ k: "record N", v: rec.N, typing: "RECORD" });
+      rows.push({ k: "record Q", v: rec.Q + " — " + rec.qnote, typing: "RECORD" });
+      const checks = recordChecks({ rec: rec, E: E });
+      for (const [name, ok] of checks) {
+        // the wheel's own rendering: true ✓, false ✗, null — (her seam
+        // does not check it — e.g. w and Q at additive primes)
+        rows.push({ k: "record check " + name, v: ok === null ? "—" : (ok ? "PASS" : "FAIL"), typing: "RECORD" });
+      }
+    }
+    return rows;
+  }
+
+  function solarCompute(subject, params, ctx) {
+    const KEPLER = ctx.KEPLER, res = ctx.resolver;
+    const rows = [];
+    const sub = subject.def;
+    const cal = sub.calibrate;
+    const a0 = res.value(cal + ".semi_major_axis"), T0 = res.value(cal + ".orbital_period");
+    if (a0 === null || T0 === null) { rows.push(NC("calibration body " + cal)); return rows; }
+    const bodies = [];
+    for (const id of sub.bodies) {
+      const a = res.value(id + ".semi_major_axis");
+      const Tm = res.value(id + ".orbital_period");
+      if (a === null) { rows.push(NC(id + " semi-major axis")); continue; }
+      const Td = KEPLER.periodFromAxis(a, a0, T0);
+      bodies.push({ id: id, a: a, T: Td });
+      rows.push({ k: id + " a", v: a + " " + (res.get(id + ".semi_major_axis").unit || ""), typing: "MEASURED" });
+      rows.push({ k: id + " T (Kepler)", v: Td.toPrecision(6) + " " + (Tm === null ? "" : res.get(id + ".orbital_period").unit || ""), typing: "COMPUTED" });
+      if (Tm !== null) {
+        const dev = Math.abs(Td - Tm) / Tm;
+        rows.push({ k: id + " T counted vs derived", v: Tm + " counted · deviation " + (dev * 100).toFixed(3) + "%", typing: "MEASURED" });
+      }
+    }
+    const resn = KEPLER.detectResonances(bodies, a0, T0, 0.02);
+    if (!resn.length) rows.push({ k: "resonances", v: "none within 2% at small integers", typing: "COMPUTED" });
+    for (const r of resn) {
+      rows.push({
+        k: "resonance " + r.inner + " : " + r.outer,
+        v: "T ratio " + r.ratio.toFixed(4) + " ≈ " + r.nearP + ":" + r.nearQ +
+           " (deviation " + (r.deviation * 100).toFixed(2) + "%) · synodic " + r.synodic.toPrecision(5),
+        typing: "COMPUTED"
+      });
+    }
+    if (params && params.laplaceLock && sub.id === "jupiter-moons") {
+      rows.push({ k: "Laplace lock", v: "rates imposed at exactly 4:2:1 (Io:Europa:Ganymede) — the resonance condition, not a Kepler output", typing: "USER-SET" });
+    }
+    return rows;
+  }
+
+  function periodicCompute(subject, params, ctx) {
+    const BOHR = ctx.BOHR, res = ctx.resolver;
+    const rows = [];
+    const Z = subject.Z;
+    const cfg = BOHR.configuration(Z);
+    rows.push({ k: "configuration", v: BOHR.configurationString(Z), typing: "COMPUTED" });
+    const counted = res.value(Z === 26 ? "fe.configuration" : (Z === 1 ? "h.configuration" : ""));
+    if (counted !== null && counted !== undefined) {
+      // compare as a multiset of subshell tokens: the counted record groups
+      // by shell (…3d6 4s2), the Aufbau module lists in filling order (…4s2 3d6)
+      const norm = s => String(s).trim().split(/\s+/).sort().join(" ");
+      rows.push({ k: "configuration vs counted record", v: norm(counted) === norm(BOHR.configurationString(Z)) ? "MATCH" : "DIFFERS — " + counted, typing: "RECORD" });
+    }
+    for (const n of Object.keys(cfg.shells).map(Number).sort((x, y) => x - y)) {
+      rows.push({ k: "shell n=" + n, v: cfg.shells[n] + " of " + BOHR.shellCapacity(n) + " (capacity 2n²)", typing: "COMPUTED" });
+    }
+    const R = res.value("rydberg.energy");
+    if (R === null) { rows.push(NC("Rydberg energy")); return rows; }
+    rows.push({ k: "Rydberg energy", v: R + " eV", typing: "MEASURED" });
+    const nFrom = params && params.nFrom, nTo = params && params.nTo;
+    if (nFrom && nTo && nFrom !== nTo) {
+      const dE = BOHR.transitionEnergy(R, Z, nFrom, nTo);
+      rows.push({
+        k: "ΔE " + nFrom + " → " + nTo,
+        v: Math.abs(dE).toFixed(4) + " eV " + (dE > 0 ? "(absorption, up jump)" : "(emission, down jump)"),
+        typing: "COMPUTED"
+      });
+    }
+    rows.push({ k: "ionization from n=1", v: BOHR.ionizationEnergy(R, Z, 1).toFixed(4) + " eV", typing: "COMPUTED" });
+    return rows;
+  }
+
+  function makeRegistry(ctx) {
+    return {
+      bsd: (subject, params) => bsdCompute(subject, params || {}, ctx),
+      solar: (subject, params) => solarCompute(subject, params || {}, ctx),
+      periodic: (subject, params) => periodicCompute(subject, params || {}, ctx)
+    };
+  }
+
+  const COMPUTE = { makeRegistry, bsdCompute, solarCompute, periodicCompute, fmtInt };
+  global.COMPUTE = COMPUTE;
+  if (typeof module !== "undefined") module.exports = COMPUTE;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== inlined: js/renderer.js (staging v3 — the one document carries its scripts, as the live page does) ===== */
+/* ===== Ophanim Environments — sibling renderer =====
+   For the non-BSD environments only. The BSD environment is the wheel
+   document itself, byte-identical, in her iframe; nothing here renders
+   her. This renderer is a sibling: it re-implements the wheel's ring
+   dynamics in miniature — a ring state {theta, rate, b, tgt, tilt,
+   tiltPhase} where b blends pin (in-plane rotation at rate) to free
+   (a precessing tilt, the flat shadow of the wheel's symmetric-top
+   tumble) — and reads everything else from the Environment object and
+   the counted datasets. Canvas 2D, tilted-disk projection. */
+(function (global) {
+  "use strict";
+
+  const TAU = Math.PI * 2;
+  const VIEW_SQUASH = 0.40; // the disk seen at an angle, as the wheel's fixed camera sees it
+
+  function Ring(spec) {
+    return {
+      id: spec.id, label: spec.label, color: spec.color || "#c9a227",
+      radius: spec.radius,                 // environment units
+      rate: spec.rate || 0,                // revolutions per second at speed 1
+      theta: spec.phase0 || 0,             // revolutions
+      b: 0, tgt: 0,                        // pin(0) <-> free(1) blend and its target
+      tilt: 0.5 + Math.random() * 0.5,     // free-state tilt depth
+      tiltPhase: Math.random() * TAU,
+      tiltRate: 0.15 + Math.random() * 0.25,
+      occupants: spec.occupants || [],     // {label, kind, off (rev), size}
+      flash: 0
+    };
+  }
+
+  function Renderer(canvas, opts) {
+    opts = opts || {};
+    this.cv = canvas;
+    this.cx = canvas.getContext("2d");
+    this.rings = [];
+    this.hubLabel = "";
+    this.hubSub = "";
+    this.speed = 1;
+    this.hold = false;
+    this.unfold = 0;                       // staggers tgt ring by ring, as the wheel's slider does
+    this.selected = null;
+    this.onSelect = opts.onSelect || function () {};
+    this.onState = opts.onState || function () {};
+    this.time = 0;
+    this._drag = null;
+    this._bindPointer();
+    const loop = (t) => { this._frame(t); this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+    this._last = null;
+  }
+
+  Renderer.prototype.setEnvironment = function (hubLabel, hubSub, specs) {
+    this.rings = specs.map(Ring);
+    this.hubLabel = hubLabel;
+    this.hubSub = hubSub || "";
+    this.selected = null;
+    this._fit();
+    this.onState(this.state());
+  };
+
+  Renderer.prototype._fit = function () {
+    const w = this.cv.clientWidth || 900, h = this.cv.clientHeight || 560;
+    if (this.cv.width !== w * 2) { this.cv.width = w * 2; this.cv.height = h * 2; }
+    this.W = w; this.H = h;
+    const maxR = Math.max.apply(null, this.rings.map(r => r.radius).concat([1]));
+    this.scale = (Math.min(w, h * 1.6) * 0.44) / maxR;
+    this.ox = w / 2; this.oy = h / 2;
+  };
+
+  Renderer.prototype.state = function () {
+    return {
+      pinned: this.rings.filter(r => r.tgt === 0).length,
+      free: this.rings.filter(r => r.tgt === 1).length,
+      selected: this.selected ? this.selected.id : null
+    };
+  };
+
+  Renderer.prototype.toggleFree = function (ring) {
+    ring.tgt = ring.tgt === 1 ? 0 : 1;
+    this.onState(this.state());
+  };
+  Renderer.prototype.reset = function () {
+    for (const r of this.rings) { r.tgt = 0; r.b = 0; }
+    this.onState(this.state());
+  };
+  Renderer.prototype.setUnfold = function (v) {
+    this.unfold = v;
+    this.rings.forEach((r, i) => { r.tgt = (i / Math.max(1, this.rings.length - 1)) <= v ? 1 : 0; });
+    this.onState(this.state());
+  };
+  // A transition: an occupant jumps rings (never slides) — radial
+  // interpolation over 0.6 s with a flash at arrival.
+  Renderer.prototype.jump = function (fromRing, toRing, occupantIdx) {
+    const occ = fromRing.occupants[occupantIdx];
+    if (!occ) return;
+    fromRing.occupants.splice(occupantIdx, 1);
+    occ.off = fromRing.theta + (occ.off - fromRing.theta);
+    this._jumpAnim = { occ: occ, from: fromRing, to: toRing, t: 0 };
+  };
+
+  Renderer.prototype._frame = function (t) {
+    if (this._last === null) this._last = t;
+    let dt = Math.min(0.05, (t - this._last) / 1000);
+    this._last = t;
+    if (this.hold) dt = 0;
+    this.time += dt;
+    const cx = this.cx;
+    this._fit();
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.clearRect(0, 0, this.W, this.H);
+    // backdrop
+    const g = cx.createRadialGradient(this.ox, this.oy, 10, this.ox, this.oy, Math.max(this.W, this.H) * 0.7);
+    g.addColorStop(0, "#141109"); g.addColorStop(1, "#07080a");
+    cx.fillStyle = g; cx.fillRect(0, 0, this.W, this.H);
+
+    for (const r of this.rings) {
+      // ease b toward tgt, as the wheel eases her blend
+      r.b += (r.tgt - r.b) * Math.min(1, dt * 2.2);
+      if (Math.abs(r.tgt - r.b) < 0.002) r.b = r.tgt;
+      r.theta = (r.theta + r.rate * this.speed * dt) % 1;
+      r.tiltPhase += r.tiltRate * dt * r.b;
+      if (r.flash > 0) r.flash = Math.max(0, r.flash - dt * 1.4);
+      this._drawRing(r);
+    }
+    if (this._jumpAnim) {
+      const J = this._jumpAnim;
+      J.t += dt / 0.6;
+      const k = Math.min(1, J.t);
+      const R = J.from.radius + (J.to.radius - J.from.radius) * k;
+      const a = (J.to.theta + J.occ.off) * TAU;
+      const x = this.ox + Math.cos(a) * R * this.scale;
+      const y = this.oy + Math.sin(a) * R * this.scale * VIEW_SQUASH;
+      cx.beginPath(); cx.arc(x, y, 6, 0, TAU);
+      cx.fillStyle = "#ffe9a8"; cx.fill();
+      if (k >= 1) { J.to.occupants.push(J.occ); J.to.flash = 1; this._jumpAnim = null; this.onState(this.state()); }
+    }
+    // hub
+    cx.beginPath(); cx.arc(this.ox, this.oy, 15, 0, TAU);
+    cx.fillStyle = "#c9a227"; cx.fill();
+    cx.beginPath(); cx.arc(this.ox, this.oy, 24, 0, TAU);
+    cx.strokeStyle = "rgba(201,162,39,.55)"; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = "#e8c987"; cx.font = "600 13px Georgia,serif"; cx.textAlign = "center";
+    cx.fillText(this.hubLabel, this.ox, this.oy + 42);
+    if (this.hubSub) { cx.fillStyle = "#8d8268"; cx.font = "italic 11px Georgia,serif"; cx.fillText(this.hubSub, this.ox, this.oy + 58); }
+  };
+
+  Renderer.prototype._drawRing = function (r) {
+    const cx = this.cx;
+    const R = r.radius * this.scale;
+    // free rings precess: squash and axis rotate with tiltPhase, depth by b
+    const squash = VIEW_SQUASH + (Math.sin(r.tiltPhase) * 0.38) * r.b;
+    const rot = Math.cos(r.tiltPhase * 0.7) * 0.5 * r.b;
+    cx.save();
+    cx.translate(this.ox, this.oy);
+    cx.rotate(rot);
+    cx.beginPath();
+    cx.ellipse(0, 0, R, Math.max(6, R * Math.abs(squash)), 0, 0, TAU);
+    cx.strokeStyle = r.color;
+    cx.globalAlpha = this.selected === r ? 1 : 0.75;
+    cx.lineWidth = this.selected === r ? 3 : 2;
+    cx.stroke();
+    cx.globalAlpha = 1;
+    if (r.flash > 0) {
+      cx.beginPath();
+      cx.ellipse(0, 0, R, Math.max(6, R * Math.abs(squash)), 0, 0, TAU);
+      cx.strokeStyle = "rgba(255,233,168," + (r.flash * 0.9) + ")";
+      cx.lineWidth = 6; cx.stroke();
+    }
+    cx.fillStyle = "#bcb198"; cx.font = "11px ui-monospace,Menlo,monospace"; cx.textAlign = "left";
+    cx.fillText(r.label, R * 0.72, -R * Math.abs(squash) * 0.72 - 4);
+    for (const occ of r.occupants) {
+      const a = (r.theta + occ.off) * TAU;
+      const x = Math.cos(a) * R, y = Math.sin(a) * R * squash;
+      cx.beginPath(); cx.arc(x, y, occ.size || 4.5, 0, TAU);
+      cx.fillStyle = occ.kind === "electron" ? "#a8d8ff" : "#f4edda";
+      cx.fill();
+      cx.strokeStyle = "rgba(0,0,0,.5)"; cx.lineWidth = 1; cx.stroke();
+      if (occ.label) { cx.fillStyle = "#8d8268"; cx.font = "10px ui-monospace,Menlo,monospace"; cx.fillText(occ.label, x + 7, y - 5); }
+    }
+    cx.restore();
+  };
+
+  Renderer.prototype._ringAt = function (mx, my) {
+    // hit test in un-squashed radial space (approximate, as a pick torus is generous)
+    const dx = mx - this.ox, dy = (my - this.oy) / VIEW_SQUASH;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    let best = null, bestErr = 1e9;
+    for (const r of this.rings) {
+      const err = Math.abs(d - r.radius * this.scale);
+      if (err < bestErr) { bestErr = err; best = r; }
+    }
+    return bestErr < 26 ? best : null;
+  };
+
+  Renderer.prototype._bindPointer = function () {
+    const pos = (e) => { const b = this.cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    this.cv.addEventListener("pointerdown", (e) => {
+      const [x, y] = pos(e);
+      const r = this._ringAt(x, y);
+      this._drag = r ? { ring: r, x: x, moved: false, theta0: r.theta } : null;
+      if (r) { this.selected = r; this.onSelect(r); }
+    });
+    this.cv.addEventListener("pointermove", (e) => {
+      if (!this._drag) return;
+      const [x] = pos(e);
+      const dx = x - this._drag.x;
+      if (Math.abs(dx) > 4) this._drag.moved = true;
+      if (this._drag.moved) this._drag.ring.theta = (this._drag.theta0 + dx / 300) % 1; // drag throws the phase
+    });
+    this.cv.addEventListener("pointerup", (e) => {
+      if (this._drag && !this._drag.moved) this.toggleFree(this._drag.ring); // tap frees / pins
+      this._drag = null;
+    });
+  };
+
+  global.Renderer = Renderer;
+  if (typeof module !== "undefined") module.exports = Renderer;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ===== the wheel's own EC / VALS / recordChecks, extracted from her document at build time (she is read, never written) ===== */
+(function(){
+/* Extracted at serve time from wheel/wheel.html — the Rota wheel
+   document, byte-identical and unedited. EC, VALS and recordChecks
+   below are the wheel's own code, served so the staged page's
+   calculator entry runs through the existing seam. */
+
+/* ===== Ophanim Rota — exact elliptic-curve arithmetic (BigInt) =====
+   Everything here is computed, never looked up. Tate's algorithm follows
+   the standard formulation (Silverman, Advanced Topics IV.9; Cremona, Algorithms §3.2). */
+const EC = (() => {
+  const B = BigInt;
+  const mod = (a, p) => { a %= p; return a < 0n ? a + p : a; };
+  const abs = a => (a < 0n ? -a : a);
+  const val = (a, p) => { if (a === 0n) return Infinity; let v = 0; while (a % p === 0n) { a /= p; v++; } return v; };
+  const gcd = (a, b) => { a = abs(a); b = abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+  function inv(a, p) {
+    let [r0, r1] = [mod(a, p), p], [s0, s1] = [1n, 0n];
+    while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; }
+    if (r0 !== 1n) throw new Error('not invertible');
+    return mod(s0, p);
+  }
+  function powmod(b, e, m) { let r = 1n; b = mod(b, m); while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  function ediv(a, b) { if (a % b !== 0n) throw new Error('inexact division in Tate'); return a / b; }
+
+  function invariants(a) {
+    const [a1, a2, a3, a4, a6] = a;
+    const b2 = a1 * a1 + 4n * a2, b4 = 2n * a4 + a1 * a3, b6 = a3 * a3 + 4n * a6;
+    const b8 = a1 * a1 * a6 + 4n * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4;
+    const c4 = b2 * b2 - 24n * b4, c6 = -b2 * b2 * b2 + 36n * b2 * b4 - 216n * b6;
+    const D = -b2 * b2 * b8 - 8n * b4 * b4 * b4 - 27n * b6 * b6 + 9n * b2 * b4 * b6;
+    return { b2, b4, b6, b8, c4, c6, D };
+  }
+  function rst(a, r, s, t) {
+    const [a1, a2, a3, a4, a6] = a;
+    return [a1 + 2n * s, a2 - s * a1 + 3n * r - s * s, a3 + r * a1 + 2n * t,
+      a4 - s * a3 + 2n * r * a2 - (t + r * s) * a1 + 3n * r * r - 2n * s * t,
+      a6 + r * a4 + r * r * a2 + r * r * r - t * a3 - t * t - r * t * a1];
+  }
+  function scale(a, p) { // u = p
+    return [ediv(a[0], p), ediv(a[1], p ** 2n), ediv(a[2], p ** 3n), ediv(a[3], p ** 4n), ediv(a[4], p ** 6n)];
+  }
+
+  // ---- roots mod p ----
+  function quadRoots(a, b, c, p) { // does a x^2 + b x + c have a root mod p
+    a = mod(a, p); b = mod(b, p); c = mod(c, p);
+    if (a === 0n) return b !== 0n || c === 0n;
+    if (p === 2n) return c === 0n || mod(a + b + c, 2n) === 0n;
+    const d = mod(b * b - 4n * a * c, p);
+    return d === 0n || powmod(d, (p - 1n) / 2n, p) === 1n;
+  }
+  // polynomials over F_p as arrays of BigInt, low degree first
+  const ptrim = f => { while (f.length && f[f.length - 1] === 0n) f.pop(); return f; };
+  function pmodpoly(f, g, p) { // f mod g, g monic
+    f = f.map(x => mod(x, p)); ptrim(f);
+    while (f.length >= g.length) {
+      const c = f[f.length - 1], sh = f.length - g.length;
+      for (let i = 0; i < g.length; i++) f[sh + i] = mod(f[sh + i] - c * g[i], p);
+      ptrim(f);
+    }
+    return f;
+  }
+  function pmul(f, g, p) { const r = new Array(Math.max(0, f.length + g.length - 1)).fill(0n); for (let i = 0; i < f.length; i++) for (let j = 0; j < g.length; j++) r[i + j] = mod(r[i + j] + f[i] * g[j], p); return ptrim(r); }
+  function pgcd(f, g, p) {
+    f = ptrim(f.map(x => mod(x, p))); g = ptrim(g.map(x => mod(x, p)));
+    while (g.length) { const ig = inv(g[g.length - 1], p); const gm = g.map(x => mod(x * ig, p)); const r = pmodpoly(f, gm, p); f = gm; g = r; }
+    return f;
+  }
+  function cubicRoots(b, c, d, p) { // number of distinct roots of x^3+bx^2+cx+d mod p
+    const f = [mod(d, p), mod(c, p), mod(b, p), 1n];
+    if (p < 5000n) { let n = 0; for (let x = 0n; x < p; x++) if (mod(((x + f[2]) * x + f[1]) * x + f[0], p) === 0n) n++; return n; }
+    let r = [1n], base = [0n, 1n], e = p; // x^p mod f
+    while (e > 0n) { if (e & 1n) r = pmodpoly(pmul(r, base, p), f, p); base = pmodpoly(pmul(base, base, p), f, p); e >>= 1n; }
+    const xp = r.slice(); while (xp.length < 2) xp.push(0n); xp[1] = mod(xp[1] - 1n, p);
+    return pgcd(f, ptrim(xp), p).length - 1;
+  }
+
+  // ---- Tate's algorithm at one prime ----
+  function tate(ainv, p) {
+    let a = ainv.slice(), scalings = 0;
+    const half = p === 2n ? 0n : inv(2n, p);
+    for (let guard = 0; guard < 64; guard++) {
+      let I = invariants(a);
+      const vD = val(I.D, p);
+      if (vD === 0) return { p, kodaira: 'I0', f: 0, c: 1, vD, model: a, scalings, type: 'good' };
+      let r, t; const [a1, a2, a3, a4, a6] = a;
+      if (p === 2n) {
+        if (mod(I.b2, 2n) === 0n) { r = mod(a4, 2n); t = mod(((r + a2) * r + a4) * r + a6, 2n); }
+        else { const ti = inv(a1, 2n); r = ti * a3; t = ti * (a4 + r * r); }
+      } else if (p === 3n) {
+        r = mod(I.b2, 3n) === 0n ? mod(-I.b6, 3n) : -inv(I.b2, 3n) * I.b4;
+        t = a1 * r + a3;
+      } else {
+        r = mod(I.c4, p) === 0n ? -inv(12n, p) * I.b2 : -inv(12n * I.c4, p) * (I.c6 + I.b2 * I.c4);
+        t = -half * (a1 * r + a3);
+      }
+      r = mod(r, p); t = mod(t, p);
+      a = rst(a, r, 0n, t); I = invariants(a);
+      if (mod(I.b2, p) !== 0n) { // multiplicative
+        const split = quadRoots(1n, a[0], -a[1], p);
+        const c = split ? vD : (vD % 2 === 0 ? 2 : 1);
+        return { p, kodaira: 'I' + vD, f: 1, c, vD, model: a, scalings, type: split ? 'split multiplicative' : 'nonsplit multiplicative', split };
+      }
+      if (val(a[4], p) < 2) return { p, kodaira: 'II', f: vD, c: 1, vD, model: a, scalings, type: 'additive' };
+      if (val(I.b8, p) < 3) return { p, kodaira: 'III', f: vD - 1, c: 2, vD, model: a, scalings, type: 'additive' };
+      if (val(I.b6, p) < 3) {
+        const c = quadRoots(1n, ediv(a[2], p), -ediv(a[4], p * p), p) ? 3 : 1;
+        return { p, kodaira: 'IV', f: vD - 2, c, vD, model: a, scalings, type: 'additive' };
+      }
+      let s;
+      if (p === 2n) { s = mod(a[1], 2n); t = 2n * mod(ediv(a[4], 4n), 2n); }
+      else if (p === 3n) { s = a[0]; t = a[2]; }
+      else { s = -a[0] * half; t = -a[2] * half; }
+      a = rst(a, 0n, s, t);
+      const b = ediv(a[1], p), c = ediv(a[3], p * p), d = ediv(a[4], p ** 3n);
+      const bb = b * b, cc = c * c, bc = b * c;
+      const w = 27n * d * d - bb * cc + 4n * b * bb * d - 18n * bc * d + 4n * c * cc;
+      const x = 3n * c - bb;
+      const sw = mod(w, p) === 0n ? (mod(x, p) === 0n ? 3 : 2) : 1;
+      if (sw === 1) return { p, kodaira: 'I0*', f: vD - 4, c: 1 + cubicRoots(b, c, d, p), vD, model: a, scalings, type: 'additive' };
+      if (sw === 2) {
+        let rr = p === 2n ? mod(c, 2n) : p === 3n ? c * inv(b, 3n) : (bc - 9n * d) * inv(2n * x, p);
+        rr = p * mod(rr, p);
+        a = rst(a, rr, 0n, 0n);
+        let ix = 3, iy = 3, mx = p * p, my = p * p, cp;
+        for (let g2 = 0; g2 < 4096; g2++) {
+          let a2t = ediv(a[1], p), a3t = ediv(a[2], my), a4t = ediv(a[3], p * mx), a6t = ediv(a[4], mx * my);
+          if (mod(a3t * a3t + 4n * a6t, p) === 0n) {
+            const tt = p === 2n ? my * mod(a6t, 2n) : my * mod(-a3t * half, p);
+            a = rst(a, 0n, 0n, tt); my *= p; iy++;
+            a2t = ediv(a[1], p); a3t = ediv(a[2], my); a4t = ediv(a[3], p * mx); a6t = ediv(a[4], mx * my);
+            if (mod(a4t * a4t - 4n * a6t * a2t, p) === 0n) {
+              const r2 = p === 2n ? mx * mod(a6t * inv(a2t, 2n), 2n) : mx * mod(-a4t * inv(2n * a2t, p), p);
+              a = rst(a, r2, 0n, 0n); mx *= p; ix++;
+            } else { cp = quadRoots(a2t, a4t, a6t, p) ? 4 : 2; break; }
+          } else { cp = quadRoots(1n, a3t, -a6t, p) ? 4 : 2; break; }
+        }
+        const n = ix + iy - 5;
+        return { p, kodaira: 'I' + n + '*', f: vD - ix - iy + 1, c: cp, vD, model: a, scalings, type: 'additive' };
+      }
+      let r3 = p === 2n ? b : p === 3n ? mod(-d, 3n) : -b * inv(3n, p);
+      r3 = p * mod(r3, p);
+      a = rst(a, r3, 0n, 0n);
+      const x3 = ediv(a[2], p * p), x6 = ediv(a[4], p ** 4n);
+      if (mod(x3 * x3 + 4n * x6, p) !== 0n) {
+        const c = quadRoots(1n, x3, -x6, p) ? 3 : 1;
+        return { p, kodaira: 'IV*', f: vD - 6, c, vD, model: a, scalings, type: 'additive' };
+      }
+      const t3 = p === 2n ? -p * p * mod(x6, 2n) : p * p * mod(-x3 * half, p);
+      a = rst(a, 0n, 0n, t3);
+      if (val(a[3], p) < 4) return { p, kodaira: 'III*', f: vD - 7, c: 2, vD, model: a, scalings, type: 'additive' };
+      if (val(a[4], p) < 6) return { p, kodaira: 'II*', f: vD - 8, c: 1, vD, model: a, scalings, type: 'additive' };
+      a = scale(a, p); scalings++;
+    }
+    throw new Error('Tate did not terminate');
+  }
+
+  // ---- factoring |Δ| ----
+  function isProbPrime(n) {
+    if (n < 2n) return false;
+    for (const q of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) { if (n === q) return true; if (n % q === 0n) return false; }
+    let d = n - 1n, s = 0; while (d % 2n === 0n) { d /= 2n; s++; }
+    for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+      let x = powmod(a, d, n); if (x === 1n || x === n - 1n) continue;
+      let comp = true; for (let i = 1; i < s; i++) { x = x * x % n; if (x === n - 1n) { comp = false; break; } }
+      if (comp) return false;
+    }
+    return true;
+  }
+  function rho(n, budget) {
+    if (n % 2n === 0n) return 2n;
+    for (let c = 1n; c < 40n; c++) {
+      let x = 2n, y = 2n, d = 1n, it = 0;
+      const f = v => (v * v + c) % n;
+      while (d === 1n && it++ < budget) { x = f(x); y = f(f(y)); d = gcd(x - y, n); }
+      if (d !== 1n && d !== n) return d;
+    }
+    return null;
+  }
+  function factor(n) { // returns {primes:[BigInt], complete:bool}
+    n = abs(n); const ps = new Set(); let complete = true;
+    for (let q = 2n; q < 20000n && q * q <= n; q += (q === 2n ? 1n : 2n)) { if (n % q === 0n) { ps.add(q); while (n % q === 0n) n /= q; } }
+    const stack = n > 1n ? [n] : [];
+    while (stack.length) {
+      const m = stack.pop();
+      if (m === 1n) continue;
+      if (isProbPrime(m)) { ps.add(m); continue; }
+      const d = rho(m, 200000);
+      if (!d) { complete = false; continue; }
+      stack.push(d, m / d);
+    }
+    return { primes: [...ps].sort((x, y) => (x < y ? -1 : 1)), complete };
+  }
+
+  // ---- point counting ----
+  const PRIMES = []; for (let n = 2; PRIMES.length < 60; n++) { let pr = true; for (const q of PRIMES) { if (q * q > n) break; if (n % q === 0) { pr = false; break; } } if (pr) PRIMES.push(n); }
+  function countPoints(a, pN) { // #E(F_p) on the given model (must be minimal at p for bad p)
+    const p = B(pN);
+    if (pN === 2) {
+      const [a1, a2, a3, a4, a6] = a.map(x => Number(mod(x, 2n))); let n = 1;
+      for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) if ((y * y + a1 * x * y + a3 * y - (x * x * x + a2 * x * x + a4 * x + a6)) % 2 === 0) n++;
+      return n;
+    }
+    const I = invariants(a);
+    const b2 = Number(mod(I.b2, p)), b4 = Number(mod(I.b4, p)), b6 = Number(mod(I.b6, p));
+    const chi = new Int8Array(pN).fill(-1); chi[0] = 0; for (let y = 1; y < pN; y++) chi[(y * y) % pN] = 1;
+    let n = 1;
+    for (let x = 0; x < pN; x++) { const v = ((((4 * x + b2) % pN) * x + 2 * b4) % pN * x + b6) % pN; n += 1 + chi[v]; }
+    return n;
+  }
+
+  // ---- full analysis ----
+  function analyze(ainvsIn, opts = {}) {
+    const a = ainvsIn.map(B);
+    const I = invariants(a);
+    if (I.D === 0n) return { ok: false, error: 'Singular: discriminant Δ = 0. Not an elliptic curve.' };
+    const fac = factor(I.D);
+    const local = [];
+    let N = 1n, Dmin = I.D, conductorKnown = fac.complete;
+    for (const p of fac.primes) {
+      const L = tate(a, p);
+      Dmin /= p ** B(12 * L.scalings);
+      if (L.f > 0) { local.push(L); N *= p ** B(L.f); }
+    }
+    const semistable = conductorKnown && local.every(L => L.f === 1);
+    const pmax = opts.pmax || 97;
+    const ap = {};
+    const tateCache = {};
+    for (const pN of PRIMES) {
+      if (pN > pmax) break;
+      const p = B(pN);
+      let model = a;
+      if (I.D % p === 0n) { const L = tateCache[pN] || tate(a, p); tateCache[pN] = L; model = L.model; }
+      ap[pN] = pN + 1 - countPoints(model, pN);
+    }
+    let w = null;
+    if (semistable) { w = -1; for (const L of local) w *= L.split ? -1 : 1; }
+    const g = gcd(I.c4 ** 3n, I.D);
+    const jn = I.c4 ** 3n / g, jd = I.D / g;
+    const j = jd < 0n ? { num: -jn, den: -jd } : { num: jn, den: jd };
+    return {
+      ok: true, ainvs: a, c4: I.c4, c6: I.c6, D: I.D, Dmin, j, factorComplete: fac.complete,
+      N: conductorKnown ? N : null, local, semistable, w,
+      Q: semistable ? N * N : null,
+      kappa: conductorKnown ? Number(N) / (8 * Math.PI ** 3) : null,
+      tamagawaProduct: local.reduce((s, L) => s * L.c, 1), ap,
+    };
+  }
+  return { analyze, tate, invariants, PRIMES };
+})();
+if (typeof module !== 'undefined') module.exports = EC;
+
+
+
+/* ---- The calculator's record, verbatim from D5.html (VALS) ---- */
+const VALS = [
+ {curve:"143a1", title:"the home curve", ainvs:"[0, \u22121, 1, \u22121, \u22122]", N:"143 = 11\u00B713", w:"\u22121",
+  primes:"11 multiplicative, c = 1 \u00B7 13 multiplicative, c = 2 \u00B7 \u220Fc = 2",
+  Q:"20449", qnote:"Q = N\u00B2 exactly \u2014 semistable, every bad prime multiplicative. MEASURED.",
+  kappa:"0.57649617799344086917\u2026 = 143/(8\u03C0\u00B3), COMPUTED via law \u00B7 deg \u03C6 = 4 MEASURED",
+  rows:[
+   ["Rank","1 \u2014 PROVED (2-descent, tight)",1],
+   ["Sel\u207D\u00B2\u207E","dim 1, generated by \u03B4(4,6); \u0428[2] = 0, \u0428[2^\u221E] = 0 \u2014 PROVED",1],
+   ["\u03A9","PROVED \u2014 [1.96992316457207040302168483807010583021, \u202683022], width 1e-38, Lean trio-only, exit 0",1],
+   ["\u03A0","PROVED \u2014 L12: F-test PRIMARY PASS, correlated closure (bar restated \u2264, reasoning disclosed)",1],
+   ["L*","0.94569641120026263299701827350746638679 \u2014 COMPUTED; gate CONFIRMED 2026-11-30 (independent lfun, 36 digits; inside the computed interval)",1],
+   ["Regulator","R = \u0125(P\u2080) = 0.24003383182858753651\u2026 \u2014 CERTIFIED, width 1.085e-67"],
+   ["Finiteness","2-part 0 in-house \u00B7 3-part \u0428[3^\u221E] = 0 on the cited Kolyvagin core (socket K12) \u00B7 large primes: no tail on Gross Thm 1.3 (socket GROSS-1.3, exceptional set {2}) \u2014 the cores named separately, never merged; sheet row: |\u0428| < \u221E CONDITIONAL at K12"],
+   ["Still open","Sha value UNMEASURED \u00B7 full-lattice R UNMEASURED \u00B7 T UNMEASURED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz CLOSED \u00B7 sha OPEN",
+  foot:"Its descent field, the disc-\u221244 cubic, is shared with 11a1 \u2014 the first hint that the machinery, not the curve, was doing the work."},
+ {curve:"37a1", title:"the \u03A9 + \u03A0 proof", ainvs:"[0, 0, 1, \u22121, 0]", N:"37", w:"\u22121",
+  primes:"37 multiplicative (nonsplit, a\u2083\u2087 = \u22121), c = 1",
+  Q:"1369", qnote:"Q = N\u00B2 exactly \u2014 semistable. MEASURED.",
+  kappa:"0.14916334675354763748\u2026 = 37/(8\u03C0\u00B3), DERIVED \u00B7 deg \u03C6 = 2 MEASURED",
+  rows:[
+   ["Rank","1 \u2014 PROVED (2-descent, tight; \u0428[2] = 0; \u0428[2^\u221E] not claimed)",1],
+   ["\u03A9","PROVED \u2014 [2.99345864623195962983200997945250817779, \u2026780], width 1e-38 \u00B7 OmegaCert37A1.lean, trio-only, exit 0 \u00B7 Landen three-root form",1],
+   ["\u03A0","PROVED \u2014 F\u2083\u2087 \u2208 [1 \u2212 5.11e-39, 1 + 1.66e-42], width 6.77e-39 encloses 1 \u00B7 own AFE at Q = 1369",1],
+   ["Regulator","generator (0,0) \u00B7 Reg = \u0125((0,0)) = 0.05111140823996884\u2026 \u2014 the first-named point (\u22121,0) is 3\u00D7 the generator; the correction is on the record"],
+   ["Finiteness","CONDITIONAL \u2014 GZ+Kolyvagin cited shape, no pinned socket. Route 3 audit: Gross does not pay out today; the unblocking build (saturation over \u212A(\u221A\u22127)) is scoped, not fired"],
+   ["Still owes","Analytic Sha quotient (separate build, not fired; regulator input now settled) \u00B7 T UNMEASURED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz OPEN (L* CONDITIONAL) \u00B7 sha OPEN",
+  foot:"The one-root period form that served 11a1 and 143a1 fails here \u2014 37a1 needed Landen&rsquo;s three-root form, and the certificate says why."},
+ {curve:"389a1", title:"the rank-2 tight case", ainvs:"[0, 1, 1, \u22122, 0]", N:"389", w:"+1",
+  primes:"389 multiplicative (split, a\u2083\u2088\u2089 = +1), c = 1",
+  Q:"151321", qnote:"Q = N\u00B2 exactly \u2014 semistable. MEASURED.",
+  kappa:"1.56823086181432516159\u2026 = 389/(8\u03C0\u00B3), COMPUTED \u00B7 deg \u03C6 not yet measured",
+  rows:[
+   ["Rank","2 \u2014 PROVED",1],
+   ["\u0428[2]","0 \u2014 PROVED tight \u00B7 Sel\u207D\u00B2\u207E = \u27E8\u03B4(P\u2081), \u03B4(P\u2082)\u27E9 exactly",1],
+   ["Generators","saturated pair (\u22121, 1), (0, 0) \u00B7 regulator 0.152460177943144"],
+   ["Field","stem field disc 1556, class number 1 \u00B7 Beacon predicted 2 / 2 / 1556 before the build",1],
+   ["\u03A9","cross-check measurement 2.49021256085505507532\u2026 \u2014 no trap banked; NOT COMPUTED as a certified interval"],
+   ["Finiteness","NOT CLAIMED \u2014 rank 2: no cited theorem gives it. Recorded verbatim: finiteness OPEN / NEW MATH REQUIRED"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:"The tightness belongs to 389a1; it does not certify Sha on any other curve. This is also the curve where the programme&rsquo;s one advance prediction was made and met, on all three numbers."},
+ {curve:"11a1", title:"the rank-0 closure", ainvs:"[0, \u22121, 1, \u221210, \u221220]", N:"11", w:"+1",
+  primes:"11 multiplicative, c = 5 \u00B7 torsion \u2124/5",
+  Q:"121", qnote:"Q = N\u00B2 exactly \u2014 semistable. MEASURED.",
+  kappa:"0.04434585984564929763\u2026 = 11/(8\u03C0\u00B3), DERIVED \u00B7 deg \u03C6 = 1",
+  rows:[
+   ["Rank","0 \u2014 PROVED (2-descent, dim Sel\u207D\u00B2\u207E = 0; \u0428[2] = 0)",1],
+   ["\u03A9","PROVED \u2014 [1.26920930427955342168879461675454730521, \u2026522], width 1e-38, trio-only",1],
+   ["\u03A0","PROVED \u2014 F\u2081\u2081 \u2208 [1 \u2212 1.55e-38, 1 + 1.4e-42], width 1.69e-38 \u00B7 own AFE at Q = 121",1],
+   ["L*","0.253841860855910684337758923350909461042 \u2014 COMPUTED, exact-match"],
+   ["Finiteness","CITED \u2014 Kato (rank 0) \u00B7 analytic Sha = 1 COMPUTED"],
+  ],
+  verdict:"OPEN \u2014 rank CLOSED \u00B7 gz CLOSED \u00B7 sha OPEN (Kato CITED)",
+  foot:"One curve is a certificate; two curves are a comparison. 11a1 was the second curve \u2014 and it closed furthest, because rank 0 is where Kato&rsquo;s theorem reaches."},
+ {curve:"27a1", title:"demo curve \u00B7 additive", ainvs:"[0, 0, 1, 0, \u22127]", N:"27", w:"+1",
+  primes:"3 additive, f = 3, c = 3",
+  Q:"81", qnote:"Q \u2260 N\u00B2 = 729 \u2014 additive at 3: the exponent drops, and Q is computed from the local data, not assumed. MEASURED.",
+  kappa:"0.10884892871204827600\u2026 = 27/(8\u03C0\u00B3)",
+  rows:[
+   ["Rank","0 in the demo record (ellrank) \u2014 descent layers checked, no certificate claimed"],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz",
+  foot:"The additive curves are where the Q = N\u00B2 shortcut dies \u2014 and the calculator says so on its face."},
+ {curve:"32a1", title:"demo curve \u00B7 additive", ainvs:"[0, 0, 0, 4, 0]", N:"32", w:"+1",
+  primes:"2 additive, f = 5, c = 4",
+  Q:"64", qnote:"Q \u2260 N\u00B2 = 1024 \u2014 additive at 2: computed from the local data. MEASURED.",
+  kappa:"0.12900613773279795674\u2026 = 32/(8\u03C0\u00B3)",
+  rows:[
+   ["Rank","0 in the demo record (ellrank) \u2014 descent layers checked, no certificate claimed"],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz", foot:""},
+ {curve:"36a1", title:"demo curve \u00B7 additive", ainvs:"[0, 0, 0, 0, 1]", N:"36", w:"+1",
+  primes:"2 additive, f = 2, c = 3 \u00B7 3 additive, f = 2, c = 2",
+  Q:"36", qnote:"Q \u2260 N\u00B2 = 1296 \u2014 additive at 2 and 3: computed from the local data. MEASURED.",
+  kappa:"0.14513190494939770133\u2026 = 36/(8\u03C0\u00B3)",
+  rows:[
+   ["Rank","0 in the demo record (ellrank) \u2014 descent layers checked, no certificate claimed"],
+   ["\u03A9 / \u03A0 / Sha","Not claimed"],
+  ],
+  verdict:"BLOCKED \u2014 gz", foot:""},
+];
+
+;window.__rotaRecordChecks = function recordChecks(c) {
+  const r = c.rec, E = c.E, out = [];
+  if (!r || !E.ok) return out;
+  const recN = BigInt((r.N.match(/\d+/) || ['0'])[0]);
+  out.push(['N', E.N !== null ? (E.N === recN) : null]);
+  const cps = {}; const re = /(\d+)\s+(multiplicative|additive)[^·]*?c\s*=\s*(\d+)/g; let m;
+  while ((m = re.exec(r.primes))) cps[m[1]] = +m[3];
+  const cpOK = Object.keys(cps).length === E.local.length && E.local.every(L => cps[String(L.p)] === L.c);
+  out.push(['c_p', cpOK]);
+  const recW = r.w.includes('−') || r.w.includes('-') ? -1 : 1;
+  out.push(['w', E.w === null ? null : E.w === recW]);
+  out.push(['Q', E.Q === null ? null : E.Q === BigInt(r.Q)]);
+  const rk = parseFloat(r.kappa); out.push(['κ', E.kappa === null ? null : E.kappa.toPrecision(14) === rk.toPrecision(14)]);
+  return out;
+};
+
+window.EC = EC;
+window.VALS = VALS;
+})();
+
+</script>
+<script>
+/* ===== the environments controller (inline) ===== */
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const err = m => { $("err").textContent = m || ""; };
+const ELEMENTS = ["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
+const BODY_COLORS = {io:"#e8c84a",europa:"#a8d8ff",ganymede:"#d89a7e",callisto:"#93b78e",mercury:"#bcb198",venus:"#e8d44d",earth:"#57b7dd",mars:"#cf7038",jupiter:"#d8b48a",saturn:"#e2d198",uranus:"#a8e6e0",neptune:"#7a9ae8"};
+const TAGCLS = {"COMPUTED":"cmp","RECORD":"rec","MEASURED":"msr","NOT COMPUTED":"nc","USER-SET":"usr"};
+
+let env = "bsd";
+let resolvers = {};       // env id -> DATASETS resolver
+let registry = null;      // COMPUTE registry, built when deps are ready
+let renderer = null;
+let solarSubject = null;  // current solar subject def
+let solarRadii = {};      // body id -> current a (dataset or USER-SET)
+let periodicZ = 1;
+
+function rowsToTable(rows){
+  if(!rows || !rows.length) return '<div class="note">No rows.</div>';
+  return "<table>" + rows.map(r =>
+    '<tr><td class="k">'+r.k+'</td><td class="v">'+String(r.v).replace(/</g,"&lt;")+
+    ' &nbsp;<span class="tag '+(TAGCLS[r.typing]||"")+'">'+r.typing+'</span></td></tr>').join("") + "</table>";
+}
+function sendCalc(title, rows){
+  $("calc-out").innerHTML = "<h3 style='margin:14px 0 0;font-size:16px'>"+title+"</h3>" + rowsToTable(rows);
+}
+
+/* ---------- environment switching ---------- */
+function setEnv(next){
+  env = next;
+  document.querySelectorAll("#envseg button").forEach(b => b.classList.toggle("on", b.dataset.env === next));
+  $("pane-bsd").classList.toggle("hidden", next !== "bsd");
+  $("pane-sibling").classList.toggle("hidden", next === "bsd");
+  $("solar-controls").classList.toggle("hidden", next !== "solar");
+  $("solar-controls-below").classList.toggle("hidden", next !== "solar");
+  $("periodic-controls").classList.toggle("hidden", next !== "periodic");
+  $("periodic-controls-below").classList.toggle("hidden", next !== "periodic");
+  if(next === "solar") buildSolar();
+  if(next === "periodic") buildPeriodic();
+}
+$("envseg").addEventListener("click", e => { if(e.target.dataset.env){ setEnv(e.target.dataset.env); if(e.target.dataset.env === "bsd") gotoRota(); } });
+
+/* ---------- the Rota anchor (staging v3: she is seated once) ----------
+   The switcher's BSD Rota and the anchor button take you to her one
+   seat in II · Machina (.chartbox iframe — the address the page's own
+   flatten script uses), landing on her canvas, and mark the seat in
+   gold. The mark's fade clock restarts when the scroll settles, so
+   the gold is still on when you arrive, however far the jump was.
+   No second copy of her document exists in this page. */
+let rotaFadeTimer = null, rotaSettleTimer = null, rotaOnScroll = null;
+function gotoRota(){
+  const frame = document.querySelector(".chartbox iframe");
+  if(!frame) return;
+  const badge = $("rota-badge");
+  frame.classList.add("ambitus-mark");
+  if(badge) badge.classList.add("show");
+  let target = frame.getBoundingClientRect().top + window.scrollY;
+  try{
+    const cv = frame.contentDocument && frame.contentDocument.querySelector("canvas");
+    if(cv) target += cv.getBoundingClientRect().top - 60;
+  }catch(e){}
+  window.scrollTo({top: Math.max(0, target), behavior:"smooth"});
+  clearTimeout(rotaFadeTimer); clearTimeout(rotaSettleTimer);
+  if(rotaOnScroll) window.removeEventListener("scroll", rotaOnScroll);
+  const arm = () => { clearTimeout(rotaFadeTimer); rotaFadeTimer = setTimeout(() => {
+    frame.classList.remove("ambitus-mark"); if(badge) badge.classList.remove("show");
+    if(rotaOnScroll) window.removeEventListener("scroll", rotaOnScroll); rotaOnScroll = null; }, 5200); };
+  rotaOnScroll = () => { clearTimeout(rotaSettleTimer); rotaSettleTimer = setTimeout(arm, 350); };
+  window.addEventListener("scroll", rotaOnScroll);
+  arm();
+}
+$("btn-goto-rota").addEventListener("click", gotoRota);
+
+/* ---------- BSD ---------- */
+async function initBSD(){
+  try{
+    const r = await fetch("/api/curveset"); const cs = await r.json();
+    const sel = $("bsd-curve");
+    cs.curves.forEach(c => { const o = document.createElement("option"); o.value = c.label; o.textContent = c.label; sel.appendChild(o); });
+    sel.value = "143a1";
+    registry = COMPUTE.makeRegistry({ EC: window.EC, VALS: window.VALS, recordChecks: window.__rotaRecordChecks,
+                                      KEPLER: window.KEPLER, BOHR: window.BOHR, resolver: null });
+  }catch(e){ err("BSD seam unavailable: " + e.message); }
+  // live self-check: her document is hashed where she sits — the
+  // srcdoc of her one frame in II · Machina. No second copy exists.
+  try{
+    const frame = document.querySelector(".chartbox iframe");
+    const doc = frame && frame.getAttribute("srcdoc");
+    if(doc && window.crypto && crypto.subtle){
+      const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(doc));
+      const hex = Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2,"0")).join("");
+      $("wheelhash").textContent = hex.slice(0,16) + "… " + (hex.startsWith("41168b3f50899d4f") ? "(verified byte-identical in this page — hashed in her seat)" : "(MISMATCH — tell Talitha)");
+    }
+  }catch(e){ /* the recorded hash stands in the build record */ }
+}
+$("bsd-send").addEventListener("click", () => {
+  if(!registry){ err("the wheel's EC seam has not loaded"); return; }
+  const custom = $("bsd-ainvs").value.trim();
+  let subject;
+  if(custom){
+    const a = custom.split(",").map(s => parseInt(s,10));
+    if(a.length !== 5 || a.some(isNaN)){ err("a-invariants must be five integers"); return; }
+    subject = { ainvs: a, label: null };
+  } else {
+    const label = $("bsd-curve").value;
+    const v = window.VALS.find(x => x.curve === label);
+    const a = v.ainvs.replace(/[[\]\s]/g,"").split(",").map(s => parseInt(s.replace("−","-"),10));
+    subject = { ainvs: a, label: label };
+  }
+  err("");
+  sendCalc("BSD Rota — " + (subject.label || "custom curve"), registry.bsd(subject, {}));
+});
+
+/* ---------- Solar ---------- */
+function solarSpecs(){
+  const res = resolvers.solar, sub = solarSubject;
+  const a0 = res.value(sub.calibrate + ".semi_major_axis"), T0 = res.value(sub.calibrate + ".orbital_period");
+  const specs = [], missing = [];
+  for(const id of sub.bodies){
+    const a = solarRadii[id];
+    if(a === null || a === undefined){ missing.push(id); continue; }
+    let rate;
+    if($("ck-laplace").checked && sub.id === "jupiter-moons" && ["io","europa","ganymede"].includes(id)){
+      rate = {io:4, europa:2, ganymede:1}[id] * 0.012;
+    } else if($("ck-kepler").checked && a0 !== null && T0 !== null){
+      rate = 0.05 * KEPLER.rateFromAxis(a, a0, T0) * T0; // normalized: calibrator turns at 0.05 rev/s
+    } else if(res.value(id + ".orbital_period") !== null && T0 !== null){
+      rate = 0.05 * (T0 / res.value(id + ".orbital_period"));
+    } else rate = 0.05;
+    if(solarRateFactor[id] && !$("ck-kepler").checked && !($("ck-laplace").checked && sub.id === "jupiter-moons" && ["io","europa","ganymede"].includes(id))) rate *= solarRateFactor[id];
+    specs.push({ id: id, label: id.toUpperCase(), color: BODY_COLORS[id] || "#c9a227",
+                 radius: Math.cbrt(a), rate: rate, phase0: Math.random(),
+                 occupants: [{ label: id, kind: "body", off: 0, size: 5 }] });
+  }
+  return { specs: specs, missing: missing };
+}
+function buildSolar(){
+  const res = resolvers.solar;
+  if(!res){ $("hud").innerHTML = '<span class="nc">solar dataset NOT COMPUTED — the staged server is not answering</span>'; return; }
+  const sel = $("solar-subject");
+  if(!sel.options.length){
+    ENVIRONMENTS.solar.subjects.forEach(s => { const o = document.createElement("option"); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
+    sel.value = "jupiter-moons";
+  }
+  solarSubject = ENVIRONMENTS.solar.subjects.find(s => s.id === sel.value);
+  $("laplace-wrap").style.display = solarSubject.id === "jupiter-moons" ? "" : "none";
+  solarRadii = {};
+  for(const id of solarSubject.bodies) solarRadii[id] = res.value(id + ".semi_major_axis");
+  const { specs, missing } = solarSpecs();
+  renderer.setEnvironment(solarSubject.hubLabel, solarSubject.compression, specs);
+  updateSolarHUD(missing);
+}
+function updateSolarHUD(missing){
+  const res = resolvers.solar, sub = solarSubject;
+  let h = "";
+  if(missing && missing.length) h += '<span class="nc">NOT COMPUTED: ' + missing.join(", ") + ' (no counted semi-major axis)</span> · ';
+  const a0 = res.value(sub.calibrate + ".semi_major_axis"), T0 = res.value(sub.calibrate + ".orbital_period");
+  if(a0 !== null && T0 !== null){
+    const bodies = sub.bodies.filter(id => solarRadii[id] != null).map(id => ({ id: id, a: solarRadii[id], T: 0 }));
+    const resn = KEPLER.detectResonances(bodies, a0, T0, 0.02);
+    h += resn.length ? "resonances: " + resn.map(r => r.inner + ":" + r.outer + " ≈ " + r.nearP + ":" + r.nearQ + " (" + (r.deviation*100).toFixed(2) + "%)").join(" · ")
+                     : "no resonances within 2%";
+  }
+  const st = renderer.state();
+  h += " · rings pinned " + st.pinned + " / free " + st.free;
+  $("hud").innerHTML = h;
+}
+$("solar-subject").addEventListener("change", buildSolar);
+$("ck-kepler").addEventListener("change", buildSolar);
+$("ck-laplace").addEventListener("change", buildSolar);
+$("rg-radius").addEventListener("input", () => {
+  const r = renderer.selected; if(!r || env !== "solar") return;
+  const res = resolvers.solar, counted = res.value(r.id + ".semi_major_axis");
+  if(counted === null) return;
+  const a = counted * Math.pow(10, parseFloat($("rg-radius").value));
+  solarRadii[r.id] = a;
+  $("radius-read").textContent = r.id + " a = " + a.toPrecision(5) + " (USER-SET; counted " + counted + ")";
+  buildSolarKeepSelection(r.id);
+});
+function buildSolarKeepSelection(id){
+  const keep = renderer.selected;
+  buildSolar();
+  renderer.selected = renderer.rings.find(r => r.id === id) || keep;
+}
+$("solar-send").addEventListener("click", () => {
+  const reg = COMPUTE.makeRegistry({ KEPLER: window.KEPLER, BOHR: window.BOHR, resolver: resolvers.solar });
+  sendCalc("Solar System — " + solarSubject.name, reg.solar({ def: solarSubject }, { laplaceLock: $("ck-laplace").checked }));
+});
+
+/* ---------- Periodic ---------- */
+function periodicSpecs(){
+  const cfg = BOHR.configuration(periodicZ);
+  const specs = [];
+  const byShell = {};
+  cfg.subshells.forEach(s => { (byShell[s.n] = byShell[s.n] || []).push(s); });
+  for(const n of Object.keys(byShell).map(Number).sort((a,b) => a-b)){
+    const occ = [];
+    const subs = byShell[n];
+    subs.forEach((s, si) => {
+      for(let j = 0; j < s.count; j++){
+        occ.push({ label: "", kind: "electron", off: (si / subs.length) + (j - (s.count-1)/2) * 0.035, size: 4, subshell: s.label });
+      }
+    });
+    specs.push({ id: "n" + n, label: "n=" + n, color: ["#c9a227","#a8d8ff","#b2e297","#d89a7e","#93b78e","#e8c84a","#cf7038"][n-1] || "#c9a227",
+                 radius: BOHR.shellRadius(n), rate: 0, // set below
+                 phase0: 0, occupants: (periodicOcc[n] != null ? Array.from({length: periodicOcc[n]}, (_, j) => ({ label: "", kind: "electron", off: (j - (periodicOcc[n]-1)/2) * 0.05, size: 4, subshell: "USER-SET" })) : occ), n: n });
+  }
+  // rate ∝ Z²/n³, normalized so n=1 turns at 0.05·Z² rev/s capped for viewability
+  specs.forEach(s => { s.rate = 0.05 * Math.pow(periodicZ, 2) / Math.pow(s.n, 3); });
+  return specs;
+}
+function buildPeriodic(){
+  $("pname").textContent = ELEMENTS[periodicZ] || "";
+  renderer.setEnvironment("Z = " + periodicZ + " · " + (ELEMENTS[periodicZ] || ""), "shells at n² · rates ∝ Z²/n³ · free = excited/unbound", periodicSpecs());
+  const st = renderer.state();
+  $("hud").innerHTML = BOHR.configurationString(periodicZ) + " · rings pinned " + st.pinned + " / free " + st.free + " · free here reads excited/unbound";
+  updateDE(); occRead();
+}
+function updateDE(){
+  const res = resolvers.periodic, R = res ? res.value("rydberg.energy") : null;
+  const f = parseInt($("pfrom").value,10), t = parseInt($("pto").value,10);
+  if(R === null){ $("de-read").innerHTML = '<span class="nc">ΔE NOT COMPUTED (no counted Rydberg energy)</span>'; return; }
+  if(f === t){ $("de-read").textContent = ""; return; }
+  const dE = BOHR.transitionEnergy(R, periodicZ, f, t);
+  $("de-read").textContent = "ΔE " + f + "→" + t + " = " + Math.abs(dE).toFixed(4) + " eV " + (dE > 0 ? "absorption" : "emission");
+}
+$("pz").addEventListener("change", () => { periodicZ = Math.max(1, Math.min(36, parseInt($("pz").value,10) || 1)); buildPeriodic(); });
+$("pfrom").addEventListener("change", updateDE);
+$("pto").addEventListener("change", updateDE);
+$("btn-jump").addEventListener("click", () => {
+  const f = parseInt($("pfrom").value,10), t = parseInt($("pto").value,10);
+  const from = renderer.rings.find(r => r.n === f), to = renderer.rings.find(r => r.n === t);
+  if(!from || !to || f === t) return;
+  if(!from.occupants.length){ $("de-read").innerHTML = '<span class="nc">no electron in shell n=' + f + '</span>'; return; }
+  if(to.occupants.length >= BOHR.shellCapacity(t)){ $("de-read").innerHTML = '<span class="nc">shell n=' + t + ' is full (2n² = ' + BOHR.shellCapacity(t) + ')</span>'; return; }
+  renderer.jump(from, to, from.occupants.length - 1);
+  updateDE();
+});
+$("periodic-send").addEventListener("click", () => {
+  const reg = COMPUTE.makeRegistry({ KEPLER: window.KEPLER, BOHR: window.BOHR, resolver: resolvers.periodic });
+  sendCalc("Periodic Table — " + (ELEMENTS[periodicZ] || "") + " (Z=" + periodicZ + ")",
+           reg.periodic({ Z: periodicZ }, { nFrom: parseInt($("pfrom").value,10), nTo: parseInt($("pto").value,10) }));
+});
+
+/* ---------- shared chrome ---------- */
+function initRenderer(){
+  renderer = new Renderer($("cv"), {
+    onSelect: r => { if(env === "solar"){ $("rg-radius").value = 0; $("radius-read").textContent = ""; } },
+    onState: () => { if(env === "solar") updateSolarHUD([]); if(env === "periodic") buildPeriodicHUDOnly(); }
+  });
+  $("btn-hold").addEventListener("click", () => { renderer.hold = !renderer.hold; $("btn-hold").textContent = renderer.hold ? "Resume" : "Hold"; });
+  $("btn-reset").addEventListener("click", () => renderer.reset());
+  $("rg-unfold").addEventListener("input", () => renderer.setUnfold(parseFloat($("rg-unfold").value)));
+  $("rg-speed").addEventListener("input", () => { renderer.speed = parseFloat($("rg-speed").value); });
+}
+function buildPeriodicHUDOnly(){
+  const st = renderer.state();
+  $("hud").innerHTML = BOHR.configurationString(periodicZ) + " · rings pinned " + st.pinned + " / free " + st.free + " · free here reads excited/unbound";
+}
+$("solar-controls").classList.add("hidden");
+$("solar-controls-below").classList.add("hidden");
+
+
+/* ---------- addendum controls (David's rule, 2026-12-29: more controls,
+   each beside the operation it drives) ---------- */
+let solarRateFactor = {};   // body id -> USER-SET period factor (Kepler lock off)
+let periodicOcc = {};       // shell n -> USER-SET occupancy (what-if; counted config otherwise)
+$("rg-phase").addEventListener("input", () => {
+  const r = renderer && renderer.selected; if(!r) return;
+  r.theta = parseFloat($("rg-phase").value);
+  $("phase-read").textContent = r.id + " θ = " + r.theta.toFixed(3) + " rev (USER-SET)";
+});
+$("btn-pinfree").addEventListener("click", () => {
+  const r = renderer && renderer.selected; if(!r) return;
+  r.tgt = r.tgt === 0 ? 1 : 0;
+  $("phase-read").textContent = r.id + (r.tgt === 0 ? " pinned" : " freed");
+});
+$("rg-rate").addEventListener("input", () => {
+  const r = renderer && renderer.selected; if(!r || env !== "solar") return;
+  solarRateFactor[r.id] = parseFloat($("rg-rate").value);
+  $("rate-read").textContent = r.id + " period factor ×" + solarRateFactor[r.id].toFixed(2) + " (USER-SET; applies with Kepler lock off)";
+  buildSolarKeepSelection(r.id);
+});
+function countedShellCount(n){
+  const cfg = BOHR.configuration(periodicZ);
+  return cfg.subshells.filter(s => s.n === n).reduce((a, s) => a + s.count, 0);
+}
+function occRead(){
+  const n = parseInt($("pshell").value, 10);
+  const c = countedShellCount(n);
+  $("occ-read").textContent = "n=" + n + ": " + (periodicOcc[n] != null ? periodicOcc[n] + " USER-SET" : c + " counted") + " / 2n²=" + BOHR.shellCapacity(n);
+}
+$("pshell").addEventListener("change", occRead);
+function occStep(d){
+  const n = parseInt($("pshell").value, 10);
+  const cur = periodicOcc[n] != null ? periodicOcc[n] : countedShellCount(n);
+  periodicOcc[n] = Math.max(0, Math.min(BOHR.shellCapacity(n), cur + d));
+  buildPeriodic(); occRead();
+}
+$("occ-minus").addEventListener("click", () => occStep(-1));
+$("occ-plus").addEventListener("click", () => occStep(1));
+
+/* ---------- boot ---------- */
+(async function boot(){
+  initRenderer();
+  try{
+    resolvers.solar = await DATASETS.loadDataset("solar");
+    resolvers.periodic = await DATASETS.loadDataset("periodic");
+    resolvers.bsd = await DATASETS.loadDataset("bsd");
+  }catch(e){ err("datasets unavailable — counted values will read NOT COMPUTED: " + e.message); }
+  await initBSD();
+})();
 })();
 </script>
 </body>
