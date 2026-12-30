@@ -88,9 +88,23 @@ def q_inputs(L):
     start = [i for i, l in enumerate(lines) if l.startswith(f' {{curve:"{L}"') or l.startswith(f'{{curve:"{L}"')
              or l.lstrip().startswith(f'{{curve:"{L}"')]
     start = [i for i in start if "&quot;" not in lines[i]]
-    if len(start) != 1:
-        die(f"{L}: expected one D5.html record, found {len(start)}")
+    if not start:
+        die(f"{L}: no D5.html record found")
+    # D5 v3 carries the VALS block twice (the calculator's record, and a copy headed "verbatim from
+    # D5.html (VALS)"). Several copies are accepted only if every copy's record block is byte-identical
+    # (the record line and the lines up to the next record or the block's end); the first is cited.
+    def rec_block(k):
+        out = [lines[k]]
+        for j in range(k + 1, len(lines)):
+            t = lines[j].lstrip()
+            if t.startswith("{curve:") or t.startswith("];"):
+                break
+            out.append(lines[j])
+        return out
+    if any(rec_block(k) != rec_block(start[0]) for k in start[1:]):
+        die(f"{L}: D5.html carries {len(start)} copies of the record (lines {[k + 1 for k in start]}) that differ")
     i0 = start[0]
+    D5_COPIES[L] = [k + 1 for k in start]
     mN = re.search(r'N:"(\d+)', lines[i0])
     pl = next((j for j in range(i0, i0 + 4) if lines[j].lstrip().startswith("primes:")), None)
     ql = next((j for j in range(i0, i0 + 5) if lines[j].lstrip().startswith("Q:")), None)
@@ -150,8 +164,10 @@ def q_inputs(L):
             "records": recs, "readme_line": rline, "semistable": L in SEMISTABLE}
 
 
-# 143a1's ledger file has no header: its conductor comes from D5.html line 5974.
-COND_143A1 = ([11, 13], ("D5.html", 5974))
+# 143a1's ledger file has no header: its conductor comes from its D5.html record line (the N field),
+# located by the same parse as the Q inputs (D5 v3: line 6021; the 370aff7e file: line 5974).
+COND_143A1_BAD = [11, 13]
+D5_COPIES = {}
 
 
 def die(msg):
@@ -358,7 +374,7 @@ def main(argv):
         bad_src = f"the ledger file's own header (StewardGen/ledgers/ledger-{L}.json: bad_primes {bad})"
     else:
         entries, excl = d, []
-        bad, (src_file, src_line) = COND_143A1
+        bad, src_file, src_line = COND_143A1_BAD, D5, q_inputs("143a1")["N_line"]
         line = repo_line(src_file, src_line)
         if "143 = 11" not in line or "13" not in line:
             die("143a1: conductor source line does not carry N = 143 = 11·13")

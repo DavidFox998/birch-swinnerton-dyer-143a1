@@ -1,0 +1,49 @@
+diff -r -x .lake /tmp/bq/StewardLocal37a1/EMISSION.txt /tmp/b4/StewardLocal37a1/EMISSION.txt
+2c2
+< emitter: StewardGen/emit_local.py (sha256 942d6a694a591ff2e7c2d656a16429ff487e41f02a6cbcd0b5209856ac177a87)
+---
+> emitter: StewardGen/emit_local.py (sha256 76fef9fc0730da1c68e98ff5d753c615404cef50b36733496b3f25152cfd638b)
+7c7
+< Q: qComputed = product of p^e over 1 record(s) = 1369 = banked (D5.html:5992); N = 37
+---
+> Q: qComputed = product of p^e over 1 record(s) = 1369 = banked (D5.html:6040); N = 37
+9c9
+< tree hash (sha256 of the file list below): 50c289ad4c87f44b3752cd261fc42564d6ffa700fe5172b2d111fc4909cf579f
+---
+> tree hash (sha256 of the file list below): cebdf2630c164f9c4214cf127efb29e96c9930c32390ab43aceab9fe165df142
+12c12
+< fa0f32db0c877fb64ba0780c9503b04024eae91c5123e331df64df99efd9344d  LOCAL-DATA.json
+---
+> 91cc4652e299dc3fd56e42e84b9559ce2d41d2a27ea70504e685cc0913d717f6  LOCAL-DATA.json
+1315c1315
+< e93b3eb40e939b69eed3c2573f31fc0cace6a22a3cb4e8d11b1a3c5fc215a51a  StewardLocal37a1/QBlock.lean
+---
+> e7e73e01d5d5a2fb9115125953debe951cd16fbefa4dda56e5d55acf652da5ed  StewardLocal37a1/QBlock.lean
+diff -r -x .lake /tmp/bq/StewardLocal37a1/LOCAL-DATA.json /tmp/b4/StewardLocal37a1/LOCAL-DATA.json
+20c20
+<   "banked_source": "D5.html:5992",
+---
+>   "banked_source": "D5.html:6040",
+30c30
+<     "cite": "D5.html:5991 (37 multiplicative, c = 1); f = v_37(N) = 1, N = 37 (D5.html:5990); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:35)"
+---
+>     "cite": "D5.html:6039 (37 multiplicative, c = 1); f = v_37(N) = 1, N = 37 (D5.html:6038); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:35)"
+diff -r -x .lake /tmp/bq/StewardLocal37a1/StewardLocal37a1/QBlock.lean /tmp/b4/StewardLocal37a1/StewardLocal37a1/QBlock.lean
+16,17c16,17
+< them from those files at emission. Banked N = 37 (D5.html:5990). Banked Q = 1369
+< (D5.html:5992, MEASURED there).
+---
+> them from those files at emission. Banked N = 37 (D5.html:6038). Banked Q = 1369
+> (D5.html:6040, MEASURED there).
+49c49
+<     "D5.html:5991 (37 multiplicative, c = 1); f = v_37(N) = 1, N = 37 (D5.html:5990); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:35)"⟩
+---
+>     "D5.html:6039 (37 multiplicative, c = 1); f = v_37(N) = 1, N = 37 (D5.html:6038); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:35)"⟩
+58c58
+< /-- The computation reproduces the banked Q (D5.html:5992). -/
+---
+> /-- The computation reproduces the banked Q (D5.html:6040). -/
+62c62
+< /-- The records' conductor exponents reproduce the banked N (D5.html:5990). -/
+---
+> /-- The records' conductor exponents reproduce the banked N (D5.html:6038). -/

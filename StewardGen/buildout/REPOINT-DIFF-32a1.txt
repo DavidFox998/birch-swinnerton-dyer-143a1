@@ -1,0 +1,49 @@
+diff -r -x .lake /tmp/bq/StewardLocal32a1/EMISSION.txt /tmp/b4/StewardLocal32a1/EMISSION.txt
+2c2
+< emitter: StewardGen/emit_local.py (sha256 942d6a694a591ff2e7c2d656a16429ff487e41f02a6cbcd0b5209856ac177a87)
+---
+> emitter: StewardGen/emit_local.py (sha256 76fef9fc0730da1c68e98ff5d753c615404cef50b36733496b3f25152cfd638b)
+7c7
+< Q: qComputed = product of p^e over 1 record(s) = 64 = banked (D5.html:6043); N = 32
+---
+> Q: qComputed = product of p^e over 1 record(s) = 64 = banked (D5.html:6091); N = 32
+9c9
+< tree hash (sha256 of the file list below): 76df9d9b6c2bbb26481c63a79fea41ad11f6cc2bf85e3050374e72fb4653504a
+---
+> tree hash (sha256 of the file list below): 359dbab4b70ebea567ca61ee4c2426b53b02e3f3afe93da3fec48954e09e82b5
+12c12
+< 1da2a37e613f63ffcef865490011be0e7db5c1f0ac96e62580d795d37c3dbade  LOCAL-DATA.json
+---
+> 8a1d90dc51e02465554b0c4860fef818a07a6afc352a929b2dbd016356c20443  LOCAL-DATA.json
+1316c1316
+< ca78e533b515ca036de2a3c6116c219a55ec36636fd3682d0977c23c8cab8f1f  StewardLocal32a1/QBlock.lean
+---
+> 70b50d9c8e60be33cddd954ada6b34f4937a94d61ceea58b36fce558e835afdd  StewardLocal32a1/QBlock.lean
+diff -r -x .lake /tmp/bq/StewardLocal32a1/LOCAL-DATA.json /tmp/b4/StewardLocal32a1/LOCAL-DATA.json
+18c18
+<   "banked_source": "D5.html:6043",
+---
+>   "banked_source": "D5.html:6091",
+28c28
+<     "cite": "D5.html:6042 (2 additive, c = 4); f = 5 (D5.html:6042); e = 6, CITED local input (StewardGen/q-sources/README.md:38, PARI lfunsympow method per DERIVATION section D3)"
+---
+>     "cite": "D5.html:6090 (2 additive, c = 4); f = 5 (D5.html:6090); e = 6, CITED local input (StewardGen/q-sources/README.md:38, PARI lfunsympow method per DERIVATION section D3)"
+diff -r -x .lake /tmp/bq/StewardLocal32a1/StewardLocal32a1/QBlock.lean /tmp/b4/StewardLocal32a1/StewardLocal32a1/QBlock.lean
+16,17c16,17
+< them from those files at emission. Banked N = 32 (D5.html:6041). Banked Q = 64
+< (D5.html:6043, MEASURED there).
+---
+> them from those files at emission. Banked N = 32 (D5.html:6089). Banked Q = 64
+> (D5.html:6091, MEASURED there).
+49c49
+<     "D5.html:6042 (2 additive, c = 4); f = 5 (D5.html:6042); e = 6, CITED local input (StewardGen/q-sources/README.md:38, PARI lfunsympow method per DERIVATION section D3)"⟩
+---
+>     "D5.html:6090 (2 additive, c = 4); f = 5 (D5.html:6090); e = 6, CITED local input (StewardGen/q-sources/README.md:38, PARI lfunsympow method per DERIVATION section D3)"⟩
+58c58
+< /-- The computation reproduces the banked Q (D5.html:6043). -/
+---
+> /-- The computation reproduces the banked Q (D5.html:6091). -/
+62c62
+< /-- The records' conductor exponents reproduce the banked N (D5.html:6041). -/
+---
+> /-- The records' conductor exponents reproduce the banked N (D5.html:6089). -/

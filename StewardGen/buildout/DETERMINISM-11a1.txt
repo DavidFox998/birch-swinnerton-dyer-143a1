@@ -1,0 +1,3 @@
+DETERMINISM — 11a1 local tree on D5 690192dd, two emissions (cwd StewardGen/ and cwd /tmp)
+tree hash (both): 2d00d6b7a3138c7db0881f9f08d15ab582aceb4e6308217bc2f64b46739d140d
+diff -r: empty

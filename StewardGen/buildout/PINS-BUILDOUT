@@ -1,0 +1,74 @@
+PINS — Steward BSD build-out (Claude, builder seat), written 2026-12-29 BEFORE any build-out code
+Order: COMMAND-STEWARD-BUILDOUT-2026-12-29.md (Drive id 1wP6-Ec-iFM_lkZHoDsxDUO46_XjkCc8E)
+  sha256 050a85fdef63271816c5f68bd381a24793e9a32e90c9b0a3c52c416be7e9a664 (matches the order's 050a85fd…), 6,915 B
+Repo: DavidFox998/birch-swinnerton-dyer-143a1
+  steward-count-bsd head afcc302ddf14140d0092cc72e53152bbc5884982 (= the order's afcc302d)
+  steward-pin-48a9e6a head 138c826d240ee6ca60ba9dbec6c6465503a0d181 (tree 4cfbacc9…, 942 blobs; = merge-base of the two branches)
+  house pin 48a9e6ae9b22ded24961fe39444b1bbbed1963bc (tag bsd-bl5-assembly-2026-12-28 -> 48a9e6a; untouched)
+
+D5 v3 (Phase 0 input)
+  source: Zenodo record 25775481, file ophanim-v3-tree.zip (md5 b96294e4702f0b00d614e9e30933c3f6, matches Zenodo's
+    checksum; 3,955,742 B; sha256 1ab1f1fe682230f2ddd4d53f5098b95161b5f6f8db491f53aaf90eb166e8877b)
+  member index.html: sha256 4f73eda3a5575d51d9690b2b43366aefdaf3f3f2dd1fef1f8f28943243365c0e, 1,111,112 B (= the order's)
+  member ophanim-V3-mainpage.html: byte-identical to index.html
+  replaces D5.html sha256 370aff7ec640c41c7c262c52f32ab11d2566e9e4e5e4804dab0a89e19fc00998 (1,010,413 B; blob 2ca309ac)
+
+Inputs at afcc302 (sha256, path under StewardGen/ unless noted)
+  942d6a694a591ff2e7c2d656a16429ff487e41f02a6cbcd0b5209856ac177a87  emit_local.py
+  91eeab62dac33a3173eb23843c2f6898e9cf81014e5368e3512356c985bf6f04  emit_tree.py
+  6bef499dbd9290969611c520860434e043270abf0eac79d27e03a37bd68371b0  gate_runner.py
+  a1176a28565df69a6da8b4bc12491502b6e6cf800ce4224ed164ca0b4654bc91  ledger_compute.py
+  f39feeb43db2a8fdac870dd44e12076483b83731bfe03c5ae79f4cc49eae2502  q-sources/README.md (with erratum + correction)
+  01625d0e99a5d9fd3f30981079047950b967ec08d27d2dc7bb92ddef9c468083  q-sources/D5-CURVE-RECORDS.txt
+  2d2ec5f3d367e44efb44c379931f3b3bbffba7ee45b23390e1131f3e9146cc0a  ../calculator/cm-finder/l12-build/DERIVATION.md
+  6dff65576451b1ec2f17dc66cb38e552d6e7267a0cbbc3c942ed76b621073357  token-map.json (map hash 4454613918847101…)
+
+Pre-code findings (read-only, before any change)
+  F0-1. The seven curve records in v3 are content-identical to the repo file and sit exactly +47 lines lower
+        (143a1 5974 -> 6021; 37a1 5990 -> 6037; 389a1 6004 -> 6051; 11a1 6018 -> 6065; 27a1 6031 -> 6078;
+        32a1 6041 -> 6088; 36a1 6050 -> 6097).
+  F0-2. v3 carries the VALS block TWICE: the calculator's record at lines 6020-6106 and a copy at 7233-7319 headed
+        "The calculator's record, verbatim from D5.html (VALS)". The two 87-line blocks are byte-identical, and both
+        are byte-identical to the 370aff7e file's single block (5973-6059). The emitter's guard "exactly one record
+        per curve" would HOLD on v3. Planned machinery change (not a record patch): accept several copies only if
+        every copy's record block is byte-identical; cite the first (the calculator's record); report the count.
+  F0-3. emit_local.py hard-codes 143a1's conductor source as D5.html:5974 (COND_143A1). Planned change: take the
+        line from the parsed record (so it re-cites to 6021), keeping the "143 = 11·13" content check.
+  F1-1. (Phase 1 pre-read.) No theorem in the 48a9e6a tree states rank E(Q) = 1 as a proved value:
+        - BSD_AlgRankOne_CLOSED / BSD_ClayRank_Proved prove `BSD_Rank 143 = 1` where
+          `def BSD_Rank (N) := if N = 143 then 1 else 0` (Towers/BSD/B01_EllipticCurve.lean:47), "LMFDB-anchored";
+          the same file says of BSD_Rank_143: "NOT a proved value".
+        - BSD_BL5_assembly_Q (Towers/BSD/BSD_SchaeferBL5Assembly.lean:95) is conditional on five named hypotheses
+          and concludes the Sha[2]-lift and LC-T <= LC-I statements, not rank; its header: "No finiteness /
+          Sel^2 = 0 / Sha[2] = 0 claim beyond the conditional statements proved here."
+        - BSD_localRows_kernel_Q (BSD_SchaeferF2Assembly.lean:56) is the certificate's F2 kernel {0, 65}; its header:
+          "LC-T = LC-I is NOT claimed here", "No finiteness / Sel^2 = 0 / Sha[2] = 0 claim".
+        - The house balance sheet (README.md:12 at 48a9e6a) types "rank E(Q) = 1 is PROVED" by the 2-descent
+          certificate: F2 core machine-checked, descent framework (Schaefer–Simon; Tate local duality) CITED.
+        Phase 1's 143a1 item requires "the rank theorem's file and name, from the pin tree". To be settled in
+        Phase 1 against the order's discipline (values never upgraded; a disagreement stops the phase).
+
+Plan
+  Phase 0: commit v3 as D5.html on steward-pin-48a9e6a (tree diff = D5.html only); merge that branch into
+    steward-count-bsd so the emitter's repo file is the file of record; emitter changes F0-2, F0-3 only;
+    re-emit seven trees; parse/multiply-back per curve (HOLD otherwise); 11a1 twice; seven QBlocks build;
+    runner on seven, scope labelled.
+  Phases 1-3 per the order, each stopping on its own failure.
+
+ADDENDUM 1 (2026-12-29 18:4x PST, before any v4 commit or re-emission): D5 v4 supersedes v3
+  David, 18:28: the v3 page (4f73eda3) carried a staging banner ("STAGED BUILD — NOT THE LIVE OPHANIM"); re-mint.
+  David, 18:37: hash of record 690192dd…, corrective re-mint DOI 10.5281/zenodo.25775833; "Claude building against
+    the real hash". This amends the order's Phase 0 hash (4f73eda3 -> 690192dd) and source record (25775481 -> 25775833).
+  source: Zenodo record 25775833 (version ophanim-v3-bannerfix-2026-12-29, concept 22048585),
+    file ophanim-v3-tree-bannerfix.zip md5 4db17d8b443cdee7b7ac8b10be41d5ed (matches Zenodo), 3,955,758 B,
+    sha256 b57846396ca80682ea6ae43497d28c6d650b1910139bb5fb690d38e8506de918
+  member index.html: sha256 690192dda73fee3cd15258788aac088387cc94f0d5336b3a03a9f33fbcaaa6f5, 1,111,107 B
+    (ophanim-V3-mainpage.html byte-identical); "STAGED BUILD" occurrences: 0
+  diff against v3 (4f73eda3): exactly two lines — + `<link rel="canonical" href="https://ophanim.zerobeacon.ai/">`
+    at line 7; - the staged-banner span at v3 line 6251 (after both VALS blocks' first copy, before nothing cited).
+  records now +48 on the 370aff7e file (143a1 6022, 37a1 6038, 389a1 6052, 11a1 6066, 27a1 6079, 32a1 6089,
+    36a1 6098); the VALS copy stays at 7233-7319 (the +1 and -1 cancel there). Talitha's 6022 / 6079 agree.
+  Already pushed before the banner report: steward-pin-48a9e6a 324c6a06 (v3 as D5.html, one-file diff).
+    v4 is committed on top of it (one-file diff again); nothing is rewritten. The local, unpushed merge of v3
+    into steward-count-bsd (9b023cf) is discarded and redone with v4.
+  Emitter changes F0-2 / F0-3 (made against v3) are unchanged and apply as written.

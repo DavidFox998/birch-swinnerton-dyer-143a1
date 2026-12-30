@@ -1,0 +1,5 @@
+emitter: StewardGen/emit_local.py (sha256 76fef9fc0730da1c68e98ff5d753c615404cef50b36733496b3f25152cfd638b)
+layout: v2-local (one APrime<p>.lean per entry: 1223 modules; 77 bundles of <= 16, assembly only; QBlock)
+bad primes [3] (the ledger file's own header (StewardGen/ledgers/ledger-27a1.json: bad_primes [3])); excluded in range []
+Q: qComputed = product of p^e over 1 record(s) = 81 = banked (D5.html:6081); N = 27
+tree hash (sha256 of the file list below): 147f0e595e5d4c9303b4310f2177fe123b0d6d3b7cff30b1adc197bf7678a9e0

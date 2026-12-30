@@ -1,0 +1,4 @@
+CONTROL — duplicate-copy guard (F0-2)
+Planted: Q:"81" -> Q:"82" in the SECOND copy of the 27a1 record (D5.html line 7293), working tree only; restored after (sha256 690192dd re-checked).
+emit_local.py 27a1 -> exit 2
+HOLD: 27a1: D5.html carries 2 copies of the record (lines [6079, 7291]) that differ

@@ -1,0 +1,74 @@
+diff -r -x .lake /tmp/bq/StewardLocal143a1/EMISSION.txt /tmp/b4/StewardLocal143a1/EMISSION.txt
+2c2
+< emitter: StewardGen/emit_local.py (sha256 942d6a694a591ff2e7c2d656a16429ff487e41f02a6cbcd0b5209856ac177a87)
+---
+> emitter: StewardGen/emit_local.py (sha256 76fef9fc0730da1c68e98ff5d753c615404cef50b36733496b3f25152cfd638b)
+6,7c6,7
+< bad primes [11, 13] (D5.html:5974 (N: 143 = 11·13; this ledger file has no header)); excluded in range []
+< Q: qComputed = product of p^e over 2 record(s) = 20449 = banked (D5.html:5976); N = 143
+---
+> bad primes [11, 13] (D5.html:6022 (N: 143 = 11·13; this ledger file has no header)); excluded in range []
+> Q: qComputed = product of p^e over 2 record(s) = 20449 = banked (D5.html:6024); N = 143
+9c9
+< tree hash (sha256 of the file list below): 2bc10562b852477bba20898260af1fef5cf901c475ad3432508de1c2683d5504
+---
+> tree hash (sha256 of the file list below): ee7e783d4140ab5b29c7f590cf845e0585b5b965cf0161d787c674b696e93284
+12c12
+< 067f486b1ff80f1d11ef02f890a665db67ea3d50def19254ef7c8c67dec7a2c6  LOCAL-DATA.json
+---
+> 35bc327173632d1cb4c02060e08adffee034f5e325eaa2a387d611ca9b5418b8  LOCAL-DATA.json
+1315,1316c1315,1316
+< 73b29f6a2ddeea922ea95d9edd6651b833103a85bde4851d18d324a8501fd177  StewardLocal143a1/Ledger.lean
+< 65f07402eb5b5b4a8889555d036539a4b2a84e20043a792b13f2dad4c2a347fd  StewardLocal143a1/QBlock.lean
+---
+> 6282b38cddcc8536c6c97b552b687b011924f3cfa13bef8df497788bd7bf378b  StewardLocal143a1/Ledger.lean
+> 25e1926894306b52bc332ca7b5aa7af9f18b45a9a61e9b3074753ce20dbc0c82  StewardLocal143a1/QBlock.lean
+diff -r -x .lake /tmp/bq/StewardLocal143a1/LOCAL-DATA.json /tmp/b4/StewardLocal143a1/LOCAL-DATA.json
+14c14
+<  "bad_primes_source": "D5.html:5974 (N: 143 = 11\u00b713; this ledger file has no header)",
+---
+>  "bad_primes_source": "D5.html:6022 (N: 143 = 11\u00b713; this ledger file has no header)",
+19c19
+<   "banked_source": "D5.html:5976",
+---
+>   "banked_source": "D5.html:6024",
+29c29
+<     "cite": "D5.html:5975 (11 multiplicative, c = 1); f = v_11(N) = 1, N = 143 (D5.html:5974); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"
+---
+>     "cite": "D5.html:6023 (11 multiplicative, c = 1); f = v_11(N) = 1, N = 143 (D5.html:6022); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"
+37c37
+<     "cite": "D5.html:5975 (13 multiplicative, c = 2); f = v_13(N) = 1, N = 143 (D5.html:5974); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"
+---
+>     "cite": "D5.html:6023 (13 multiplicative, c = 2); f = v_13(N) = 1, N = 143 (D5.html:6022); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"
+diff -r -x .lake /tmp/bq/StewardLocal143a1/StewardLocal143a1/Ledger.lean /tmp/b4/StewardLocal143a1/StewardLocal143a1/Ledger.lean
+21c21
+< **Bad primes.** The bad primes of 143a1 (p | N) are 11, 13, from D5.html:5974 (N: 143 = 11·13; this ledger file has no header). None of them lies in the ledger range: every ledger prime is good. Verify.lean proves `ledger_good`: no ledger prime is in `badPrimes`.
+---
+> **Bad primes.** The bad primes of 143a1 (p | N) are 11, 13, from D5.html:6022 (N: 143 = 11·13; this ledger file has no header). None of them lies in the ledger range: every ledger prime is good. Verify.lean proves `ledger_good`: no ledger prime is in `badPrimes`.
+44c44
+< /-- The bad primes of 143a1 (p | N), from D5.html:5974 (N: 143 = 11·13; this ledger file has no header). -/
+---
+> /-- The bad primes of 143a1 (p | N), from D5.html:6022 (N: 143 = 11·13; this ledger file has no header). -/
+diff -r -x .lake /tmp/bq/StewardLocal143a1/StewardLocal143a1/QBlock.lean /tmp/b4/StewardLocal143a1/StewardLocal143a1/QBlock.lean
+16,17c16,17
+< them from those files at emission. Banked N = 143 (D5.html:5974). Banked Q = 20449
+< (D5.html:5976, MEASURED there).
+---
+> them from those files at emission. Banked N = 143 (D5.html:6022). Banked Q = 20449
+> (D5.html:6024, MEASURED there).
+49c49
+<     "D5.html:5975 (11 multiplicative, c = 1); f = v_11(N) = 1, N = 143 (D5.html:5974); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"⟩,
+---
+>     "D5.html:6023 (11 multiplicative, c = 1); f = v_11(N) = 1, N = 143 (D5.html:6022); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"⟩,
+51c51
+<     "D5.html:5975 (13 multiplicative, c = 2); f = v_13(N) = 1, N = 143 (D5.html:5974); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"⟩
+---
+>     "D5.html:6023 (13 multiplicative, c = 2); f = v_13(N) = 1, N = 143 (D5.html:6022); e = 2, Steinberg rule (calculator/cm-finder/l12-build/DERIVATION.md:99; StewardGen/q-sources/README.md:33)"⟩
+60c60
+< /-- The computation reproduces the banked Q (D5.html:5976). -/
+---
+> /-- The computation reproduces the banked Q (D5.html:6024). -/
+64c64
+< /-- The records' conductor exponents reproduce the banked N (D5.html:5974). -/
+---
+> /-- The records' conductor exponents reproduce the banked N (D5.html:6022). -/
