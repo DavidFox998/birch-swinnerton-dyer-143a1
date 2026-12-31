@@ -77,4 +77,47 @@ theorem BSD_Cheb_s_cyc_avoid {N : Type*} [Field N] [NumberField N] [Algebra BSD_
   · rw [pow_one]
     exact hQ.mem_stabilizer
 
+/-- **Brick 3d-1 — presentation transport.** Stabilizer membership
+for `Gal(↥N/BSD_K43)` on `𝓞 ↥N` transports from Mathlib's generic
+action to the model's action.
+
+The two actions are genuinely different instances. Mathlib's
+generic action on `𝓞 ↥N` (`NumberField.RingOfIntegers.
+instMulSemiringAction`, the `integralClosure ℤ ↥N` subtype action)
+is the one in which (I2)'s conclusion — and hence
+`BSD_Cheb_s_cyc_avoid`'s — is stated; the model's action is
+`BSD_galActionIntegers` (B2: `IsIntegralClosure.MulSemiringAction`
+along `galRestrict`), the one the model's finite-level language
+(and so the frozen statement of §3) is stated in. The hypothesis
+`h` is therefore written with the generic instance named
+explicitly; the conclusion takes the ambient (model) instance.
+
+Proof: both pointwise ideal actions are `Ideal.map` of the
+respective `MulSemiringAction.toRingHom` (`Ideal.pointwise_smul_def`,
+an `rfl`-lemma, so `h` is accepted in map form by defeq, and the
+goal changes to map form by `show`). The two ring homs agree:
+on elements of `𝓞 ↥N` both coerce to the automorphism itself on
+`↥N` — the model side by `BSD_gal_smul_coe`, the generic side by
+definition of the subtype action (the final `rfl`). -/
+theorem BSD_Cheb_stabilizer_transport
+    (N : IntermediateField BSD_K43 BSD_Kbar43)
+    [FiniteDimensional BSD_K43 N] [IsGalois BSD_K43 N]
+    (σ : Gal(↥N/BSD_K43)) (𝔓 : Ideal (𝓞 ↥N))
+    (h : σ ∈ @MulAction.stabilizer Gal(↥N/BSD_K43) (Ideal (𝓞 ↥N)) _
+      (@DistribMulAction.toMulAction Gal(↥N/BSD_K43) (Ideal (𝓞 ↥N)) _ _
+        (@Ideal.pointwiseDistribMulAction Gal(↥N/BSD_K43) (𝓞 ↥N) _ _
+          (@NumberField.RingOfIntegers.instMulSemiringAction ↥N _
+            Gal(↥N/BSD_K43) _ _))) 𝔓) :
+    σ ∈ MulAction.stabilizer Gal(↥N/BSD_K43) 𝔓 := by
+  have hmap : 𝔓.map (@MulSemiringAction.toRingHom Gal(↥N/BSD_K43) _ (𝓞 ↥N) _
+      (@NumberField.RingOfIntegers.instMulSemiringAction ↥N _
+        Gal(↥N/BSD_K43) _ _) σ) = 𝔓 := h
+  show 𝔓.map (MulSemiringAction.toRingHom _ _ σ) = 𝔓
+  rw [← hmap]
+  congr 1
+  ext y
+  rw [MulSemiringAction.toRingHom_apply, BSD_gal_smul_coe,
+    MulSemiringAction.toRingHom_apply]
+  rfl
+
 end Towers.BSD
