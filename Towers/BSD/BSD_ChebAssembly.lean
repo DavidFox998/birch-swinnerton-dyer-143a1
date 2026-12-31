@@ -120,4 +120,52 @@ theorem BSD_Cheb_stabilizer_transport
     MulSemiringAction.toRingHom_apply]
   rfl
 
+/-- **Brick 3d-3 — the frozen assembly: `BSD_Cheb_SCYC`.**
+
+S-CYC over an intermediate field `N` of `BSD_Kbar43`, universal
+`τ`, unramified stabilizer conclusion, finite-avoidance clause
+`𝔭 ∉ T` folded in — the exact statement of
+SCOPE-CHEB3D-RECORD-2026-12-31 §1. Assembled from brick 3d-2 at
+`↥N` (avoidance form of 3c-0) with the stabilizer membership
+transported to the model's action by brick 3d-1.
+
+**Freeze.** With this signature landed, the form is frozen:
+β1 fires on it, β2 cites it; any later change to the statement
+is a programme-level re-scope, not an edit. -/
+theorem BSD_Cheb_SCYC
+    (N : IntermediateField BSD_K43 BSD_Kbar43)
+    [FiniteDimensional BSD_K43 N] [IsGalois BSD_K43 N]
+    (τ : Gal(N/BSD_K43))
+    (T : Finset (Ideal (NumberField.RingOfIntegers BSD_K43))) :
+    ∃ (𝔭 : Ideal (NumberField.RingOfIntegers BSD_K43))
+      (𝔓 : Ideal (NumberField.RingOfIntegers N)),
+      𝔓.IsPrime ∧ 𝔓.LiesOver 𝔭 ∧ 𝔭 ∉ T ∧
+      Ideal.ramificationIdx 𝔓
+        (NumberField.RingOfIntegers BSD_K43) = 1 ∧
+      ∃ s : ℕ, Odd s ∧ 1 ≤ s ∧
+        τ ^ s ∈ MulAction.stabilizer Gal(N/BSD_K43) 𝔓 := by
+  obtain ⟨𝔭, -, h𝔭T, 𝔓, h𝔓, hlies, hram, s, hs, hs1, hstab⟩ :=
+    BSD_Cheb_s_cyc_avoid (N := ↥N) τ T
+  exact ⟨𝔭, 𝔓, h𝔓, hlies, h𝔭T, hram, s, hs, hs1,
+    BSD_Cheb_stabilizer_transport N (τ ^ s) 𝔓 hstab⟩
+
+/-- **Brick 3d-3, second half — the plain S-CYC corollary.**
+`BSD_Cheb_SCYC` at `T = ∅`: the scope-§1 S-CYC shape over an
+intermediate field of `BSD_Kbar43`, with no avoidance clause.
+(The plain form over an abstract field is 3c-0's landed
+`BSD_CHEB_s_cyc` itself; no duplicate is made.) -/
+theorem BSD_Cheb_SCYC_plain
+    (N : IntermediateField BSD_K43 BSD_Kbar43)
+    [FiniteDimensional BSD_K43 N] [IsGalois BSD_K43 N]
+    (τ : Gal(N/BSD_K43)) :
+    ∃ (𝔭 : Ideal (NumberField.RingOfIntegers BSD_K43))
+      (𝔓 : Ideal (NumberField.RingOfIntegers N)),
+      𝔓.IsPrime ∧ 𝔓.LiesOver 𝔭 ∧
+      Ideal.ramificationIdx 𝔓
+        (NumberField.RingOfIntegers BSD_K43) = 1 ∧
+      ∃ s : ℕ, Odd s ∧ 1 ≤ s ∧
+        τ ^ s ∈ MulAction.stabilizer Gal(N/BSD_K43) 𝔓 := by
+  obtain ⟨𝔭, 𝔓, h𝔓, hlies, -, hram, s, hs, hs1, hstab⟩ := BSD_Cheb_SCYC N τ ∅
+  exact ⟨𝔭, 𝔓, h𝔓, hlies, hram, s, hs, hs1, hstab⟩
+
 end Towers.BSD
