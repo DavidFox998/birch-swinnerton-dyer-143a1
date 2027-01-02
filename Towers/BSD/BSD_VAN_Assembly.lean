@@ -1,6 +1,7 @@
 import Towers.BSD.BSD_VAN_ProduceInst
 import Towers.BSD.BSD_VAN_ChiLevelClosure
 import Towers.BSD.BSD_VAN_KappaPlaceJoint
+import Towers.BSD.BSD_VAN_KappaPlaceExists
 
 /-!
 # BSD_VAN_Assembly — composition wiring skeleton (PREP)
@@ -24,14 +25,21 @@ exact statement that lane must deliver.
   Krull-closed in `BSD_D2` for every `ξ` — is wired
   in below (`BSD_assembly_chiLevel_of_kerClosed_all`,
   via §8's `BSD_chiLevel_of_ker_isClosed`).
-* **SOCKET-B3** (`BSD_SocketB3Joint`): the finite-stage
-  joint condition, verbatim the right-hand side of
-  §9's `BSD_exists_good_lift_iff_finite_stages` — at
-  every finite stage `s`, one kernel element meeting
-  the `𝔓₀`-stabilizer conditions and the
-  `𝔓t`-transporter conditions at once. This is the
-  two-prime joint prescription in the exact form the
-  composition consumes.
+* **SOCKET-B3** (`BSD_SocketB3Joint`): RE-TYPED by
+  David Fox's T-MEP order 2027-01-01 18:11 PST
+  (ITEM 1) to the produced-choice ∃ form — it IS
+  `BSD_KappaPlaceExists` (build record §14, frozen
+  in `BSD_VAN_KappaPlaceExists`), exactly as frozen.
+  The previous ∀ form — the finite-stage joint
+  condition verbatim the right-hand side of §9's
+  `BSD_exists_good_lift_iff_finite_stages`,
+  quantified over EVERY `(𝔓t, 𝔓₀)` — is RETIRED:
+  it is FALSE (A₃ counterexample, build record
+  §§12/16, artifact `van/out/A3_STAGE_PROBE.py`),
+  banked false in git history + record, and is not
+  consumed anywhere after this re-type. The socket
+  now produces, at each §14 configuration, a prime
+  `𝔓t` over the produced data carrying the lift.
 
 Hypotheses are arguments (house idiom): no axioms,
 no `opaque`, no instances.
@@ -58,8 +66,9 @@ no `opaque`, no instances.
 ## Section map, priced vs actual
 
 * §A β2/κ segment (priced β2 assembly 150–350 ln
-  once (RES-HC)+(κ-PLACE) stand): socket-B3 →
-  good lift → κ package → T5 evaluation. Proved now.
+  once (RES-HC)+(κ-PLACE) stand): socket-B3
+  (produced-∃ form) → produced good lift → produced
+  κ package → T5 evaluation. Proved now.
 * §B α segment (priced α 120–260 ln): χ socket in
   its consumption forms — (VAN) unfolding, the
   §3 inclusion form, the §8 ker-closed bridge.
@@ -105,75 +114,98 @@ ker-closed input form is wired to it in
 def BSD_SocketChiLevel : Prop :=
   ∀ ξ : BSD_H1_E2, BSD_ChiLevel ξ
 
-/-- **SOCKET-B3, exact statement.** The two-prime
-joint prescription in the exact form §9's
-`BSD_exists_good_lift_iff_finite_stages` consumes:
-its right-hand side, verbatim — at every finite
-stage `s` of integral-closure elements, a single
-element of `ker (BSD_restrictHom N₀)` meeting the
-`𝔓₀`-stabilizer conditions and the
-`𝔓t`-transporter conditions simultaneously. -/
+/-- **SOCKET-B3, exact statement — RE-TYPED
+(produced-choice ∃ form).** The socket IS
+`BSD_KappaPlaceExists`, the (κ-PLACE)∃ form frozen
+in build record §14 and landed in
+`BSD_VAN_KappaPlaceExists`: at each §14
+configuration it PRODUCES a closure prime `𝔓t` over
+the produced prime `𝔓N`, carrying the §D.4-shaped
+lift. The previous ∀ socket — §9's finite-stage
+right-hand side quantified over EVERY `(𝔓t, 𝔓₀)` —
+is retired: it is FALSE (A₃ counterexample, build
+record §§12/16) and is consumed nowhere. -/
 def BSD_SocketB3Joint : Prop :=
-  ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
-      [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀]
-    (σ : BSD_GK) (τ₀ : Gal(↥N₀/BSD_K43))
-    (hσ : BSD_restrictHom N₀ σ = τ₀)
-    (𝔓t 𝔓₀ : Ideal BSD_IntClosureK),
-    ∀ s : Finset BSD_IntClosureK, ∃ e : BSD_GK,
-      BSD_restrictHom N₀ e = 1 ∧
-      (∀ x ∈ s, (x ∈ 𝔓₀ → e • x ∈ 𝔓₀) ∧
-        (x ∈ 𝔓₀ → e⁻¹ • x ∈ 𝔓₀)) ∧
-      (∀ x ∈ s, (x ∈ 𝔓t → e • x ∈ σ⁻¹ • 𝔓t) ∧
-        (x ∈ σ⁻¹ • 𝔓t → e⁻¹ • x ∈ 𝔓t))
+  BSD_KappaPlaceExists
 
 /-! ## §A β2/κ segment — proved now from SOCKET-B3 -/
 
-/-- **β2, socket-B3 → good lift.** The §9 finite-stage
-joint condition discharges (κ-PLACE)'s good-lift
-existence, through the landed §9 equivalence
-(`BSD_exists_good_lift_iff_finite_stages`, reverse
-direction). -/
+/-- **β2, socket-B3 → produced good lift.** The
+re-typed socket, unfolded/applied at a §14
+configuration: it produces the prime `𝔓t` over
+`𝔓N` and the good lift `ρ` at that produced prime.
+This is `BSD_KappaPlaceExists` itself, in the
+assembly's consumption shape. -/
 theorem BSD_assembly_goodLift_of_socketB3
     (hB3 : BSD_SocketB3Joint) :
+    ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
+    ∀ (σ : BSD_GK), σ ∈ BSD_D2 →
+    ∀ (M : IntermediateField BSD_K43 BSD_Kbar43)
+        [FiniteDimensional BSD_K43 M] [IsGalois BSD_K43 M],
+      σ ∈ M.fixingSubgroup →
+    ∀ (𝔓₀ : BSD_PlaceK),
+      BSD_contractedPrimeK43 𝔓₀.1 ∉ BSD_S43 →
+    ∀ (F₀ : IntermediateField BSD_K43 BSD_Kbar43),
+      BSD_isVanishingFieldAt ξ 𝔓₀ F₀ →
     ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
-        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀]
-      (σ : BSD_GK) (τ₀ : Gal(↥N₀/BSD_K43))
-      (hσ : BSD_restrictHom N₀ σ = τ₀)
-      (𝔓t 𝔓₀ : Ideal BSD_IntClosureK),
-      ∃ ρ : BSD_GK, BSD_restrictHom N₀ ρ = τ₀ ∧
-        ρ ∈ BSD_decompGroup 𝔓t ∧
-        ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀ :=
-  fun N₀ _ _ σ τ₀ hσ 𝔓t 𝔓₀ =>
-    (BSD_exists_good_lift_iff_finite_stages
-      N₀ σ τ₀ hσ 𝔓t 𝔓₀).mpr (hB3 N₀ σ τ₀ hσ 𝔓t 𝔓₀)
+        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀],
+      M ≤ N₀ → F₀ ≤ N₀ →
+    ∀ (𝔓N : Ideal (NumberField.RingOfIntegers N₀)),
+      BSD_restrictHom N₀ σ ∈
+        MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
+      ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
+        BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
+        ∃ ρ : BSD_GK,
+          BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
+          ρ ∈ BSD_decompGroup 𝔓t ∧
+          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 := by
+  intro ξ hξ σ hσ2 M _ _ hσM 𝔓₀ hS F₀ hF₀ N₀ _ _
+    hMN₀ hF₀N₀ 𝔓N hτ₀
+  exact hB3 ξ hξ σ hσ2 M hσM 𝔓₀ hS F₀ hF₀ N₀ hMN₀ hF₀N₀ 𝔓N hτ₀
 
-/-- **β2, the κ package.** From SOCKET-B3: a good lift
-`ρ` whose remainder `κ := ρ⁻¹ * σ` lies in
-`BSD_decompGroup 𝔓₀` (the socket's content, via B-1b)
-AND in `F₀.fixingSubgroup` for every `F₀ ≤ N₀` (the
-free half, B-1c: `κ`'s `N₀`-restriction is trivial,
-then antitonicity). These are exactly the two
-memberships trace step T5 consumes. -/
+/-- **β2, the produced κ package.** From the
+re-typed SOCKET-B3: a produced prime `𝔓t` and a
+good lift `ρ` at it whose remainder
+`κ := ρ⁻¹ * σ` lies in `BSD_decompGroup 𝔓₀.1`
+(the socket's content) AND in `F'.fixingSubgroup`
+for every `F' ≤ N₀` (the free half, B-1c:
+`BSD_kappa_mem_fixingSubgroup` — `κ`'s
+`N₀`-restriction is trivial, then antitonicity).
+These are exactly the two memberships trace step
+T5 consumes, now at the produced prime. -/
 theorem BSD_assembly_kappaPlace_of_socketB3
     (hB3 : BSD_SocketB3Joint) :
+    ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
+    ∀ (σ : BSD_GK), σ ∈ BSD_D2 →
+    ∀ (M : IntermediateField BSD_K43 BSD_Kbar43)
+        [FiniteDimensional BSD_K43 M] [IsGalois BSD_K43 M],
+      σ ∈ M.fixingSubgroup →
+    ∀ (𝔓₀ : BSD_PlaceK),
+      BSD_contractedPrimeK43 𝔓₀.1 ∉ BSD_S43 →
+    ∀ (F₀ : IntermediateField BSD_K43 BSD_Kbar43),
+      BSD_isVanishingFieldAt ξ 𝔓₀ F₀ →
     ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
-        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀]
-      (σ : BSD_GK) (τ₀ : Gal(↥N₀/BSD_K43))
-      (hσ : BSD_restrictHom N₀ σ = τ₀)
-      (𝔓t 𝔓₀ : Ideal BSD_IntClosureK)
-      (F₀ : IntermediateField BSD_K43 BSD_Kbar43)
-      (hF₀ : F₀ ≤ N₀),
-      ∃ ρ : BSD_GK, BSD_restrictHom N₀ ρ = τ₀ ∧
-        ρ ∈ BSD_decompGroup 𝔓t ∧
-        ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀ ∧
-        ρ⁻¹ * σ ∈ F₀.fixingSubgroup := by
-  intro N₀ _ _ σ τ₀ hσ 𝔓t 𝔓₀ F₀ hF₀
-  obtain ⟨ρ, hρN, hρD, hκD⟩ :=
+        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀],
+      M ≤ N₀ → F₀ ≤ N₀ →
+    ∀ (𝔓N : Ideal (NumberField.RingOfIntegers N₀)),
+      BSD_restrictHom N₀ σ ∈
+        MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
+    ∀ (F' : IntermediateField BSD_K43 BSD_Kbar43),
+      F' ≤ N₀ →
+      ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
+        BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
+        ∃ ρ : BSD_GK,
+          BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
+          ρ ∈ BSD_decompGroup 𝔓t ∧
+          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
+          ρ⁻¹ * σ ∈ F'.fixingSubgroup := by
+  intro ξ hξ σ hσ2 M _ _ hσM 𝔓₀ hS F₀ hF₀ N₀ _ _
+    hMN₀ hF₀N₀ 𝔓N hτ₀ F' hF'
+  obtain ⟨𝔓t, hpr, hctr, ρ, hρ, hρD, hκD⟩ :=
     BSD_assembly_goodLift_of_socketB3 hB3
-      N₀ σ τ₀ hσ 𝔓t 𝔓₀
-  exact ⟨ρ, hρN, hρD, hκD,
-    BSD_kappa_mem_fixingSubgroup N₀ F₀ hF₀ σ ρ
-      (hρN.trans hσ.symm)⟩
+      ξ hξ σ hσ2 M hσM 𝔓₀ hS F₀ hF₀ N₀ hMN₀ hF₀N₀ 𝔓N hτ₀
+  exact ⟨𝔓t, hpr, hctr, ρ, hρ, hρD, hκD,
+    BSD_kappa_mem_fixingSubgroup N₀ F' hF' σ ρ hρ⟩
 
 /-- **β2, trace step T5 evaluated.** β1's vanishing
 field `F₀` at the pre-chosen place `𝔓₀` evaluates
@@ -304,10 +336,15 @@ its §6 global form, and the Phase C assembly step
 600–1,000 ln Phase C build must deliver — it is a
 priced build, not a socket, and no landed theorem
 proves it today) compose to `Finite BSD_Selmer2`,
-together with the κ-PLACE package of §A at every
-configuration. Both sockets do real work in the
-proof: SOCKET-χ feeds the production (§C) and
-SOCKET-B3 feeds the κ package (§A). The conclusion
+together with the PRODUCED κ-PLACE package of §A:
+at every §14 configuration and every `F' ≤ N₀`, a
+produced prime `𝔓t` over the produced `𝔓N` and a
+lift `ρ` at it with `κ ∈ BSD_decompGroup 𝔓₀.1` and
+`κ ∈ F'.fixingSubgroup`. (The ∀-over-`𝔓t` package
+of the retired socket is gone with it.) Both
+sockets do real work in the proof: SOCKET-χ feeds
+the production (§C) and SOCKET-B3 feeds the
+produced κ package (§A). The conclusion
 `Finite BSD_Selmer2` is CONDITIONAL — it is reached
 only through the named arguments above, and no
 statement in this module asserts it unconditionally.
@@ -323,18 +360,31 @@ theorem BSD_assembly_composition_conditional
           BSD_chi ξ (⟨σ, hσ⟩ * ε) = 1)
     (hPhaseC : BSD_ResHC → Finite BSD_Selmer2) :
     Finite BSD_Selmer2 ∧
+      ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
+      ∀ (σ : BSD_GK), σ ∈ BSD_D2 →
+      ∀ (M : IntermediateField BSD_K43 BSD_Kbar43)
+          [FiniteDimensional BSD_K43 M] [IsGalois BSD_K43 M],
+        σ ∈ M.fixingSubgroup →
+      ∀ (𝔓₀ : BSD_PlaceK),
+        BSD_contractedPrimeK43 𝔓₀.1 ∉ BSD_S43 →
+      ∀ (F₀ : IntermediateField BSD_K43 BSD_Kbar43),
+        BSD_isVanishingFieldAt ξ 𝔓₀ F₀ →
       ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
           [FiniteDimensional BSD_K43 N₀]
-          [IsGalois BSD_K43 N₀]
-        (σ : BSD_GK) (τ₀ : Gal(↥N₀/BSD_K43))
-        (hσ : BSD_restrictHom N₀ σ = τ₀)
-        (𝔓t 𝔓₀ : Ideal BSD_IntClosureK)
-        (F₀ : IntermediateField BSD_K43 BSD_Kbar43)
-        (hF₀ : F₀ ≤ N₀),
-        ∃ ρ : BSD_GK, BSD_restrictHom N₀ ρ = τ₀ ∧
-          ρ ∈ BSD_decompGroup 𝔓t ∧
-          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀ ∧
-          ρ⁻¹ * σ ∈ F₀.fixingSubgroup :=
+          [IsGalois BSD_K43 N₀],
+        M ≤ N₀ → F₀ ≤ N₀ →
+      ∀ (𝔓N : Ideal (NumberField.RingOfIntegers N₀)),
+        BSD_restrictHom N₀ σ ∈
+          MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
+      ∀ (F' : IntermediateField BSD_K43 BSD_Kbar43),
+        F' ≤ N₀ →
+        ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
+          BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
+          ∃ ρ : BSD_GK,
+            BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
+            ρ ∈ BSD_decompGroup 𝔓t ∧
+            ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
+            ρ⁻¹ * σ ∈ F'.fixingSubgroup :=
   ⟨hPhaseC (BSD_assembly_ResHC_of_socketChi
       hChi hCompatCoset),
     BSD_assembly_kappaPlace_of_socketB3 hB3⟩
