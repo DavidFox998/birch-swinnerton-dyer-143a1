@@ -1,20 +1,21 @@
 import Towers.BSD.BSD_VAN_ProduceInst
 import Towers.BSD.BSD_VAN_ChiLevelClosure
 import Towers.BSD.BSD_VAN_KappaPlaceJoint
-import Towers.BSD.BSD_VAN_KappaPlaceExists
 
 /-!
 # BSD_VAN_Assembly — composition wiring skeleton (PREP)
 
 Lane 3 of David Fox's T-MEP, 2027-01-01 17:17 PST.
 Record: `BUILD-COMPOSITION-RECORD-2027-01-01.md` §13.
-This module is the skeleton that receives the two
-open sockets when Lanes 1+2 land them. It proves
-every downstream step that landed stock proves now,
-and isolates every step that must wait behind the
-exact statement that lane must deliver.
+This module is the skeleton that receives the one
+open socket (SOCKET-χ) when its lane lands it, and —
+since the §34 adoption — the proved κ bypass in
+place of the closed SOCKET-B3. It proves every
+downstream step that landed stock proves now, and
+isolates every step that must wait behind the exact
+statement that lane must deliver.
 
-## The two sockets (exact statements)
+## The socket, and the closed κ side (exact statements)
 
 * **SOCKET-χ** (`BSD_SocketChiLevel`): `∀ ξ,
   BSD_ChiLevel ξ` — the form brick A1-3 / the
@@ -24,22 +25,29 @@ exact statement that lane must deliver.
   sufficient input form at the pin — `ker χ_ξ`
   Krull-closed in `BSD_D2` for every `ξ` — is wired
   in below (`BSD_assembly_chiLevel_of_kerClosed_all`,
-  via §8's `BSD_chiLevel_of_ker_isClosed`).
-* **SOCKET-B3** (`BSD_SocketB3Joint`): RE-TYPED by
-  David Fox's T-MEP order 2027-01-01 18:11 PST
-  (ITEM 1) to the produced-choice ∃ form — it IS
-  `BSD_KappaPlaceExists` (build record §14, frozen
-  in `BSD_VAN_KappaPlaceExists`), exactly as frozen.
-  The previous ∀ form — the finite-stage joint
-  condition verbatim the right-hand side of §9's
-  `BSD_exists_good_lift_iff_finite_stages`,
-  quantified over EVERY `(𝔓t, 𝔓₀)` — is RETIRED:
-  it is FALSE (A₃ counterexample, build record
-  §§12/16, artifact `van/out/A3_STAGE_PROBE.py`),
-  banked false in git history + record, and is not
-  consumed anywhere after this re-type. The socket
-  now produces, at each §14 configuration, a prime
-  `𝔓t` over the produced data carrying the lift.
+  via §8's `BSD_chiLevel_of_ker_isClosed`). The
+  socket rests on its named input, measured minimal
+  in build record §31: **W-CORE** at Selmer classes
+  (the named input `BSD_SelmerContE2`, named and
+  not asserted anywhere).
+* **SOCKET-B3: CLOSED FALSE; bypassed.** The
+  produced-choice ∃ socket (`BSD_KappaPlaceExists`,
+  build record §14) is FALSE in-tree,
+  unconditionally: `BSD_not_kappaPlaceExists`
+  (`BSD_VAN_CDisj`, build record §§29/33) — at
+  `ξ = 0`, `M = F₀ = N₀ = ⊥`, no hypothesis. Its ∀
+  predecessor is likewise FALSE (A₃ counterexample,
+  build record §§12/16). By David Fox's ruling
+  (2027-01-01 21:34 PST) the composition's second
+  conjunct is re-typed to the bypass **theorem**
+  `BSD_KappaBypassT5` (§A below; scope §30,
+  P5-filter PASS §32, adoption §34): the §14 prefix
+  with exactly the consumed κ facts as its
+  conclusion, proved by `ρ := σ`. The socket
+  definition is removed from this module and
+  `BSD_KappaPlaceExists` is consumed nowhere; its
+  statements stay in their own modules as record,
+  beside the falsity theorems.
 
 Hypotheses are arguments (house idiom): no axioms,
 no `opaque`, no instances.
@@ -65,10 +73,12 @@ no `opaque`, no instances.
 
 ## Section map, priced vs actual
 
-* §A β2/κ segment (priced β2 assembly 150–350 ln
-  once (RES-HC)+(κ-PLACE) stand): socket-B3
-  (produced-∃ form) → produced good lift → produced
-  κ package → T5 evaluation. Proved now.
+* §A β2/κ segment: the bypass theorem
+  `BSD_KappaBypassT5` (adopted §34; its scope price
+  sat inside the old β2 band) → T5 evaluation
+  (`BSD_assembly_chi_kappa`, and its bypass-fed
+  form `BSD_assembly_chi_kappa_of_bypass`).
+  Proved now — no κ-side input remains.
 * §B α segment (priced α 120–260 ln): χ socket in
   its consumption forms — (VAN) unfolding, the
   §3 inclusion form, the §8 ker-closed bridge.
@@ -114,67 +124,41 @@ ker-closed input form is wired to it in
 def BSD_SocketChiLevel : Prop :=
   ∀ ξ : BSD_H1_E2, BSD_ChiLevel ξ
 
-/-- **SOCKET-B3, exact statement — RE-TYPED
-(produced-choice ∃ form).** The socket IS
-`BSD_KappaPlaceExists`, the (κ-PLACE)∃ form frozen
-in build record §14 and landed in
-`BSD_VAN_KappaPlaceExists`: at each §14
-configuration it PRODUCES a closure prime `𝔓t` over
-the produced prime `𝔓N`, carrying the §D.4-shaped
-lift. The previous ∀ socket — §9's finite-stage
-right-hand side quantified over EVERY `(𝔓t, 𝔓₀)` —
-is retired: it is FALSE (A₃ counterexample, build
-record §§12/16) and is consumed nowhere. -/
-def BSD_SocketB3Joint : Prop :=
-  BSD_KappaPlaceExists
+/- **SOCKET-B3 — REMOVED (closed FALSE; bypassed,
+build record §34).** The socket definition that
+stood here (`BSD_SocketB3Joint :=
+BSD_KappaPlaceExists`) is deleted: the statement
+is FALSE in-tree, unconditionally
+(`BSD_not_kappaPlaceExists`, `BSD_VAN_CDisj`), and
+by David Fox's ruling (2027-01-01 21:34 PST) the
+κ side is consumed through the bypass theorem
+`BSD_KappaBypassT5` below. `BSD_KappaPlaceExists`
+remains in its own module as record, beside its
+falsity theorem; nothing consumes it. -/
 
-/-! ## §A β2/κ segment — proved now from SOCKET-B3 -/
+/-! ## §A β2/κ segment — the bypass theorem (C-T5, adopted §34) -/
 
-/-- **β2, socket-B3 → produced good lift.** The
-re-typed socket, unfolded/applied at a §14
-configuration: it produces the prime `𝔓t` over
-`𝔓N` and the good lift `ρ` at that produced prime.
-This is `BSD_KappaPlaceExists` itself, in the
-assembly's consumption shape. -/
-theorem BSD_assembly_goodLift_of_socketB3
-    (hB3 : BSD_SocketB3Joint) :
-    ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
-    ∀ (σ : BSD_GK), σ ∈ BSD_D2 →
-    ∀ (M : IntermediateField BSD_K43 BSD_Kbar43)
-        [FiniteDimensional BSD_K43 M] [IsGalois BSD_K43 M],
-      σ ∈ M.fixingSubgroup →
-    ∀ (𝔓₀ : BSD_PlaceK),
-      BSD_contractedPrimeK43 𝔓₀.1 ∉ BSD_S43 →
-    ∀ (F₀ : IntermediateField BSD_K43 BSD_Kbar43),
-      BSD_isVanishingFieldAt ξ 𝔓₀ F₀ →
-    ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
-        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀],
-      M ≤ N₀ → F₀ ≤ N₀ →
-    ∀ (𝔓N : Ideal (NumberField.RingOfIntegers N₀)),
-      BSD_restrictHom N₀ σ ∈
-        MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
-      ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
-        BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
-        ∃ ρ : BSD_GK,
-          BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
-          ρ ∈ BSD_decompGroup 𝔓t ∧
-          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 := by
-  intro ξ hξ σ hσ2 M _ _ hσM 𝔓₀ hS F₀ hF₀ N₀ _ _
-    hMN₀ hF₀N₀ 𝔓N hτ₀
-  exact hB3 ξ hξ σ hσ2 M hσM 𝔓₀ hS F₀ hF₀ N₀ hMN₀ hF₀N₀ 𝔓N hτ₀
-
-/-- **β2, the produced κ package.** From the
-re-typed SOCKET-B3: a produced prime `𝔓t` and a
-good lift `ρ` at it whose remainder
+/-- **C-T5, the κ bypass — THEOREM (adopted
+2027-01-01 21:34 PST, David Fox's ruling).** The
+§14 prefix verbatim; at every configuration and
+every `F' ≤ N₀` there is a lift `ρ` with the same
+`N₀`-restriction as `σ` whose remainder
 `κ := ρ⁻¹ * σ` lies in `BSD_decompGroup 𝔓₀.1`
-(the socket's content) AND in `F'.fixingSubgroup`
-for every `F' ≤ N₀` (the free half, B-1c:
-`BSD_kappa_mem_fixingSubgroup` — `κ`'s
-`N₀`-restriction is trivial, then antitonicity).
-These are exactly the two memberships trace step
-T5 consumes, now at the produced prime. -/
-theorem BSD_assembly_kappaPlace_of_socketB3
-    (hB3 : BSD_SocketB3Joint) :
+(κD), in `F'.fixingSubgroup` (κF), and in `BSD_D2`
+(W1) — exactly the facts T5
+(`BSD_assembly_chi_kappa`) consumes. Proof: the
+witness `ρ := σ` makes `κ = 1`, a member of every
+subgroup in the list, with restriction equality
+`rfl`. No joint prescription, no transporter, no
+prime production. Axiom-Zero/G28 clean: an
+existential conclusion, proved, not assumed — no
+named input remains in it. It does NOT resurrect
+the retired package conjunct (a produced `𝔓t`
+over `𝔓N` with `ρ ∈ BSD_decompGroup 𝔓t`): that
+statement is FALSE in-tree (§29) and stands
+nowhere in the consumption path. Scope: build
+record §30; P5-filter PASS: §32. -/
+theorem BSD_KappaBypassT5 :
     ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
     ∀ (σ : BSD_GK), σ ∈ BSD_D2 →
     ∀ (M : IntermediateField BSD_K43 BSD_Kbar43)
@@ -192,31 +176,27 @@ theorem BSD_assembly_kappaPlace_of_socketB3
         MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
     ∀ (F' : IntermediateField BSD_K43 BSD_Kbar43),
       F' ≤ N₀ →
-      ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
-        BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
-        ∃ ρ : BSD_GK,
-          BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
-          ρ ∈ BSD_decompGroup 𝔓t ∧
-          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
-          ρ⁻¹ * σ ∈ F'.fixingSubgroup := by
-  intro ξ hξ σ hσ2 M _ _ hσM 𝔓₀ hS F₀ hF₀ N₀ _ _
-    hMN₀ hF₀N₀ 𝔓N hτ₀ F' hF'
-  obtain ⟨𝔓t, hpr, hctr, ρ, hρ, hρD, hκD⟩ :=
-    BSD_assembly_goodLift_of_socketB3 hB3
-      ξ hξ σ hσ2 M hσM 𝔓₀ hS F₀ hF₀ N₀ hMN₀ hF₀N₀ 𝔓N hτ₀
-  exact ⟨𝔓t, hpr, hctr, ρ, hρ, hρD, hκD,
-    BSD_kappa_mem_fixingSubgroup N₀ F' hF' σ ρ hρ⟩
+      ∃ ρ : BSD_GK,
+        BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
+        ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
+        ρ⁻¹ * σ ∈ F'.fixingSubgroup ∧
+        ρ⁻¹ * σ ∈ BSD_D2 := by
+  intro ξ _ σ _ M _ _ _ 𝔓₀ _ F₀ _ N₀ _ _ _ _ 𝔓N _ F' _
+  exact ⟨σ, rfl, by rw [inv_mul_cancel]; exact one_mem _,
+    by rw [inv_mul_cancel]; exact one_mem _,
+    by rw [inv_mul_cancel]; exact one_mem _⟩
 
 /-- **β2, trace step T5 evaluated.** β1's vanishing
 field `F₀` at the pre-chosen place `𝔓₀` evaluates
 `χ_ξ` to zero at the remainder `κ := ρ⁻¹ * σ`,
-given the κ package's two memberships — which
-`BSD_assembly_kappaPlace_of_socketB3` produces from
-SOCKET-B3 — at `𝔓₀`. The one argument NOT supplied
-by the socket or the package is `κ ∈ BSD_D2`
-(`hκ2`): that is the audit's T1 side condition
-(E[2]-detection, W1, 30–80 ln est., step-grade not
-socket-grade), carried here as a named argument,
+given the κ package's two memberships at `𝔓₀`.
+Since the §34 adoption those memberships — and
+the third argument `κ ∈ BSD_D2` (`hκ2`), the
+audit's T1 side condition (E[2]-detection, W1) —
+are all supplied by the bypass theorem
+`BSD_KappaBypassT5` (see
+`BSD_assembly_chi_kappa_of_bypass` below); they
+remain named arguments of this standalone step,
 not silently assumed. -/
 theorem BSD_assembly_chi_kappa
     (ξ : BSD_H1_E2) (σ ρ : BSD_GK)
@@ -228,6 +208,38 @@ theorem BSD_assembly_chi_kappa
     (hκ2 : ρ⁻¹ * σ ∈ BSD_D2) :
     (⟨ρ⁻¹ * σ, hκ2⟩ : BSD_D2) ∈ MonoidHom.ker (BSD_chi ξ) :=
   hF₀.2.2 _ hκ2 hκD hκF
+
+/-- **T5 discharged along the bypass.** At a §14
+configuration, the bypass supplies a `ρ` whose
+remainder `κ` carries κD, κF (at `F' = F₀`), and
+W1 — T5's three named arguments — so
+`χ_ξ(κ) = 0`. This is `BSD_assembly_chi_kappa`
+fed by `BSD_KappaBypassT5`; the socket route to
+the same arguments is closed FALSE (§29). -/
+theorem BSD_assembly_chi_kappa_of_bypass
+    (ξ : BSD_H1_E2) (hξ : ξ ∈ BSD_Selmer2)
+    (σ : BSD_GK) (hσ2 : σ ∈ BSD_D2)
+    (M : IntermediateField BSD_K43 BSD_Kbar43)
+        [FiniteDimensional BSD_K43 M] [IsGalois BSD_K43 M]
+    (hσM : σ ∈ M.fixingSubgroup)
+    (𝔓₀ : BSD_PlaceK)
+    (hS : BSD_contractedPrimeK43 𝔓₀.1 ∉ BSD_S43)
+    (F₀ : IntermediateField BSD_K43 BSD_Kbar43)
+    (hF₀ : BSD_isVanishingFieldAt ξ 𝔓₀ F₀)
+    (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
+        [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀]
+    (hMN₀ : M ≤ N₀) (hF₀N₀ : F₀ ≤ N₀)
+    (𝔓N : Ideal (NumberField.RingOfIntegers N₀))
+    (hτ₀ : BSD_restrictHom N₀ σ ∈
+      MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N) :
+    ∃ ρ : BSD_GK, ∃ hκ2 : ρ⁻¹ * σ ∈ BSD_D2,
+      (⟨ρ⁻¹ * σ, hκ2⟩ : BSD_D2) ∈
+        MonoidHom.ker (BSD_chi ξ) := by
+  obtain ⟨ρ, -, hκD, hκF, hκ2⟩ :=
+    BSD_KappaBypassT5 ξ hξ σ hσ2 M hσM 𝔓₀ hS F₀ hF₀ N₀
+      hMN₀ hF₀N₀ 𝔓N hτ₀ F₀ hF₀N₀
+  exact ⟨ρ, hκ2,
+    BSD_assembly_chi_kappa ξ σ ρ 𝔓₀ F₀ hF₀ hκD hκF hκ2⟩
 
 /-! ## §B α segment — SOCKET-χ in consumption forms -/
 
@@ -315,7 +327,7 @@ the (COMPAT) obligation (`BSD_ResHC_of_coset`). The
 coset hypothesis is (COMPAT) in its characterized
 form (§2/§6), carried as an argument: per instance
 it is the finite check `χ_ξ σ ∈ χ_ξ(fixingSubgroup
-N₀ ∩ D₂)`; it is not one of the two sockets. -/
+N₀ ∩ D₂)`; it is not the socket. -/
 theorem BSD_assembly_ResHC_of_socketChi
     (hChi : BSD_SocketChiLevel)
     (hCompatCoset : ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
@@ -330,28 +342,37 @@ theorem BSD_assembly_ResHC_of_socketChi
 /-! ## §D Phase C segment — assembly isolated behind `hPhaseC` -/
 
 /-- **THE COMPOSITION, conditional on its face.**
-The two sockets, the (COMPAT) coset obligation in
-its §6 global form, and the Phase C assembly step
-(`hPhaseC`: the exact statement the priced
-600–1,000 ln Phase C build must deliver — it is a
+Its remaining named inputs are exactly:
+(1) **SOCKET-χ** (`hChi`), resting on its named
+input W-CORE / `BSD_SelmerContE2` (§31 — named,
+not asserted); (2) the **(COMPAT) coset
+argument** (`hCompatCoset`, §6 global form);
+(3) **`hPhaseC`**: `BSD_ResHC → Finite
+BSD_Selmer2`, the exact statement the priced
+600–1,000 ln Phase C build must deliver — a
 priced build, not a socket, and no landed theorem
-proves it today) compose to `Finite BSD_Selmer2`,
-together with the PRODUCED κ-PLACE package of §A:
-at every §14 configuration and every `F' ≤ N₀`, a
-produced prime `𝔓t` over the produced `𝔓N` and a
-lift `ρ` at it with `κ ∈ BSD_decompGroup 𝔓₀.1` and
-`κ ∈ F'.fixingSubgroup`. (The ∀-over-`𝔓t` package
-of the retired socket is gone with it.) Both
-sockets do real work in the proof: SOCKET-χ feeds
-the production (§C) and SOCKET-B3 feeds the
-produced κ package (§A). The conclusion
-`Finite BSD_Selmer2` is CONDITIONAL — it is reached
-only through the named arguments above, and no
-statement in this module asserts it unconditionally.
+proves it today; (4) the **W1-class facts**
+(`κ ∈ BSD_D2` memberships), carried as named
+arguments of the standalone T5 step and supplied
+along the bypass by
+`BSD_assembly_chi_kappa_of_bypass`. These compose
+to `Finite BSD_Selmer2`, together with the κ
+package of §A in its bypass form: at every §14
+configuration and every `F' ≤ N₀`, a lift `ρ`
+with `κ ∈ BSD_decompGroup 𝔓₀.1`,
+`κ ∈ F'.fixingSubgroup`, and `κ ∈ BSD_D2`. The
+second conjunct is a THEOREM
+(`BSD_KappaBypassT5`), not a socket: SOCKET-B3 is
+closed FALSE in-tree (§29) and consumed nowhere.
+SOCKET-χ does its work in the proof through the
+production (§C); the κ conjunct needs no input
+at all. The conclusion `Finite BSD_Selmer2` is
+CONDITIONAL — it is reached only through the
+named arguments above, and no statement in this
+module asserts it unconditionally.
 Rank 1 / Ш[2]=0 stay CITED. -/
 theorem BSD_assembly_composition_conditional
     (hChi : BSD_SocketChiLevel)
-    (hB3 : BSD_SocketB3Joint)
     (hCompatCoset : ∀ (ξ : BSD_H1_E2), ξ ∈ BSD_Selmer2 →
       ∀ (N₀ : IntermediateField BSD_K43 BSD_Kbar43)
         [FiniteDimensional BSD_K43 N₀] [IsGalois BSD_K43 N₀]
@@ -378,16 +399,14 @@ theorem BSD_assembly_composition_conditional
           MulAction.stabilizer Gal(↥N₀/BSD_K43) 𝔓N →
       ∀ (F' : IntermediateField BSD_K43 BSD_Kbar43),
         F' ≤ N₀ →
-        ∃ 𝔓t : Ideal BSD_IntClosureK, 𝔓t.IsPrime ∧
-          BSD_contractedPrimeM N₀ 𝔓t = 𝔓N ∧
-          ∃ ρ : BSD_GK,
-            BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
-            ρ ∈ BSD_decompGroup 𝔓t ∧
-            ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
-            ρ⁻¹ * σ ∈ F'.fixingSubgroup :=
+        ∃ ρ : BSD_GK,
+          BSD_restrictHom N₀ ρ = BSD_restrictHom N₀ σ ∧
+          ρ⁻¹ * σ ∈ BSD_decompGroup 𝔓₀.1 ∧
+          ρ⁻¹ * σ ∈ F'.fixingSubgroup ∧
+          ρ⁻¹ * σ ∈ BSD_D2 :=
   ⟨hPhaseC (BSD_assembly_ResHC_of_socketChi
       hChi hCompatCoset),
-    BSD_assembly_kappaPlace_of_socketB3 hB3⟩
+    BSD_KappaBypassT5⟩
 
 end
 
